@@ -1,0 +1,3568 @@
+diff --git a/PhyslibAlpha.lean b/PhyslibAlpha.lean
+--- a/PhyslibAlpha.lean
++++ b/PhyslibAlpha.lean
+@@ -268,6 +268,9 @@
+ public import PhyslibAlpha.Electromagnetism.TemperedDistributional.WireJunction
+ public import PhyslibAlpha.Mathematics.AlgebraGeneration
+ public import PhyslibAlpha.Mathematics.AlgebraRepresentation
++public import PhyslibAlpha.Mathematics.Analysis.GibbsJensen
++public import PhyslibAlpha.Mathematics.Analysis.HilbertBasisIsometries
++public import PhyslibAlpha.Mathematics.Analysis.HilbertBasisSums
+ public import PhyslibAlpha.Mathematics.Analysis.LocalOperator
+ public import PhyslibAlpha.Mathematics.Analysis.Normed.HolderDual
+ public import PhyslibAlpha.Mathematics.Analysis.RealBounds
+@@ -334,6 +337,7 @@
+ public import PhyslibAlpha.Mathematics.Modules.ConjModule
+ public import PhyslibAlpha.Mathematics.MultisetAntidiagonal
+ public import PhyslibAlpha.Mathematics.MvPolynomialTranslation
++public import PhyslibAlpha.Mathematics.OccupationNumbers
+ public import PhyslibAlpha.Mathematics.Order.CausalRelation
+ public import PhyslibAlpha.Mathematics.Order.Freudenthal
+ public import PhyslibAlpha.Mathematics.Order.PositiveDual.Basic
+@@ -370,6 +374,7 @@
+ public import PhyslibAlpha.Mathematics.RepresentationTheory.Sl2.Triple
+ public import PhyslibAlpha.Mathematics.RepresentationTheory.Sl2.Weights
+ public import PhyslibAlpha.Mathematics.RepresentationTheory.SlotAction
++public import PhyslibAlpha.Mathematics.SpecialFunctions.Dilogarithm
+ public import PhyslibAlpha.Mathematics.SpecialFunctions.Laguerre
+ public import PhyslibAlpha.Mathematics.SpecialFunctions.SincPropagator.Basic
+ public import PhyslibAlpha.Mathematics.SpecialFunctions.SincPropagator.Bessel
+@@ -575,6 +580,7 @@
+ public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.Dynamics.Automorphism
+ public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.Dynamics.Hamiltonian
+ public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.JointSpectral.Basic
++public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.KMS
+ public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.OrthonormalMeasurement
+ public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.State.Density
+ public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.State.DensityUncertainty
+@@ -781,6 +787,7 @@
+ public import PhyslibAlpha.QuantumMechanics.Foundations.PBR.Phases
+ public import PhyslibAlpha.QuantumMechanics.HarmonicOscillator.LadderSystem
+ public import PhyslibAlpha.QuantumMechanics.HarmonicOscillator.Vacuum
++public import PhyslibAlpha.QuantumMechanics.HilbertSpaces.Composition
+ public import PhyslibAlpha.QuantumMechanics.HilbertSpaces.FiniteTarget.Operators
+ public import PhyslibAlpha.QuantumMechanics.HilbertSpaces.FiniteTarget.Product
+ public import PhyslibAlpha.QuantumMechanics.HilbertSpaces.FiniteTarget.ProductState
+@@ -809,7 +816,16 @@
+ public import PhyslibAlpha.Relativity.Fermions.Weyl.MetricPairing
+ public import PhyslibAlpha.Relativity.Fermions.Weyl.Tensorial
+ public import PhyslibAlpha.Relativity.Fermions.Weyl.Unit
++public import PhyslibAlpha.Relativity.General.CausalDiamond.AreaBinning
++public import PhyslibAlpha.Relativity.General.CausalDiamond.ExchangeTrace
++public import PhyslibAlpha.Relativity.General.CausalDiamond.FiniteDimension
++public import PhyslibAlpha.Relativity.General.CausalDiamond.GravitonPairAmplitude
++public import PhyslibAlpha.Relativity.General.CausalDiamond.NormalizedSewing
++public import PhyslibAlpha.Relativity.General.CausalDiamond.RadialClockBound
++public import PhyslibAlpha.Relativity.General.CausalDiamond.TwoCopyPurity
++public import PhyslibAlpha.Relativity.General.JTGravity.CausalDiamondClock
+ public import PhyslibAlpha.Relativity.General.Schwarzschild.IncompressibleSphere
++public import PhyslibAlpha.Relativity.General.Schwarzschild.LogarithmicCorrection
+ public import PhyslibAlpha.Relativity.IsLorentzDeriv
+ public import PhyslibAlpha.Relativity.LorentzGroup.Basic
+ public import PhyslibAlpha.Relativity.LorentzGroup.Boosts.Axis
+diff --git a/PhyslibAlpha/Mathematics/Analysis/GibbsJensen.lean b/PhyslibAlpha/Mathematics/Analysis/GibbsJensen.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Mathematics/Analysis/GibbsJensen.lean
+@@ -0,0 +1,221 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
++public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
++/-!
++
++# The Gibbs inequality and quantum Jensen for convex functions
++
++A scalar Gibbs inequality, eigenvalue expansions for Hermitian matrices, and the Jensen
++inequality `f ⟨ψ, X ψ⟩ ≤ ⟨ψ, f (X) ψ⟩` for convex `f` and Hermitian matrices.
++
++## i. Overview
++
++For a probability vector `p`, positive weights `q` and real numbers `x`, Jensen's inequality for
++`exp` gives the Gibbs inequality
++
++`∑ₖ p k x k ≤ log (∑ₖ q k exp (x k)) + ∑ₖ p k log (p k / q k)`.
++
++For a Hermitian matrix `X` and a unit vector `ψ`, the spectral theorem writes `⟨ψ, f (X) ψ⟩` as
++the average of `f` over the eigenvalues of `X` with weights `|⟨uᵢ, ψ⟩|²`, where `uᵢ` is the
++eigenbasis. Scalar Jensen then gives `f ⟨ψ, X ψ⟩ ≤ ⟨ψ, f (X) ψ⟩` for every convex `f` in every
++finite dimension, with no positivity assumption on `X`; this is the vector-state form of the
++Peierls inequality, whose basis-vector form is QuantumInfo's `HermitianMat.peierls_inequality`.
++For `f = exp` it gives `exp ⟨ψ, X ψ⟩ ≤ ⟨ψ, exp X ψ⟩`. The matrix exponential is the continuous
++functional calculus `cfc Real.exp X`, which Mathlib identifies with `U diag (exp λ) U⋆`.
++
++The same spectral expansion writes `Re Tr(X X)` as the sum of the squared eigenvalues of `X`.
++
++The inequalities here are general. They are used in
++`PhyslibAlpha.Relativity.General.CausalDiamond.RadialClockBound` to bound a weighted radial
++cost, introduced there, by the gravitational clock of a causal diamond of Chandrasekaran,
++Eqs. (4.26)–(4.27). The paper
++itself contains no such Gibbs or Jensen bound; its (D.40) is a different focusing functional,
++bounded through `∫ Θ(n) dA`, Eq. (D.38).
++
++## ii. Key results
++
++- `Real.gibbs_inequality`: the scalar Gibbs inequality, with `0 log 0 = 0`.
++- `Matrix.IsHermitian.dotProduct_cfc_mulVec`: the expectation value of `f (X)` as an average
++  over the eigenvalues of `X`.
++- `Matrix.IsHermitian.re_trace_mul_self_eq_sum_sq`: `Re Tr(X X)` is the sum of the squared
++  eigenvalues of `X`.
++- `Matrix.IsHermitian.map_inner_le_inner_cfc`: `f ⟨ψ, X ψ⟩ ≤ ⟨ψ, f (X) ψ⟩` for convex `f`.
++- `Matrix.IsHermitian.exp_inner_le_inner_cfc_exp`: `exp ⟨ψ, X ψ⟩ ≤ ⟨ψ, exp X ψ⟩`.
++- `Matrix.IsHermitian.inner_le_log_inner_cfc_exp`: `⟨ψ, X ψ⟩ ≤ log ⟨ψ, exp X ψ⟩`.
++
++## iii. Table of contents
++
++- A. The scalar Gibbs inequality
++- B. Expectation values in an eigenbasis
++- C. Quantum Jensen for convex functions
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Eqs. (4.26)–(4.27), the clock to which the radial bound built on these
++  inequalities is applied. [ref: chandrasekaran2026nullcone]
++
++-/
++
++@[expose] public section
++
++noncomputable section
++
++open Matrix
++
++/-!
++
++## A. The scalar Gibbs inequality
++
++-/
++
++namespace Real
++
++/-- **Gibbs inequality.** For a probability vector `p`, positive weights `q` and real `x`,
++`∑ p x ≤ log (∑ q eˣ) + ∑ p log (p / q)`. Terms with `p k = 0` contribute nothing to either side
++of the relative entropy, which realizes the convention `0 log 0 = 0`. The proof applies Jensen's
++inequality for `exp` to `x k - log (p k / q k)`. -/
++lemma gibbs_inequality {ι : Type*} [Fintype ι] (p q x : ι → ℝ) (hp : ∀ k, 0 ≤ p k)
++    (hp1 : ∑ k, p k = 1) (hq : ∀ k, 0 < q k) :
++    ∑ k, p k * x k ≤ log (∑ k, q k * exp (x k)) + ∑ k, p k * log (p k / q k) := by
++  set y : ι → ℝ := fun k => x k - log (p k / q k)
++  have hjensen : exp (∑ k, p k * y k) ≤ ∑ k, p k * exp (y k) := by
++    simpa [smul_eq_mul] using
++      convexOn_exp.map_sum_le (t := Finset.univ) (w := p) (p := y) (fun k _ => hp k) hp1
++        (fun k _ => Set.mem_univ _)
++  have hterm : ∀ k, p k * exp (y k) ≤ q k * exp (x k) := by
++    intro k
++    rcases (hp k).eq_or_lt with h | h
++    · rw [← h, zero_mul]
++      exact (mul_pos (hq k) (exp_pos _)).le
++    · simp only [y, exp_sub, exp_log (div_pos h (hq k))]
++      apply le_of_eq
++      field_simp
++  have hle : exp (∑ k, p k * y k) ≤ ∑ k, q k * exp (x k) :=
++    hjensen.trans (Finset.sum_le_sum fun k _ => hterm k)
++  have hy : ∑ k, p k * y k = ∑ k, p k * x k - ∑ k, p k * log (p k / q k) := by
++    simp only [y, mul_sub, Finset.sum_sub_distrib]
++  have hlog := (le_log_iff_exp_le ((exp_pos _).trans_le hle)).2 hle
++  linarith
++
++end Real
++
++/-!
++
++## B. Expectation values in an eigenbasis
++
++-/
++
++namespace Matrix
++
++variable {n : Type*} [Fintype n] [DecidableEq n]
++
++/-- The expectation value of a real linear combination of matrices is the combination of the
++expectation values. -/
++lemma re_dotProduct_sum_smul_mulVec {ι : Type*} [Fintype ι] (A : ι → Matrix n n ℂ)
++    (c : ι → ℝ) (ψ : n → ℂ) :
++    (star ψ ⬝ᵥ ((∑ k, (c k : ℂ) • A k) *ᵥ ψ)).re = ∑ k, c k * (star ψ ⬝ᵥ (A k *ᵥ ψ)).re := by
++  have h : (∑ k, (c k : ℂ) • A k) *ᵥ ψ = ∑ k, (c k : ℂ) • (A k *ᵥ ψ) := by
++    rw [← toLin'_apply, map_sum, LinearMap.sum_apply]
++    simp [toLin'_apply, smul_mulVec]
++  rw [h, dotProduct_sum, Complex.re_sum]
++  simp [dotProduct_smul]
++
++namespace IsHermitian
++
++/-- The components `(U⋆ ψ)ᵢ = ⟨uᵢ, ψ⟩` of a vector `ψ` in the eigenbasis `uᵢ` of a Hermitian
++matrix `X`. -/
++def eigenCoeff {X : Matrix n n ℂ} (hX : X.IsHermitian) (ψ : n → ℂ) : n → ℂ :=
++  star (hX.eigenvectorUnitary : Matrix n n ℂ) *ᵥ ψ
++
++/-- The expectation value of a spectral function `f (X)` is the average of `f` over the
++eigenvalues of `X` with weights `|⟨uᵢ, ψ⟩|²`. -/
++lemma dotProduct_cfc_mulVec {X : Matrix n n ℂ} (hX : X.IsHermitian) (f : ℝ → ℝ)
++    (ψ : n → ℂ) :
++    star ψ ⬝ᵥ (hX.cfc f *ᵥ ψ) =
++      ((∑ i, ‖hX.eigenCoeff ψ i‖ ^ 2 * f (hX.eigenvalues i) : ℝ) : ℂ) := by
++  have hw : star ψ ᵥ* (hX.eigenvectorUnitary : Matrix n n ℂ) = star (hX.eigenCoeff ψ) := by
++    rw [eigenCoeff, Matrix.star_mulVec, ← star_eq_conjTranspose, star_star]
++  rw [IsHermitian.cfc, Unitary.conjStarAlgAut_apply, ← mulVec_mulVec, ← mulVec_mulVec,
++    dotProduct_mulVec, hw]
++  simp only [dotProduct, mulVec_diagonal, Pi.star_apply, Function.comp_apply]
++  push_cast
++  refine Finset.sum_congr rfl fun i _ => ?_
++  rw [← eigenCoeff, mul_left_comm, RCLike.star_def, RCLike.conj_mul, mul_comm]
++  norm_cast
++
++/-- For a unit vector the eigenbasis weights `|⟨uᵢ, ψ⟩|²` sum to one. -/
++lemma sum_norm_eigenCoeff_sq {X : Matrix n n ℂ} (hX : X.IsHermitian) {ψ : n → ℂ}
++    (hψ : star ψ ⬝ᵥ ψ = 1) : ∑ i, ‖hX.eigenCoeff ψ i‖ ^ 2 = 1 := by
++  have h1 : hX.cfc (fun _ => 1) = 1 := by
++    rw [IsHermitian.cfc]
++    convert map_one (Unitary.conjStarAlgAut ℂ (Matrix n n ℂ) hX.eigenvectorUnitary)
++    exact diagonal_one
++  have h := hX.dotProduct_cfc_mulVec (fun _ => 1) ψ
++  rw [h1, one_mulVec, hψ] at h
++  have h2 := congrArg Complex.re h
++  rw [Complex.one_re, Complex.ofReal_re] at h2
++  simpa using h2.symm
++
++/-- The real part of the trace of `X * X` for a Hermitian matrix `X` is the sum of its squared
++eigenvalues, by the spectral theorem. -/
++lemma re_trace_mul_self_eq_sum_sq {X : Matrix n n ℂ} (hX : X.IsHermitian) :
++    (trace (X * X)).re = ∑ i, hX.eigenvalues i ^ 2 := by
++  have h : X * X = Unitary.conjStarAlgAut ℂ _ hX.eigenvectorUnitary
++      (diagonal (RCLike.ofReal ∘ hX.eigenvalues) *
++        diagonal (RCLike.ofReal ∘ hX.eigenvalues)) := by
++    rw [map_mul, ← hX.spectral_theorem]
++  rw [h, Unitary.conjStarAlgAut_apply, trace_mul_cycle, Unitary.coe_star_mul_self, one_mul,
++    diagonal_mul_diagonal, trace_diagonal, Complex.re_sum]
++  refine Finset.sum_congr rfl fun i _ => ?_
++  simp [sq]
++
++/-!
++
++## C. Quantum Jensen for convex functions
++
++-/
++
++/-- **Quantum Jensen inequality**: for a convex `f`, a Hermitian matrix `X` and a unit vector
++`ψ`, `f ⟨ψ, X ψ⟩ ≤ ⟨ψ, f (X) ψ⟩`. It holds in every finite dimension, and `X` need not be
++positive. This is the vector-state form of the Peierls inequality; the basis-vector form,
++summed over a basis, is QuantumInfo's `HermitianMat.peierls_inequality`. -/
++lemma map_inner_le_inner_cfc {X : Matrix n n ℂ} (hX : X.IsHermitian) {f : ℝ → ℝ}
++    (hf : ConvexOn ℝ Set.univ f) {ψ : n → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) :
++    f (star ψ ⬝ᵥ (X *ᵥ ψ)).re ≤ (star ψ ⬝ᵥ (_root_.cfc f X *ᵥ ψ)).re := by
++  have hXid : X = hX.cfc id := hX.spectral_theorem
++  have hlhs : star ψ ⬝ᵥ (X *ᵥ ψ) = star ψ ⬝ᵥ (hX.cfc id *ᵥ ψ) :=
++    congrArg (fun M => star ψ ⬝ᵥ (M *ᵥ ψ)) hXid
++  rw [hlhs, IsHermitian.cfc_eq hX, dotProduct_cfc_mulVec, dotProduct_cfc_mulVec,
++    Complex.ofReal_re, Complex.ofReal_re]
++  simpa [smul_eq_mul] using
++    hf.map_sum_le (t := Finset.univ) (w := fun i => ‖hX.eigenCoeff ψ i‖ ^ 2)
++      (p := hX.eigenvalues) (fun i _ => sq_nonneg _) (hX.sum_norm_eigenCoeff_sq hψ)
++      (fun i _ => Set.mem_univ _)
++
++/-- **Quantum Jensen inequality** for the exponential: for a Hermitian matrix `X` and a unit
++vector `ψ`, `exp ⟨ψ, X ψ⟩ ≤ ⟨ψ, exp X ψ⟩`. -/
++lemma exp_inner_le_inner_cfc_exp {X : Matrix n n ℂ} (hX : X.IsHermitian) {ψ : n → ℂ}
++    (hψ : star ψ ⬝ᵥ ψ = 1) :
++    Real.exp (star ψ ⬝ᵥ (X *ᵥ ψ)).re ≤ (star ψ ⬝ᵥ (_root_.cfc Real.exp X *ᵥ ψ)).re :=
++  hX.map_inner_le_inner_cfc convexOn_exp hψ
++
++/-- **Quantum Jensen inequality**, logarithmic form: `⟨ψ, X ψ⟩ ≤ log ⟨ψ, exp X ψ⟩` for a
++Hermitian matrix `X` and a unit vector `ψ`. -/
++lemma inner_le_log_inner_cfc_exp {X : Matrix n n ℂ} (hX : X.IsHermitian) {ψ : n → ℂ}
++    (hψ : star ψ ⬝ᵥ ψ = 1) :
++    (star ψ ⬝ᵥ (X *ᵥ ψ)).re ≤ Real.log (star ψ ⬝ᵥ (_root_.cfc Real.exp X *ᵥ ψ)).re := by
++  have h := hX.exp_inner_le_inner_cfc_exp hψ
++  exact (Real.le_log_iff_exp_le ((Real.exp_pos _).trans_le h)).2 h
++
++end IsHermitian
++
++end Matrix
++
++end
+diff --git a/PhyslibAlpha/Mathematics/Analysis/HilbertBasisIsometries.lean b/PhyslibAlpha/Mathematics/Analysis/HilbertBasisIsometries.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Mathematics/Analysis/HilbertBasisIsometries.lean
+@@ -0,0 +1,202 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
++public import Mathlib.Analysis.InnerProductSpace.Adjoint
++public import Mathlib.Analysis.InnerProductSpace.l2Space
++public import Mathlib.SetTheory.Cardinal.Arithmetic
++/-!
++
++# Isometries with orthogonal ranges from a Hilbert basis
++
++An infinite-dimensional Hilbert space has two isometries with orthogonal ranges. A finite
++Hilbert basis gives a finite-dimensional space.
++
++## i. Overview
++
++Let `b` be a Hilbert basis of a complex Hilbert space `E`, indexed by `ι`. An injection
++`f : ι → ι` gives an isometry `V_f` sending `b i` to `b (f i)`. Its range is the closed span
++of the `b (f i)`. Two injections with disjoint ranges give `V_f* V_g = 0`.
++
++If `ι` is infinite, its cardinality agrees with that of `ι ⊕ ι`. The two copies give
++isometries `S₁ S₂` with `S₁* S₁ = S₂* S₂ = 1` and `S₁* S₂ = 0`. A finite index type gives
++a finite-dimensional space. These facts are used in the dimension criterion for bounded-weight
++KMS states in `PhyslibAlpha.ProbabilisticTheory.HilbertSpace.KMS`.
++
++## ii. Key results
++
++- `HilbertBasis.rangeIsometry`: the isometry sending `b i` to `b (f i)`.
++- `HilbertBasis.star_rangeIsometry_mul_self`: `V_f* V_f = 1`.
++- `HilbertBasis.star_rangeIsometry_mul_eq_zero`: `V_f* V_g = 0` for disjoint ranges.
++- `HilbertBasis.exists_two_isometries`: an infinite Hilbert basis gives two isometries with
++  orthogonal ranges.
++- `HilbertBasis.finiteDimensional_of_finite`: a finite Hilbert basis gives a
++  finite-dimensional space.
++
++## iii. Table of contents
++
++- A. The isometry attached to an injection
++- B. Two isometries with orthogonal ranges
++- C. Finite Hilbert bases
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Eq. (4.17). [ref: chandrasekaran2026nullcone]
++
++-/
++
++@[expose] public section
++
++namespace HilbertBasis
++noncomputable section
++
++variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
++
++/-!
++
++## A. The isometry attached to an injection
++
++-/
++
++variable {ι : Type*} (b : HilbertBasis ι ℂ E)
++
++/-- The closed subspace orthogonal to the basis vectors outside the range of `f`. -/
++def rangeSubspace (f : ι → ι) : Submodule ℂ E :=
++  (Submodule.span ℂ (b '' (Set.range f)ᶜ))ᗮ
++
++/-- `rangeSubspace b f` is closed, hence complete. -/
++instance (f : ι → ι) : CompleteSpace (rangeSubspace b f) := by
++  unfold rangeSubspace
++  infer_instance
++
++omit [CompleteSpace E] in
++/-- The basis vectors indexed by the range of an injection lie in `rangeSubspace`. -/
++lemma mem_rangeSubspace (f : ι → ι) (i : ι) : b (f i) ∈ rangeSubspace b f := by
++  rw [rangeSubspace, Submodule.mem_orthogonal]
++  intro u hu
++  refine Submodule.span_induction ?_ (by simp) (fun x y _ _ hx hy => by
++    rw [inner_add_left, hx, hy, add_zero]) (fun c x _ hx => by
++    rw [inner_smul_left, hx, mul_zero]) hu
++  rintro _ ⟨j, hj, rfl⟩
++  have hji : j ≠ f i := fun h => hj ⟨i, h.symm⟩
++  exact b.orthonormal.2 hji
++
++/-- The vectors `b (f i)` form a Hilbert basis of `rangeSubspace b f`. -/
++def rangeBasis (f : ι → ι) (hf : Function.Injective f) :
++    HilbertBasis ι ℂ (rangeSubspace b f) :=
++  HilbertBasis.mkOfOrthogonalEqBot (v := fun i => ⟨b (f i), mem_rangeSubspace b f i⟩)
++    (by
++      refine ⟨fun i => by simp [b.orthonormal.1], fun i j hij => ?_⟩
++      simpa [Submodule.coe_inner] using b.orthonormal.2 (hf.ne hij))
++    (by
++      rw [Submodule.eq_bot_iff]
++      intro z hz
++      have hzK := z.2
++      have hb : ∀ j, inner ℂ (b j) (z : E) = 0 := by
++        intro j
++        by_cases hj : j ∈ Set.range f
++        · obtain ⟨i, rfl⟩ := hj
++          have := Submodule.inner_right_of_mem_orthogonal
++            (Submodule.subset_span (Set.mem_range_self i)) hz
++          simpa [Submodule.coe_inner] using this
++        · exact Submodule.inner_right_of_mem_orthogonal
++            (Submodule.subset_span (Set.mem_image_of_mem b hj)) hzK
++      have : b.repr (z : E) = 0 := by
++        ext j
++        rw [b.repr_apply_apply, hb j]
++        rfl
++      ext
++      simpa using this)
++
++/-- The isometry of `E` onto `rangeSubspace b f` sending `b i` to `b (f i)`. -/
++def rangeIsometry (f : ι → ι) (hf : Function.Injective f) : E →L[ℂ] E :=
++  ((rangeSubspace b f).subtypeₗᵢ.comp
++    (b.repr.trans (rangeBasis b f hf).repr.symm).toLinearIsometry).toContinuousLinearMap
++
++/-- `rangeIsometry b f hf` takes values in `rangeSubspace b f`. -/
++lemma rangeIsometry_mem (f : ι → ι) (hf : Function.Injective f) (x : E) :
++    rangeIsometry b f hf x ∈ rangeSubspace b f :=
++  Subtype.prop _
++
++/-- `rangeIsometry b f hf` preserves inner products. -/
++lemma inner_rangeIsometry (f : ι → ι) (hf : Function.Injective f) (x y : E) :
++    inner ℂ (rangeIsometry b f hf x) (rangeIsometry b f hf y) = inner ℂ x y :=
++  LinearIsometry.inner_map_map _ x y
++
++omit [CompleteSpace E] in
++/-- Subspaces attached to injections with disjoint ranges are orthogonal. -/
++lemma inner_eq_zero_of_disjoint {f g : ι → ι} (hfg : Disjoint (Set.range f) (Set.range g))
++    {x y : E} (hx : x ∈ rangeSubspace b f) (hy : y ∈ rangeSubspace b g) :
++    inner ℂ x y = 0 := by
++  rw [← b.tsum_inner_mul_inner x y]
++  refine (tsum_congr fun j => ?_).trans tsum_zero
++  by_cases hj : j ∈ Set.range f
++  · have hj' : j ∉ Set.range g := Set.disjoint_left.mp hfg hj
++    rw [Submodule.inner_right_of_mem_orthogonal
++      (Submodule.subset_span (Set.mem_image_of_mem b hj')) hy, mul_zero]
++  · rw [← inner_conj_symm, Submodule.inner_right_of_mem_orthogonal
++      (Submodule.subset_span (Set.mem_image_of_mem b hj)) hx, map_zero, zero_mul]
++
++/-- `rangeIsometry b f hf` is an isometry: `V* V = 1`. -/
++lemma star_rangeIsometry_mul_self (f : ι → ι) (hf : Function.Injective f) :
++    star (rangeIsometry b f hf) * rangeIsometry b f hf = 1 := by
++  ext1 x
++  refine ext_inner_left ℂ fun y => ?_
++  rw [ContinuousLinearMap.star_eq_adjoint, mul_apply_eq_comp,
++    ContinuousLinearMap.adjoint_inner_right, inner_rangeIsometry,
++    one_apply_eq_self]
++
++/-- Isometries from injections with disjoint ranges have orthogonal ranges: `V_f* V_g = 0`. -/
++lemma star_rangeIsometry_mul_eq_zero {f g : ι → ι} (hf : Function.Injective f)
++    (hg : Function.Injective g) (hfg : Disjoint (Set.range f) (Set.range g)) :
++    star (rangeIsometry b f hf) * rangeIsometry b g hg = 0 := by
++  ext1 x
++  refine ext_inner_left ℂ fun y => ?_
++  rw [ContinuousLinearMap.star_eq_adjoint, mul_apply_eq_comp,
++    ContinuousLinearMap.adjoint_inner_right, zero_apply, inner_zero_right]
++  exact inner_eq_zero_of_disjoint b hfg (rangeIsometry_mem b f hf y)
++    (rangeIsometry_mem b g hg x)
++
++/-!
++
++## B. Two isometries with orthogonal ranges
++
++-/
++
++include b in
++/-- A Hilbert space with a Hilbert basis indexed by an infinite type has two isometries with
++orthogonal ranges. -/
++lemma exists_two_isometries [Infinite ι] :
++    ∃ S₁ S₂ : E →L[ℂ] E, star S₁ * S₁ = 1 ∧ star S₂ * S₂ = 1 ∧ star S₁ * S₂ = 0 := by
++  have hc : Cardinal.mk (ι ⊕ ι) = Cardinal.mk ι := by
++    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.add_eq_self (Cardinal.aleph0_le_mk ι)]
++  obtain ⟨e⟩ := Cardinal.eq.mp hc
++  have hf : Function.Injective (e ∘ Sum.inl) := e.injective.comp Sum.inl_injective
++  have hg : Function.Injective (e ∘ Sum.inr) := e.injective.comp Sum.inr_injective
++  have hfg : Disjoint (Set.range (e ∘ Sum.inl)) (Set.range (e ∘ Sum.inr)) := by
++    rw [Set.disjoint_left]
++    rintro _ ⟨i, rfl⟩ ⟨j, hj⟩
++    simp at hj
++  exact ⟨_, _, star_rangeIsometry_mul_self b _ hf, star_rangeIsometry_mul_self b _ hg,
++    star_rangeIsometry_mul_eq_zero b hf hg hfg⟩
++
++/-!
++
++## C. Finite Hilbert bases
++
++-/
++
++include b in
++omit [CompleteSpace E] in
++/-- A Hilbert space with a finite Hilbert basis is finite-dimensional. -/
++lemma finiteDimensional_of_finite [Finite ι] : FiniteDimensional ℂ E :=
++  have := Fintype.ofFinite ι
++  Module.Finite.of_basis b.toOrthonormalBasis.toBasis
++
++end
++end HilbertBasis
+diff --git a/PhyslibAlpha/Mathematics/Analysis/HilbertBasisSums.lean b/PhyslibAlpha/Mathematics/Analysis/HilbertBasisSums.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Mathematics/Analysis/HilbertBasisSums.lean
+@@ -0,0 +1,230 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import Mathlib.Analysis.InnerProductSpace.l2Space
++public import Mathlib.Analysis.InnerProductSpace.Adjoint
++public import Mathlib.Analysis.CStarAlgebra.Basic
++/-!
++
++# Sums over a Hilbert basis
++
++Matrix elements of a product of operators as absolutely convergent sums over a Hilbert basis,
++and dimension bounds for subspaces on which a quadratic form with a diagonal lower bound is
++small.
++
++## i. Overview
++
++Let `b` be a Hilbert basis of a complex Hilbert space `E`. Inserting the resolution of the
++identity `∑ᵢ |b i⟩⟨b i|` between two bounded operators gives
++
++`⟪φ, U₂ U₁ ψ⟫ = ∑ᵢ ⟪φ, U₂ (b i)⟫ ⟪b i, U₁ ψ⟫`.
++
++The terms are products of `ℓ²` coordinates of `U₂† φ` and `U₁ ψ`, so by the Cauchy–Schwarz
++inequality in `ℓ²` the sum converges absolutely, and for unitary `U₁, U₂`
++
++`∑ᵢ ‖⟪φ, U₂ (b i)⟫ ⟪b i, U₁ ψ⟫‖ ≤ ‖φ‖ ‖ψ‖`.
++
++Suppose next that every vector of a subspace `V` obeys the budget
++`∑ᵢ cost i ‖⟪b i, x⟫‖² ≤ B ‖x‖²` for a diagonal cost in the basis `b`, which may be unbounded.
++Then `dim V ≤ #{i | cost i ≤ B}`. A vector of `V`
++orthogonal to all cheap basis vectors has all of its weight on modes of cost above `B`, so by
++Parseval's identity its cost exceeds `B ‖x‖²` unless it vanishes. Finitely many cheap modes
++therefore give a finite dimension, without assuming that any trace is finite.
++
++## ii. Key results
++
++- `HilbertBasis.hasSum_inner_comp`: the matrix element of `U₂ U₁` is a sum over the basis.
++- `HilbertBasis.summable_norm_inner_comp`: this sum converges absolutely for bounded operators.
++- `HilbertBasis.tsum_norm_inner_unitary_comp_le`: for unitary operators the absolute sum is
++  bounded by `‖φ‖ ‖ψ‖`.
++- `HilbertBasis.hasSum_norm_inner_sq`: Parseval's identity.
++- `HilbertBasis.finrank_le_card_cheap`: a finite-dimensional subspace within budget `B` has
++  dimension at most the number of modes of cost at most `B`.
++- `HilbertBasis.finiteDimensional_of_cost_bound`: any subspace within budget `B` is
++  finite-dimensional when finitely many modes cost at most `B`.
++
++## iii. Table of contents
++
++- A. Sums over a basis
++- B. Absolute convergence
++- C. Dimension from a diagonal cost bound
++  - C.1. Vectors orthogonal to finitely many basis vectors
++  - C.2. The dimension bound
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Eqs. (4.29)–(4.30), Section 5.2 and Appendix D.3.
++  [ref: chandrasekaran2026nullcone]
++
++-/
++
++@[expose] public section
++
++namespace HilbertBasis
++noncomputable section
++
++variable {ι E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
++
++/-!
++
++## A. Sums over a basis
++
++-/
++
++/-- The matrix element of a product of bounded operators is a sum over a Hilbert basis:
++`⟪φ, U₂ U₁ ψ⟫ = ∑ᵢ ⟪φ, U₂ (b i)⟫ ⟪b i, U₁ ψ⟫`. -/
++lemma hasSum_inner_comp [CompleteSpace E] (b : HilbertBasis ι ℂ E) (U₁ U₂ : E →L[ℂ] E)
++    (φ ψ : E) :
++    HasSum (fun i => inner ℂ φ (U₂ (b i)) * inner ℂ (b i) (U₁ ψ))
++      (inner ℂ φ ((U₂ * U₁) ψ)) := by
++  have h := b.hasSum_inner_mul_inner (ContinuousLinearMap.adjoint U₂ φ) (U₁ ψ)
++  simp only [ContinuousLinearMap.adjoint_inner_left] at h
++  simpa using h
++
++/-!
++
++## B. Absolute convergence
++
++-/
++
++/-- The terms `‖⟪x, b i⟫⟪b i, y⟫‖` are products of the norms of the `ℓ²` coordinates of `x`
++and `y`. -/
++lemma norm_inner_mul_inner_eq (b : HilbertBasis ι ℂ E) (x y : E) :
++    (fun i => ‖inner ℂ x (b i) * inner ℂ (b i) y‖) =
++      fun i => ‖b.repr x i‖ * ‖b.repr y i‖ := by
++  ext i
++  rw [norm_mul, b.repr_apply_apply, b.repr_apply_apply, norm_inner_symm]
++
++/-- The terms `⟪x, b i⟫⟪b i, y⟫` are absolutely summable over a Hilbert basis, by the
++Cauchy–Schwarz inequality in `ℓ²`. -/
++lemma summable_norm_inner_mul_inner (b : HilbertBasis ι ℂ E) (x y : E) :
++    Summable fun i => ‖inner ℂ x (b i) * inner ℂ (b i) y‖ := by
++  rw [b.norm_inner_mul_inner_eq]
++  exact lp.summable_mul (by simpa using Real.HolderConjugate.two_two) (b.repr x) (b.repr y)
++
++/-- The absolute sum of the terms `⟪x, b i⟫⟪b i, y⟫` over a Hilbert basis is at most
++`‖x‖ ‖y‖`, by the Cauchy–Schwarz inequality in `ℓ²`. -/
++lemma tsum_norm_inner_mul_inner_le (b : HilbertBasis ι ℂ E) (x y : E) :
++    ∑' i, ‖inner ℂ x (b i) * inner ℂ (b i) y‖ ≤ ‖x‖ * ‖y‖ := by
++  have h := lp.tsum_mul_le_mul_norm' (by simpa using Real.HolderConjugate.two_two)
++    (b.repr x) (b.repr y)
++  simpa only [b.norm_inner_mul_inner_eq, LinearIsometryEquiv.norm_map] using h
++
++/-- The sum of `hasSum_inner_comp` converges absolutely, for any bounded operators. -/
++lemma summable_norm_inner_comp [CompleteSpace E] (b : HilbertBasis ι ℂ E)
++    (U₁ U₂ : E →L[ℂ] E) (φ ψ : E) :
++    Summable (fun i => ‖inner ℂ φ (U₂ (b i)) * inner ℂ (b i) (U₁ ψ)‖) := by
++  simpa only [ContinuousLinearMap.adjoint_inner_left] using
++    b.summable_norm_inner_mul_inner (ContinuousLinearMap.adjoint U₂ φ) (U₁ ψ)
++
++/-- For unitary operators the sum of `hasSum_inner_comp` is bounded absolutely by
++`‖φ‖ ‖ψ‖`. -/
++lemma tsum_norm_inner_unitary_comp_le [CompleteSpace E] (b : HilbertBasis ι ℂ E)
++    {U₁ U₂ : E →L[ℂ] E} (hU₁ : U₁ ∈ unitary (E →L[ℂ] E)) (hU₂ : U₂ ∈ unitary (E →L[ℂ] E))
++    (φ ψ : E) :
++    ∑' i, ‖inner ℂ φ (U₂ (b i)) * inner ℂ (b i) (U₁ ψ)‖ ≤ ‖φ‖ * ‖ψ‖ := by
++  have h := b.tsum_norm_inner_mul_inner_le (ContinuousLinearMap.adjoint U₂ φ) (U₁ ψ)
++  have hU₂' : ContinuousLinearMap.adjoint U₂ ∈ unitary (E →L[ℂ] E) := by
++    rw [← ContinuousLinearMap.star_eq_adjoint]
++    exact Unitary.star_mem hU₂
++  simpa only [ContinuousLinearMap.adjoint_inner_left,
++    ContinuousLinearMap.norm_map_of_mem_unitary hU₁,
++    ContinuousLinearMap.norm_map_of_mem_unitary hU₂'] using h
++
++/-!
++
++## C. Dimension from a diagonal cost bound
++
++### C.1. Vectors orthogonal to finitely many basis vectors
++
++-/
++
++/-- A finite-dimensional subspace `V` with `finrank V > #S` contains a nonzero vector
++orthogonal to every basis vector `b i` with `i ∈ S`. -/
++lemma exists_mem_orthogonal_of_finrank_lt (b : HilbertBasis ι ℂ E) (S : Finset ι)
++    (V : Submodule ℂ E) [FiniteDimensional ℂ V] (h : S.card < Module.finrank ℂ V) :
++    ∃ x ∈ V, x ≠ 0 ∧ ∀ i ∈ S, inner ℂ (b i) x = 0 := by
++  let f : V →ₗ[ℂ] (S → ℂ) :=
++    { toFun := fun x i => inner ℂ (b i) (x : E)
++      map_add' := fun x y => by ext i; simp [inner_add_right]
++      map_smul' := fun c x => by ext i; simp [inner_smul_right] }
++  have hk : LinearMap.ker f ≠ ⊥ :=
++    LinearMap.ker_ne_bot_of_finrank_lt (by simpa [Module.finrank_fintype_fun_eq_card] using h)
++  obtain ⟨x, hx, hx0⟩ := (Submodule.ne_bot_iff _).1 hk
++  refine ⟨x, x.2, fun h0 => hx0 (Subtype.ext h0), fun i hi => ?_⟩
++  exact congrFun (LinearMap.mem_ker.1 hx) ⟨i, hi⟩
++
++/-- Parseval's identity: the squared norms of the coefficients of `x` sum to `‖x‖ ^ 2`. The
++same identity for a Hilbert basis indexed by a set `w : Set H` is
++`PhyslibAlpha.ProbabilisticTheory.hasSum_norm_sq_inner_basis` in
++`PhyslibAlpha.ProbabilisticTheory.HilbertSpace.TraceClass.Basic`; this version takes any index
++type and does not import the trace-class development. -/
++lemma hasSum_norm_inner_sq (b : HilbertBasis ι ℂ E) (x : E) :
++    HasSum (fun i => ‖inner ℂ (b i) x‖ ^ 2) (‖x‖ ^ 2) := by
++  have h := lp.hasSum_norm (p := 2) (by norm_num) (b.repr x)
++  simp only [ENNReal.toReal_ofNat, Real.rpow_two, LinearIsometryEquiv.norm_map,
++    b.repr_apply_apply] at h
++  exact h
++
++/-!
++
++### C.2. The dimension bound
++
++-/
++
++/-- If every vector of a finite-dimensional subspace `V` has diagonal cost
++`∑ i, cost i ‖⟪b i, x⟫‖²` at most `B ‖x‖²`, then `dim V` is at most the number of basis vectors
++of cost at most `B`. The cost may be unbounded, as for occupation numbers. -/
++lemma finrank_le_card_cheap (b : HilbertBasis ι ℂ E) {cost : ι → ℝ} {B : ℝ}
++    (hcheap : Set.Finite {i | cost i ≤ B}) (V : Submodule ℂ E) [FiniteDimensional ℂ V]
++    (hV : ∀ x ∈ V, Summable (fun i => cost i * ‖inner ℂ (b i) x‖ ^ 2) ∧
++      ∑' i, cost i * ‖inner ℂ (b i) x‖ ^ 2 ≤ B * ‖x‖ ^ 2) :
++    Module.finrank ℂ V ≤ hcheap.toFinset.card := by
++  by_contra hlt
++  obtain ⟨x, hxV, hx0, horth⟩ :=
++    b.exists_mem_orthogonal_of_finrank_lt hcheap.toFinset V (not_le.1 hlt)
++  have hP := b.hasSum_norm_inner_sq x
++  have hle : ∀ i, B * ‖inner ℂ (b i) x‖ ^ 2 ≤ cost i * ‖inner ℂ (b i) x‖ ^ 2 := by
++    intro i
++    by_cases hi : cost i ≤ B
++    · simp [horth i (hcheap.mem_toFinset.2 hi)]
++    · exact mul_le_mul_of_nonneg_right (not_le.1 hi).le (by positivity)
++  obtain ⟨j, hj⟩ : ∃ j, inner ℂ (b j) x ≠ 0 := by
++    by_contra! hall
++    have h0 : ‖x‖ ^ 2 = 0 := hP.unique (by simp [hall])
++    exact hx0 (by simpa using h0)
++  have hcj : ¬ cost j ≤ B := fun hc => hj (horth j (hcheap.mem_toFinset.2 hc))
++  have hltj : B * ‖inner ℂ (b j) x‖ ^ 2 < cost j * ‖inner ℂ (b j) x‖ ^ 2 :=
++    mul_lt_mul_of_pos_right (not_le.1 hcj) (by positivity)
++  have hstrict : B * ‖x‖ ^ 2 < ∑' i, cost i * ‖inner ℂ (b i) x‖ ^ 2 :=
++    hasSum_lt hle hltj (hP.mul_left B) (hV x hxV).1.hasSum
++  linarith [(hV x hxV).2]
++
++/-- If every vector of a subspace `V` has diagonal cost at most `B ‖x‖²` and only finitely
++many basis vectors have `cost i ≤ B`, then `V` is finite-dimensional. -/
++lemma finiteDimensional_of_cost_bound (b : HilbertBasis ι ℂ E) {cost : ι → ℝ} {B : ℝ}
++    (hcheap : Set.Finite {i | cost i ≤ B}) (V : Submodule ℂ E)
++    (hV : ∀ x ∈ V, Summable (fun i => cost i * ‖inner ℂ (b i) x‖ ^ 2) ∧
++      ∑' i, cost i * ‖inner ℂ (b i) x‖ ^ 2 ≤ B * ‖x‖ ^ 2) :
++    FiniteDimensional ℂ V := by
++  have hrank : Module.rank ℂ V ≤ hcheap.toFinset.card := by
++    refine rank_le fun s hs => ?_
++    let W : Submodule ℂ E := (Submodule.span ℂ (s : Set V)).map V.subtype
++    have hWV : W ≤ V := by
++      rintro _ ⟨y, -, rfl⟩
++      exact y.2
++    have hW : Module.finrank ℂ W = s.card := by
++      rw [← (Submodule.equivMapOfInjective V.subtype V.injective_subtype _).finrank_eq]
++      exact finrank_span_finset_eq_card hs
++    have : FiniteDimensional ℂ W := Module.Finite.map _ _
++    rw [← hW]
++    exact b.finrank_le_card_cheap hcheap W fun x hx => hV x (hWV hx)
++  exact Module.rank_lt_aleph0_iff.1 (hrank.trans_lt Cardinal.natCast_lt_aleph0)
++
++end
++end HilbertBasis
+diff --git a/PhyslibAlpha/Mathematics/OccupationNumbers.lean b/PhyslibAlpha/Mathematics/OccupationNumbers.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Mathematics/OccupationNumbers.lean
+@@ -0,0 +1,260 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import Mathlib.Analysis.SpecificLimits.Basic
++public import Mathlib.Analysis.SpecialFunctions.Pow.Real
++public import Mathlib.Data.Finsupp.Interval
++public import Mathlib.Data.Finsupp.Weight
++/-!
++
++# Counting bosonic occupation configurations below a budget
++
++Finiteness and a generating-function bound for the number of bosonic occupation configurations
++whose total cost stays below a budget.
++
++## i. Overview
++
++Let `ι` index bosonic modes, each with a positive cost `ν i > 0`, for instance the energy of
++one quantum in that mode. A configuration of occupation numbers `n : ι →₀ ℕ` has cost
++`∑ i, n i * ν i`, and it is admitted when its cost is at most a budget `Q`. The number of
++admitted configurations bounds the dimension of the Fock-space subspace spanned by the
++corresponding occupation-number states.
++
++An admitted configuration only occupies modes of cost at most `Q`, so finitely many such modes
++give finitely many admitted configurations. For finitely many modes the count obeys the
++generating-function (Chernoff) bound: for every `β > 0`,
++
++`#{n | cost n ≤ Q} ≤ exp (β Q) ∏ᵢ (1 - exp (-β νᵢ))⁻¹`,
++
++because each admitted `n` has `1 ≤ exp (β (Q - cost n))` and the sum of `exp (-β cost n)` over
++all `n` factorizes into geometric series. Taking logarithms gives
++`log # ≤ β Q - ∑ᵢ log (1 - exp (-β νᵢ))`. This is the bound on the number of states of a free
++bosonic gas by its partition function at inverse temperature `β`.
++
++When the number of modes of cost below `ν` grows like `(s ν)³`, the logarithmic sum is of order
++`A / β³` with `A ∼ s³`. The expression `β Q + A / β³` has its minimum over `β > 0`,
++`4 / 3 ^ (3/4) * (A Q³) ^ (1/4)`, at `β = (3 A / Q) ^ (1/4)`, which gives
++`log d ≲ 1 + (s Q) ^ (3/4)`; `exists_beta_bound` evaluates the expression at this `β` without
++proving that it is the minimizer. In null-cone quantization the cost of a mode is the increase of a
++focusing functional produced by one graviton in that mode. The mode-counting estimate itself is
++an input and is not proved here.
++
++## ii. Key results
++
++- `mul_le_weight`: one occupied mode costs at most the total `Finsupp.weight`.
++- `support_subset_cheap`: an admitted configuration only occupies modes cheaper than the budget.
++- `finite_admitted`: finitely many cheap modes give finitely many admitted configurations.
++- `card_le_of_forall_cost_le`: the generating-function bound for configurations as functions.
++- `card_admitted_le`: the generating-function bound for the admitted configurations.
++- `log_card_admitted_le`: the logarithmic form of the generating-function bound.
++- `exists_beta_bound`: the value of `β Q + A / β³` at the minimizing `β` (minimality not
++  proved).
++
++## iii. Table of contents
++
++- A. The cost of a configuration
++- B. Finiteness of the admitted configurations
++- C. The generating-function bound
++- D. Choosing the inverse temperature
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Appendix D.3, Eqs. (D.45a)–(D.46c).
++  [ref: chandrasekaran2026nullcone]
++
++-/
++
++@[expose] public section
++
++namespace OccupationNumbers
++
++open Finset
++
++variable {ι : Type*}
++
++/-!
++
++## A. The cost of a configuration
++
++-/
++
++/-- A single occupied mode contributes at most the total cost `Finsupp.weight ν n`, which is
++`∑ i, n i • ν i`. -/
++lemma mul_le_weight {ν : ι → ℝ} (hν : ∀ i, 0 < ν i) (n : ι →₀ ℕ) {i : ι}
++    (hi : i ∈ n.support) : (n i : ℝ) * ν i ≤ Finsupp.weight ν n := by
++  rw [Finsupp.weight_apply, Finsupp.sum, ← nsmul_eq_mul]
++  exact Finset.single_le_sum (f := fun j => n j • ν j)
++    (fun j _ => nsmul_nonneg (hν j).le _) hi
++
++/-!
++
++## B. Finiteness of the admitted configurations
++
++-/
++
++/-- An admitted configuration only occupies modes whose cost is at most the budget. -/
++lemma support_subset_cheap {ν : ι → ℝ} {Q : ℝ} {n : ι →₀ ℕ} (hν : ∀ i, 0 < ν i)
++    (hn : Finsupp.weight ν n ≤ Q) : ∀ i ∈ n.support, ν i ≤ Q := fun _ hi =>
++  (Finsupp.le_weight_of_ne_zero (w := ν) (fun j => (hν j).le)
++    (Finsupp.mem_support_iff.mp hi)).trans hn
++
++/-- If only finitely many modes cost at most the budget, there are finitely many admitted
++configurations. -/
++lemma finite_admitted {ν : ι → ℝ} {Q : ℝ} (hν : ∀ i, 0 < ν i)
++    (hcheap : Set.Finite {i | ν i ≤ Q}) : Set.Finite {n : ι →₀ ℕ | Finsupp.weight ν n ≤ Q} := by
++  classical
++  set F := hcheap.toFinset
++  let g : ι →₀ ℕ := ∑ i ∈ F, Finsupp.single i ⌊Q / ν i⌋₊
++  refine (Set.finite_Iic g).subset fun n hn => ?_
++  simp only [Set.mem_ofPred_eq] at hn
++  intro j
++  by_cases hj : j ∈ n.support
++  · have hjF : j ∈ F := by
++      simpa [F] using support_subset_cheap hν hn j hj
++    have hg : g j = ⌊Q / ν j⌋₊ := by
++      simp [g, Finset.sum_apply', Finsupp.single_apply, hjF]
++    rw [hg]
++    refine Nat.le_floor ?_
++    rw [le_div_iff₀ (hν j)]
++    exact (mul_le_weight hν n hj).trans hn
++  · rw [Finsupp.notMem_support_iff.mp hj]
++    exact Nat.zero_le _
++
++/-!
++
++## C. The generating-function bound
++
++-/
++
++/-- Generating-function bound for finitely many modes: a finite set `S` of configurations
++`n : ι → ℕ`, all of cost `∑ i, n i * ν i ≤ Q`, has at most
++`exp (β Q) ∏ i, (1 - exp (-β ν i))⁻¹` elements for every `β > 0`. -/
++lemma card_le_of_forall_cost_le [Fintype ι] {ν : ι → ℝ} {Q : ℝ} (hν : ∀ i, 0 < ν i)
++    {β : ℝ} (hβ : 0 < β) (S : Finset (ι → ℕ)) (hS : ∀ n ∈ S, ∑ i, (n i : ℝ) * ν i ≤ Q) :
++    (S.card : ℝ) ≤ Real.exp (β * Q) * ∏ i, (1 - Real.exp (-β * ν i))⁻¹ := by
++  classical
++  set r : ι → ℝ := fun i => Real.exp (-β * ν i) with hr
++  have hr0 : ∀ i, 0 ≤ r i := fun i => (Real.exp_pos _).le
++  have hr1 : ∀ i, r i < 1 := fun i => Real.exp_lt_one_iff.mpr (by nlinarith [hν i])
++  set K : ℕ := S.sup fun n => univ.sup n
++  have hbox : S ⊆ Fintype.piFinset fun _ => range (K + 1) := by
++    intro n hn
++    rw [Fintype.mem_piFinset]
++    intro i
++    rw [mem_range, Nat.lt_succ_iff]
++    exact (Finset.le_sup (f := n) (mem_univ i)).trans
++      (Finset.le_sup (f := fun n => univ.sup n) hn)
++  have hweight : ∀ n : ι → ℕ,
++      Real.exp (β * Q) * ∏ i, r i ^ n i = Real.exp (β * (Q - ∑ i, (n i : ℝ) * ν i)) := by
++    intro n
++    have : ∀ i, r i ^ n i = Real.exp (-β * ((n i : ℝ) * ν i)) := by
++      intro i
++      rw [hr, ← Real.exp_nat_mul]
++      ring_nf
++    rw [Finset.prod_congr rfl fun i _ => this i, ← Real.exp_sum, ← Real.exp_add]
++    congr 1
++    rw [mul_sub, Finset.mul_sum, sub_eq_add_neg, ← Finset.sum_neg_distrib]
++    simp only [neg_mul]
++  calc (S.card : ℝ) = ∑ _n ∈ S, (1 : ℝ) := by simp
++    _ ≤ ∑ n ∈ S, Real.exp (β * Q) * ∏ i, r i ^ n i := by
++      refine Finset.sum_le_sum fun n hn => ?_
++      rw [hweight]
++      exact Real.one_le_exp (mul_nonneg hβ.le (sub_nonneg.mpr (hS n hn)))
++    _ ≤ ∑ n ∈ Fintype.piFinset (fun _ => range (K + 1)), Real.exp (β * Q) * ∏ i, r i ^ n i :=
++      Finset.sum_le_sum_of_subset_of_nonneg hbox fun n _ _ =>
++        mul_nonneg (Real.exp_pos _).le (Finset.prod_nonneg fun i _ => pow_nonneg (hr0 i) _)
++    _ = Real.exp (β * Q) * ∏ i, ∑ k ∈ range (K + 1), r i ^ k := by
++      rw [← Finset.mul_sum, Finset.prod_univ_sum]
++    _ ≤ Real.exp (β * Q) * ∏ i, (1 - r i)⁻¹ := by
++      refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
++      refine Finset.prod_le_prod₀ (fun i _ => Finset.sum_nonneg fun k _ => pow_nonneg (hr0 i) _)
++        fun i _ => ?_
++      rw [← tsum_geometric_of_lt_one (hr0 i) (hr1 i)]
++      exact Summable.sum_le_tsum _ (fun k _ => pow_nonneg (hr0 i) k)
++        (summable_geometric_of_lt_one (hr0 i) (hr1 i))
++
++/-- Generating-function bound for the admitted configurations of finitely many modes:
++for every `β > 0`, their number is at most `exp (β Q) ∏ i, (1 - exp (-β ν i))⁻¹`. -/
++lemma card_admitted_le [Fintype ι] {ν : ι → ℝ} {Q : ℝ} (hν : ∀ i, 0 < ν i) {β : ℝ}
++    (hβ : 0 < β) :
++    ((finite_admitted hν (Set.toFinite {i | ν i ≤ Q})).toFinset.card : ℝ) ≤
++      Real.exp (β * Q) * ∏ i, (1 - Real.exp (-β * ν i))⁻¹ := by
++  classical
++  set T := (finite_admitted hν (Set.toFinite {i | ν i ≤ Q})).toFinset
++  have hinj : Set.InjOn (fun n : ι →₀ ℕ => (n : ι → ℕ)) T :=
++    fun _ _ _ _ h => DFunLike.coe_injective h
++  rw [← Finset.card_image_of_injOn hinj]
++  refine card_le_of_forall_cost_le hν hβ _ fun n hn => ?_
++  obtain ⟨m, hm, rfl⟩ := Finset.mem_image.mp hn
++  rw [Set.Finite.mem_toFinset, Set.mem_ofPred_eq, Finsupp.weight_eq_sum] at hm
++  simpa [nsmul_eq_mul] using hm
++
++/-- Logarithmic form of the generating-function bound (Eq. (D.45b)): the logarithm of the
++number of admitted configurations is at most `β Q - ∑ i, log (1 - exp (-β ν i))`. The budget
++is nonnegative, so the empty configuration is admitted and the count is positive. -/
++lemma log_card_admitted_le [Fintype ι] {ν : ι → ℝ} {Q : ℝ} (hν : ∀ i, 0 < ν i)
++    (hQ : 0 ≤ Q) {β : ℝ} (hβ : 0 < β) :
++    Real.log ((finite_admitted hν (Set.toFinite {i | ν i ≤ Q})).toFinset.card) ≤
++      β * Q - ∑ i, Real.log (1 - Real.exp (-β * ν i)) := by
++  have hpos : ∀ i, 0 < 1 - Real.exp (-β * ν i) := fun i =>
++    sub_pos.mpr (Real.exp_lt_one_iff.mpr (by nlinarith [hν i]))
++  have hR : 0 < Real.exp (β * Q) * ∏ i, (1 - Real.exp (-β * ν i))⁻¹ :=
++    mul_pos (Real.exp_pos _) (Finset.prod_pos fun i _ => inv_pos.mpr (hpos i))
++  set c := ((finite_admitted hν (Set.toFinite {i | ν i ≤ Q})).toFinset.card : ℝ)
++  have hlog : Real.log (Real.exp (β * Q) * ∏ i, (1 - Real.exp (-β * ν i))⁻¹) =
++      β * Q - ∑ i, Real.log (1 - Real.exp (-β * ν i)) := by
++    rw [Real.log_mul (Real.exp_pos _).ne' (Finset.prod_pos fun i _ => inv_pos.mpr (hpos i)).ne',
++      Real.log_exp, Real.log_prod fun i _ => (inv_pos.mpr (hpos i)).ne']
++    simp only [Real.log_inv, Finset.sum_neg_distrib, sub_eq_add_neg]
++  have hmem : (0 : ι →₀ ℕ) ∈ (finite_admitted hν (Set.toFinite {i | ν i ≤ Q})).toFinset := by
++    rw [Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
++    simpa using hQ
++  have h0 : 0 < c := Nat.cast_pos.mpr (Finset.card_pos.mpr ⟨_, hmem⟩)
++  rw [← hlog]
++  exact Real.log_le_log h0 (card_admitted_le hν hβ)
++
++/-!
++
++## D. Choosing the inverse temperature
++
++-/
++
++/-- The inverse temperature of Eqs. (D.46b)–(D.46c): for `A, Q > 0`, the choice
++`β = (3 A / Q) ^ (1/4)` gives `β Q + A / β ^ 3 = 4 / 3 ^ (3/4) * (A Q ^ 3) ^ (1/4)`. This
++`β` minimizes `β Q + A / β ^ 3` over `β > 0`; the lemma only evaluates the expression at this
++`β` and does not prove that it is the minimizer.
++With the number of modes of cost below `ν` growing like `(s ν)³`, the logarithmic sum in
++`log_card_admitted_le` is of order `(s / β)³`, so this choice gives
++`log d ≲ 1 + (s Q) ^ (3/4)`. -/
++lemma exists_beta_bound {A Q : ℝ} (hA : 0 < A) (hQ : 0 < Q) :
++    ∃ β > 0, β * Q + A / β ^ 3 = 4 / 3 ^ (3/4 : ℝ) * (A * Q ^ 3) ^ (1/4 : ℝ) := by
++  set t := (A * Q ^ 3) ^ (1/4 : ℝ) with ht
++  set c := (3 : ℝ) ^ (1/4 : ℝ) with hc
++  have hAQ : 0 < A * Q ^ 3 := by positivity
++  have ht0 : 0 < t := Real.rpow_pos_of_pos hAQ _
++  have hc0 : 0 < c := Real.rpow_pos_of_pos (by norm_num) _
++  have ht4 : t ^ 4 = A * Q ^ 3 := by
++    rw [ht, ← Real.rpow_natCast, ← Real.rpow_mul hAQ.le]
++    norm_num
++  have hc4 : c ^ 4 = 3 := by
++    rw [hc, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
++    norm_num
++  have hc3 : (3 : ℝ) ^ (3/4 : ℝ) = c ^ 3 := by
++    rw [hc, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
++    norm_num
++  refine ⟨c * t / Q, by positivity, ?_⟩
++  rw [hc3]
++  field_simp
++  have hA' : A = t ^ 4 / Q ^ 3 := by
++    field_simp
++    linarith
++  rw [hA']
++  field_simp
++  linear_combination hc4
++
++end OccupationNumbers
+diff --git a/PhyslibAlpha/Mathematics/SpecialFunctions/Dilogarithm.lean b/PhyslibAlpha/Mathematics/SpecialFunctions/Dilogarithm.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Mathematics/SpecialFunctions/Dilogarithm.lean
+@@ -0,0 +1,102 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import Mathlib.NumberTheory.ZetaValues
++public import Mathlib.Analysis.PSeries
++/-!
++
++# The dilogarithm on the closed unit disc
++
++The dilogarithm `Li₂(z) = ∑_{k ≥ 1} z^k / k²` as a power series, its absolute convergence on the
++closed unit disc and its value `π² / 6` at `z = 1`.
++
++## i. Overview
++
++The dilogarithm is the power series `Li₂(z) = ∑_{k ≥ 1} z^k / k²`. Since `‖z^k / k²‖ ≤ 1 / k²`
++for `‖z‖ ≤ 1`, the series converges absolutely on the closed unit disc, by comparison with
++Euler's series `∑_{k ≥ 1} 1 / k² = ζ(2) = π² / 6`. In particular `Li₂(1) = π² / 6`.
++
++Mathlib has no polylogarithm, so `Complex.dilog` is defined here as the `tsum` of its power
++series. Outside the closed unit disc the series diverges and the `tsum` is junk; only the disc
++is used. The series is indexed from `k + 1`, so that no `1 / 0` term appears.
++
++## ii. Key results
++
++- `Complex.dilog`: the dilogarithm, defined as its power series.
++- `Complex.summable_norm_dilog_term`: the series converges absolutely on the closed unit disc.
++- `Complex.hasSum_dilog`: the series sums to `dilog z` on the closed unit disc.
++- `Real.hasSum_one_div_succ_sq`: Euler's sum `∑_{k ≥ 1} 1 / k² = π² / 6`.
++- `Complex.dilog_one`: the dilogarithm at `1` is `π² / 6`.
++
++## iii. Table of contents
++
++- A. The dilogarithm series
++- B. The value at one
++
++## iv. References
++
++- L. Lewin, *Polylogarithms and Associated Functions*, North-Holland (1981), Chapter 1.
++  [ref: lewin1981polylogarithms]
++- NIST Digital Library of Mathematical Functions, §25.12, https://dlmf.nist.gov/25.12.
++  [ref: dlmf_25_12]
++
++-/
++
++@[expose] public section
++
++namespace Complex
++noncomputable section
++
++open Real
++
++/-!
++
++## A. The dilogarithm series
++
++-/
++
++/-- The dilogarithm `Li₂(z) = ∑_{k ≥ 1} z^k / k²`, defined as its power series. The series
++converges absolutely for `‖z‖ ≤ 1`; Mathlib has no polylogarithm. -/
++def dilog (z : ℂ) : ℂ := ∑' k : ℕ, z ^ (k + 1) / ((k + 1 : ℕ) : ℂ) ^ 2
++
++/-- The norms of the dilogarithm series are summable on the closed unit disc. -/
++lemma summable_norm_dilog_term {z : ℂ} (hz : ‖z‖ ≤ 1) :
++    Summable fun k : ℕ => ‖z ^ (k + 1) / ((k + 1 : ℕ) : ℂ) ^ 2‖ := by
++  have h : Summable fun k : ℕ => 1 / ((k + 1 : ℕ) : ℝ) ^ 2 :=
++    (summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_pow.mpr one_lt_two)
++  refine h.of_nonneg_of_le (fun _ => norm_nonneg _) fun k => ?_
++  rw [norm_div, norm_pow, norm_pow, Complex.norm_natCast]
++  gcongr
++  exact pow_le_one₀ (norm_nonneg _) hz
++
++/-- The dilogarithm series sums to `dilog z` on the closed unit disc. -/
++lemma hasSum_dilog {z : ℂ} (hz : ‖z‖ ≤ 1) :
++    HasSum (fun k : ℕ => z ^ (k + 1) / ((k + 1 : ℕ) : ℂ) ^ 2) (dilog z) :=
++  (summable_norm_dilog_term hz).of_norm.hasSum
++
++/-!
++
++## B. The value at one
++
++-/
++
++/-- Euler's sum `∑_{k ≥ 1} 1 / k² = ζ(2) = π² / 6`, indexed from `k + 1` so that no
++`1 / 0` term appears. This is a real statement, filed in the `Real` namespace. -/
++lemma _root_.Real.hasSum_one_div_succ_sq :
++    HasSum (fun k : ℕ => 1 / ((k + 1 : ℕ) : ℝ) ^ 2) (π ^ 2 / 6) := by
++  have h := (hasSum_nat_add_iff' 1).mpr hasSum_zeta_two
++  simp only [Finset.range_one, Finset.sum_singleton, Nat.cast_zero, ne_eq,
++    OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, div_zero, sub_zero] at h
++  exact h
++
++/-- The dilogarithm at `1` is `ζ(2) = π² / 6`. -/
++lemma dilog_one : dilog 1 = (π ^ 2 / 6 : ℝ) := by
++  rw [dilog, ← Real.hasSum_one_div_succ_sq.tsum_eq, Complex.ofReal_tsum]
++  simp
++
++end
++end Complex
+diff --git a/PhyslibAlpha/ProbabilisticTheory/HilbertSpace/KMS.lean b/PhyslibAlpha/ProbabilisticTheory/HilbertSpace/KMS.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/ProbabilisticTheory/HilbertSpace/KMS.lean
+@@ -0,0 +1,238 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
++public import PhyslibAlpha.Mathematics.Analysis.HilbertBasisIsometries
++public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.OrthonormalMeasurement
++public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.Trace
++public import PhyslibAlpha.ProbabilisticTheory.State.Basic
++/-!
++
++# Finite dimension from a bounded-weight KMS state
++
++An exact KMS state on all bounded operators of a Hilbert space gives a dimension criterion
++when its positive thermal weight has a bounded inverse.
++
++## i. Overview
++
++Let `E` be a complex Hilbert space, `A = E →L[ℂ] E`, and `0 ≤ W ≤ 1` an invertible operator.
++The KMS identity for the state `φ : 𝓢[ℂ, A]` is
++
++`φ (X * Y) = φ (Y * (W * X * W⁻¹))` for every `X Y`.
++
++With `S = √(W⁻¹)`, the positive functional `ψ X = φ (S X S)` equals `φ (X * W⁻¹)` and is
++tracial. Since `W ≤ 1`, it satisfies `1 ≤ ψ 1`. An infinite-dimensional Hilbert space has two
++isometries with orthogonal ranges. Their range projections each have trace `ψ 1`, yet their
++sum is bounded by the identity. Positivity would give `2 ψ 1 ≤ ψ 1`. This proves finiteness
++from the exact KMS identity, including for states for which normality has not been assumed.
++
++Chandrasekaran's null-cone quantization associates the algebra `B(H_D)` to a causal diamond
++(Eq. (4.17)) and relates a corner boost at `β = 2π` to the weight `e^{-A/4Għ}` (Eqs. (5.23),
++(5.39)). Applying the theorem on a bounded-area sector requires the stated KMS identity on
++the whole operator algebra of that sector.
++
++For a finite orthonormal family of size `N` whose rank-one projections have common
++`ψ`-weight `p`, positivity gives `N p ≤ ψ 1`. If `e` is a unit eigenvector of `W` of weight
++`e^{-s}`, its rank-one projection has `ψ`-weight equal to `e^{s}` times its probability in `φ`.
++
++## ii. Key results
++
++- `KMS.kmsTrace`: the positive functional `ψ = φ ∘ (X ↦ √(W⁻¹) X √(W⁻¹))`.
++- `KMS.kmsTrace_eq_mul_inverse`: under the KMS condition, `ψ X = φ (X * W⁻¹)`.
++- `KMS.isTracial_kmsTrace`: `ψ` is tracial.
++- `KMS.one_le_kmsTrace_one`: `1 ≤ ψ 1` when `W ≤ 1`.
++- `KMS.sum_le_of_orthogonal_projections`: orthogonal projections have total weight at most
++  `ψ 1`.
++- `KMS.card_mul_le_of_rankOne`: `N p ≤ ψ 1` for `N` orthonormal rank-one projections of
++  `ψ`-weight `p`.
++- `KMS.not_kms_of_two_isometries`: no such KMS state when two isometries have orthogonal ranges.
++- `KMS.finiteDimensional_of_kms`: a KMS state as above forces `E` finite-dimensional.
++
++## iii. Table of contents
++
++- A. The tracial functional
++- B. Orthogonal projections
++- C. Finite dimensionality
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Eqs. (4.17), (5.23) and (5.39). [ref: chandrasekaran2026nullcone]
++
++-/
++
++@[expose] public section
++
++namespace PhyslibAlpha.ProbabilisticTheory
++namespace KMS
++noncomputable section
++
++open ComplexOrder InnerProductSpace
++
++variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
++
++/-!
++
++## A. The tracial functional
++
++-/
++
++/-- The positive functional `ψ X = φ (√(W⁻¹) * X * √(W⁻¹))` built from a state `φ` and the boost
++weight `W`; under the KMS condition it equals `X ↦ φ (X * W⁻¹)`. -/
++def kmsTrace (φ : 𝓢[ℂ, E →L[ℂ] E]) (W : E →L[ℂ] E) : 𝓟[ℂ, E →L[ℂ] E] :=
++  φ.toPositiveLinearMap.comp (PositiveLinearMap.conjugateₚ ℂ (CFC.sqrt (Ring.inverse W)))
++
++/-- Unfolding `kmsTrace`. -/
++lemma kmsTrace_apply (φ : 𝓢[ℂ, E →L[ℂ] E]) (W X : E →L[ℂ] E) :
++    kmsTrace φ W X = φ (CFC.sqrt (Ring.inverse W) * X * CFC.sqrt (Ring.inverse W)) := by
++  simp only [kmsTrace, PositiveLinearMap.comp_apply, PositiveLinearMap.coe_toLinearMap,
++    PositiveLinearMap.conjugateₚ_apply, (CFC.sqrt_nonneg (Ring.inverse W)).isSelfAdjoint.star_eq]
++  rfl
++
++/-- The square root of `W⁻¹` squares to `W⁻¹` for a positive invertible `W`. -/
++lemma sqrt_inverse_mul_self {W : E →L[ℂ] E} (hW : IsUnit W) (hW0 : 0 ≤ W) :
++    CFC.sqrt (Ring.inverse W) * CFC.sqrt (Ring.inverse W) = Ring.inverse W := by
++  refine CFC.sqrt_mul_sqrt_self _ ?_
++  obtain ⟨u, rfl⟩ := hW
++  rw [Ring.inverse_unit]
++  exact CFC.inv_nonneg_of_nonneg u hW0
++
++/-- The square root of `W⁻¹` commutes with `W`. -/
++lemma commute_sqrt_inverse {W : E →L[ℂ] E} (hW : IsUnit W) :
++    Commute (CFC.sqrt (Ring.inverse W)) W := by
++  have hc : Commute (Ring.inverse W) W :=
++    (Ring.inverse_mul_cancel W hW).trans (Ring.mul_inverse_cancel W hW).symm
++  rw [CFC.sqrt_eq_cfc]
++  exact hc.cfc_nnreal _
++
++/-- `√(W⁻¹) * W * √(W⁻¹) = 1` for a positive invertible `W`. -/
++lemma sqrt_inverse_mul_mul_sqrt_inverse {W : E →L[ℂ] E} (hW : IsUnit W) (hW0 : 0 ≤ W) :
++    CFC.sqrt (Ring.inverse W) * W * CFC.sqrt (Ring.inverse W) = 1 := by
++  rw [(commute_sqrt_inverse hW).eq, mul_assoc, sqrt_inverse_mul_self hW hW0,
++    Ring.mul_inverse_cancel W hW]
++
++/-- Under the KMS condition, `ψ X = φ (X * W⁻¹)`. -/
++lemma kmsTrace_eq_mul_inverse {φ : 𝓢[ℂ, E →L[ℂ] E]} {W : E →L[ℂ] E} (hW : IsUnit W)
++    (hW0 : 0 ≤ W) (hkms : ∀ X Y, φ (X * Y) = φ (Y * (W * X * Ring.inverse W)))
++    (X : E →L[ℂ] E) : kmsTrace φ W X = φ (X * Ring.inverse W) := by
++  have hc : W * CFC.sqrt (Ring.inverse W) * Ring.inverse W = CFC.sqrt (Ring.inverse W) := by
++    rw [← (commute_sqrt_inverse hW).eq, mul_assoc, Ring.mul_inverse_cancel W hW, mul_one]
++  rw [kmsTrace_apply, mul_assoc, hkms, hc, mul_assoc, sqrt_inverse_mul_self hW hW0]
++
++/-- For an invertible positive KMS weight `W`, the functional `ψ X = φ (X * W⁻¹)` is tracial. -/
++lemma isTracial_kmsTrace {φ : 𝓢[ℂ, E →L[ℂ] E]} {W : E →L[ℂ] E} (hW : IsUnit W)
++    (hW0 : 0 ≤ W) (hkms : ∀ X Y, φ (X * Y) = φ (Y * (W * X * Ring.inverse W))) :
++    LinearMap.IsTracial (kmsTrace φ W).toLinearMap := fun X Y => by
++  rw [PositiveLinearMap.coe_toLinearMap, kmsTrace_eq_mul_inverse hW hW0 hkms,
++    kmsTrace_eq_mul_inverse hW hW0 hkms, mul_assoc X, hkms]
++  congr 1
++  simp only [mul_assoc]
++  rw [← mul_assoc (Ring.inverse W) W, Ring.inverse_mul_cancel W hW, one_mul]
++
++/-- For invertible `0 ≤ W ≤ 1`, `1 ≤ ψ 1`; this step does not use the KMS condition. -/
++lemma one_le_kmsTrace_one (φ : 𝓢[ℂ, E →L[ℂ] E]) {W : E →L[ℂ] E} (hW : IsUnit W) (hW0 : 0 ≤ W)
++    (hW1 : W ≤ 1) : 1 ≤ kmsTrace φ W 1 := by
++  have hle := (CFC.sqrt_nonneg (Ring.inverse W)).isSelfAdjoint.conjugate_le_conjugate hW1
++  rw [sqrt_inverse_mul_mul_sqrt_inverse hW hW0] at hle
++  rw [kmsTrace_apply, ← map_one φ]
++  exact OrderHomClass.mono φ hle
++
++/-!
++
++## B. Orthogonal projections
++
++-/
++
++/-- A positive functional gives a finite family of mutually orthogonal self-adjoint
++projections total weight at most its value on `1`. -/
++lemma sum_le_of_orthogonal_projections (ψ : 𝓟[ℂ, E →L[ℂ] E]) {ι : Type*} (s : Finset ι)
++    (P : ι → E →L[ℂ] E) (hselfAdj : ∀ i ∈ s, star (P i) = P i)
++    (hidem : ∀ i ∈ s, P i * P i = P i) (horth : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → P i * P j = 0) :
++    ∑ i ∈ s, ψ (P i) ≤ ψ 1 := by
++  classical
++  set Q : E →L[ℂ] E := ∑ i ∈ s, P i with hQdef
++  have hQQ : Q * Q = Q := by
++    rw [hQdef, Finset.sum_mul_sum]
++    refine Finset.sum_congr rfl fun i hi => ?_
++    rw [Finset.sum_eq_single_of_mem i hi (fun j hj hji => horth i hi j hj (Ne.symm hji)),
++      hidem i hi]
++  have hQs : star Q = Q := by
++    rw [hQdef, star_sum]
++    exact Finset.sum_congr rfl hselfAdj
++  have hR : star (1 - Q) * (1 - Q) = 1 - Q := by
++    rw [star_sub, star_one, hQs, sub_mul, mul_sub, mul_sub, one_mul, one_mul, mul_one, hQQ]
++    abel
++  have h := OrderHomClass.mono ψ (sub_nonneg.mp (hR ▸ star_mul_self_nonneg (1 - Q)))
++  rwa [hQdef, map_sum] at h
++
++omit [CompleteSpace E] in
++/-- The finite-dimensional bound: if a positive functional gives each of the rank-one
++projections `|eᵢ⟩⟨eᵢ|`, `i ∈ s`, of an orthonormal family the same weight `p`, then
++`N p ≤ ψ 1` with `N = s.card`. For `ψ = kmsTrace φ W`, `p` is a `ψ`-weight, not a
++probability: for `W e = e^{-s} e` it is `e^{s}` times the probability of `e` in `φ`. -/
++lemma card_mul_le_of_rankOne (ψ : 𝓟[ℂ, E →L[ℂ] E]) {ι : Type*} (s : Finset ι) {e : ι → E}
++    (he : Orthonormal ℂ e) {p : ℂ} (hp : ∀ i ∈ s, ψ (rankOne ℂ (e i) (e i)) = p) :
++    (s.card : ℂ) * p ≤ ψ 1 := by
++  have hpos := isPositive_one_sub_sum_rankOne (he.comp _ Subtype.val_injective :
++    Orthonormal ℂ (fun i : s => e i))
++  have h := OrderHomClass.mono ψ
++    (sub_nonneg.mp (ContinuousLinearMap.nonneg_iff_isPositive.mpr hpos))
++  simp only [map_sum, Function.comp_apply] at h
++  rwa [Finset.sum_coe_sort s (fun i => ψ (rankOne ℂ (e i) (e i))),
++    Finset.sum_congr rfl hp, Finset.sum_const, nsmul_eq_mul] at h
++
++/-- No KMS state for an invertible weight `0 ≤ W ≤ 1` exists on `E →L[ℂ] E` if there are two
++isometries `S₁ S₂` with orthogonal ranges. -/
++lemma not_kms_of_two_isometries {φ : 𝓢[ℂ, E →L[ℂ] E]} {W : E →L[ℂ] E} (hW : IsUnit W)
++    (hW0 : 0 ≤ W) (hW1 : W ≤ 1) (hkms : ∀ X Y, φ (X * Y) = φ (Y * (W * X * Ring.inverse W)))
++    (S₁ S₂ : E →L[ℂ] E) (h₁ : star S₁ * S₁ = 1) (h₂ : star S₂ * S₂ = 1)
++    (h₁₂ : star S₁ * S₂ = 0) : False := by
++  set ψ := kmsTrace φ W
++  have h₂₁ : star S₂ * S₁ = 0 := by simpa using congrArg star h₁₂
++  have hψP : ∀ T : E →L[ℂ] E, star T * T = 1 → ψ (T * star T) = ψ 1 := fun T hT => by
++    have h := isTracial_kmsTrace hW hW0 hkms T (star T)
++    rw [hT] at h
++    exact h
++  have hidem : ∀ T : E →L[ℂ] E, star T * T = 1 → T * star T * (T * star T) = T * star T :=
++    fun T hT => by rw [mul_assoc, ← mul_assoc (star T), hT, one_mul]
++  have horth : ∀ T U : E →L[ℂ] E, star T * U = 0 → T * star T * (U * star U) = 0 :=
++    fun T U hTU => by rw [mul_assoc, ← mul_assoc (star T), hTU, zero_mul, mul_zero]
++  have h := sum_le_of_orthogonal_projections ψ
++    (Finset.univ : Finset Bool) (fun b => if b then S₁ * star S₁ else S₂ * star S₂)
++    (by intro b _; cases b <;> simp)
++    (by intro b _; cases b <;> simp [hidem _ h₁, hidem _ h₂])
++    (by
++      intro b _ c _ hbc
++      cases b <;> cases c <;> simp at hbc ⊢ <;> simp [horth _ _ h₁₂, horth _ _ h₂₁])
++  simp only [Fintype.univ_bool, Finset.mem_singleton, Bool.true_eq_false, not_false_eq_true,
++    Finset.sum_insert, ite_true, Finset.sum_singleton, Bool.false_eq_true, ite_false] at h
++  rw [hψP S₁ h₁, hψP S₂ h₂] at h
++  have h1 := one_le_kmsTrace_one φ hW hW0 hW1
++  have : ψ 1 ≤ 0 := by linear_combination h
++  exact absurd (h1.trans this) (by norm_num)
++
++/-!
++
++## C. Finite dimensionality
++
++-/
++
++/-- A KMS state for an invertible weight `0 ≤ W ≤ 1` on all bounded operators of `E` forces `E`
++to be finite-dimensional. -/
++lemma finiteDimensional_of_kms {φ : 𝓢[ℂ, E →L[ℂ] E]} {W : E →L[ℂ] E} (hW : IsUnit W)
++    (hW0 : 0 ≤ W) (hW1 : W ≤ 1) (hkms : ∀ X Y, φ (X * Y) = φ (Y * (W * X * Ring.inverse W))) :
++    FiniteDimensional ℂ E := by
++  obtain ⟨w, b, -⟩ := exists_hilbertBasis ℂ E
++  by_cases hw : Finite w
++  · exact b.finiteDimensional_of_finite
++  · have : Infinite w := not_finite_iff_infinite.mp hw
++    obtain ⟨S₁, S₂, h₁, h₂, h₁₂⟩ := b.exists_two_isometries
++    exact (not_kms_of_two_isometries hW hW0 hW1 hkms S₁ S₂ h₁ h₂ h₁₂).elim
++
++end
++end KMS
++end PhyslibAlpha.ProbabilisticTheory
+diff --git a/PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/Basic.lean b/PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/Basic.lean
+--- a/PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/Basic.lean
++++ b/PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/Basic.lean
+@@ -41,12 +41,16 @@
+ - `trace_eq_sum_inner_hilbertBasis_of_finiteDimensional` : in finite dimension the linear-algebra
+   trace is the diagonal sum.
+ - `HasFiniteMultiplicity` : a projection of finite rank.
++- `isTraceClass_iff_finiteDimensional_of_le` : an operator bounded below by a positive constant
++  is trace class exactly when the space is finite dimensional.
++- `finrank_le_re_trace_div_of_le` : the dimension is then at most the trace divided by the bound.
+ 
+ ## iii. Table of contents
+ 
+ - A. Trace class
+   - A.1. Basis independence
+ - B. Finite multiplicity
++- C. Operators bounded below
+ 
+ ## iv. References
+ 
+@@ -717,6 +721,58 @@
+     _ = (Module.finrank ℂ (LinearMap.range p.toLinearMap) : ℂ) :=
+       (LinearMap.IsIdempotentElem.isProj_range p.toLinearMap hpIdem).trace
+ 
++/-! ## C. Operators bounded below -/
++
++omit [CompleteSpace H] in
++/-- An operator bounded below by `c` has every diagonal element in a Hilbert basis at least
++`c`. -/
++lemma le_re_inner_of_algebraMap_le {T : H →L[ℂ] H} {c : ℝ}
++    (hT : algebraMap ℝ (H →L[ℂ] H) c ≤ T) {w : Set H} (b : HilbertBasis w ℂ H) (i : w) :
++    c ≤ (⟪b i, T (b i)⟫_ℂ).re := by
++  have h := real_inner_mono_of_le hT (b i)
++  have hc : (⟪b i, (c : ℝ) • b i⟫_ℂ).re = c := by
++    rw [RCLike.real_smul_eq_coe_smul (K := ℂ), inner_smul_right, inner_self_eq_norm_sq_to_K,
++      b.orthonormal.1 i]
++    simp
++  simpa [Algebra.algebraMap_eq_smul_one, hc] using h
++
++/-- An operator bounded below by a nonnegative constant is positive. -/
++lemma nonneg_of_algebraMap_le {T : H →L[ℂ] H} {c : ℝ} (hc : 0 ≤ c)
++    (hT : algebraMap ℝ (H →L[ℂ] H) c ≤ T) : 0 ≤ T :=
++  le_trans (algebraMap_nonneg (H →L[ℂ] H) hc) hT
++
++/-- A trace-class operator bounded below by a positive constant lives on a finite-dimensional
++space: its diagonal is summable in a Hilbert basis but every term is at least `c`. -/
++lemma finiteDimensional_of_isTraceClass_of_le {T : H →L[ℂ] H} {c : ℝ} (hc : 0 < c)
++    (hT : algebraMap ℝ (H →L[ℂ] H) c ≤ T) (h : IsTraceClass T) : FiniteDimensional ℂ H := by
++  obtain ⟨w, b, _⟩ := exists_hilbertBasis ℂ H
++  have hs := Complex.reCLM.summable
++    (summable_inner_of_nonneg (nonneg_of_algebraMap_le hc.le hT) h b)
++  have : Finite w := Finite.of_summable_const hc
++    (Summable.of_nonneg_of_le (fun _ => hc.le) (le_re_inner_of_algebraMap_le hT b) hs)
++  have := Fintype.ofFinite w
++  exact Module.Finite.of_basis b.toOrthonormalBasis.toBasis
++
++/-- An operator bounded below by a positive constant is trace class exactly when the space is
++finite dimensional. -/
++lemma isTraceClass_iff_finiteDimensional_of_le {T : H →L[ℂ] H} {c : ℝ} (hc : 0 < c)
++    (hT : algebraMap ℝ (H →L[ℂ] H) c ≤ T) : IsTraceClass T ↔ FiniteDimensional ℂ H :=
++  ⟨finiteDimensional_of_isTraceClass_of_le hc hT, fun _ => isTraceClass_of_finiteDimensional T⟩
++
++/-- For an operator bounded below by `c > 0`, the dimension is at most `Re Tr T / c`. -/
++lemma finrank_le_re_trace_div_of_le {T : H →L[ℂ] H} {c : ℝ} (hc : 0 < c)
++    (hT : algebraMap ℝ (H →L[ℂ] H) c ≤ T) (h : IsTraceClass T) :
++    (Module.finrank ℂ H : ℝ) ≤ (trace T h).re / c := by
++  have := finiteDimensional_of_isTraceClass_of_le hc hT h
++  obtain ⟨w, b, _⟩ := exists_hilbertBasis ℂ H
++  have : Finite w := b.orthonormal.linearIndependent.finite
++  have := Fintype.ofFinite w
++  rw [trace_eq_of_hilbertBasis_of_nonneg (nonneg_of_algebraMap_le hc.le hT) h b, tsum_fintype,
++    Complex.re_sum, le_div_iff₀ hc, Module.finrank_eq_card_basis b.toOrthonormalBasis.toBasis]
++  calc (Fintype.card w : ℝ) * c = ∑ _i : w, c := by simp
++    _ ≤ ∑ i, (⟪b i, T (b i)⟫_ℂ).re :=
++      Finset.sum_le_sum fun i _ => le_re_inner_of_algebraMap_le hT b i
++
+ end PhyslibAlpha.ProbabilisticTheory
+ 
+ end
+diff --git a/PhyslibAlpha/QuantumMechanics/HilbertSpaces/Composition.lean b/PhyslibAlpha/QuantumMechanics/HilbertSpaces/Composition.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/QuantumMechanics/HilbertSpaces/Composition.lean
+@@ -0,0 +1,144 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import PhyslibAlpha.Mathematics.Analysis.HilbertBasisSums
++/-!
++
++# Composing transition amplitudes through projected cuts
++
++Projecting onto kept states on each intermediate cut changes a composed transition amplitude by
++at most the accumulated discarded norm.
++
++## i. Overview
++
++Let `U j` evolve states from the cut `j` to the cut `j + 1`. For any Hilbert basis `e_α` of the
++states on an intermediate cut, the composed amplitude splits as
++`⟨φ|U₂U₁|ψ⟩ = Σ_α ⟨φ|U₂|e_α⟩⟨e_α|U₁|ψ⟩`, and for unitary steps the sum converges absolutely with
++`Σ_α |⟨φ|U₂|e_α⟩⟨e_α|U₁|ψ⟩| ≤ ‖φ‖ ‖ψ‖`. These statements about Hilbert bases are
++`HilbertBasis.hasSum_inner_comp` and `HilbertBasis.tsum_norm_inner_unitary_comp_le`.
++
++Here, for projections `P j` onto the states kept on the cut `j`, the projected evolution
++`ψ ↦ U j (P j ψ)` is compared with the full evolution. The amplitude changes by at most
++`‖φ‖ Σ_j ‖(1 - P j) U_j ⋯ U_1 ψ‖`, the accumulated discarded norm. In particular, if the
++projections converge strongly to the identity on every cut, the projected amplitudes converge
++to the full amplitude.
++
++The cuts, the operators and the projections are inputs: unitarity of the steps and the
++projection property are taken as hypotheses.
++
++## ii. Key results
++
++- `QuantumMechanics.fullEvolution`: the state reached on each cut under the full evolution.
++- `QuantumMechanics.projectedEvolution`: the state reached when projecting at each cut.
++- `QuantumMechanics.norm_inner_projected_evolution_sub_le`: projecting at the cuts changes the
++  amplitude by at most the accumulated discarded norm.
++- `QuantumMechanics.tendsto_projected_evolution_inner`: restoring all states on each cut
++  recovers the amplitude.
++
++## iii. Table of contents
++
++- A. Full and projected evolution
++- B. The projection error
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Section 4.4, Eqs. (4.29)–(4.31). [ref: chandrasekaran2026nullcone]
++
++-/
++
++@[expose] public section
++
++namespace QuantumMechanics
++noncomputable section
++
++open Filter Topology
++
++variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
++
++/-!
++
++## A. Full and projected evolution
++
++-/
++
++/-- The state reaching the cut `j` under the full evolution by the steps `U 0, U 1, …`
++starting from `ψ` on the initial cut. -/
++def fullEvolution (U : ℕ → E →L[ℂ] E) (ψ : E) : ℕ → E
++  | 0 => ψ
++  | j + 1 => U j (fullEvolution U ψ j)
++
++/-- The state reaching the cut `j` when, before each step `U j`, the state is projected by
++`P j` onto the states kept on the cut `j`. Choosing `P 0 = 1` recovers the paper's fixed
++incoming cap. -/
++def projectedEvolution (U P : ℕ → E →L[ℂ] E) (ψ : E) : ℕ → E
++  | 0 => ψ
++  | j + 1 => U j (P j (projectedEvolution U P ψ j))
++
++/-!
++
++## B. The projection error
++
++-/
++
++/-- For contractive steps and projections, the projected state differs from the full state by
++at most the accumulated norm discarded on the cuts. -/
++lemma norm_fullEvolution_sub_projectedEvolution_le {U P : ℕ → E →L[ℂ] E}
++    (hU : ∀ j x, ‖U j x‖ ≤ ‖x‖) (hP : ∀ j x, ‖P j x‖ ≤ ‖x‖) (ψ : E) (m : ℕ) :
++    ‖fullEvolution U ψ m - projectedEvolution U P ψ m‖ ≤
++      ∑ j ∈ Finset.range m, ‖fullEvolution U ψ j - P j (fullEvolution U ψ j)‖ := by
++  induction m with
++  | zero => simp [fullEvolution, projectedEvolution]
++  | succ m ih =>
++    set X := fullEvolution U ψ m
++    set Y := projectedEvolution U P ψ m
++    have hsplit : fullEvolution U ψ (m + 1) - projectedEvolution U P ψ (m + 1) =
++        U m ((X - P m X) + P m (X - Y)) := by
++      simp only [fullEvolution, projectedEvolution, X, Y, map_sub, map_add]
++      abel
++    rw [hsplit, Finset.sum_range_succ]
++    calc ‖U m ((X - P m X) + P m (X - Y))‖ ≤ ‖(X - P m X) + P m (X - Y)‖ := hU m _
++      _ ≤ ‖X - P m X‖ + ‖X - Y‖ := (norm_add_le _ _).trans (by gcongr; exact hP m _)
++      _ ≤ _ := by linarith
++
++/-- Inserting projections at the cuts changes the amplitude by at most
++`‖φ‖ Σ_j ‖(1 - P j) U_j ⋯ U_1 ψ‖`, Eq. (4.31) of Chandrasekaran. -/
++lemma norm_inner_projected_evolution_sub_le [CompleteSpace E] {U P : ℕ → E →L[ℂ] E}
++    (hU : ∀ j, U j ∈ unitary (E →L[ℂ] E)) (hP : ∀ j, IsStarProjection (P j))
++    (φ ψ : E) (m : ℕ) :
++    ‖inner ℂ φ (fullEvolution U ψ m - projectedEvolution U P ψ m)‖ ≤
++      ‖φ‖ * ∑ j ∈ Finset.range m, ‖fullEvolution U ψ j - P j (fullEvolution U ψ j)‖ := by
++  have hU' : ∀ j x, ‖U j x‖ ≤ ‖x‖ := fun j x =>
++    (ContinuousLinearMap.norm_map_of_mem_unitary (hU j) x).le
++  have hP' : ∀ j x, ‖P j x‖ ≤ ‖x‖ := fun j x => by
++    simpa using (P j).le_of_opNorm_le ((hP j).norm_le) x
++  exact (norm_inner_le_norm _ _).trans <| mul_le_mul_of_nonneg_left
++    (norm_fullEvolution_sub_projectedEvolution_le hU' hP' ψ m) (norm_nonneg φ)
++
++/-- If the projections on every cut converge strongly to the identity, restoring all states on
++each cut, the projected amplitudes converge to the full amplitude. -/
++lemma tendsto_projected_evolution_inner [CompleteSpace E] {U : ℕ → E →L[ℂ] E}
++    {P : ℕ → ℕ → E →L[ℂ] E} (hU : ∀ j, U j ∈ unitary (E →L[ℂ] E))
++    (hP : ∀ n j, IsStarProjection (P n j))
++    (hconv : ∀ j x, Tendsto (fun n => P n j x) atTop (𝓝 x)) (φ ψ : E) (m : ℕ) :
++    Tendsto (fun n => inner ℂ φ (projectedEvolution U (P n) ψ m)) atTop
++      (𝓝 (inner ℂ φ (fullEvolution U ψ m))) := by
++  rw [tendsto_iff_norm_sub_tendsto_zero]
++  have hlim : Tendsto (fun n => ‖φ‖ * ∑ j ∈ Finset.range m,
++      ‖fullEvolution U ψ j - P n j (fullEvolution U ψ j)‖) atTop (𝓝 0) := by
++    have h : Tendsto (fun n => ∑ j ∈ Finset.range m,
++        ‖fullEvolution U ψ j - P n j (fullEvolution U ψ j)‖) atTop (𝓝 0) := by
++      have := tendsto_finsetSum (Finset.range m) fun j _ =>
++        ((hconv j (fullEvolution U ψ j)).const_sub (fullEvolution U ψ j)).norm
++      simpa using this
++    simpa using h.const_mul ‖φ‖
++  refine squeeze_zero (fun _ => norm_nonneg _) (fun n => ?_) hlim
++  rw [norm_sub_rev, ← inner_sub_right]
++  exact norm_inner_projected_evolution_sub_le hU (hP n) φ ψ m
++
++end
++end QuantumMechanics
+diff --git a/PhyslibAlpha/Relativity/General/CausalDiamond/AreaBinning.lean b/PhyslibAlpha/Relativity/General/CausalDiamond/AreaBinning.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Relativity/General/CausalDiamond/AreaBinning.lean
+@@ -0,0 +1,82 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
++/-!
++
++# Area binning and finite-resolution boosts
++
++Replacing the area by bin midpoints changes every boost phase with bounded rapidity by a
++controlled amount.
++
++## i. Overview
++
++In Chandrasekaran's null-cone quantization a corner boost of rapidity `η` acts on an area
++value `s` with phase `e^{i η s / 2π}` (Eqs. (5.22)–(5.24)). For a bin of width `δ` and
++midpoint `m`, the assumption `|s - m| ≤ δ / 2` gives the scalar error estimate
++
++`‖e^{i η s / 2π} - e^{i η m / 2π}‖ ≤ L δ / (4π)`
++
++uniformly over `|η| ≤ L`. This controls the accuracy of finite-resolution phase probes.
++For a specified self-adjoint area operator, functional calculus gives a corresponding
++operator-norm comparison on the same Hilbert space. Spectral multiplicities are separate
++data.
++
++## ii. Key results
++
++- `norm_boostPhase_sub_le`: binning the area to the bin midpoint changes the boost phase by at
++  most `L δ / (4π)` for `|η| ≤ L`.
++
++## iii. Table of contents
++
++- A. The boost phase error of binning
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Eqs. (5.22)–(5.24). [ref: chandrasekaran2026nullcone]
++
++-/
++
++@[expose] public section
++
++namespace GeneralRelativity
++namespace CausalDiamond
++namespace AreaBinning
++
++open Complex
++
++/-!
++
++## A. The boost phase error of binning
++
++-/
++
++/-- Boost phase error of binning: if `|s - m| ≤ δ / 2` then for `|η| ≤ L`,
++`‖e^{i η s / 2π} - e^{i η m / 2π}‖ ≤ L δ / (4π)`. The estimate is uniform over the specified range
++of rapidities. -/
++lemma norm_boostPhase_sub_le {s m η L δ : ℝ} (hsm : |s - m| ≤ δ / 2) (hη : |η| ≤ L) :
++    ‖exp (I * ↑(η * s / (2 * Real.pi))) - exp (I * ↑(η * m / (2 * Real.pi)))‖ ≤
++      L * δ / (4 * Real.pi) := by
++  have hpi : 0 < Real.pi := Real.pi_pos
++  have key : exp (I * ↑(η * s / (2 * Real.pi))) - exp (I * ↑(η * m / (2 * Real.pi))) =
++      exp (I * ↑(η * m / (2 * Real.pi))) * (exp (I * ↑(η * (s - m) / (2 * Real.pi))) - 1) := by
++    rw [mul_sub, mul_one, ← exp_add]
++    congr 2
++    push_cast
++    ring
++  rw [key, norm_mul, Complex.norm_exp_I_mul_ofReal, one_mul]
++  refine (Real.norm_exp_I_mul_ofReal_sub_one_le).trans ?_
++  rw [Real.norm_eq_abs, abs_div, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * Real.pi)]
++  have hδ : 0 ≤ δ := by linarith [abs_nonneg (s - m)]
++  rw [div_le_div_iff₀ (by positivity) (by positivity)]
++  nlinarith [abs_nonneg η, abs_nonneg (s - m),
++    mul_le_mul hη hsm (abs_nonneg _) (by linarith [abs_nonneg η])]
++
++end AreaBinning
++end CausalDiamond
++end GeneralRelativity
+diff --git a/PhyslibAlpha/Relativity/General/CausalDiamond/ExchangeTrace.lean b/PhyslibAlpha/Relativity/General/CausalDiamond/ExchangeTrace.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Relativity/General/CausalDiamond/ExchangeTrace.lean
+@@ -0,0 +1,170 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.KMS
++/-!
++
++# Finite dimension of an area window from the exchange inequality
++
++The exchange inequality gives every unit rank-one projection of nonzero weight a minimum
++weight of one. A finite cylinder amplitude then bounds the dimension of the area window.
++
++## i. Overview
++
++Let `τ` be a positive functional on the algebra of all bounded operators on a complex Hilbert
++space `E`. Assume the exchange inequality for all bounded `a b`:
++
++`τ (a† b b† a) ≤ τ (a† a) τ (b† b)`.
++
++For a unit vector `e`, take `a = b = p` with `p = |e⟩⟨e|`. Then `τ p ≤ (τ p)²`. If `τ` is
++nonzero on every such projection, each has weight at least one. The projections of a finite
++orthonormal family sum to at most the identity, so the size of the family is bounded by
++`Re τ 1`. If a cylinder operator satisfies `e^{-s_*} 1 ≤ C`, positivity gives
++
++`dim E ≤ Re τ 1 ≤ e^{s_*} Re τ C`.
++
++The boundary-exchange construction in Appendix E of Chandrasekaran's null-cone quantization
++motivates these hypotheses. Equation (E.6) defines a trace by closing a cut. Exchanging
++boundaries, applying reflection positivity and using factorization of disconnected components
++are the geometric ingredients for its exchange inequality. For an application to a window
++`s = A/(4Għ) ≤ s_*`, one identifies the closed amplitude with a finite positive functional on
++the full bounded-operator algebra of the window, verifies the exchange inequality there and
++checks nonvanishing on unit rank-one projections. The corner cylinder `C = e^{-ŝ}` of (E.8)
++then has the required lower bound. The theorem below starts with the functional and these
++operator hypotheses.
++
++## ii. Key results
++
++- `CausalDiamond.Exchange.one_le_of_exchange`: a unit rank-one projection of nonzero weight
++  has weight at least one.
++- `CausalDiamond.Exchange.card_le_of_exchange`: an orthonormal family has at most `τ 1`
++  members.
++- `CausalDiamond.Exchange.finrank_le_exp_mul_of_exchange`: `E` is finite-dimensional with
++  `dim E ≤ e^{s_*} Re τ C`.
++
++## iii. Table of contents
++
++- A. Unit weight of rank-one projections
++- B. The dimension bound
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Appendix E, Eqs. (E.1)–(E.8). [ref: chandrasekaran2026nullcone]
++- E. Colafranceschi, X. Dong, D. Marolf and Z. Wang, "Algebras and Hilbert spaces from
++  gravitational path integrals: Understanding Ryu-Takayanagi/HRT as entropy without AdS/CFT",
++  JHEP 10 (2024) 063, arXiv:2310.02189, Section 3. [ref: colafranceschi2024algebras]
++
++-/
++
++@[expose] public section
++
++namespace GeneralRelativity.CausalDiamond
++namespace Exchange
++noncomputable section
++
++open ComplexOrder InnerProductSpace PhyslibAlpha.ProbabilisticTheory
++
++variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
++
++/-!
++
++## A. Unit weight of rank-one projections
++
++-/
++
++/-- The exchange inequality `τ (a† b b† a) ≤ τ (a† a) τ (b† b)` for a positive functional. -/
++def IsExchange (τ : 𝓟[ℂ, E →L[ℂ] E]) : Prop :=
++  ∀ a b : E →L[ℂ] E, τ (star a * b * (star b * a)) ≤ τ (star a * a) * τ (star b * b)
++
++/-- Under the exchange inequality, a unit rank-one projection of nonzero weight has weight at
++least one. -/
++lemma one_le_of_exchange {τ : 𝓟[ℂ, E →L[ℂ] E]} (hτ : IsExchange τ) {e : E} (he : ‖e‖ = 1)
++    (hne : τ (rankOne ℂ e e) ≠ 0) : 1 ≤ τ (rankOne ℂ e e) := by
++  set p := rankOne ℂ e e with hp
++  have hstar : star p = p := by
++    rw [ContinuousLinearMap.star_eq_adjoint, hp, adjoint_rankOne]
++  have hidem : p * p = p := isIdempotentElem_rankOne_self he
++  have h := hτ p p
++  rw [hstar, hidem, hidem] at h
++  have h0 : 0 ≤ τ p := by
++    have := OrderHomClass.mono τ (ContinuousLinearMap.nonneg_iff_isPositive.mpr
++      (isPositive_rankOne_self e) : (0 : E →L[ℂ] E) ≤ p)
++    rwa [map_zero] at this
++  obtain ⟨r, hr⟩ : ∃ r : ℝ, τ p = r := ⟨(τ p).re, Complex.ext rfl
++    (by simpa using (Complex.nonneg_iff.mp h0).2.symm)⟩
++  rw [hr] at h h0 hne ⊢
++  have hr0 : 0 < r := lt_of_le_of_ne (Complex.zero_le_real.mp h0)
++    (fun h' => hne (by rw [← h', Complex.ofReal_zero]))
++  rw [← Complex.ofReal_mul, Complex.real_le_real] at h
++  rw [← Complex.ofReal_one, Complex.real_le_real]
++  nlinarith
++
++/-!
++
++## B. The dimension bound
++
++-/
++
++omit [CompleteSpace E] in
++/-- A positive functional gives the rank-one projections of a finite orthonormal family total
++weight at most its value on `1`. -/
++lemma sum_rankOne_le {ι : Type*} (τ : 𝓟[ℂ, E →L[ℂ] E]) (s : Finset ι) {e : ι → E}
++    (he : Orthonormal ℂ e) : ∑ i ∈ s, τ (rankOne ℂ (e i) (e i)) ≤ τ 1 := by
++  have hpos := isPositive_one_sub_sum_rankOne (he.comp _ Subtype.val_injective :
++    Orthonormal ℂ (fun i : s => e i))
++  have h := OrderHomClass.mono τ
++    (sub_nonneg.mp (ContinuousLinearMap.nonneg_iff_isPositive.mpr hpos))
++  simp only [map_sum, Function.comp_apply] at h
++  rwa [Finset.sum_coe_sort s (fun i => τ (rankOne ℂ (e i) (e i)))] at h
++
++/-- Under the exchange inequality, a faithful positive functional bounds the size of every
++finite orthonormal family by its value on `1`. -/
++lemma card_le_of_exchange {τ : 𝓟[ℂ, E →L[ℂ] E]} (hτ : IsExchange τ)
++    (hfaith : ∀ e : E, ‖e‖ = 1 → τ (rankOne ℂ e e) ≠ 0) {ι : Type*} (s : Finset ι)
++    {e : ι → E} (he : Orthonormal ℂ e) : (s.card : ℝ) ≤ (τ 1).re := by
++  have hsum := sum_rankOne_le τ s he
++  have hone : ∀ i ∈ s, (1 : ℂ) ≤ τ (rankOne ℂ (e i) (e i)) := fun i _ =>
++    one_le_of_exchange hτ (he.1 i) (hfaith _ (he.1 i))
++  have h := (Finset.card_nsmul_le_sum s _ 1 hone).trans hsum
++  rw [nsmul_eq_mul, mul_one] at h
++  simpa using (Complex.le_def.mp h).1
++
++/-- Under the exchange inequality, a faithful positive functional `τ` with `e^{-s_*} ≤ C`
++makes `E` finite-dimensional with `dim E ≤ e^{s_*} Re τ C`. -/
++lemma finrank_le_exp_mul_of_exchange {τ : 𝓟[ℂ, E →L[ℂ] E]} (hτ : IsExchange τ)
++    (hfaith : ∀ e : E, ‖e‖ = 1 → τ (rankOne ℂ e e) ≠ 0) {C : E →L[ℂ] E} {sStar : ℝ}
++    (hC : algebraMap ℝ (E →L[ℂ] E) (Real.exp (-sStar)) ≤ C) :
++    FiniteDimensional ℂ E ∧ (Module.finrank ℂ E : ℝ) ≤ Real.exp sStar * (τ C).re := by
++  have hτ1 : (τ 1).re ≤ Real.exp sStar * (τ C).re := by
++    have h := OrderHomClass.mono τ hC
++    rw [Algebra.algebraMap_eq_smul_one, ← Complex.coe_smul, map_smul, smul_eq_mul] at h
++    have h' := (Complex.le_def.mp h).1
++    rw [Complex.re_ofReal_mul] at h'
++    have := Real.exp_pos sStar
++    calc (τ 1).re = Real.exp sStar * (Real.exp (-sStar) * (τ 1).re) := by
++          rw [← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
++      _ ≤ Real.exp sStar * (τ C).re := by gcongr
++  obtain ⟨w, b, -⟩ := exists_hilbertBasis ℂ E
++  have hcard : ∀ s : Finset w, (s.card : ℝ) ≤ (τ 1).re := fun s =>
++    card_le_of_exchange hτ hfaith s b.orthonormal
++  have hfin : Finite w := by
++    by_contra hw
++    have : Infinite w := not_finite_iff_infinite.mp hw
++    obtain ⟨s, hs⟩ := Infinite.exists_subset_card_eq w (⌈(τ 1).re⌉₊ + 1)
++    have := hcard s
++    rw [hs] at this
++    push_cast at this
++    linarith [Nat.le_ceil (τ 1).re]
++  have := Fintype.ofFinite w
++  refine ⟨b.finiteDimensional_of_finite, ?_⟩
++  rw [Module.finrank_eq_card_basis b.toOrthonormalBasis.toBasis]
++  simpa [Finset.card_univ] using (hcard Finset.univ).trans hτ1
++
++end
++end Exchange
++end GeneralRelativity.CausalDiamond
+diff --git a/PhyslibAlpha/Relativity/General/CausalDiamond/FiniteDimension.lean b/PhyslibAlpha/Relativity/General/CausalDiamond/FiniteDimension.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Relativity/General/CausalDiamond/FiniteDimension.lean
+@@ -0,0 +1,128 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import PhyslibAlpha.Mathematics.Analysis.HilbertBasisSums
++public import PhyslibAlpha.Mathematics.OccupationNumbers
++public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.TraceClass.Basic
++/-!
++
++# Dimension bounds for a causal diamond
++
++The closed-cut trace bounds the dimension of the clock-restricted Hilbert space. At fixed corner
++area, a focusing budget gives a second bound in terms of graviton occupation numbers.
++
++## i. Overview
++
++The null boundaries of a causal diamond meet at a corner `S`. In Chandrasekaran's null-cone
++construction (arXiv:2611.34924, Section 5.2), gluing a preparation to its time reflection gives
++the positive operator `C_b† C_b`. Equation (5.30c) supplies the lower bound
++`C_b† C_b ≥ c 1`, with `c = e^{-s_*} m_{b,D} > 0`, on the allowed clock sector.
++
++Section A takes this operator bound as a hypothesis. Closing the cut sums the diagonal matrix
++elements of `C_b† C_b` in a Hilbert basis. For a positive operator with the stated lower bound,
++trace class is equivalent to finite dimension. The quantitative estimate is
++`dim H_D ≤ e^{s_*} Tr(C_b† C_b) / m_{b,D}`.
++
++Section B formalizes the mode-counting argument of Appendix D.3 for a graviton sector at fixed
++corner area. Each mode `i` has focusing cost `νᵢ > 0`. Suppose the mean occupation cost is at
++most `Q_*` in every normalized state of the sector and only finitely many modes cost at most
++`Q_*`. The dimension is then at most the number of configurations with `Σ nᵢ νᵢ ≤ Q_*`.
++The estimates `OccupationNumbers.log_card_admitted_le` and `OccupationNumbers.exists_beta_bound`
++apply to this count, as in Eqs. (D.45b)–(D.46c). This argument applies separately at each
++fixed area. A direct sum over finitely many such sectors is again finite dimensional.
++
++## ii. Key results
++
++- `isTraceClass_closedCut_iff_finiteDimensional`: the closed-cut operator `C† C` bounded below is
++  trace class exactly when the causal diamond's Hilbert space is finite dimensional.
++- `finrank_le_re_trace_closedCut_div`: the dimension is at most the closed-cut trace divided by
++  the lower bound.
++- `finiteDimensional_of_focusing`: the focusing budget with finitely many cheap modes makes the
++  graviton sector at fixed corner area finite dimensional, with no assumption on any trace.
++- `finrank_le_card_admitted`: its dimension is at most the number of admitted occupation
++  configurations.
++
++## iii. Table of contents
++
++- A. The closed-cut trace and the dimension
++- B. Finite dimension from the focusing bound
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Section 5.2, Eqs. (5.30c), (5.37)–(5.39c) and Fig. 30.
++  [ref: chandrasekaran2026nullcone]
++
++-/
++
++@[expose] public section
++
++namespace GeneralRelativity
++namespace CausalDiamond
++noncomputable section
++
++open PhyslibAlpha.ProbabilisticTheory
++
++variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
++
++/-!
++
++## A. The closed-cut trace and the dimension
++
++-/
++
++/-- The closed-cut operator `C† C` of a causal diamond, bounded below by `c > 0` as in Eq. (5.30c)
++of Chandrasekaran, is trace class exactly when the diamond's Hilbert space is finite
++dimensional. This gives a trace criterion for the dimension in Section 5.2. -/
++lemma isTraceClass_closedCut_iff_finiteDimensional (C : H →L[ℂ] H) {c : ℝ} (hc : 0 < c)
++    (hC : algebraMap ℝ (H →L[ℂ] H) c ≤ star C * C) :
++    IsTraceClass (star C * C) ↔ FiniteDimensional ℂ H :=
++  isTraceClass_iff_finiteDimensional_of_le hc hC
++
++/-- The dimension of the causal diamond's Hilbert space is at most the closed-cut trace divided
++by the lower bound, `dim H_D ≤ e^{s_*} Tr(C_b† C_b) / m_{b,D}` with the bound (5.30c) of
++Chandrasekaran. -/
++lemma finrank_le_re_trace_closedCut_div (C : H →L[ℂ] H) {c : ℝ} (hc : 0 < c)
++    (hC : algebraMap ℝ (H →L[ℂ] H) c ≤ star C * C) (h : IsTraceClass (star C * C)) :
++    (Module.finrank ℂ H : ℝ) ≤ (trace (star C * C) h).re / c :=
++  finrank_le_re_trace_div_of_le hc hC h
++
++/-!
++
++## B. Finite dimension from the focusing bound
++
++-/
++
++omit [CompleteSpace H] in
++/-- The graviton sector of a causal diamond at fixed corner area is finite dimensional when, in
++an occupation-number basis `b`, each of its states obeys the focusing budget
++`∑ₙ weight ν n ‖⟪b n, x⟫‖² ≤ Q_* ‖x‖²` with mode costs `νᵢ > 0`, and only finitely many modes
++cost at most `Q_*`. This is the one-loop count `d(s)` of Appendix D.3 of Chandrasekaran, expressed in
++terms of mode costs and a focusing budget. -/
++lemma finiteDimensional_of_focusing {ι : Type*} (b : HilbertBasis (ι →₀ ℕ) ℂ H)
++    {ν : ι → ℝ} {Qstar : ℝ} (hν : ∀ i, 0 < ν i) (hcheap : Set.Finite {i | ν i ≤ Qstar})
++    (Hs : Submodule ℂ H)
++    (hD : ∀ x ∈ Hs, Summable (fun n => Finsupp.weight ν n * ‖inner ℂ (b n) x‖ ^ 2) ∧
++      ∑' n, Finsupp.weight ν n * ‖inner ℂ (b n) x‖ ^ 2 ≤ Qstar * ‖x‖ ^ 2) :
++    FiniteDimensional ℂ Hs :=
++  b.finiteDimensional_of_cost_bound (OccupationNumbers.finite_admitted hν hcheap) Hs hD
++
++omit [CompleteSpace H] in
++/-- Under the focusing budget, the dimension `d(s)` of the graviton sector at fixed corner area
++is at most the number of occupation configurations with `∑ nᵢ νᵢ ≤ Q_*`, the count estimated
++in Eqs. (D.45b)–(D.46c) of Chandrasekaran. -/
++lemma finrank_le_card_admitted {ι : Type*} (b : HilbertBasis (ι →₀ ℕ) ℂ H)
++    {ν : ι → ℝ} {Qstar : ℝ} (hν : ∀ i, 0 < ν i) (hcheap : Set.Finite {i | ν i ≤ Qstar})
++    (Hs : Submodule ℂ H) [FiniteDimensional ℂ Hs]
++    (hD : ∀ x ∈ Hs, Summable (fun n => Finsupp.weight ν n * ‖inner ℂ (b n) x‖ ^ 2) ∧
++      ∑' n, Finsupp.weight ν n * ‖inner ℂ (b n) x‖ ^ 2 ≤ Qstar * ‖x‖ ^ 2) :
++    Module.finrank ℂ Hs ≤ (OccupationNumbers.finite_admitted hν hcheap).toFinset.card :=
++  b.finrank_le_card_cheap (OccupationNumbers.finite_admitted hν hcheap) Hs hD
++
++end
++end CausalDiamond
++end GeneralRelativity
+diff --git a/PhyslibAlpha/Relativity/General/CausalDiamond/GravitonPairAmplitude.lean b/PhyslibAlpha/Relativity/General/CausalDiamond/GravitonPairAmplitude.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Relativity/General/CausalDiamond/GravitonPairAmplitude.lean
+@@ -0,0 +1,320 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import PhyslibAlpha.Mathematics.SpecialFunctions.Dilogarithm
++public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
++public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
++public import Mathlib.NumberTheory.Harmonic.Bounds
++public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
++/-!
++
++# The graviton pair amplitude on a null cone
++
++The connected graviton pair overlap summed over radial modes is a convergent dilogarithm, while
++every coefficient of its expansion in Newton's constant beyond the leading one diverges.
++
++## i. Overview
++
++The free graviton data on a null cone bounding a causal diamond decompose into radial modes.
++In the quantization of gravity from this characteristic data by Chandrasekaran
++(arXiv:2611.34924, Section 4.4), the radial modes `n = 1, 2, …` of the graviton are Gaussian with
++variance `(Δq_n)² = 1 / (2 s n)`, where `s = A / (4 G_N ħ) > 0` is the area in Planck units. The
++connected overlap of a graviton pair created and annihilated in mode `n` has two Wick
++contractions and reads `2 (Δq_n)⁴ e^{-2 i n / s}`. Summed over modes it gives
++
++`∑ₙ 2 (Δq_n)⁴ e^{-2 i n / s} = Li₂(e^{-2 i / s}) / (2 s²)`,
++
++which converges absolutely for every `s > 0` and is bounded by `π² / (12 s²)`. The dilogarithm
++`Li₂` is `Complex.dilog`.
++
++Expanding in `G_N` first does not commute with the mode sum. With the coupling `g = 1 / s`, the
++amplitude truncated to the first `N` modes is `f_N(g) = (g² / 2) ∑_{n ≤ N} e^{-2 i n g} / n²`.
++Its coefficient of `g^{m+2}` is `(-2i)^m / (2 m!) ∑_{n ≤ N} n^{m-2}`. The cubic coefficient is
++`-i H_N`, with `H_N` the harmonic number, and diverges like `log N`; every higher coefficient
++diverges at least linearly in `N`. The reason is that no expansion in `g` is uniform over the
++modes: for every small `g > 0` some mode has its phase `e^{-2 i n g}` at distance at least one
++from `1`.
++
++The model inputs are the Gaussian variance and the two connected Wick contractions in
++Eqs. (4.32)–(4.33). The lemmas establish the mode sum and its coupling expansion for this
++choice of preparation and insertions.
++
++## ii. Key results
++
++- `hasSum_pairOverlap_dilog`: the mode sum of the pair overlap is `Li₂(e^{-2i/s}) / (2 s²)`.
++- `pairOverlap_at_inv_pi`: at `s = 1 / π` the mode sum equals `π⁴ / 12`.
++- `norm_pairAmplitude_le`: the mode sum is bounded by `π² / (12 s²)`.
++- `cubicCoeff_truncatedPair`: the cubic coefficient of the truncated amplitude is `-i H_N`.
++- `tendsto_norm_cubicCoeff_truncatedPair`: this coefficient diverges as `N → ∞`.
++- `taylorCoeff_truncatedPair`: every Taylor coefficient of the truncated amplitude beyond the
++  quadratic one, in closed form.
++- `tendsto_norm_taylorCoeff_truncatedPair`: every such coefficient diverges as `N → ∞`.
++- `exists_mode_phase_far_from_one`: the expansion in `g` is not uniform over the modes.
++
++## iii. Table of contents
++
++- A. The pair overlap and its mode sum
++- B. The expansion in the coupling
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Section 4.4, Eqs. (4.32)–(4.34), Figs. 20–22.
++  [ref: chandrasekaran2026nullcone]
++
++-/
++
++@[expose] public section
++
++namespace GeneralRelativity
++namespace CausalDiamond
++noncomputable section
++
++open Real Filter
++
++/-!
++
++## A. The pair overlap and its mode sum
++
++-/
++
++/-- The Gaussian variance `(Δq_n)² = 1 / (2 s n)` of the `n`-th radial graviton mode, where
++`s = A / (4 G_N ħ)` is the area in Planck units. -/
++def modeVariance (s : ℝ) (n : ℕ) : ℝ := 1 / (2 * s * n)
++
++/-- The connected pair creation–annihilation overlap `2 (Δq_n)⁴ e^{-2 i n / s}` in the radial
++mode `n`; the factor `2` counts the two Wick contractions. -/
++def pairOverlap (s : ℝ) (n : ℕ) : ℂ :=
++  2 * (modeVariance s n : ℂ) ^ 2 * Complex.exp (↑(-(2 * n / s)) * Complex.I)
++
++/-- The pair overlap in mode `k + 1` is the `k`-th dilogarithm term over `2 s²`. -/
++lemma pairOverlap_succ {s : ℝ} (hs : 0 < s) (k : ℕ) :
++    pairOverlap s (k + 1) = Complex.exp (↑(-(2 / s)) * Complex.I) ^ (k + 1) /
++      ((k + 1 : ℕ) : ℂ) ^ 2 / (2 * s ^ 2) := by
++  rw [pairOverlap, modeVariance, ← Complex.exp_nat_mul]
++  have hs' : (s : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hs.ne'
++  have hk : ((k + 1 : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr k.succ_ne_zero
++  push_cast at hk ⊢
++  field_simp
++
++/-- The phase `e^{-2 i / s}` lies on the unit circle. -/
++lemma norm_phase (s : ℝ) : ‖Complex.exp (↑(-(2 / s)) * Complex.I)‖ = 1 :=
++  Complex.norm_exp_ofReal_mul_I _
++
++/-- The pair overlaps are absolutely summable over the modes. -/
++lemma summable_norm_pairOverlap {s : ℝ} (hs : 0 < s) :
++    Summable fun k : ℕ => ‖pairOverlap s (k + 1)‖ := by
++  simp_rw [pairOverlap_succ hs, norm_div _ (2 * (s : ℂ) ^ 2)]
++  exact (Complex.summable_norm_dilog_term (norm_phase s).le).div_const _
++
++/-- The mode sum of the pair overlap is `Li₂(e^{-2 i / s}) / (2 s²)`, Eq. (4.33). -/
++lemma hasSum_pairOverlap_dilog {s : ℝ} (hs : 0 < s) :
++    HasSum (fun k : ℕ => pairOverlap s (k + 1))
++      (Complex.dilog (Complex.exp (↑(-(2 / s)) * Complex.I)) / (2 * s ^ 2)) := by
++  simp_rw [pairOverlap_succ hs]
++  exact (Complex.hasSum_dilog (norm_phase s).le).div_const _
++
++/-- At `s = 1 / π` the phase is `1` and the mode sum is `Li₂(1) π² / 2 = π⁴ / 12`. -/
++lemma pairOverlap_at_inv_pi : ∑' k : ℕ, pairOverlap (1 / π) (k + 1) = π ^ 4 / 12 := by
++  rw [(hasSum_pairOverlap_dilog (by positivity)).tsum_eq]
++  have h : Complex.exp (↑(-(2 / (1 / π))) * Complex.I) = 1 := by
++    rw [show (↑(-(2 / (1 / π))) * Complex.I : ℂ) = -(2 * π * Complex.I) by
++        rw [div_div_eq_mul_div, div_one]; push_cast; ring,
++      Complex.exp_neg, Complex.exp_two_pi_mul_I, inv_one]
++  rw [h, Complex.dilog_one]
++  have hπ : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr pi_ne_zero
++  push_cast
++  field_simp
++  ring
++
++/-- The norm of the pair overlap in mode `k + 1` is `1 / (2 s² (k + 1)²)`. -/
++lemma norm_pairOverlap_succ {s : ℝ} (hs : 0 < s) (k : ℕ) :
++    ‖pairOverlap s (k + 1)‖ = 1 / (2 * s ^ 2) * (1 / ((k + 1 : ℕ) : ℝ) ^ 2) := by
++  rw [pairOverlap_succ hs, norm_div, norm_div, norm_pow, norm_phase, norm_pow,
++    Complex.norm_natCast, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs,
++    abs_of_pos hs]
++  norm_num
++  ring
++
++/-- The mode sum of the pair overlap is bounded by `π² / (12 s²)`, so it is finite for every
++`s > 0`. -/
++lemma norm_pairAmplitude_le {s : ℝ} (hs : 0 < s) :
++    ‖∑' k : ℕ, pairOverlap s (k + 1)‖ ≤ π ^ 2 / (12 * s ^ 2) := by
++  refine (norm_tsum_le_tsum_norm (summable_norm_pairOverlap hs)).trans (le_of_eq ?_)
++  simp_rw [norm_pairOverlap_succ hs]
++  rw [tsum_mul_left, Real.hasSum_one_div_succ_sq.tsum_eq]
++  field_simp
++  ring
++
++/-!
++
++## B. The expansion in the coupling
++
++-/
++
++/-- The pair amplitude truncated to the modes `1 ≤ n ≤ N`, as a function of the coupling
++`g = 1 / s ∝ G_N`, extended to complex `g`; it is an entire function of `g`. -/
++def truncatedPair (N : ℕ) (g : ℂ) : ℂ :=
++  g ^ 2 / 2 * ∑ n ∈ Finset.Icc 1 N, Complex.exp (-2 * Complex.I * n * g) / (n : ℂ) ^ 2
++
++/-- The `(m + 2)`-th derivative of `g² e^{a g}` at `g = 0` is `(m + 2)(m + 1) a^m`: in the
++Leibniz rule only the term with two derivatives on `g²` survives. -/
++lemma iteratedDeriv_sq_mul_cexp_zero (a : ℂ) (m : ℕ) :
++    iteratedDeriv (m + 2) (fun g : ℂ => g ^ 2 * Complex.exp (a * g)) 0 =
++      ((m : ℂ) + 2) * ((m : ℂ) + 1) * a ^ m := by
++  rw [iteratedDeriv_fun_mul (by fun_prop) (by fun_prop), Finset.sum_eq_single 2]
++  · rw [iteratedDeriv_fun_pow_zero, iteratedDeriv_cexp_const_mul, Nat.cast_choose_two]
++    simp only [↓reduceIte, Nat.add_sub_cancel, mul_zero, Complex.exp_zero, mul_one,
++      Nat.factorial_two]
++    push_cast
++    ring
++  · intro i _ hi
++    rw [iteratedDeriv_fun_pow_zero]
++    simp [hi]
++  · simp
++
++/-- All Taylor coefficients of the truncated amplitude beyond the quadratic one: the coefficient
++of `g^{m+2}` is `(-2i)^m / (2 m!) ∑_{1 ≤ n ≤ N} n^m / n²`. Term by term,
++`d^{m+2}/dg^{m+2} [g² e^{a g}]` at `g = 0` is `(m+2)(m+1) a^m`, which over `(m+2)!` is `a^m / m!`,
++here with `a = -2 i n` and weight `1 / (2 n²)`. The cases `m = 1, 2` are
++`cubicCoeff_truncatedPair` and `quarticCoeff_truncatedPair`. -/
++lemma taylorCoeff_truncatedPair (N m : ℕ) :
++    iteratedDeriv (m + 2) (truncatedPair N) 0 / (m + 2).factorial =
++      (-2 * Complex.I) ^ m / (2 * m.factorial) *
++        ∑ n ∈ Finset.Icc 1 N, (n : ℂ) ^ m / (n : ℂ) ^ 2 := by
++  have e : truncatedPair N = fun g => ∑ n ∈ Finset.Icc 1 N,
++      1 / (2 * (n : ℂ) ^ 2) * (g ^ 2 * Complex.exp (-2 * Complex.I * n * g)) := by
++    funext g
++    rw [truncatedPair, Finset.mul_sum]
++    exact Finset.sum_congr rfl fun n _ => by ring
++  rw [e, iteratedDeriv_fun_sum fun n _ => by fun_prop, Finset.mul_sum, Finset.sum_div]
++  refine Finset.sum_congr rfl fun n hn => ?_
++  rw [iteratedDeriv_const_mul_field, iteratedDeriv_sq_mul_cexp_zero, Nat.factorial_succ,
++    Nat.factorial_succ]
++  have hn : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (by have := (Finset.mem_Icc.mp hn).1; omega)
++  have hm : (m.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr m.factorial_ne_zero
++  have h1 : (m : ℂ) + 1 ≠ 0 := by exact_mod_cast m.succ_ne_zero
++  have h2 : (m : ℂ) + 1 + 1 ≠ 0 := by exact_mod_cast (m + 1).succ_ne_zero
++  push_cast
++  field_simp
++  ring
++
++/-- The cubic Taylor coefficient of the truncated amplitude is `-i H_N`, Eq. (4.34); this is the
++case `m = 1` of `taylorCoeff_truncatedPair`. -/
++lemma cubicCoeff_truncatedPair (N : ℕ) :
++    iteratedDeriv 3 (truncatedPair N) 0 / 6 = -Complex.I * (harmonic N : ℂ) := by
++  have h := taylorCoeff_truncatedPair N 1
++  norm_num [Nat.factorial] at h
++  rw [h, harmonic_eq_sum_Icc, Rat.cast_sum, Finset.mul_sum, Finset.mul_sum]
++  refine Finset.sum_congr rfl fun n hn => ?_
++  have hn : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (by have := (Finset.mem_Icc.mp hn).1; omega)
++  push_cast
++  field_simp
++
++/-- The size of the cubic coefficient of the truncated amplitude is the harmonic number
++`H_N`. -/
++lemma norm_cubicCoeff_truncatedPair (N : ℕ) :
++    ‖iteratedDeriv 3 (truncatedPair N) 0 / 6‖ = (harmonic N : ℝ) := by
++  rw [cubicCoeff_truncatedPair, norm_mul, norm_neg, Complex.norm_I, one_mul,
++    show ((harmonic N : ℚ) : ℂ) = ((harmonic N : ℝ) : ℂ) by simp, Complex.norm_real,
++    Real.norm_eq_abs, abs_of_nonneg ?_]
++  unfold harmonic
++  positivity
++
++/-- Upper bound: the cubic term is `log N + O(1)`, Eq. (4.34). -/
++lemma cubicCoeff_truncatedPair_le_log (N : ℕ) :
++    ‖iteratedDeriv 3 (truncatedPair N) 0 / 6‖ ≤ 1 + Real.log N := by
++  rw [norm_cubicCoeff_truncatedPair]
++  exact harmonic_le_one_add_log N
++
++/-- Lower bound: the cubic term is `log N + O(1)`, Eq. (4.34). -/
++lemma log_le_cubicCoeff_truncatedPair (N : ℕ) :
++    Real.log (N + 1) ≤ ‖iteratedDeriv 3 (truncatedPair N) 0 / 6‖ := by
++  rw [norm_cubicCoeff_truncatedPair]
++  exact_mod_cast log_add_one_le_harmonic N
++
++/-- The cubic coefficient of the truncated amplitude diverges as the number of modes grows. -/
++lemma tendsto_norm_cubicCoeff_truncatedPair :
++    Tendsto (fun N : ℕ => ‖iteratedDeriv 3 (truncatedPair N) 0 / 6‖) atTop atTop := by
++  have hlog : Tendsto (fun N : ℕ => Real.log ((N : ℝ) + 1)) atTop atTop :=
++    Real.tendsto_log_atTop.comp (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
++  exact tendsto_atTop_mono log_le_cubicCoeff_truncatedPair hlog
++
++/-- The quartic coefficient of the truncated amplitude is `-N`. In general the coefficient of
++`g^{m+2}` is `(-2i)^m / (2 m!) ∑_{k ≤ N} k^{m-2}`, so every order beyond the cubic also
++diverges, here linearly in `N`; the paper discusses only the cubic order. This is the case
++`m = 2` of `taylorCoeff_truncatedPair`. -/
++lemma quarticCoeff_truncatedPair (N : ℕ) :
++    iteratedDeriv 4 (truncatedPair N) 0 / 24 = -(N : ℂ) := by
++  have h := taylorCoeff_truncatedPair N 2
++  norm_num [Nat.factorial] at h
++  rw [h, Finset.sum_congr rfl fun n hn => div_self (pow_ne_zero 2 (Nat.cast_ne_zero.mpr
++    (by have := (Finset.mem_Icc.mp hn).1; omega)))]
++  simp only [Finset.sum_const, Nat.card_Icc, add_tsub_cancel_right, nsmul_eq_mul, mul_one]
++  linear_combination (N : ℂ) * Complex.I_sq
++
++/-- Every Taylor coefficient of the truncated amplitude beyond the quadratic one diverges as
++`N → ∞`. At each `N` the truncated amplitude is an entire function of `g ∝ G_N`, but its
++coefficient of `G_N^{m+2}` grows without bound for every `m ≥ 1`: like `H_N ~ log N` for `m = 1`,
++and at least like `2^m N / (2 m!)` for `m ≥ 2`, since then `n^m / n² ≥ 1`. The summed amplitude
++is nevertheless finite at every `s > 0` (`norm_pairAmplitude_le`): expanding in `G_N` before
++summing over modes gives divergent coefficients at every order beyond the leading one, so the
++two limits do not commute. Equation (4.34) gives the case `m = 1`. -/
++lemma tendsto_norm_taylorCoeff_truncatedPair (m : ℕ) (hm : 1 ≤ m) :
++    Tendsto (fun N : ℕ => ‖iteratedDeriv (m + 2) (truncatedPair N) 0 / (m + 2).factorial‖)
++      atTop atTop := by
++  rcases Nat.lt_or_ge m 2 with h | h
++  · obtain rfl : m = 1 := by omega
++    simpa [Nat.factorial] using tendsto_norm_cubicCoeff_truncatedPair
++  set c : ℝ := 2 ^ m / (2 * m.factorial) with hc
++  have hc0 : 0 < c := by positivity
++  refine tendsto_atTop_mono (fun N => ?_)
++    (tendsto_natCast_atTop_atTop.const_mul_atTop hc0)
++  rw [taylorCoeff_truncatedPair, norm_mul,
++    show ∑ n ∈ Finset.Icc 1 N, (n : ℂ) ^ m / (n : ℂ) ^ 2 =
++      ((∑ n ∈ Finset.Icc 1 N, (n : ℝ) ^ m / (n : ℝ) ^ 2 : ℝ) : ℂ) by push_cast; rfl,
++    Complex.norm_real, norm_div, norm_mul, norm_pow, norm_mul, norm_neg, Complex.norm_I,
++    Complex.norm_natCast, Complex.norm_ofNat]
++  have hsum : (N : ℝ) ≤ ∑ n ∈ Finset.Icc 1 N, (n : ℝ) ^ m / (n : ℝ) ^ 2 := by
++    have hcard : (N : ℝ) = ∑ n ∈ Finset.Icc 1 N, (1 : ℝ) := by simp
++    rw [hcard]
++    refine Finset.sum_le_sum fun n hn => ?_
++    have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast (Finset.mem_Icc.mp hn).1
++    rw [le_div_iff₀ (by positivity), one_mul]
++    exact pow_le_pow_right₀ hn1 h
++  rw [Real.norm_of_nonneg ((Nat.cast_nonneg N).trans hsum)]
++  simp only [mul_one, hc] at *
++  gcongr
++
++/-- No expansion in the coupling is uniform over the modes: for `0 < g ≤ π / 6` some mode `n`
++has its phase `e^{-2 i n g}` at distance at least `1` from `1`. The mode `n = ⌈π / (6 g)⌉` works,
++since it has `n g ∈ [π / 6, π / 3]`. -/
++lemma exists_mode_phase_far_from_one {g : ℝ} (hg : 0 < g) (hg' : g ≤ π / 6) :
++    ∃ n : ℕ, 1 ≤ ‖Complex.exp (-2 * Complex.I * n * g) - 1‖ := by
++  set n := ⌈π / (6 * g)⌉₊
++  have e₀ : π / (6 * g) * g = π / 6 := by field_simp
++  have h1 : π / 6 ≤ n * g := by
++    calc π / 6 = π / (6 * g) * g := e₀.symm
++      _ ≤ _ := by gcongr; exact Nat.le_ceil _
++  have h2 : n * g ≤ π / 3 := by
++    have hc := Nat.ceil_lt_add_one (div_pos pi_pos (by positivity : 0 < 6 * g)).le
++    calc (n : ℝ) * g ≤ (π / (6 * g) + 1) * g := by gcongr
++      _ = π / 6 + g := by rw [add_mul, e₀, one_mul]
++      _ ≤ π / 3 := by linarith
++  refine ⟨n, ?_⟩
++  have e : -2 * Complex.I * n * g = Complex.I * ((-(2 * n * g) : ℝ) : ℂ) := by push_cast; ring
++  rw [e, Complex.norm_exp_I_mul_ofReal_sub_one, show -(2 * n * g) / 2 = -(n * g) by ring,
++    Real.sin_neg, norm_mul, norm_neg, Real.norm_eq_abs, Real.norm_eq_abs, abs_two]
++  have hs : 1 / 2 ≤ Real.sin (n * g) := by
++    rw [← Real.sin_pi_div_six]
++    exact Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [pi_pos]) (by linarith) h1
++  rw [abs_of_pos (by linarith)]
++  linarith
++
++end
++end CausalDiamond
++end GeneralRelativity
+diff --git a/PhyslibAlpha/Relativity/General/CausalDiamond/NormalizedSewing.lean b/PhyslibAlpha/Relativity/General/CausalDiamond/NormalizedSewing.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Relativity/General/CausalDiamond/NormalizedSewing.lean
+@@ -0,0 +1,342 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import Mathlib.Analysis.Real.Sqrt
++public import Mathlib.Analysis.Normed.Group.Continuity
++public import Mathlib.Analysis.Normed.Group.Real
++public import Mathlib.Analysis.SpecificLimits.Basic
++/-!
++
++# Normalized sewing in an area eigenbasis
++
++A nonzero normalized boost response common to every finite exhaustion implies finitely many
++states in a countable area eigenbasis.
++
++## i. Overview
++
++In Section 5.2 of Chandrasekaran's null-cone quantization (arXiv:2611.34924), sewing a causal
++diamond across its corner introduces a sum over states on the cut. This file studies its
++response to a corner boost in a pure-point model. The index `i : ι` labels each eigenstate
++individually, including multiplicity. Its area is `λ i ∈ [0, S]` and its diagonal weight in
++`T = C_b† C_b` is `t i ∈ [c, 1]` with `c > 0`. The index type is countable.
++
++For a finite cutoff `F`, the weighted mean-square deviation about `s₀` is
++
++`var F s₀ = (∑_{i ∈ F} t i (λ i - s₀)²) / (∑_{i ∈ F} t i)`.
++
++Assume the normalized response satisfies `|D F| ≤ K √(var F s₀)` for every cutoff and every
++center. An infinite bounded sequence of areas has an accumulation point, counting repeated
++values. One can exhaust the eigenbasis while giving increasing weight to states close to that
++point. Along this exhaustion the variance and response both tend to zero. Consequently, if
++every exhaustion gives the same nonzero uncut response, the eigenbasis is finite.
++
++The two-area example illustrates the role of the exhaustion. With areas `a ≠ b` of infinite
++multiplicity, a balanced cutoff has fixed nonzero response. A cutoff keeping `N²` states of
++area `a` and `N` of area `b` has response tending to zero.
++
++## ii. Key results
++
++- `exists_accumulation`: infinitely many bounded areas accumulate at some `s₀ ∈ [0, S]`.
++- `areaVar_le_of_biased`: the variance bound for a cutoff biased toward `s₀`.
++- `exists_biased_exhaustion`: an exhaustion whose normalized variance tends to zero.
++- `exists_exhaustion_tendsto_zero`: with infinitely many states, a response obeying the boost
++  bound tends to zero along some exhaustion.
++- `finite_of_sewing`: normalized sewing with a nonzero uncut response forces finite dimension.
++- `twoAreaResponse_balanced`: the balanced two-area response does not depend on the cutoff.
++- `tendsto_twoAreaResponse_biased`: the biased two-area response tends to zero.
++
++## iii. Table of contents
++
++- A. The normalized area variance
++- B. Accumulation of areas
++- C. A biased exhaustion
++- D. Normalized sewing forces finite dimension
++- E. The two-area example
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Section 5.2, Eqs. (5.30c) and (5.32), and Appendix D.2.
++  [ref: chandrasekaran2026nullcone]
++
++-/
++
++@[expose] public section
++
++namespace GeneralRelativity
++namespace CausalDiamond
++namespace Sewing
++noncomputable section
++
++open Filter Topology
++
++variable {ι : Type*}
++
++/-!
++
++## A. The normalized area variance
++
++-/
++
++/-- The normalized area variance about `s₀` of the cutoff admitting the eigenstates in `F`,
++with area values `lam` and weights `t`. -/
++def areaVar (lam t : ι → ℝ) (F : Finset ι) (s₀ : ℝ) : ℝ :=
++  (∑ i ∈ F, t i * (lam i - s₀) ^ 2) / ∑ i ∈ F, t i
++
++/-- The normalized area variance is nonnegative for nonnegative weights. -/
++lemma areaVar_nonneg {lam t : ι → ℝ} (ht : ∀ i, 0 ≤ t i) (F : Finset ι) (s₀ : ℝ) :
++    0 ≤ areaVar lam t F s₀ :=
++  div_nonneg (Finset.sum_nonneg fun i _ => mul_nonneg (ht i) (sq_nonneg _))
++    (Finset.sum_nonneg fun i _ => ht i)
++
++/-- The normalized area variance of the empty cutoff is zero. -/
++@[simp]
++lemma areaVar_empty (lam t : ι → ℝ) (s₀ : ℝ) : areaVar lam t ∅ s₀ = 0 := by
++  simp [areaVar]
++
++/-!
++
++## B. Accumulation of areas
++
++-/
++
++/-- If there are infinitely many eigenstates with areas in `[0, S]`, some `s₀ ∈ [0, S]` has
++infinitely many eigenvalues within every distance `ε > 0`. -/
++lemma exists_accumulation [Infinite ι] {lam : ι → ℝ} {S : ℝ}
++    (hlam : ∀ i, lam i ∈ Set.Icc 0 S) :
++    ∃ s₀ ∈ Set.Icc 0 S, ∀ ε > 0, {i | |lam i - s₀| < ε}.Infinite := by
++  have hle : map lam cofinite ≤ 𝓟 (Set.Icc 0 S) :=
++    tendsto_principal.2 (Eventually.of_forall hlam)
++  obtain ⟨s₀, hs₀, hcl⟩ := isCompact_Icc.exists_clusterPt hle
++  refine ⟨s₀, hs₀, fun ε hε => ?_⟩
++  have hev : ∀ᶠ y in 𝓝 s₀, |y - s₀| < ε := by
++    filter_upwards [Metric.ball_mem_nhds s₀ hε] with y hy
++    rwa [Metric.mem_ball, Real.dist_eq] at hy
++  exact frequently_cofinite_iff_infinite.1 (frequently_map.1 (hcl.frequently hev))
++
++/-!
++
++## C. A biased exhaustion
++
++-/
++
++/-- The normalized variance of `R ∪ M` about `s₀`, for disjoint finite `R` and `M` with every
++area in `M` within `ε` of `s₀`, is at most `(r S² + m ε²) / (c (r + m))`, where `r` and `m` are
++the numbers of states in `R` and `M`. -/
++lemma areaVar_le_of_biased [DecidableEq ι] {lam t : ι → ℝ} {S c s₀ ε : ℝ} (hc : 0 < c)
++    (hlam : ∀ i, lam i ∈ Set.Icc 0 S) (ht : ∀ i, t i ∈ Set.Icc c 1) (hs₀ : s₀ ∈ Set.Icc 0 S)
++    {R M : Finset ι} (hRM : Disjoint R M) (hM : ∀ i ∈ M, |lam i - s₀| < ε) :
++    areaVar lam t (R ∪ M) s₀ ≤
++      (R.card * S ^ 2 + M.card * ε ^ 2) / (c * (R.card + M.card)) := by
++  have hR : ∑ i ∈ R, t i * (lam i - s₀) ^ 2 ≤ R.card * S ^ 2 := by
++    rw [← nsmul_eq_mul]
++    refine Finset.sum_le_card_nsmul _ _ _ fun i _ => ?_
++    obtain ⟨h0, h1⟩ := hlam i
++    obtain ⟨hc0, hc1⟩ := ht i
++    obtain ⟨hs0, hs1⟩ := hs₀
++    have hsq : (lam i - s₀) ^ 2 ≤ S ^ 2 := by nlinarith
++    nlinarith [sq_nonneg (lam i - s₀)]
++  have hMb : ∑ i ∈ M, t i * (lam i - s₀) ^ 2 ≤ M.card * ε ^ 2 := by
++    rw [← nsmul_eq_mul]
++    refine Finset.sum_le_card_nsmul _ _ _ fun i hi => ?_
++    obtain ⟨hc0, hc1⟩ := ht i
++    have habs := hM i hi
++    have hsq : (lam i - s₀) ^ 2 ≤ ε ^ 2 := by
++      rw [← sq_abs]
++      nlinarith [abs_nonneg (lam i - s₀)]
++    nlinarith [sq_nonneg (lam i - s₀)]
++  have hW : c * (R.card + M.card) ≤ ∑ i ∈ R ∪ M, t i := by
++    rw [Finset.sum_union hRM, mul_add, mul_comm c, mul_comm c, ← nsmul_eq_mul, ← nsmul_eq_mul]
++    exact add_le_add (Finset.card_nsmul_le_sum _ _ _ fun i _ => (ht i).1)
++      (Finset.card_nsmul_le_sum _ _ _ fun i _ => (ht i).1)
++  have hnum : 0 ≤ ∑ i ∈ R ∪ M, t i * (lam i - s₀) ^ 2 :=
++    Finset.sum_nonneg fun i _ => mul_nonneg (hc.le.trans (ht i).1) (sq_nonneg _)
++  rcases (Nat.eq_zero_or_pos (R.card + M.card)) with h | h
++  · have hR0 : R = ∅ := Finset.card_eq_zero.1 (by omega)
++    have hM0 : M = ∅ := Finset.card_eq_zero.1 (by omega)
++    simp [hR0, hM0]
++  · have hpos : 0 < c * (R.card + M.card) := by
++      have : (0 : ℝ) < R.card + M.card := by exact_mod_cast h
++      positivity
++    unfold areaVar
++    rw [Finset.sum_union hRM] at hnum ⊢
++    exact div_le_div₀ (by positivity) (add_le_add hR hMb) hpos hW
++
++/-- If `M` has at least `k² r` states within `ε` of `s₀`, where `r` is the number of states in
++`R`, the normalized variance of `R ∪ M` about `s₀` is at most `(S² / k² + ε²) / c`. -/
++lemma areaVar_le_of_card_le [DecidableEq ι] {lam t : ι → ℝ} {S c s₀ ε k : ℝ} (hc : 0 < c)
++    (hk : 0 < k) (hlam : ∀ i, lam i ∈ Set.Icc 0 S) (ht : ∀ i, t i ∈ Set.Icc c 1)
++    (hs₀ : s₀ ∈ Set.Icc 0 S) {R M : Finset ι} (hRM : Disjoint R M)
++    (hM : ∀ i ∈ M, |lam i - s₀| < ε) (hcard : k ^ 2 * R.card ≤ M.card) :
++    areaVar lam t (R ∪ M) s₀ ≤ (S ^ 2 / k ^ 2 + ε ^ 2) / c := by
++  refine (areaVar_le_of_biased hc hlam ht hs₀ hRM hM).trans ?_
++  have hr : (0 : ℝ) ≤ R.card := Nat.cast_nonneg _
++  have hm : (0 : ℝ) ≤ M.card := Nat.cast_nonneg _
++  have hb : 0 ≤ S ^ 2 / k ^ 2 + ε ^ 2 := by positivity
++  rcases (add_nonneg hr hm).eq_or_lt with h0 | hpos
++  · rw [← h0, mul_zero, div_zero]
++    exact div_nonneg hb hc.le
++  · have hsum : 0 < c * (R.card + M.card) := by positivity
++    rw [div_le_div_iff₀ hsum hc]
++    have h1 : R.card * S ^ 2 ≤ (R.card + M.card) * (S ^ 2 / k ^ 2) := by
++      rw [mul_div_assoc', le_div_iff₀ (by positivity)]
++      nlinarith [sq_nonneg S]
++    have h2 : M.card * ε ^ 2 ≤ (R.card + M.card) * ε ^ 2 := by nlinarith [sq_nonneg ε]
++    nlinarith
++
++/-- If infinitely many areas lie within every distance of `s₀ ∈ [0, S]` and `e` enumerates the
++eigenstates, there is a monotone exhaustion by finite cutoffs whose normalized area variance
++about `s₀` tends to zero. -/
++lemma exists_biased_exhaustion_of_accumulation {lam t : ι → ℝ} {S c s₀ : ℝ} (hc : 0 < c)
++    (hlam : ∀ i, lam i ∈ Set.Icc 0 S) (ht : ∀ i, t i ∈ Set.Icc c 1) (hs₀ : s₀ ∈ Set.Icc 0 S)
++    (hacc : ∀ ε > 0, {i | |lam i - s₀| < ε}.Infinite) {e : ℕ → ι}
++    (he : Function.Surjective e) :
++    ∃ F : ℕ → Finset ι, Monotone F ∧ (∀ i, ∃ n, i ∈ F n) ∧
++      Tendsto (fun n => areaVar lam t (F n) s₀) atTop (𝓝 0) := by
++  classical
++  have step : ∀ (n : ℕ) (P : Finset ι), ∃ M : Finset ι, Disjoint (insert (e n) P) M ∧
++      (∀ i ∈ M, |lam i - s₀| < 1 / (n + 1)) ∧
++      M.card = (n + 1) ^ 2 * (insert (e n) P).card := by
++    intro n P
++    have hA := (hacc (1 / (n + 1)) (by positivity)).sdiff (insert (e n) P).finite_toSet
++    obtain ⟨M, hMsub, hMcard⟩ := hA.exists_subset_card_eq ((n + 1) ^ 2 * (insert (e n) P).card)
++    refine ⟨M, Finset.disjoint_left.2 fun i hi hiM => (hMsub hiM).2 hi,
++      fun i hi => (hMsub hi).1, hMcard⟩
++  choose M hMdisj hMclose hMcard using step
++  let F : ℕ → Finset ι := fun n => Nat.rec ∅ (fun n P => insert (e n) P ∪ M n P) n
++  have hF : ∀ n, F (n + 1) = insert (e n) (F n) ∪ M n (F n) := fun n => rfl
++  set C := (S ^ 2 + 1) / c with hC
++  have hbound : ∀ n : ℕ, areaVar lam t (F n) s₀ ≤ C / n := by
++    intro n
++    cases n with
++    | zero => simp [F]
++    | succ n =>
++      rw [hF]
++      have hk : (0 : ℝ) < n + 1 := by positivity
++      have hcard : ((n : ℝ) + 1) ^ 2 * (insert (e n) (F n)).card ≤ (M n (F n)).card := by
++        rw [hMcard]; push_cast; rfl
++      refine (areaVar_le_of_card_le hc hk hlam ht hs₀ (hMdisj n (F n)) (hMclose n (F n))
++        hcard).trans ?_
++      rw [hC, div_div, Nat.cast_succ, div_le_div_iff₀ (by positivity) (by positivity)]
++      have h1 : (1 : ℝ) ≤ n + 1 := by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
++      have hS : 0 ≤ S ^ 2 := sq_nonneg S
++      field_simp
++      nlinarith [mul_le_mul_of_nonneg_left h1 (add_nonneg hS zero_le_one)]
++  refine ⟨F, monotone_nat_of_le_succ fun n => ?_, fun i => ?_, ?_⟩
++  · rw [hF]
++    exact (Finset.subset_insert _ _).trans Finset.subset_union_left
++  · obtain ⟨n, rfl⟩ := he i
++    exact ⟨n + 1, by rw [hF]; exact Finset.mem_union_left _ (Finset.mem_insert_self _ _)⟩
++  · exact squeeze_zero (fun n => areaVar_nonneg (fun i => hc.le.trans (ht i).1) _ _) hbound
++      (tendsto_const_div_atTop_nhds_zero_nat C)
++
++/-- If there are infinitely many, countably many eigenstates, some `s₀ ∈ [0, S]` admits a
++monotone exhaustion by finite cutoffs whose normalized area variance about `s₀` tends to
++zero. -/
++lemma exists_biased_exhaustion [Countable ι] [Infinite ι] {lam t : ι → ℝ} {S c : ℝ}
++    (hc : 0 < c) (hlam : ∀ i, lam i ∈ Set.Icc 0 S) (ht : ∀ i, t i ∈ Set.Icc c 1) :
++    ∃ s₀ ∈ Set.Icc 0 S, ∃ F : ℕ → Finset ι, Monotone F ∧ (∀ i, ∃ n, i ∈ F n) ∧
++      Tendsto (fun n => areaVar lam t (F n) s₀) atTop (𝓝 0) := by
++  obtain ⟨s₀, hs₀, hacc⟩ := exists_accumulation hlam
++  obtain ⟨e, he⟩ := exists_surjective_nat ι
++  exact ⟨s₀, hs₀, exists_biased_exhaustion_of_accumulation hc hlam ht hs₀ hacc he⟩
++
++/-!
++
++## D. Normalized sewing forces finite dimension
++
++-/
++
++/-- With infinitely many, countably many eigenstates, a response obeying the boost bound
++`|D F| ≤ K √(var F s₀)` tends to zero along some monotone exhaustion by finite cutoffs. -/
++lemma exists_exhaustion_tendsto_zero [Countable ι] [Infinite ι] {lam t : ι → ℝ} {S c K : ℝ}
++    (hc : 0 < c) (hlam : ∀ i, lam i ∈ Set.Icc 0 S) (ht : ∀ i, t i ∈ Set.Icc c 1)
++    {D : Finset ι → ℝ} (hD : ∀ F s₀, |D F| ≤ K * √(areaVar lam t F s₀)) :
++    ∃ F : ℕ → Finset ι, Monotone F ∧ (∀ i, ∃ n, i ∈ F n) ∧
++      Tendsto (fun n => D (F n)) atTop (𝓝 0) := by
++  obtain ⟨s₀, -, F, hmono, hex, hvar⟩ := exists_biased_exhaustion hc hlam ht
++  refine ⟨F, hmono, hex, squeeze_zero_norm (fun n => (hD (F n) s₀).trans_eq' rfl) ?_⟩
++  have hsqrt := (Real.continuous_sqrt.tendsto 0).comp hvar
++  rw [Real.sqrt_zero] at hsqrt
++  simpa using hsqrt.const_mul K
++
++/-- Normalized sewing in a countable area-eigenbasis model: if a response obeying the boost
++bound `|D F| ≤ K √(var F s₀)` tends to the same nonzero uncut value along every monotone
++exhaustion by finite cutoffs, there are only finitely many area eigenstates, counting
++multiplicity. -/
++lemma finite_of_sewing [Countable ι] {lam t : ι → ℝ} {S c K Duncut : ℝ} (hc : 0 < c)
++    (hlam : ∀ i, lam i ∈ Set.Icc 0 S) (ht : ∀ i, t i ∈ Set.Icc c 1)
++    {D : Finset ι → ℝ} (hD : ∀ F s₀, |D F| ≤ K * √(areaVar lam t F s₀))
++    (hsew : ∀ F : ℕ → Finset ι, Monotone F → (∀ i, ∃ n, i ∈ F n) →
++      Tendsto (fun n => D (F n)) atTop (𝓝 Duncut))
++    (hne : Duncut ≠ 0) : Finite ι := by
++  by_contra hfin
++  have : Infinite ι := not_finite_iff_infinite.1 hfin
++  obtain ⟨F, hmono, hex, h0⟩ := exists_exhaustion_tendsto_zero hc hlam ht hD
++  exact hne (tendsto_nhds_unique (hsew F hmono hex) h0)
++
++/-!
++
++## E. The two-area example
++
++-/
++
++/-- The areas of the two-area example: the states `(n, false)` have area `a` and the states
++`(n, true)` have area `b`. -/
++def twoAreaLam (a b : ℝ) : ℕ × Bool → ℝ := fun x => if x.2 then b else a
++
++/-- The cutoff admitting the first `Na` states of area `a` and the first `Nb` of area `b`. -/
++def twoAreaCutoff (Na Nb : ℕ) : Finset (ℕ × Bool) :=
++  Finset.range Na ×ˢ {false} ∪ Finset.range Nb ×ˢ {true}
++
++/-- The biased cutoffs, keeping `N²` states of area `a` and `N` of area `b`, exhaust the
++eigenstates. -/
++lemma exists_mem_twoAreaCutoff_biased (x : ℕ × Bool) :
++    ∃ N₀, ∀ N ≥ N₀, x ∈ twoAreaCutoff (N ^ 2) N := by
++  refine ⟨x.1 + 1, fun N hN => ?_⟩
++  obtain ⟨n, b⟩ := x
++  have hN2 : N ≤ N ^ 2 := by nlinarith
++  cases b <;> simp [twoAreaCutoff] <;> omega
++
++/-- The model normalized boost response of the two-area example for the cutoff admitting `Na`
++states of area `a` and `Nb ≤ Na` of area `b`, with weights `ta`, `tb` and
++`κ = cos (η (b - a) / (2π)) - 1`. -/
++def twoAreaResponse (ta tb κ : ℝ) (Na Nb : ℕ) : ℝ :=
++  2 * Nb * √(ta * tb) * κ / (Na * ta + Nb * tb)
++
++/-- A balanced cutoff with `N ≥ 1` complete blocks gives a response independent of `N`. -/
++lemma twoAreaResponse_balanced {ta tb : ℝ} (hta : 0 < ta) (htb : 0 < tb) (κ : ℝ) {N : ℕ}
++    (hN : N ≠ 0) :
++    twoAreaResponse ta tb κ N N = 2 * √(ta * tb) * κ / (ta + tb) := by
++  have hN' : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hN
++  have hsum : ta + tb ≠ 0 := (add_pos hta htb).ne'
++  unfold twoAreaResponse
++  rw [← mul_add, div_eq_div_iff (mul_ne_zero hN' hsum) hsum]
++  ring
++
++/-- A cutoff keeping `N²` states of area `a` and `N` of area `b` gives a response tending to
++zero. -/
++lemma tendsto_twoAreaResponse_biased {ta tb : ℝ} (hta : 0 < ta) (htb : 0 ≤ tb) (κ : ℝ) :
++    Tendsto (fun N : ℕ => twoAreaResponse ta tb κ (N ^ 2) N) atTop (𝓝 0) := by
++  have hden : Tendsto (fun N : ℕ => (N : ℝ) * ta + tb) atTop atTop :=
++    tendsto_atTop_add_const_right _ tb
++      (tendsto_natCast_atTop_atTop.atTop_mul_const hta)
++  have hlim := hden.inv_tendsto_atTop.const_mul (2 * √(ta * tb) * κ)
++  rw [mul_zero] at hlim
++  refine hlim.congr' ?_
++  filter_upwards [eventually_ge_atTop 1] with N hN
++  have hN' : (0 : ℝ) < N := by exact_mod_cast hN
++  have hpos : 0 < (N : ℝ) * ta + tb := by positivity
++  simp only [twoAreaResponse, Pi.inv_apply]
++  push_cast
++  rw [eq_div_iff (by positivity)]
++  field_simp
++
++end
++end Sewing
++end CausalDiamond
++end GeneralRelativity
+diff --git a/PhyslibAlpha/Relativity/General/CausalDiamond/RadialClockBound.lean b/PhyslibAlpha/Relativity/General/CausalDiamond/RadialClockBound.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Relativity/General/CausalDiamond/RadialClockBound.lean
+@@ -0,0 +1,149 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import PhyslibAlpha.Mathematics.Analysis.GibbsJensen
++/-!
++
++# A regulator-independent quantum radial bound
++
++A Gibbs/Jensen bound of a weighted radial cost by the gravitational clock of a causal diamond,
++at every Fock truncation.
++
++## i. Overview
++
++Along a null generator of the boundary of a causal diamond, the shear of the characteristic
++data focuses the generators (Raychaudhuri), and a gravitational clock built from the integrated
++shear squared measures the affine time along the generator. The setup is that of Chandrasekaran
++(arXiv:2611.34924), which quantizes gravity from characteristic data on null cones.
++
++Equations (4.26)–(4.27) motivate a clock built from the exponential of the integrated shear
++exponent `Ξ`. Here the associated weighted radial cost is
++`Q_α = α ∫ (1 - v)^{α - 1} Ξ dv`. Normalizing the radial weight to a probability density
++`ρ` gives the Gibbs bound
++
++`∫ Ξ ρ dv ≤ log ∫ e^{Ξ} dv + ∫ ρ log ρ dv`.
++
++The focusing functional of Eq. (D.40) additionally includes transverse data and uses radial
++weight `v²/8`. Its geometric estimate uses the integrated transverse expansion in Eq. (D.38).
++
++This file proves the quantum version in a regulated model. The radial direction is a grid
++`k ∈ ι` with positive step weights `Δ k`, and at each grid point the shear exponent is a Hermitian
++matrix `Ξ k` on a finite-dimensional Hilbert space `n → ℂ` (a Fock truncation). The clock is
++`Î = ∑ₖ Δ k • exp (Ξ k)` and the radial cost is `Q̂ = ∑ₖ p k • Ξ k`, where `p` is a probability
++vector. For every unit vector `ψ`,
++
++`⟨ψ, Q̂ ψ⟩ ≤ log ⟨ψ, Î ψ⟩ + ∑ₖ p k log (p k / Δ k)`.
++
++The error term depends on the grid weights and is uniform across matrix dimensions. The proof
++combines the scalar Gibbs inequality with the quantum Jensen inequality
++`exp ⟨ψ, X ψ⟩ ≤ ⟨ψ, exp X ψ⟩` in `PhyslibAlpha.Mathematics.Analysis.GibbsJensen`.
++The Hermitian matrices can have either sign and can fail to commute.
++
++The finite-grid model describes one null generator. Equation (4.27) also includes area-density
++factors and an angular integral. Refining the radial grid requires separate control of
++`∑ₖ p k log (p k / Δ k)`.
++
++## ii. Key results
++
++- `GeneralRelativity.CausalDiamond.Radial.clockIntegral`: the regulated clock `Î`.
++- `GeneralRelativity.CausalDiamond.Radial.radialCost`: the regulated radial cost `Q̂`.
++- `GeneralRelativity.CausalDiamond.Radial.regulated_radial_bound`: the regulated quantum radial
++  bound, termwise.
++- `GeneralRelativity.CausalDiamond.Radial.radialCost_le_log_clockIntegral`: the same bound for
++  the operators `Q̂` and `Î`.
++
++## iii. Table of contents
++
++- A. The regulated quantum radial bound
++- B. The clock and the radial cost as operators
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Section 4.3, Eqs. (4.26)–(4.27) (the clock used here), and Appendix D.3,
++  Eqs. (D.38) and (D.40) (integrated transverse focusing).
++  [ref: chandrasekaran2026nullcone]
++
++-/
++
++@[expose] public section
++
++namespace GeneralRelativity
++namespace CausalDiamond
++namespace Radial
++noncomputable section
++
++open Matrix Real
++
++variable {n : Type*} [Fintype n] [DecidableEq n]
++
++/-!
++
++## A. The regulated quantum radial bound
++
++-/
++
++/-- **Regulated quantum radial bound.** On a radial grid `ι` with positive step weights `Δ`,
++Hermitian shear exponents `Ξ k`, a probability vector `p` and a unit vector `ψ`,
++
++`∑ₖ p k ⟨ψ, Ξ k ψ⟩ ≤ log (∑ₖ Δ k ⟨ψ, exp (Ξ k) ψ⟩) + ∑ₖ p k log (p k / Δ k)`.
++
++This bound uses the one-generator exponential clock suggested by Eqs. (4.26)–(4.27).
++Its constant depends on the radial weights `p` and `Δ` and is uniform across the finite
++matrix dimensions. Hermiticity suffices for each exponent.
++
++-/
++lemma regulated_radial_bound {ι : Type*} [Fintype ι] (Ξ : ι → Matrix n n ℂ)
++    (hΞ : ∀ k, (Ξ k).IsHermitian) {ψ : n → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) (p Δ : ι → ℝ)
++    (hp : ∀ k, 0 ≤ p k) (hp1 : ∑ k, p k = 1) (hΔ : ∀ k, 0 < Δ k) :
++    ∑ k, p k * (star ψ ⬝ᵥ (Ξ k *ᵥ ψ)).re ≤
++      log (∑ k, Δ k * (star ψ ⬝ᵥ (cfc Real.exp (Ξ k) *ᵥ ψ)).re) +
++        ∑ k, p k * log (p k / Δ k) := by
++  have hne : (Finset.univ : Finset ι).Nonempty := by
++    by_contra h
++    rw [Finset.not_nonempty_iff_eq_empty] at h
++    simp [h] at hp1
++  have hg := gibbs_inequality p Δ (fun k => (star ψ ⬝ᵥ (Ξ k *ᵥ ψ)).re) hp hp1 hΔ
++  have hmono : ∑ k, Δ k * exp (star ψ ⬝ᵥ (Ξ k *ᵥ ψ)).re ≤
++      ∑ k, Δ k * (star ψ ⬝ᵥ (cfc Real.exp (Ξ k) *ᵥ ψ)).re :=
++    Finset.sum_le_sum fun k _ =>
++      mul_le_mul_of_nonneg_left ((hΞ k).exp_inner_le_inner_cfc_exp hψ) (hΔ k).le
++  have hpos : 0 < ∑ k, Δ k * exp (star ψ ⬝ᵥ (Ξ k *ᵥ ψ)).re :=
++    Finset.sum_pos (fun k _ => mul_pos (hΔ k) (exp_pos _)) hne
++  have := log_le_log hpos hmono
++  linarith
++
++/-!
++
++## B. The clock and the radial cost as operators
++
++-/
++
++/-- The regulated clock integral `Î = ∑ₖ Δ k • exp (Ξ k)`. -/
++def clockIntegral {ι : Type*} [Fintype ι] (Ξ : ι → Matrix n n ℂ) (Δ : ι → ℝ) :
++    Matrix n n ℂ :=
++  ∑ k, (Δ k : ℂ) • cfc Real.exp (Ξ k)
++
++/-- The regulated radial cost `Q̂ = ∑ₖ p k • Ξ k`. -/
++def radialCost {ι : Type*} [Fintype ι] (Ξ : ι → Matrix n n ℂ) (p : ι → ℝ) : Matrix n n ℂ :=
++  ∑ k, (p k : ℂ) • Ξ k
++
++/-- **Regulated quantum radial bound**, operator form: for every unit vector `ψ`,
++`⟨ψ, Q̂ ψ⟩ ≤ log ⟨ψ, Î ψ⟩ + ∑ₖ p k log (p k / Δ k)`, uniformly in the Fock truncation. -/
++lemma radialCost_le_log_clockIntegral {ι : Type*} [Fintype ι] (Ξ : ι → Matrix n n ℂ)
++    (hΞ : ∀ k, (Ξ k).IsHermitian) {ψ : n → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) (p Δ : ι → ℝ)
++    (hp : ∀ k, 0 ≤ p k) (hp1 : ∑ k, p k = 1) (hΔ : ∀ k, 0 < Δ k) :
++    (star ψ ⬝ᵥ (radialCost Ξ p *ᵥ ψ)).re ≤
++      log (star ψ ⬝ᵥ (clockIntegral Ξ Δ *ᵥ ψ)).re + ∑ k, p k * log (p k / Δ k) := by
++  rw [radialCost, clockIntegral, re_dotProduct_sum_smul_mulVec,
++    re_dotProduct_sum_smul_mulVec]
++  exact regulated_radial_bound Ξ hΞ hψ p Δ hp hp1 hΔ
++
++end
++end Radial
++end CausalDiamond
++end GeneralRelativity
+diff --git a/PhyslibAlpha/Relativity/General/CausalDiamond/TwoCopyPurity.lean b/PhyslibAlpha/Relativity/General/CausalDiamond/TwoCopyPurity.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Relativity/General/CausalDiamond/TwoCopyPurity.lean
+@@ -0,0 +1,155 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import PhyslibAlpha.Mathematics.Analysis.GibbsJensen
++/-!
++
++# Dimension from the two-copy purity
++
++A positive lower bound for the ordinary two-copy purity, uniform over finite-dimensional
++slices, gives an upper bound on their dimensions.
++
++## i. Overview
++
++Chandrasekaran considers a causal diamond glued to its time reflection along the corner
++(arXiv:2611.34924). Write `T = C_b† C_b` for the resulting positive operator. On the admitted
++clock sector, take the bound in Eq. (5.30c) in the form `c 1 ≤ T ≤ 1` with `c > 0`.
++
++On a nonzero slice of dimension `N` with projection `P`, let `A` be the compression of
++`P T P` to the slice. Its eigenvalues `λ` lie in `[c, 1]`. The normalized density matrix is
++`ρ_N = A / Tr A`. Summing the scalar inequality `λ² ≤ λ` gives `Tr(A²) ≤ Tr A`. Since
++`Tr A ≥ c N`, the ordinary matrix purity obeys
++
++`Tr(ρ_N²) = Tr(A²) / (Tr A)² ≤ 1 / (c N)`.
++
++If the purity is at least `r > 0` on every slice for the same `r`, every slice satisfies
++`N ≤ 1 / (c r)`. To apply this criterion through Eqs. (5.67) and (D.48), the replica amplitude
++must give this ordinary matrix purity with the same normalization and a positive lower bound
++uniform over the slices. The formal statement takes that lower bound as a hypothesis.
++
++The expression `Tr(A²) / (Tr A)²` uses the unnormalized compression directly. For the normalized
++density matrix it is the purity recorded by QuantumInfo as `MState.purity`.
++
++## ii. Key results
++
++- `sum_sq_div_sq_sum_le`: the scalar purity bound `Σ λ² / (Σ λ)² ≤ 1 / (c N)`.
++- `purity_le`: the purity of `A / Tr A` is at most `1 / (c N)`.
++- `dim_le_of_purity_ge`: a purity lower bound `r` bounds the dimension by `1 / (c r)`.
++- `not_exists_uniform_purity_bound`: unbounded dimensions admit no uniform positive purity.
++
++## iii. Table of contents
++
++- A. The scalar purity bound
++- B. The matrix purity bound
++- C. The dimension bound and exhaustion
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Section 5, Eqs. (5.30c) and (5.67), and Appendix D, Eq. (D.48).
++  [ref: chandrasekaran2026nullcone]
++
++-/
++
++@[expose] public section
++
++namespace GeneralRelativity
++namespace CausalDiamond
++namespace TwoCopyPurity
++noncomputable section
++
++open Matrix
++
++/-!
++
++## A. The scalar purity bound
++
++-/
++
++/-- The scalar core of the two-copy purity bound: for weights `λ i ∈ [c, 1]` with `c > 0` on an
++`N`-dimensional slice, `Σ λ² / (Σ λ)² ≤ 1 / (c N)`. These are the eigenvalues of the
++compression `P T P` with `c ≤ T ≤ 1`, Eq. (5.30c) of Chandrasekaran.
++[ref: chandrasekaran2026nullcone] -/
++lemma sum_sq_div_sq_sum_le {N : ℕ} (hN : 1 ≤ N) (lam : Fin N → ℝ) {c : ℝ} (hc : 0 < c)
++    (hlo : ∀ i, c ≤ lam i) (hhi : ∀ i, lam i ≤ 1) :
++    (∑ i, lam i ^ 2) / (∑ i, lam i) ^ 2 ≤ 1 / (c * N) := by
++  have hcN : 0 < c * N := mul_pos hc (by exact_mod_cast hN)
++  have hS : c * N ≤ ∑ i, lam i := by
++    calc c * N = ∑ _i : Fin N, c := by simp [mul_comm]
++      _ ≤ ∑ i, lam i := Finset.sum_le_sum fun i _ => hlo i
++  have hSpos : 0 < ∑ i, lam i := lt_of_lt_of_le hcN hS
++  have hsq : ∑ i, lam i ^ 2 ≤ ∑ i, lam i := Finset.sum_le_sum fun i _ => by
++    have h0 : 0 ≤ lam i := hc.le.trans (hlo i)
++    nlinarith [hhi i]
++  rw [div_le_div_iff₀ (by positivity) hcN, one_mul]
++  calc (∑ i, lam i ^ 2) * (c * N) ≤ (∑ i, lam i) * (∑ i, lam i) :=
++        mul_le_mul hsq hS hcN.le hSpos.le
++    _ = (∑ i, lam i) ^ 2 := by ring
++
++/-!
++
++## B. The matrix purity bound
++
++-/
++
++/-- The two-copy purity bound: if `A = P T P` is Hermitian on an `N`-dimensional slice with all
++eigenvalues in `[c, 1]`, then the purity of `ρ_N = A / Tr A` obeys
++`Tr(A²) / (Tr A)² ≤ 1 / (c N)`, a bound that follows from Eq. (5.30c) of Chandrasekaran.
++[ref: chandrasekaran2026nullcone] -/
++lemma purity_le {N : ℕ} (hN : 1 ≤ N) {A : Matrix (Fin N) (Fin N) ℂ} (hA : A.IsHermitian)
++    {c : ℝ} (hc : 0 < c) (hlo : ∀ i, c ≤ hA.eigenvalues i) (hhi : ∀ i, hA.eigenvalues i ≤ 1) :
++    (trace (A * A)).re / (trace A).re ^ 2 ≤ 1 / (c * N) := by
++  rw [hA.re_trace_mul_self_eq_sum_sq, hA.trace_eq_sum_eigenvalues, Complex.re_sum]
++  simpa using sum_sq_div_sq_sum_le hN _ hc hlo hhi
++
++/-!
++
++## C. The dimension bound and exhaustion
++
++-/
++
++/-- A purity `p ≤ 1 / (c N)` bounded below by `r > 0` bounds the dimension: `N ≤ 1 / (c r)`. -/
++lemma natCast_le_of_purity_le {N : ℕ} {c r p : ℝ} (hc : 0 < c) (hr : 0 < r)
++    (hp : p ≤ 1 / (c * N)) (hrp : r ≤ p) : (N : ℝ) ≤ 1 / (c * r) := by
++  rcases Nat.eq_zero_or_pos N with h0 | hpos
++  · subst h0
++    simp only [Nat.cast_zero]
++    positivity
++  have hN : (0 : ℝ) < N := by exact_mod_cast hpos
++  rw [le_div_iff₀ (mul_pos hc hr)]
++  have h1 : r * (c * N) ≤ 1 := by
++    have := hrp.trans hp
++    rwa [le_div_iff₀ (mul_pos hc hN)] at this
++  linarith
++
++/-- The dimension bound: if the compression `A = P T P` on an `N`-dimensional slice has
++eigenvalues in `[c, 1]` and the two-copy purity is at least `r > 0`, then `N ≤ 1 / (c r)`. When
++`r` is uniform over slices, the same dimension bound holds on every slice.
++[ref: chandrasekaran2026nullcone] -/
++lemma dim_le_of_purity_ge {N : ℕ} (hN : 1 ≤ N) {A : Matrix (Fin N) (Fin N) ℂ}
++    (hA : A.IsHermitian) {c r : ℝ} (hc : 0 < c) (hr : 0 < r)
++    (hlo : ∀ i, c ≤ hA.eigenvalues i) (hhi : ∀ i, hA.eigenvalues i ≤ 1)
++    (hpur : r ≤ (trace (A * A)).re / (trace A).re ^ 2) : (N : ℝ) ≤ 1 / (c * r) :=
++  natCast_le_of_purity_le hc hr (purity_le hN hA hc hlo hhi) hpur
++
++/-- Exhaustion: along slices of unbounded dimension `N k` with purities `p k ≤ 1 / (c N k)`,
++no `r > 0` bounds every `p k` from below. A uniform positive two-copy purity forces bounded
++rank. [ref: chandrasekaran2026nullcone] -/
++lemma not_exists_uniform_purity_bound {N : ℕ → ℕ} (hN : ∀ M : ℕ, ∃ k, M < N k)
++    {p : ℕ → ℝ} {c : ℝ} (hc : 0 < c) (hp : ∀ k, p k ≤ 1 / (c * N k)) :
++    ¬ ∃ r > 0, ∀ k, r ≤ p k := by
++  rintro ⟨r, hr, hrp⟩
++  obtain ⟨M, hM⟩ := exists_nat_gt (1 / (c * r))
++  obtain ⟨k, hk⟩ := hN M
++  have h1 := natCast_le_of_purity_le hc hr (hp k) (hrp k)
++  have h2 : (M : ℝ) < N k := by exact_mod_cast hk
++  linarith
++
++end
++end TwoCopyPurity
++end CausalDiamond
++end GeneralRelativity
+diff --git a/PhyslibAlpha/Relativity/General/JTGravity/CausalDiamondClock.lean b/PhyslibAlpha/Relativity/General/JTGravity/CausalDiamondClock.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Relativity/General/JTGravity/CausalDiamondClock.lean
+@@ -0,0 +1,242 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
++public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
++public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
++public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.TraceClass.Basic
++/-!
++
++# The gravitational clock of a JT gravity causal diamond
++
++Clock readings, phase-shifted clock states and the divergent trace of a causal diamond in
++Jackiw–Teitelboim gravity.
++
++## i. Overview
++
++A gravitational clock reads the affine parameter along an incoming null generator of a causal
++diamond, normalized at a cap, using only the gravitational data on the diamond's null boundary.
++The setup, quantizing gravity from characteristic data on null cones, is that of Chandrasekaran
++(arXiv:2611.34924, Section 2), whose two-dimensional warm-up treats Jackiw–Teitelboim (JT)
++gravity.
++
++In JT gravity the clock of a causal diamond of proper width `w` follows an
++incoming null generator from a cap `Σ₀` at proper distance `λ_c = ε w / 2` from the midpoint to
++the corner at `w / 2`. With the affine parameter normalized on `Σ₀` the clock reads
++
++`u_*(w) = L (sinh (w / (2 L)) - sinh (ε w / (2 L))) / cosh (ε w / (2 L))`,
++
++where `L` is the AdS radius. The reading vanishes at `w = 0` and increases strictly with `w`,
++so the width can be inferred from the clock.
++
++Bounding the clock does not bound the number of states. For a normalized clock wavefunction
++`h` with cumulative probability `F(u) = ∫₀ᵘ |h|²`, the states `Ψₙ = h e^{2π i n F}` all have
++the clock density `|h|²`, and they are orthonormal. If the unnormalized density operator `W`
++gives each of them the same positive weight, its trace over any Hilbert basis containing them
++diverges.
++
++The AdS₂ geometry and the gluing that produce these formulas are inputs: the clock reading is
++taken as the closed form above, and the weights of `W` as a hypothesis.
++
++## ii. Key results
++
++- `clockReading_zero`: the clock reads zero at zero width.
++- `clockReading_strictMonoOn`: the clock reading increases strictly with the width.
++- `norm_phaseState`: the phase-shifted states have the same clock density.
++- `integral_phaseState_overlap`: the phase-shifted states are orthonormal.
++- `not_isTraceClass`: equal positive weights on infinitely many states make the trace diverge.
++
++## iii. Table of contents
++
++- A. The clock reading
++- B. Phase-shifted clock states
++- C. The divergent trace
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Section 2, Eqs. (2.4a)–(2.4c), (2.14a)–(2.14c) and (2.17a)–(2.17b).
++  [ref: chandrasekaran2026nullcone]
++
++-/
++
++@[expose] public section
++
++namespace GeneralRelativity
++namespace JTGravity
++noncomputable section
++
++open Real
++
++/-!
++
++## A. The clock reading
++
++-/
++
++/-- The JT clock reading `u_*(w)` of a causal diamond of proper width `w`, Eq. (2.4c) of
++Chandrasekaran, for AdS radius `L` and cap position `λ_c = ε w / 2`. -/
++def clockReading (L ε w : ℝ) : ℝ :=
++  L * (sinh (w / (2 * L)) - sinh (ε * w / (2 * L))) / cosh (ε * w / (2 * L))
++
++/-- The clock reads zero at zero width. -/
++lemma clockReading_zero (L ε : ℝ) : clockReading L ε 0 = 0 := by
++  simp [clockReading]
++
++/-- The clock reading in units of `L` as a function of `x = w / (2 L)`. -/
++def unitClockReading (ε x : ℝ) : ℝ := (sinh x - sinh (ε * x)) / cosh (ε * x)
++
++/-- The clock reading is `L` times the unit clock reading at `x = w / (2 L)`. -/
++lemma clockReading_eq (L ε w : ℝ) :
++    clockReading L ε w = L * unitClockReading ε (w / (2 * L)) := by
++  simp only [clockReading, unitClockReading, mul_div_assoc']
++
++/-- The derivative of the unit clock reading, simplified with `cosh² - sinh² = 1`. -/
++lemma hasDerivAt_unitClockReading (ε x : ℝ) :
++    HasDerivAt (unitClockReading ε)
++      ((cosh x * cosh (ε * x) - ε * (sinh x * sinh (ε * x)) - ε) / cosh (ε * x) ^ 2) x := by
++  have hc : cosh (ε * x) ≠ 0 := (cosh_pos _).ne'
++  have hn : HasDerivAt (fun x => sinh x - sinh (ε * x)) (cosh x - cosh (ε * x) * ε) x :=
++    (hasDerivAt_sinh x).sub (((hasDerivAt_id x).const_mul ε).sinh.congr_deriv (by simp))
++  have hd : HasDerivAt (fun x => cosh (ε * x)) (sinh (ε * x) * ε) x :=
++    ((hasDerivAt_id x).const_mul ε).cosh.congr_deriv (by simp)
++  have h1 : cosh (ε * x) ^ 2 - sinh (ε * x) ^ 2 = 1 := cosh_sq_sub_sinh_sq _
++  convert hn.div hd hc using 1
++  · rfl
++  · congr 1
++    linear_combination ε * h1
++
++/-- The numerator of the derivative is positive: `cosh x cosh εx - ε sinh x sinh εx` exceeds
++`cosh ((1 - ε) x) ≥ 1 > ε` when `x > 0` and `0 < ε < 1`. -/
++lemma unitClockReading_deriv_num_pos {ε x : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hx : 0 < x) :
++    0 < cosh x * cosh (ε * x) - ε * (sinh x * sinh (ε * x)) - ε := by
++  have hs : 0 < sinh x * sinh (ε * x) :=
++    mul_pos (sinh_pos_iff.2 hx) (sinh_pos_iff.2 (mul_pos hε hx))
++  have hc : 1 ≤ cosh x * cosh (ε * x) - sinh x * sinh (ε * x) := by
++    rw [← cosh_sub]; exact one_le_cosh _
++  nlinarith
++
++/-- The unit clock reading increases strictly on `x ≥ 0` for `0 < ε < 1`. -/
++lemma unitClockReading_strictMonoOn {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) :
++    StrictMonoOn (unitClockReading ε) (Set.Ici 0) := by
++  refine strictMonoOn_of_deriv_pos (convex_Ici 0) ?_ ?_
++  · exact fun x _ => (hasDerivAt_unitClockReading ε x).continuousAt.continuousWithinAt
++  · intro x hx
++    rw [interior_Ici, Set.mem_Ioi] at hx
++    rw [(hasDerivAt_unitClockReading ε x).deriv]
++    exact div_pos (unitClockReading_deriv_num_pos hε hε1 hx) (pow_pos (cosh_pos _) 2)
++
++/-- The JT clock reading increases strictly with the width of the causal diamond, so the width
++can be inferred from the clock on either side, as stated after Eq. (2.4c) of Chandrasekaran. -/
++lemma clockReading_strictMonoOn {L ε : ℝ} (hL : 0 < L) (hε : 0 < ε) (hε1 : ε < 1) :
++    StrictMonoOn (clockReading L ε) (Set.Ici 0) := by
++  intro w hw w' hw' hww'
++  rw [clockReading_eq L ε w, clockReading_eq L ε w']
++  have h2L : 0 < 2 * L := by positivity
++  refine mul_lt_mul_of_pos_left (unitClockReading_strictMonoOn hε hε1 ?_ ?_ ?_) hL
++  · exact div_nonneg hw h2L.le
++  · exact div_nonneg hw' h2L.le
++  · exact div_lt_div_of_pos_right hww' h2L
++
++/-!
++
++## B. Phase-shifted clock states
++
++-/
++
++/-- The cumulative probability `F(u) = ∫₀ᵘ |h|²` of a clock wavefunction `h`, Eq. (2.14b). -/
++def cumulativeProbability (h : ℝ → ℂ) (u : ℝ) : ℝ := ∫ v in (0 : ℝ)..u, ‖h v‖ ^ 2
++
++/-- The clock wavefunction of `Ψₙ = h e^{2π i n F}`, Eq. (2.14a). The common matter state `|ξ⟩`
++factors out of every overlap and is omitted. -/
++def phaseState (h : ℝ → ℂ) (n : ℤ) (u : ℝ) : ℂ :=
++  h u * Complex.exp (↑(2 * π * n * cumulativeProbability h u) * Complex.I)
++
++/-- All phase-shifted states have the clock density `|h|²`. -/
++lemma norm_phaseState (h : ℝ → ℂ) (n : ℤ) (u : ℝ) : ‖phaseState h n u‖ = ‖h u‖ := by
++  rw [phaseState, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
++
++/-- The overlap density of two phase-shifted states is `|h|² e^{2π i (n - m) F}`. -/
++lemma conj_phaseState_mul (h : ℝ → ℂ) (m n : ℤ) (u : ℝ) :
++    (starRingEnd ℂ) (phaseState h m u) * phaseState h n u =
++      ↑(‖h u‖ ^ 2) * Complex.exp (↑(2 * π * (n - m) * cumulativeProbability h u) *
++        Complex.I) := by
++  simp only [phaseState, map_mul, ← Complex.exp_conj, Complex.conj_ofReal, Complex.conj_I]
++  rw [mul_mul_mul_comm, Complex.conj_mul', ← Complex.exp_add]
++  push_cast
++  ring_nf
++
++/-- The cumulative probability has derivative `|h|²` for a continuous wavefunction. -/
++lemma hasDerivAt_cumulativeProbability {h : ℝ → ℂ} (hh : Continuous h) (u : ℝ) :
++    HasDerivAt (cumulativeProbability h) (‖h u‖ ^ 2) u :=
++  intervalIntegral.integral_hasDerivAt_right ((hh.norm.pow 2).intervalIntegrable _ _)
++    (hh.norm.pow 2).aestronglyMeasurable.stronglyMeasurableAtFilter (hh.norm.pow 2).continuousAt
++
++/-- The states `Ψₙ = h e^{2π i n F}` are orthonormal, Eq. (2.14c) of Chandrasekaran: for a
++continuous clock wavefunction normalized on `[0, ℓ]`, their overlap is `δₘₙ`. -/
++lemma integral_phaseState_overlap {h : ℝ → ℂ} (hh : Continuous h) {ℓ : ℝ}
++    (hnorm : cumulativeProbability h ℓ = 1) (m n : ℤ) :
++    ∫ u in (0 : ℝ)..ℓ, (starRingEnd ℂ) (phaseState h m u) * phaseState h n u =
++      if m = n then 1 else 0 := by
++  simp_rw [conj_phaseState_mul]
++  split_ifs with hmn
++  · subst hmn
++    simp only [sub_self, mul_zero, zero_mul, Complex.ofReal_zero, Complex.exp_zero, mul_one]
++    rw [intervalIntegral.integral_ofReal]
++    exact_mod_cast hnorm
++  · set k : ℝ := 2 * π * (n - m)
++    have hk0 : (k : ℂ) ≠ 0 := by
++      have : (n : ℝ) - m ≠ 0 := sub_ne_zero.2 (by exact_mod_cast Ne.symm hmn)
++      exact Complex.ofReal_ne_zero.2 (mul_ne_zero (mul_ne_zero two_ne_zero pi_ne_zero) this)
++    have hk : (k : ℂ) * Complex.I ≠ 0 := mul_ne_zero hk0 Complex.I_ne_zero
++    have hderiv : ∀ u ∈ Set.uIcc 0 ℓ, HasDerivAt
++        (fun u => Complex.exp (↑(k * cumulativeProbability h u) * Complex.I) / (k * Complex.I))
++        (↑(‖h u‖ ^ 2) * Complex.exp (↑(k * cumulativeProbability h u) * Complex.I)) u := by
++      intro u _
++      have hF := (hasDerivAt_cumulativeProbability hh u).ofReal_comp.const_mul (k : ℂ)
++      have := ((hF.mul_const Complex.I).cexp).div_const ((k : ℂ) * Complex.I)
++      convert this using 1
++      · ext; push_cast; ring_nf
++      · push_cast; field_simp
++    have hcont : Continuous fun u =>
++        ↑(‖h u‖ ^ 2) * Complex.exp (↑(k * cumulativeProbability h u) * Complex.I) := by
++      have hF : Continuous (cumulativeProbability h) :=
++        continuous_iff_continuousAt.2 fun u =>
++          (hasDerivAt_cumulativeProbability hh u).continuousAt
++      fun_prop
++    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv (hcont.intervalIntegrable _ _)]
++    have h0 : cumulativeProbability h 0 = 0 := by simp [cumulativeProbability]
++    have hexp : Complex.exp (↑k * Complex.I) = 1 := by
++      have : (k : ℂ) * Complex.I = ↑(n - m) * (2 * π * Complex.I) := by
++        simp only [k]; push_cast; ring
++      rw [this, Complex.exp_int_mul_two_pi_mul_I]
++    rw [hnorm, h0, mul_one, mul_zero, Complex.ofReal_zero, zero_mul, Complex.exp_zero, hexp,
++      sub_self]
++
++/-!
++
++## C. The divergent trace
++
++-/
++
++/-- The unnormalized density operator `W = C_D† C_D` of a JT causal diamond, positive and giving
++equal weight `c = e^{-2π(K_L+K_R)/ħ} > 0` to infinitely many basis states `Ψₙ = b (e n)`, is not
++trace class, Eq. (2.17b) of Chandrasekaran: `Tr W = ∞`, so `W / Tr W` is not a density matrix. -/
++lemma not_isTraceClass {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
++    [CompleteSpace E] {W : E →L[ℂ] E} (hW0 : 0 ≤ W) {w : Set E} (b : HilbertBasis w ℂ E)
++    {e : ℕ → w} (he : Function.Injective e) {c : ℝ} (hc : 0 < c)
++    (hW : ∀ n, (inner ℂ (b (e n)) (W (b (e n)))).re = c) :
++    ¬ PhyslibAlpha.ProbabilisticTheory.IsTraceClass W := by
++  intro h
++  have hs := (Complex.reCLM.summable
++    (PhyslibAlpha.ProbabilisticTheory.summable_inner_of_nonneg hW0 h b)).comp_injective he
++  simp only [Function.comp_def, Complex.reCLM_apply, hW] at hs
++  exact hc.ne' (summable_const_iff c |>.1 hs)
++
++end
++end JTGravity
++end GeneralRelativity
+diff --git a/PhyslibAlpha/Relativity/General/Schwarzschild/LogarithmicCorrection.lean b/PhyslibAlpha/Relativity/General/Schwarzschild/LogarithmicCorrection.lean
+new file mode 100644
+--- /dev/null
++++ b/PhyslibAlpha/Relativity/General/Schwarzschild/LogarithmicCorrection.lean
+@@ -0,0 +1,293 @@
++/-
++Copyright (c) 2026 Sabrina Pasterski. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Sabrina Pasterski
++-/
++module
++
++public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
++public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
++public import Mathlib.MeasureTheory.Group.Integral
++/-!
++
++# Logarithmic corrections to Schwarzschild black hole entropy
++
++Exponent relations in the Schwarzschild entropy calculation of Chandrasekaran, with the
++graviton heat-kernel normalization and Sen's mixed-ensemble coefficient.
++
++## i. Overview
++
++The entropy of a Schwarzschild black hole receives a one-loop correction proportional to the
++logarithm of the horizon area. Its coefficient is fixed by the logarithmic term of the
++graviton-plus-ghost heat kernel (Christensen–Duff) and, in the Euclidean approach, by the
++zero-mode counting of Sen. These standard pieces are the heat-kernel coefficient `53/45`, Sen's
++`C_local = 424/90` and the normalization of a Gaussian window.
++
++For the null-cone calculation, the physical inputs are the scaling of the area-filtered
++one-loop trace, the area-window measure in Eq. (5.66), the relation between `q` and the
++partition-function exponent in Eq. (5.58), and the limiting area law in footnote 23.
++The lemmas below compute the resulting exponents, the moments of that law, and the conversion
++between the fixed-mass and clock-selected ensembles.
++
++In that construction the one-loop trace of the clock operator of a bifurcation surface of area
++`s_b` scales as `Tr(C_b† C_b) ∝ s_b^κ`. The exponent `κ` is the logarithmic coefficient of the
++graviton-plus-ghost heat kernel: the Christensen–Duff coefficient `53/45` of `R_abcd²`,
++divided by `(4π)²`, multiplied by `8π ∫ R[q] dA` with `∫ R[q] dA = 8π` from Gauss–Bonnet on the
++sphere, and halved. This gives `κ = 106/45`.
++
++The measure `ds_b / (4π s_b)^{1/2}` adds `1/2`, so the partition function scales as
++`Z ∝ s_*^p` with `p = κ + 1/2 = 257/90`. Since `s_* ∝ ℓ²`, `log Z = 2p log ℓ`, and matching
++with `log Z = [q/(1-q)] log ℓ` fixes `q = 2p/(2p+1) = 257/302`. The entropy coefficient
++`q/(2(1-q))` equals `p`. At fixed mass, with the angular momenta summed, the coefficient of
++`log s_b` is `q/(2(1-q)) - 1/2 = κ = 106/45`; since `s_b ∝ a²` for horizon radius `a`, the
++coefficient of `log a` is `212/45 = 424/90`, Sen's pure-gravity `C_local` in the mixed
++ensemble in four dimensions.
++
++For each `κ ≥ 0`, the fixed-mass coefficient simplifies to `κ`. With the square-root area
++window, this identity carries the input heat-kernel coefficient through the change of
++ensemble.
++
++As a consistency check of footnote 23, under the limiting area law `Pr(s ≤ a s_*) = a^p` on
++`[0, 1]`, with density `p a^{p-1}`, the moments are `E[(s/s_*)^{1/2}] = p/(p+1/2) = q` and
++`x² = E[s/s_*] = p/(p+1)`, and the relation `q = 2x²/(1+x²)` holds identically. The value
++`p = 257/90` forces `x² = 257/347`.
++
++Here `x² = 257/347` determines the dimensionless ratio appearing in the macroscopic scaling,
++under the limiting distribution in footnote 23.
++
++## ii. Key results
++
++- `clockExponent_eq`: the one-loop exponent is `κ = 106/45`.
++- `q_eq`: the null-cone parameter of arXiv:2611.34924 is `q = 257/302`.
++- `entropyCoefficient_eq`: the entropy coefficient is `q/(2(1-q)) = 257/90`.
++- `fixedMassCoefficient_qOfExponent`: the fixed-mass coefficient equals `κ` for any `κ`.
++- `fixedMassCoefficient_eq`: the fixed-mass coefficient of `log s_b` is `106/45`.
++- `fixedMassCoefficient_eq_sen`: twice the fixed-mass coefficient is Sen's `C_local = 424/90`.
++- `areaLaw_moments_consistent`: the area-law moments satisfy the relation of footnote 23 of
++  arXiv:2611.34924.
++- `areaMoment_one_at_exponent`: the area-law second moment is `x² = 257/347`.
++- `fixedMassCoefficientOf_eq_iff`: with an area window of measure `ds_b / s_b^μ`, the fixed-mass
++  coefficient equals the one-loop exponent exactly when `μ = 1/2`.
++- `integral_window_areaScaling`: a Gaussian window of variance `2 s_b^{2μ}` has normalization
++  `√(4π) s_b^μ`, so `μ = 1/2` is the statement that area fluctuations scale as `√s_b`.
++
++## iii. Table of contents
++
++- A. The one-loop exponent
++- B. The null-cone parameter and the entropy coefficient
++- C. Moments of the limiting area law
++- D. What the comparison with Sen tests
++
++## iv. References
++
++- V. Chandrasekaran, "An algebraic quantization of gravity from the null cone",
++  arXiv:2611.34924v1, Section 5.3, Eqs. (5.65)–(5.69) and footnotes 23–24.
++  https://arxiv.org/abs/2611.34924 [ref: chandrasekaran2026nullcone]
++- A. Sen, "Logarithmic corrections to Schwarzschild and other non-extremal black hole entropy
++  in different dimensions", JHEP 04 (2013) 156, arXiv:1205.0971, Eqs. (1.2), (1.4), (1.5).
++  https://arxiv.org/abs/1205.0971 [ref: sen2013logarithmic]
++- S. M. Christensen and M. J. Duff, "Quantizing gravity with a cosmological constant",
++  Nucl. Phys. B 170 (1980) 480. [ref: christensen1980quantizing]
++
++-/
++
++@[expose] public section
++
++namespace GeneralRelativity
++namespace Schwarzschild
++noncomputable section
++
++open Real
++
++/-!
++
++## A. The one-loop exponent
++
++-/
++
++/-- The Christensen–Duff coefficient of `R_abcd²` in the heat kernel of the graviton plus
++ghosts, per `(4π)²`, from S. M. Christensen and M. J. Duff, Nucl. Phys. B 170 (1980) 480. This
++is an input of Eq. (5.67c) of Chandrasekaran. -/
++def heatKernelCoefficient : ℝ := 53 / 45
++
++/-- The power `κ` of `s_b` in the one-loop trace `Tr(C_b† C_b) ∝ s_b^κ`, Eq. (5.67c) of
++Chandrasekaran: the heat-kernel coefficient over `(4π)²`, times `8π ∫ R[q] dA` with the
++Gauss–Bonnet value `∫ R[q] dA = 8π`, times `1/2`. -/
++def clockExponent : ℝ := heatKernelCoefficient / (4 * π) ^ 2 * (8 * π * (8 * π)) * (1 / 2)
++
++/-- The one-loop exponent is `κ = 106/45`, Eq. (5.67c) of Chandrasekaran. -/
++lemma clockExponent_eq : clockExponent = 106 / 45 := by
++  have : π ≠ 0 := pi_ne_zero
++  rw [clockExponent, heatKernelCoefficient]
++  field_simp
++  ring
++
++/-!
++
++## B. The null-cone parameter and the entropy coefficient
++
++-/
++
++/-- The null-cone parameter `q` determined by an exponent `p` with `Z ∝ s_*^p`. Since
++`s_* ∝ ℓ²`, `Z ∝ ℓ^{2p}`, and matching with `log Z = [q/(1-q)] log ℓ`, Eq. (5.58) of
++Chandrasekaran, gives `q = 2p/(2p+1)`. This definition adopts the scaling relation in that equation. -/
++def qOfExponent (p : ℝ) : ℝ := 2 * p / (2 * p + 1)
++
++/-- The parameter `q = qOfExponent p` reproduces `q/(1-q) = 2p`, Eq. (5.58) of
++Chandrasekaran. -/
++lemma qOfExponent_div {p : ℝ} (hp : 0 ≤ p) : qOfExponent p / (1 - qOfExponent p) = 2 * p := by
++  have h : 2 * p + 1 ≠ 0 := by positivity
++  rw [qOfExponent, one_sub_div h]
++  field_simp
++  ring
++
++/-- The fixed-mass entropy coefficient `q/(2(1-q)) - 1/2`, Eq. (5.69) of Chandrasekaran, equals
++the one-loop exponent `κ` for every `κ ≥ 0` when the area-window exponent is `p = κ + 1/2`. -/
++lemma fixedMassCoefficient_qOfExponent {κ : ℝ} (hκ : 0 ≤ κ) :
++    qOfExponent (κ + 1 / 2) / (2 * (1 - qOfExponent (κ + 1 / 2))) - 1 / 2 = κ := by
++  rw [mul_comm, ← div_div, qOfExponent_div (by positivity)]
++  ring
++
++/-- The null-cone parameter at the one-loop exponent is `q = 257/302`, Eq. (5.68) of
++Chandrasekaran. -/
++lemma q_eq : qOfExponent (clockExponent + 1 / 2) = 257 / 302 := by
++  rw [clockExponent_eq, qOfExponent]
++  norm_num
++
++/-- The entropy coefficient at the one-loop exponent is `q/(2(1-q)) = 257/90`, Eq. (5.65) of
++Chandrasekaran. -/
++lemma entropyCoefficient_eq :
++    qOfExponent (clockExponent + 1 / 2) / (2 * (1 - qOfExponent (clockExponent + 1 / 2))) =
++      257 / 90 := by
++  rw [q_eq]
++  norm_num
++
++/-- The fixed-mass coefficient of `log s_b` is `106/45`, Eq. (5.69) of Chandrasekaran. -/
++lemma fixedMassCoefficient_eq :
++    qOfExponent (clockExponent + 1 / 2) / (2 * (1 - qOfExponent (clockExponent + 1 / 2)))
++      - 1 / 2 = 106 / 45 := by
++  rw [fixedMassCoefficient_qOfExponent (by rw [clockExponent_eq]; norm_num), clockExponent_eq]
++
++/-- Sen's coefficient `C_local = 424/90` of `ln a`, with `a` the horizon radius, for pure
++Einstein gravity in `D = 4`: Eq. (1.2) of Sen with only the graviton term `424/90`, in the
++mixed ensemble of Eq. (1.4). The numerical input is taken from Sen. -/
++def senLocalCoefficient : ℝ := 424 / 90
++
++/-- Twice the fixed-mass coefficient of Eq. (5.69) of Chandrasekaran equals the mixed-ensemble
++coefficient `C_local` quoted by Sen. The
++factor `2` converts the coefficient of `log s_b` into that of `log a`, since `s_b ∝ a²` for
++horizon radius `a`. -/
++lemma fixedMassCoefficient_eq_sen :
++    2 * (qOfExponent (clockExponent + 1 / 2) /
++      (2 * (1 - qOfExponent (clockExponent + 1 / 2))) - 1 / 2) = senLocalCoefficient := by
++  rw [fixedMassCoefficient_eq, senLocalCoefficient]
++  norm_num
++
++/-!
++
++## C. Moments of the limiting area law
++
++-/
++
++/-- The moment `E[(s/s_*)^r]` of the limiting area law `Pr(s ≤ a s_*) = a^p` on `[0, 1]`,
++whose density is `p a^{p-1}`, the distribution in footnote 23 of Chandrasekaran. -/
++def areaMoment (p r : ℝ) : ℝ := ∫ a in (0 : ℝ)..1, p * a ^ (r + p - 1)
++
++/-- The area-law moments are `E[(s/s_*)^r] = p/(r+p)`. -/
++lemma areaMoment_eq {p r : ℝ} (hp : 0 < p) (hr : 0 < r + p) : areaMoment p r = p / (r + p) := by
++  rw [areaMoment, intervalIntegral.integral_const_mul,
++    integral_rpow (Or.inl (by linarith)), sub_add_cancel, one_rpow,
++    zero_rpow hr.ne', sub_zero]
++  field_simp
++
++/-- The area-law moments satisfy footnote 23 of Chandrasekaran: `E[(s/s_*)^{1/2}] = q` and
++`q = 2x²/(1+x²)` with `x² = E[s/s_*]`. -/
++lemma areaLaw_moments_consistent {p : ℝ} (hp : 0 < p) :
++    areaMoment p (1 / 2) = qOfExponent p ∧
++      areaMoment p (1 / 2) = 2 * areaMoment p 1 / (1 + areaMoment p 1) := by
++  rw [areaMoment_eq hp (by linarith), areaMoment_eq hp (by linarith), qOfExponent]
++  have h1 : p + 1 ≠ 0 := by positivity
++  constructor <;> field_simp <;> ring
++
++/-- At the one-loop exponent `p = 257/90` the area-law second moment is `x² = 257/347`,
++using the area law in footnote 23 of Chandrasekaran. -/
++lemma areaMoment_one_at_exponent : areaMoment (clockExponent + 1 / 2) 1 = 257 / 347 := by
++  rw [areaMoment_eq (by rw [clockExponent_eq]; norm_num) (by rw [clockExponent_eq]; norm_num),
++    clockExponent_eq]
++  norm_num
++
++/-!
++
++## D. What the comparison with Sen tests
++
++The fixed-mass coefficient equals the one-loop exponent for every exponent
++(`fixedMassCoefficient_qOfExponent`) for a square-root area window. More generally, with measure `ds_b / s_b^μ` the trace grows as
++`s_*^{κ + 1 - μ}`, and the fixed-mass coefficient is `κ + 1/2 - μ`, which matches the
++heat-kernel exponent exactly when `μ = 1/2`. In Eq. (5.66) of Chandrasekaran this exponent comes
++from the Gaussian window `f_b` of variance `σ_s² = 2 s_b`: area fluctuations of size `√s_b`. In
++the Euclidean comparison, Sen specifies the zero-mode treatment and the thermodynamic ensemble.
++
++-/
++
++/-- The coefficient of `log s_b` in the entropy at fixed mass when the area window has measure
++`ds_b / s_b^μ`: the trace grows as `s_*^{κ + 1 - μ}`, and the change of variables
++`ds_b / s_b^{1/2} ∝ dM` subtracts `1/2`. This extends the `q` construction of Eq. (5.58)
++to a power-law window measure. -/
++def fixedMassCoefficientOf (κ μ : ℝ) : ℝ :=
++  qOfExponent (κ + 1 - μ) / (2 * (1 - qOfExponent (κ + 1 - μ))) - 1 / 2
++
++/-- With the window measure `ds_b / s_b^{1/2}` of Eq. (5.66), `fixedMassCoefficientOf` is the
++fixed-mass coefficient `q/(2(1-q)) - 1/2` of section B, with `q = qOfExponent (κ + 1/2)`. -/
++lemma fixedMassCoefficientOf_half (κ : ℝ) :
++    fixedMassCoefficientOf κ (1 / 2) =
++      qOfExponent (κ + 1 / 2) / (2 * (1 - qOfExponent (κ + 1 / 2))) - 1 / 2 := by
++  rw [fixedMassCoefficientOf, show κ + 1 - 1 / 2 = κ + 1 / 2 by ring]
++
++/-- With window measure `ds_b / s_b^μ` the fixed-mass coefficient of the construction of
++arXiv:2611.34924 is `κ + 1/2 - μ`. -/
++lemma fixedMassCoefficientOf_eq {κ μ : ℝ} (h : 0 ≤ κ + 1 - μ) :
++    fixedMassCoefficientOf κ μ = κ + 1 / 2 - μ := by
++  have h1 : 2 * (κ + 1 - μ) + 1 ≠ 0 := by linarith
++  unfold fixedMassCoefficientOf qOfExponent
++  rw [show 1 - 2 * (κ + 1 - μ) / (2 * (κ + 1 - μ) + 1) = 1 / (2 * (κ + 1 - μ) + 1) by
++    field_simp; ring]
++  field_simp
++  ring
++
++/-- The fixed-mass coefficient of the construction of arXiv:2611.34924 reproduces the one-loop
++exponent, and hence Sen's coefficient, exactly when the area window has measure
++`ds_b / s_b^{1/2}`. -/
++lemma fixedMassCoefficientOf_eq_iff {κ μ : ℝ} (h : 0 ≤ κ + 1 - μ) :
++    fixedMassCoefficientOf κ μ = κ ↔ μ = 1 / 2 := by
++  rw [fixedMassCoefficientOf_eq h]
++  constructor <;> intro h <;> linarith
++
++/-- A Gaussian window of width `σ` integrates to `√(2π σ²)` over its centre. -/
++lemma integral_window (c : ℝ) {σ : ℝ} (hσ : 0 < σ) :
++    ∫ s, exp (-(s - c) ^ 2 / (2 * σ ^ 2)) = sqrt (2 * π * σ ^ 2) := by
++  rw [MeasureTheory.integral_sub_right_eq_self (μ := MeasureTheory.volume)
++    (fun a => exp (-a ^ 2 / (2 * σ ^ 2))) c]
++  have e1 : (fun a : ℝ => exp (-a ^ 2 / (2 * σ ^ 2))) =
++      fun x => exp (-(1 / (2 * σ ^ 2)) * x ^ 2) := by
++    ext x; congr 1; ring
++  rw [e1, integral_gaussian]
++  congr 1
++  field_simp
++
++/-- A Gaussian window of variance `2 s_b^{2μ}` has normalization `√(4π) s_b^μ`, integrating
++over the area at fixed centre `s_b`. In the construction of Eq. (5.66) of Chandrasekaran, where
++the window variance is `σ_s² = 2 s_b` (area fluctuations of size `√s_b`), this normalization is
++the measure `ds_b / (4π s_b)^{1/2}`, that is `μ = 1/2`; the paper integrates over the centre
++`s_b` at fixed area, which for this variance gives the same factor. -/
++lemma integral_window_areaScaling (c : ℝ) {s_b μ : ℝ} (hs : 0 < s_b) :
++    ∫ s, exp (-(s - c) ^ 2 / (2 * (2 * s_b ^ (2 * μ)))) = sqrt (4 * π) * s_b ^ μ := by
++  have hσ : 0 < sqrt (2 * s_b ^ (2 * μ)) := sqrt_pos.2 (by positivity)
++  have h := integral_window c hσ
++  rw [sq_sqrt (by positivity)] at h
++  rw [h, show 2 * π * (2 * s_b ^ (2 * μ)) = (4 * π) * (s_b ^ μ) ^ 2 by
++    rw [← rpow_natCast, ← rpow_mul hs.le]; push_cast; ring_nf]
++  rw [sqrt_mul (by positivity), sqrt_sq (by positivity)]
++
++end
++end Schwarzschild
++end GeneralRelativity
+diff --git a/docs/references.bib b/docs/references.bib
+--- a/docs/references.bib
++++ b/docs/references.bib
+@@ -1009,3 +1009,65 @@
+   title = {Ideal Rocket Equation},
+   url = {https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/}
+ }
++
++@article{chandrasekaran2026nullcone,
++  author        = {Chandrasekaran, Venkatesa},
++  title         = {An algebraic quantization of gravity from the null cone},
++  eprint        = {2611.34924},
++  archiveprefix = {arXiv},
++  primaryclass  = {hep-th},
++  year          = {2026},
++  note          = {Version 1}
++}
++
++@article{sen2013logarithmic,
++  author        = {Sen, Ashoke},
++  title         = {Logarithmic Corrections to Schwarzschild and Other Non-extremal Black
++                   Hole Entropy in Different Dimensions},
++  eprint        = {1205.0971},
++  archiveprefix = {arXiv},
++  primaryclass  = {hep-th},
++  doi           = {10.1007/JHEP04(2013)156},
++  journal       = {JHEP},
++  volume        = {04},
++  pages         = {156},
++  year          = {2013}
++}
++
++@article{colafranceschi2024algebras,
++  author        = {Colafranceschi, Eugenia and Dong, Xi and Marolf, Donald and Wang, Zhencheng},
++  title         = {Algebras and {Hilbert} spaces from gravitational path integrals:
++                   Understanding {Ryu-Takayanagi/HRT} as entropy without {AdS/CFT}},
++  eprint        = {2310.02189},
++  archiveprefix = {arXiv},
++  primaryclass  = {hep-th},
++  journal       = {JHEP},
++  volume        = {10},
++  pages         = {063},
++  year          = {2024}
++}
++
++@article{christensen1980quantizing,
++  author  = {Christensen, S. M. and Duff, M. J.},
++  title   = {Quantizing gravity with a cosmological constant},
++  journal = {Nucl. Phys. B},
++  volume  = {170},
++  pages   = {480--506},
++  year    = {1980},
++  doi     = {10.1016/0550-3213(80)90423-X}
++}
++
++@book{lewin1981polylogarithms,
++  author    = {Lewin, Leonard},
++  title     = {Polylogarithms and Associated Functions},
++  publisher = {North Holland},
++  address   = {New York},
++  year      = {1981},
++  note      = {Chapter 1 is cited in the citing module}
++}
++
++@misc{dlmf_25_12,
++  title        = {NIST Digital Library of Mathematical Functions, {\S}25.12 Polylogarithms},
++  howpublished = {\url{https://dlmf.nist.gov/25.12}},
++  url          = {https://dlmf.nist.gov/25.12}
++}
