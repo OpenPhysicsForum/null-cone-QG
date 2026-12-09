@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Check (and optionally fix) line-number links between the notes and the Lean files.
 
-Three kinds of reference are checked, in the Markdown and LaTeX files at the
-repository root:
+Three kinds of reference are checked, in the Markdown and LaTeX files in
+``docs/``. Markdown links are relative to the file that contains them; the file
+paths in LaTeX citations are relative to the repository root:
 
 1. Markdown links to a Lean declaration, ``[`name`](File.lean#L24)``: line 24 of
    File.lean must be the keyword line (``def``, ``lemma``, ``theorem``, ...) of
@@ -163,7 +164,8 @@ def main() -> int:
                     help='rewrite wrong line numbers in place')
     args = ap.parse_args()
     rep = Report()
-    files = sorted(ROOT.glob('*.md')) + sorted(ROOT.glob('*.tex'))
+    docs = ROOT / 'docs'
+    files = sorted(docs.glob('*.md')) + sorted(docs.glob('*.tex'))
     for path in files:
         check = check_md if path.suffix == '.md' else check_tex
         new = check(path, args.fix, rep)

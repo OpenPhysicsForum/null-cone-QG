@@ -5,7 +5,7 @@ Authors: Sabrina Pasterski
 -/
 module
 
-public import NullCone.ForMathlib.Dilogarithm
+public import Chandrasekaran2026.ForMathlib.Dilogarithm
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.NumberTheory.Harmonic.Bounds

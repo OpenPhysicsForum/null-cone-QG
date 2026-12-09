@@ -1,4 +1,4 @@
-import NullCone
+import Chandrasekaran2026
 
 #print axioms GeneralRelativity.CausalDiamond.Exchange.finrank_le_exp_mul_of_exchange
 #print axioms PhyslibAlpha.ProbabilisticTheory.KMS.finiteDimensional_of_kms

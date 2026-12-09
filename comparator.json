@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Challenge.gnsCommutant_of_isPure",
+    "Challenge.gnsAlgebra_eq_top_of_isPure",
+    "Challenge.gnsAlgebra_isTypeIFactor_of_isPure",
+    "Challenge.compress_surjective_of_isPure",
+    "Challenge.typeI_corner_of_isPure"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

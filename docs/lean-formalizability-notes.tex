@@ -49,9 +49,9 @@ the Lean files}
 
 These notes compare the central definitions and concepts of version~3 of the
 paper~\cite{Chandrasekaran2026}, typeset in
-\lean{lean-formalizability-notes.tex}, with the eighteen Lean files at the root
-of this repository, which the library target \lean{NullCone} imports. A concept
-is cited by its equation numbers in version~3, which are also the tags of its
+\lean{lean-formalizability-notes.tex}, with the Lean files of the library target
+\lean{Chandrasekaran2026}, which lie in the folder of that name. A concept is
+cited by its equation numbers in version~3, which are also the tags of its
 displays in those notes. Where a docstring of the Lean files cites the paper, it
 cites version~3; three of them also cite version~1. The opposite direction, from
 each Lean declaration to the paper, is \lean{lean-index.md}, which links every
@@ -60,17 +60,19 @@ did not build the Lean files, so the declarations are described as written, not
 as checked.}
 
 Lean code is set in typewriter type and cited as follows. A file is cited by its
-name, as in \lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean}. A
+name, as in \lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/KMS.lean}. A
 declaration is cited by its file and the line where its keyword \lean{def} or
 \lean{lemma} stands, followed by its name in parentheses, as in
-\lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean:27} (\lean{kmsTrace}). An
-argument of a declaration is cited by its name before the declaration, as in
-argument \lean{W} of \lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean:27}
+\lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/KMS.lean:27}
+(\lean{kmsTrace}). An argument of a declaration is cited by its name before the
+declaration, as in argument \lean{W} of
+\lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/KMS.lean:27}
 (\lean{kmsTrace}); an argument with a Greek name is written in maths, as
 $\varphi$. A name in typewriter type without a file or a line is a Lean keyword,
-the Lake target \lean{NullCone}, or a second mention of a declaration already
-cited in the same table cell. The script \lean{scripts/check_links.py} checks
-that every line number in these citations is the line of the named declaration.
+the Lake target \lean{Chandrasekaran2026}, or a second mention of a declaration
+already cited in the same table cell. The script \lean{scripts/check_links.py}
+checks that every line number in these citations is the line of the named
+declaration.
 
 \section{Summary}
 \label{sec:summary}
@@ -89,20 +91,25 @@ the graviton pair, a finite-dimensional surrogate of the clock integral, and the
 coefficients of the logarithmic correction.
 
 Two of the definitions have a Lean counterpart that assumes their conclusion.
-First, the type~I statement (4.28) is built in: every file works with the full
-algebra of bounded operators on a Hilbert space, the type of continuous linear
-maps, rather than with the C$^*$-algebra of (4.1) and (4.2) in a GNS
-representation. Second, the finite dimension of $\HD$ is proved in several ways
-from different hypotheses, in
-\lean{NullCone/CausalDiamond/FiniteDimension/ExchangeTrace.lean},
-\lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean},
-\lean{NullCone/CausalDiamond/FiniteDimension/Basic.lean},
-\lean{NullCone/CausalDiamond/FiniteDimension/TwoCopyPurity.lean} and
-\lean{NullCone/CausalDiamond/Sewing/Normalized.lean}. \cld{In my reading, the
-last follows the sewing argument of Section~5.3 most closely, while
-\lean{NullCone/CausalDiamond/FiniteDimension/Basic.lean} and
-\lean{NullCone/CausalDiamond/FiniteDimension/TwoCopyPurity.lean} follow the
-independent check of Appendix~D.3.}
+First, the type~I statement (4.28) is built into the files under
+\lean{Chandrasekaran2026/CausalDiamond}: they work with the full algebra of
+bounded operators on a Hilbert space, the type of continuous linear maps, rather
+than with the C$^*$-algebra of (4.1) and (4.2) in a GNS representation. The
+files under \lean{Chandrasekaran2026/ForMathlib/CStarAlgebra} and
+\lean{Chandrasekaran2026/ForMathlib/VonNeumannAlgebra}, with
+\lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/PureState.lean}, state
+it separately, for the GNS representation of a pure state on an abstract unital
+C$^*$-algebra; some of their proofs are still \lean{sorry}. Second, the finite
+dimension of $\HD$ is proved in several ways from different hypotheses, in
+\lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/ExchangeTrace.lean},
+\lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/KMS.lean},
+\lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/Basic.lean},
+\lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/TwoCopyPurity.lean} and
+\lean{Chandrasekaran2026/CausalDiamond/Sewing/Normalized.lean}. \cld{In my
+reading, the last follows the sewing argument of Section~5.3 most closely, while
+\lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/Basic.lean} and
+\lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/TwoCopyPurity.lean}
+follow the independent check of Appendix~D.3.}
 
 \section{From the paper to the Lean files}
 \label{sec:definitions}
@@ -139,22 +146,24 @@ in the Lean files.}
   \bottomrule
   \endfoot
   JT clock reading $u_*(w)$; (2.4c) %
-  & \lean{NullCone/JTGravity/CausalDiamondClock.lean:24} (\lean{clockReading});
-  \lean{NullCone/JTGravity/CausalDiamondClock.lean:31}
+  & \lean{Chandrasekaran2026/JTGravity/CausalDiamondClock.lean:24}
+  (\lean{clockReading});
+  \lean{Chandrasekaran2026/JTGravity/CausalDiamondClock.lean:31}
   (\lean{unitClockReading});
-  \lean{NullCone/JTGravity/CausalDiamondClock.lean:68}
+  \lean{Chandrasekaran2026/JTGravity/CausalDiamondClock.lean:68}
   (\lean{clockReading_strictMonoOn}) %
   & Defined, and strictly increasing in the width. \\
   JT phase states $\Psi_n$; (2.14) %
-  & \lean{NullCone/JTGravity/CausalDiamondClock.lean:79}
+  & \lean{Chandrasekaran2026/JTGravity/CausalDiamondClock.lean:79}
   (\lean{cumulativeProbability});
-  \lean{NullCone/JTGravity/CausalDiamondClock.lean:82} (\lean{phaseState});
-  \lean{NullCone/JTGravity/CausalDiamondClock.lean:102}
+  \lean{Chandrasekaran2026/JTGravity/CausalDiamondClock.lean:82}
+  (\lean{phaseState});
+  \lean{Chandrasekaran2026/JTGravity/CausalDiamondClock.lean:102}
   (\lean{integral_phaseState_overlap}) %
   & Defined, without the matter factor $\ket{\xi}$; orthonormality (2.14c) is a
   result. \\
   Divergent JT trace; (2.17) %
-  & \lean{NullCone/JTGravity/CausalDiamondClock.lean:141}
+  & \lean{Chandrasekaran2026/JTGravity/CausalDiamondClock.lean:141}
   (\lean{not_isTraceClass}) %
   & Result: a positive operator with equal diagonal elements on infinitely many
   basis vectors is not trace class. \\
@@ -163,83 +172,106 @@ in the Lean files.}
   & none %
   & Not formalized. \\
   Focusing observable $\Xi_y(v)$ and clock $u_*(y)$; (3.26c), (3.27) %
-  & \lean{NullCone/JTGravity/CausalDiamondClock.lean:24} (\lean{clockReading}) %
+  & \lean{Chandrasekaran2026/JTGravity/CausalDiamondClock.lean:24}
+  (\lean{clockReading}) %
   & Analogue: the JT clock of (2.4c). The four-dimensional $\Xi_y$ and $u_*$ are
   not defined. \\
   Area $\area$ and averaged clock $\bar{u}_*$; (3.28) %
   & none %
   & Not formalized. \\
   Source operator $S_I(F)$, relations, C$^*$-algebra; (4.1), (4.2) %
-  & \lean{NullCone/QuantumMechanics/Composition.lean:22} (\lean{fullEvolution})
+  & \lean{Chandrasekaran2026/QuantumMechanics/Composition.lean:22}
+  (\lean{fullEvolution})
   %
   & Not formalized. The closest object is a product of given unitaries on a
   Hilbert space, used for the sewing of amplitudes below. \\
   Gaussian state $\ket{\Omega_\area}$; (4.9) %
-  & \lean{NullCone/CausalDiamond/GravitonPairAmplitude.lean:25}
+  & \lean{Chandrasekaran2026/CausalDiamond/GravitonPairAmplitude.lean:25}
   (\lean{modeVariance}) %
   & Partly defined: the mode variances $(\Delta q_k)^2 = 1/(2 s k)$ chosen
   before (4.35). The state itself is not defined. \\
   Fock space $\mathcal{K}_\area$ and its basis; (4.12c), (4.13) %
   & argument \lean{b} of
-  \lean{NullCone/CausalDiamond/FiniteDimension/Basic.lean:36}
+  \lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/Basic.lean:36}
   (\lean{finiteDimensional_of_focusing}) %
   & Hypothesis: a Hilbert basis indexed by occupation numbers, finitely
   supported maps from modes to $\mathbb{N}$. \\
   Focusing operator $\hat{\Xi}_y(v)$; (4.16) %
-  & \lean{NullCone/CausalDiamond/RadialClockBound.lean:49} (\lean{radialCost}) %
+  & \lean{Chandrasekaran2026/CausalDiamond/RadialClockBound.lean:49}
+  (\lean{radialCost}) %
   & \cldcell{Surrogate: a convex combination $\sum_k p_k \Xi_k$ of Hermitian
   matrices, which I read as values of $\hat{\Xi}_y(v)$ at points of one
   generator, truncated to matrices.} \\
   State $\omega$ and GNS product; (4.22), (4.27) %
   & argument $\varphi$ of
-  \lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean:27} (\lean{kmsTrace});
-  argument $\tau$ of
-  \lean{NullCone/CausalDiamond/FiniteDimension/ExchangeTrace.lean:32}
-  (\lean{IsExchange}) %
-  & Hypotheses: a state, or a positive functional, on all bounded operators. No
-  GNS construction. \\
+  \lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/KMS.lean:27}
+  (\lean{kmsTrace}); argument $\tau$ of
+  \lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/ExchangeTrace.lean:32}
+  (\lean{IsExchange});
+  \lean{Chandrasekaran2026/ForMathlib/CStarAlgebra/GNS/Basic.lean:34}
+  (\lean{gnsCyclicVector});
+  \lean{Chandrasekaran2026/ForMathlib/CStarAlgebra/GNS/Basic.lean:38}
+  (\lean{gnsAlgebra});
+  \lean{Chandrasekaran2026/ForMathlib/CStarAlgebra/GNS/Basic.lean:42}
+  (\lean{gnsCommutant}) %
+  & Hypotheses: a state, or a positive functional, on all bounded operators.
+  Defined: the cyclic vector, the von Neumann algebra $\pi_\omega(\alg)''$ and
+  the commutant $\pi_\omega(\alg)'$ of the GNS representation of Mathlib, for a
+  positive functional on a unital C$^*$-algebra. \\
   Type~I factor; (4.28) %
-  & every file; \lean{NullCone/ForMathlib/HilbertBasis/Isometries.lean:118}
-  (\lean{exists_two_isometries}) %
-  & Assumed: the observables are all bounded operators. The lemma uses this in
-  infinite dimension. \\
+  & the files on the causal diamond;
+  \lean{Chandrasekaran2026/ForMathlib/HilbertBasis/Isometries.lean:118}
+  (\lean{exists_two_isometries});
+  \lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/PureState.lean:51}
+  (\lean{IsPure.eq_smul_one_of_mem_gnsCommutant});
+  \lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/PureState.lean:55}
+  (\lean{IsPure.gnsAlgebra_eq_top});
+  \lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/PureState.lean:60}
+  (\lean{IsPure.gnsAlgebra_isTypeIFactor}) %
+  & Assumed in the files on the causal diamond: the observables are all bounded
+  operators. The lemma uses this in infinite dimension. Results that still rest
+  on \lean{sorry}: for a pure state the commutant is $\mathbb{C} 1$, so the GNS
+  representation generates all bounded operators, a type~I factor. \\
   Graviton pair and its focusing bound; (4.35), (4.39) %
-  & \lean{NullCone/CausalDiamond/GravitonPairAmplitude.lean:28}
+  & \lean{Chandrasekaran2026/CausalDiamond/GravitonPairAmplitude.lean:28}
   (\lean{pairOverlap});
-  \lean{NullCone/CausalDiamond/GravitonPairAmplitude.lean:74}
-  (\lean{norm_pairAmplitude_le}); \lean{NullCone/ForMathlib/Dilogarithm.lean:36}
+  \lean{Chandrasekaran2026/CausalDiamond/GravitonPairAmplitude.lean:74}
+  (\lean{norm_pairAmplitude_le});
+  \lean{Chandrasekaran2026/ForMathlib/Dilogarithm.lean:36}
   (\lean{Real.hasSum_one_div_succ_sq}) %
   & Defined through the overlaps of version~1, whose moduli are $c_k^2$. Result:
   $\norm{\psi_{2, N}}^2 \le \pi^2/(12 s^2)$, the bound (4.39) divided by 4. \\
   Loop divergence of the pair; (4.40) %
-  & \lean{NullCone/CausalDiamond/GravitonPairAmplitude.lean:83}
+  & \lean{Chandrasekaran2026/CausalDiamond/GravitonPairAmplitude.lean:83}
   (\lean{truncatedPair});
-  \lean{NullCone/CausalDiamond/GravitonPairAmplitude.lean:121}
+  \lean{Chandrasekaran2026/CausalDiamond/GravitonPairAmplitude.lean:121}
   (\lean{cubicCoeff_truncatedPair});
-  \lean{NullCone/CausalDiamond/GravitonPairAmplitude.lean:139}
+  \lean{Chandrasekaran2026/CausalDiamond/GravitonPairAmplitude.lean:139}
   (\lean{cubicCoeff_truncatedPair_le_log})
   %
   & Result: the coefficient of $g^3$ is $-\iu H_N$, of order $\log N$.
   \cldcell{The sign is opposite to (4.40), which computes a commutator rather
   than the overlap of version~1.} \\
   Sewing across a cut; (4.52), (4.53) %
-  & \lean{NullCone/ForMathlib/HilbertBasis/Sums.lean:21}
+  & \lean{Chandrasekaran2026/ForMathlib/HilbertBasis/Sums.lean:21}
   (\lean{hasSum_inner_comp});
-  \lean{NullCone/ForMathlib/HilbertBasis/Sums.lean:52}
+  \lean{Chandrasekaran2026/ForMathlib/HilbertBasis/Sums.lean:52}
   (\lean{tsum_norm_inner_unitary_comp_le}) %
   & Results, for a Hilbert basis of the cut and given unitaries. \\
   Intermediate states on several cuts; (4.54) %
-  & \lean{NullCone/QuantumMechanics/Composition.lean:22} (\lean{fullEvolution});
-  \lean{NullCone/QuantumMechanics/Composition.lean:27}
+  & \lean{Chandrasekaran2026/QuantumMechanics/Composition.lean:22}
+  (\lean{fullEvolution});
+  \lean{Chandrasekaran2026/QuantumMechanics/Composition.lean:27}
   (\lean{projectedEvolution});
-  \lean{NullCone/QuantumMechanics/Composition.lean:49}
+  \lean{Chandrasekaran2026/QuantumMechanics/Composition.lean:49}
   (\lean{norm_inner_projected_evolution_sub_le}) %
   & Defined, with steps indexed from~0, and the bound is a result. \cldcell{The
   recursion also projects before the first step, so it agrees with (4.54) when
   that projection is the identity.} \\
   Clock operator $\clock$ and its quadratic form; (5.4), (5.5) %
-  & \lean{NullCone/CausalDiamond/RadialClockBound.lean:44}
-  (\lean{clockIntegral}); \lean{NullCone/CausalDiamond/RadialClockBound.lean:52}
+  & \lean{Chandrasekaran2026/CausalDiamond/RadialClockBound.lean:44}
+  (\lean{clockIntegral});
+  \lean{Chandrasekaran2026/CausalDiamond/RadialClockBound.lean:52}
   (\lean{radialCost_le_log_clockIntegral}) %
   & \cldcell{Surrogate: a finite sum $\sum_k \Delta_k \exp(\Xi_k)$ of Hermitian
   matrices, which I read as a Riemann sum of the inner $v$ integral of (5.4) on
@@ -248,24 +280,32 @@ in the Lean files.}
   \\
   Diamond space $\HD$ and projection $\PD$; (5.6), (5.7) %
   & the ambient type \lean{E} or \lean{H} of
-  \lean{NullCone/CausalDiamond/FiniteDimension/ExchangeTrace.lean},
-  \lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean} and
-  \lean{NullCone/ForMathlib/ProbabilisticTheory/TraceClassBounds.lean}; argument
-  \lean{Hs} of \lean{NullCone/CausalDiamond/FiniteDimension/Basic.lean:36}
-  (\lean{finiteDimensional_of_focusing}) %
+  \lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/ExchangeTrace.lean},
+  \lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/KMS.lean} and
+  \lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/TraceClassBounds.lean};
+  argument \lean{Hs} of
+  \lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/Basic.lean:36}
+  (\lean{finiteDimensional_of_focusing});
+  \lean{Chandrasekaran2026/ForMathlib/VonNeumannAlgebra/Corner.lean:29}
+  (\lean{compress_surjective});
+  \lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/PureState.lean:66}
+  (\lean{IsPure.compress_gnsAlgebra_surjective}) %
   & Hypothesis: $\HD$ is an abstract Hilbert space or a submodule. $\PD$ is not
-  defined. \\
+  defined. Result: the corner of all bounded operators by the projection onto a
+  closed subspace is all bounded operators on that subspace, proved. For a pure
+  state every operator on the subspace is the compression of an element of the
+  GNS algebra, which rests on \lean{sorry}. \\
   Area bound and largest area $s_*$; (5.26d), (5.35a) %
   & argument \lean{lam} of
-  \lean{NullCone/CausalDiamond/Sewing/Normalized.lean:27} (\lean{areaVar});
-  argument \lean{sStar} of
-  \lean{NullCone/CausalDiamond/FiniteDimension/ExchangeTrace.lean:84}
+  \lean{Chandrasekaran2026/CausalDiamond/Sewing/Normalized.lean:27}
+  (\lean{areaVar}); argument \lean{sStar} of
+  \lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/ExchangeTrace.lean:84}
   (\lean{finrank_le_exp_mul_of_exchange}) %
   & Hypotheses: area eigenvalues in $[0, S]$, and the bound $s_*$ in a lower
   bound $\eu^{-s_*}$ on the weight. \\
   Dimensionless area $\shat$ and the boost phase; (5.29) %
   & argument \lean{s} of
-  \lean{NullCone/CausalDiamond/Sewing/AreaBinning.lean:20}
+  \lean{Chandrasekaran2026/CausalDiamond/Sewing/AreaBinning.lean:20}
   (\lean{norm_boostPhase_sub_le})
   %
   & Result: the boost phase $\eu^{\iu \eta s/(2 \pi)}$ varies by at most $L
@@ -273,98 +313,105 @@ in the Lean files.}
   Preparation $C_\diam$, centred preparation $C_b$, bounds on the weight;
   (5.28), (5.30), (5.35b), (5.35c) %
   & argument \lean{C} of
-  \lean{NullCone/CausalDiamond/FiniteDimension/Basic.lean:24}
+  \lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/Basic.lean:24}
   (\lean{isTraceClass_closedCut_iff_finiteDimensional}); argument \lean{W} of
-  \lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean:27} (\lean{kmsTrace});
-  argument \lean{t} of \lean{NullCone/CausalDiamond/Sewing/Normalized.lean:27}
+  \lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/KMS.lean:27}
+  (\lean{kmsTrace}); argument \lean{t} of
+  \lean{Chandrasekaran2026/CausalDiamond/Sewing/Normalized.lean:27}
   (\lean{areaVar}) %
   & Hypotheses: an operator with $C^\dagger C \ge c > 0$ as in (5.35c), an
   invertible weight $0 \le W \le 1$ as for $\tilde{\rho}_\diam$, and weights of
   the area eigenstates in $[c, 1]$. \\
   Boost spread and area spread; (5.37), (D.24), (D.25) %
-  & \lean{NullCone/CausalDiamond/Sewing/Normalized.lean:27} (\lean{areaVar});
-  \lean{NullCone/CausalDiamond/Sewing/Normalized.lean:51}
+  & \lean{Chandrasekaran2026/CausalDiamond/Sewing/Normalized.lean:27}
+  (\lean{areaVar});
+  \lean{Chandrasekaran2026/CausalDiamond/Sewing/Normalized.lean:51}
   (\lean{areaVar_le_of_biased});
-  \lean{NullCone/CausalDiamond/Sewing/Normalized.lean:90}
+  \lean{Chandrasekaran2026/CausalDiamond/Sewing/Normalized.lean:90}
   (\lean{areaVar_le_of_card_le}) %
   & Defined: $\tr[\rho_P (\shat - s_0)^2]$ in the eigenbasis of $\shat$.
   Results: the counterparts of (D.24) and (D.25). The boost spread (5.37) enters
   as a hypothesis. \\
   Sewing contradiction; (5.43) %
-  & \lean{NullCone/CausalDiamond/Sewing/Normalized.lean:172}
+  & \lean{Chandrasekaran2026/CausalDiamond/Sewing/Normalized.lean:172}
   (\lean{finite_of_sewing}) %
   & Result: a response bounded by the square root of the area variance cannot
   tend to a nonzero uncut value along every exhaustion of infinitely many
   states. \\
   Density $\rho_\diam$, trace $Z_{\diam, 1}$, dimension $d_\diam$; (5.44) %
-  & \lean{NullCone/CausalDiamond/FiniteDimension/ExchangeTrace.lean:84}
+  &
+  \lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/ExchangeTrace.lean:84}
   (\lean{finrank_le_exp_mul_of_exchange});
-  \lean{NullCone/ForMathlib/ProbabilisticTheory/TraceClassBounds.lean:52}
+  \lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/TraceClassBounds.lean:52}
   (\lean{finrank_le_re_trace_div_of_le});
-  \lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean:139}
+  \lean{Chandrasekaran2026/ForMathlib/ProbabilisticTheory/KMS.lean:139}
   (\lean{finiteDimensional_of_kms}) %
   & Results: $\dim \le \eu^{s_*} \Re \tau(C)$, the form of (5.44c), and $\dim
   \le \Re \tr T/c$; a trace built from a state and a weight forces finite
   dimension. \\
   Entropy $-\tr(\rho_\diam \log \rho_\diam)$; (5.55) %
-  & \lean{NullCone/ForMathlib/GibbsJensen.lean:21} (\lean{gibbs_inequality}) %
+  & \lean{Chandrasekaran2026/ForMathlib/GibbsJensen.lean:21}
+  (\lean{gibbs_inequality}) %
   & Not defined. The file proves the Gibbs inequality and the matrix Jensen
   inequality, of the kind used with (5.55) and (5.59a). \\
   Marginally trapped corner; (5.56) %
   & none %
   & Not formalized. \\
   Depth of the clock $q$ and the area law; (5.59), (5.66), (5.68) %
-  & \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:35}
+  & \lean{Chandrasekaran2026/Schwarzschild/LogarithmicCorrection.lean:35}
   (\lean{qOfExponent});
-  \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:73}
+  \lean{Chandrasekaran2026/Schwarzschild/LogarithmicCorrection.lean:73}
   (\lean{areaMoment});
-  \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:81}
+  \lean{Chandrasekaran2026/Schwarzschild/LogarithmicCorrection.lean:81}
   (\lean{areaLaw_moments_consistent}) %
   & Defined: $q$ as a function of the exponent, and the moments of the area law.
   \cldcell{The consistency lemma is (5.66) with $x^2$ the mean of $a$.} \\
   Integration over centres; (5.74) %
-  & \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:116}
+  & \lean{Chandrasekaran2026/Schwarzschild/LogarithmicCorrection.lean:116}
   (\lean{integral_window}) %
   & \cldcell{Related only: the lemma normalizes the Gaussian $f_b$ over $s$ at a
   fixed centre, not over the centres as in (5.74).} \\
   One-loop coefficient, $c_\diam$ and $q$; (5.70), (5.93)--(5.95) %
-  & \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:23}
+  & \lean{Chandrasekaran2026/Schwarzschild/LogarithmicCorrection.lean:23}
   (\lean{heatKernelCoefficient});
-  \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:26}
+  \lean{Chandrasekaran2026/Schwarzschild/LogarithmicCorrection.lean:26}
   (\lean{clockExponent});
-  \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:48} (\lean{q_eq});
-  \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:52}
+  \lean{Chandrasekaran2026/Schwarzschild/LogarithmicCorrection.lean:48}
+  (\lean{q_eq});
+  \lean{Chandrasekaran2026/Schwarzschild/LogarithmicCorrection.lean:52}
   (\lean{entropyCoefficient_eq}) %
   & Defined and evaluated: $53/45$, $106/45$, $q = 257/302$ and $c_\diam =
   257/90$. \cldcell{Version~3 writes $c_\diam = 167/90 + 1$, whereas the file
   computes $106/45 + 1/2$; both give $257/90$.} \\
   Fixed-mass coefficient $c_M$; (5.104) %
-  & \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:94}
+  & \lean{Chandrasekaran2026/Schwarzschild/LogarithmicCorrection.lean:94}
   (\lean{fixedMassCoefficientOf});
-  \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:58}
+  \lean{Chandrasekaran2026/Schwarzschild/LogarithmicCorrection.lean:58}
   (\lean{fixedMassCoefficient_eq});
-  \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:64}
+  \lean{Chandrasekaran2026/Schwarzschild/LogarithmicCorrection.lean:64}
   (\lean{senLocalCoefficient}) %
   & Defined and evaluated: $c_M = 106/45$, and $2 c_M = 212/45$ as in Fig.~35 of
   the paper. \\
   Occupation numbers below the focusing budget; (D.45), (D.46) %
-  & \lean{NullCone/CausalDiamond/FiniteDimension/Basic.lean:36}
+  & \lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/Basic.lean:36}
   (\lean{finiteDimensional_of_focusing});
-  \lean{NullCone/ForMathlib/OccupationNumbers.lean:112}
+  \lean{Chandrasekaran2026/ForMathlib/OccupationNumbers.lean:112}
   (\lean{log_card_admitted_le});
-  \lean{NullCone/ForMathlib/OccupationNumbers.lean:133}
+  \lean{Chandrasekaran2026/ForMathlib/OccupationNumbers.lean:133}
   (\lean{exists_beta_bound}) %
   & Results: a focusing budget on occupation numbers forces finite dimension;
   the bound (D.45b) and the optimal $\beta$ of (D.46b). \\
   Cyclic two-copy trace; (D.47)--(D.49) %
-  & \lean{NullCone/CausalDiamond/FiniteDimension/TwoCopyPurity.lean:37}
+  &
+  \lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/TwoCopyPurity.lean:37}
   (\lean{purity_le});
-  \lean{NullCone/CausalDiamond/FiniteDimension/TwoCopyPurity.lean:56}
+  \lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/TwoCopyPurity.lean:56}
   (\lean{dim_le_of_purity_ge}) %
   & Results: $\tr(A^2)/(\tr A)^2 \le 1/(cN)$ for eigenvalues in $[c, 1]$, so a
   positive lower bound on $R_{\mathcal{V}}(2)$ bounds the dimension. \\
   Axioms on amplitudes $\zeta_L$; (E.1), (E.2) %
-  & \lean{NullCone/CausalDiamond/FiniteDimension/ExchangeTrace.lean:32}
+  &
+  \lean{Chandrasekaran2026/CausalDiamond/FiniteDimension/ExchangeTrace.lean:32}
   (\lean{IsExchange}) %
   & Hypothesis: a positive functional with the inequality $\tau(a^\dagger b
   b^\dagger a) \le \tau(a^\dagger a) \tau(b^\dagger b)$. \cldcell{The module
@@ -386,11 +433,12 @@ the helpers that concern no concept of the paper, are listed in
 
 Five groups of definitions have no Lean counterpart at all: the classical data
 of the causal diamond, (3.17)--(3.28); the source operators and their algebra,
-(4.1) and (4.2); the Gaussian state and the GNS construction, (4.9), (4.22) and
-(4.27); the clock operator on the Fock space with its spectral projection $\PD$,
-(5.4)--(5.7); and the entropy and the marginally trapped corner, (5.55) and
-(5.56). Most of them are out of reach of mathlib today, so the Lean files state
-the later steps of the paper under hypotheses that stand in for them.
+(4.1) and (4.2); the Gaussian state and the state $\omega$ that extends it,
+(4.9) and (4.22); the clock operator on the Fock space with its spectral
+projection $\PD$, (5.4)--(5.7); and the entropy and the marginally trapped
+corner, (5.55) and (5.56). Most of them are out of reach of mathlib today, so
+the Lean files state the later steps of the paper under hypotheses that stand in
+for them.
 
 \cld{From an earlier version of the notes: the finite-dimensional objects of
 (5.44) and (5.55), each Gaussian factor in (4.9) and the GNS construction (4.27)

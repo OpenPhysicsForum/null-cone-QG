@@ -1,5 +1,5 @@
-name = "nullcone"
-defaultTargets = ["NullCone"]
+name = "chandrasekaran2026"
+defaultTargets = ["Chandrasekaran2026"]
 
 [[require]]
 name = "Physlib"
@@ -7,6 +7,14 @@ git = "https://github.com/leanprover-community/physlib.git"
 rev = "a57699dbfd5499a86eca4e232133da030e151d58"
 
 [[lean_lib]]
-name = "NullCone"
-roots = ["NullCone"]
-globs = ["NullCone.*"]
+name = "Chandrasekaran2026"
+roots = ["Chandrasekaran2026"]
+globs = ["Chandrasekaran2026.*"]
+
+# Statement of the paper's chain and its proof from the library, for `lake comparator`;
+# see comparator.md. Not default targets.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
