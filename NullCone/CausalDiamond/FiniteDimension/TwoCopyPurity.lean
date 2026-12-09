@@ -5,7 +5,7 @@ Authors: Sabrina Pasterski
 -/
 module
 
-public import GibbsJensen
+public import NullCone.ForMathlib.GibbsJensen
 
 /-! # The two-copy purity bound -/
 

@@ -5,9 +5,9 @@ Authors: Sabrina Pasterski
 -/
 module
 
-public import HilbertBasisSums
-public import OccupationNumbers
-public import TraceClassBounds
+public import NullCone.ForMathlib.HilbertBasis.Sums
+public import NullCone.ForMathlib.OccupationNumbers
+public import NullCone.ForMathlib.ProbabilisticTheory.TraceClassBounds
 
 /-! # Dimension bounds from corner weights and focusing budgets -/
 

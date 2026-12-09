@@ -46,7 +46,7 @@
 \setlength{\parskip}{0pt plus 1pt}%
 %
 % Draft tag: until the user has reviewed the note, it carries
-% unreviewed:claude-code-<model-id> in the running header of every page and in
+% under-review:claude-code-<model-id> in the running header of every page and in
 % the PDF subject, and (written by hand) on the first source line. Set the model
 % in the preamble with \notesmodel{claude-opus-5-5}; that switches the tag on.
 % After review the user deletes \notesmodel (empty header, no PDF subject) or
@@ -58,7 +58,7 @@
 \newcommand*{\notesmodel}[1]{%
   \renewcommand*{\claudenotes@model}{#1}%
   \claudenotes@taggedtrue}%
-\newcommand*{\claudenotes@tag}{unreviewed:claude-code-\claudenotes@model}%
+\newcommand*{\claudenotes@tag}{under-review:claude-code-\claudenotes@model}%
 \newcommand*{\claudenotes@header}{%
   \ifclaudenotes@tagged\texttt{\claudenotes@tag}\fi}%
 \newcommand*{\notesheader}[1]{%

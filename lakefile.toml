@@ -8,4 +8,5 @@ rev = "a57699dbfd5499a86eca4e232133da030e151d58"
 
 [[lean_lib]]
 name = "NullCone"
-roots = ["NullCone", "ExchangeTrace", "RadialClockBound", "Composition", "GravitonPairAmplitude", "FiniteDimension", "LogarithmicCorrection", "NormalizedSewing", "TwoCopyPurity", "AreaBinning", "KMS", "CausalDiamondClock", "GibbsJensen", "HilbertBasisIsometries", "HilbertBasisSums", "OccupationNumbers", "Dilogarithm", "TraceClassBounds"]
+roots = ["NullCone"]
+globs = ["NullCone.*"]

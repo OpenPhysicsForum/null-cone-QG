@@ -6,7 +6,7 @@ Authors: Sabrina Pasterski
 module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
-public import HilbertBasisIsometries
+public import NullCone.ForMathlib.HilbertBasis.Isometries
 public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.OrthonormalMeasurement
 public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.Trace
 public import PhyslibAlpha.ProbabilisticTheory.State.Basic

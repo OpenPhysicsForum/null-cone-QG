@@ -1,4 +1,4 @@
-% unreviewed:claude-code-claude-opus-5-5 (2026-12-08)
+% under-review:claude-code-claude-opus-5-5 (2026-12-08)
 %
 \documentclass[a4paper,11pt]{article}%
 \usepackage{amsmath,amssymb,amsthm}%
@@ -94,54 +94,68 @@ repository by file, line and name, as in \lean{main-defs.tex}.
 \section{The pipeline}
 \label{sec:pipeline}
 
-\Cref{tab:pipeline} lists the steps. Each step uses the output of the previous
-one, and \cref{step:s6} also uses the gluing rules of \cref{step:s1}. The JT
-gravity model of ref.~\cite[Section~2.2]{Chandrasekaran2026}, in which the steps
-can be carried out explicitly, is in \cref{app:jt}. \Cref{app:compare} compares
-the steps with the crossed-product route of~\cite{CLPW2023, FJLRW2024}, which
-starts from a type~III$_1$ algebra with a faithful KMS state and adjoins an
-observer, and which returns type~I when applied to a type~I input.
+\Cref{tab:pipeline} lists the steps, the tools each uses and its status; the
+assumptions in parentheses are those of \cref{tab:assumptions}. Each step uses
+the output of the previous one, and \cref{step:s6} also uses the gluing rules of
+\cref{step:s1}. The JT gravity model of
+ref.~\cite[Section~2.2]{Chandrasekaran2026}, in which the steps can be carried
+out explicitly, is in \cref{app:jt}. \Cref{app:compare} compares the steps with
+the crossed-product route of~\cite{CLPW2023, FJLRW2024}, which starts from a
+type~III$_1$ algebra with a faithful KMS state and adjoins an observer, and
+which returns type~I when applied to a type~I input.
 %
 {\small
 %
 \begin{longtable}{%
   @{}>{\raggedright\arraybackslash}p{0.7cm}%
-  >{\raggedright\arraybackslash}p{3.6cm}%
-  >{\raggedright\arraybackslash}p{4.6cm}%
-  >{\raggedright\arraybackslash}p{5.4cm}%
+  >{\raggedright\arraybackslash}p{3.0cm}%
+  >{\raggedright\arraybackslash}p{3.9cm}%
+  >{\raggedright\arraybackslash}p{4.4cm}%
+  >{\raggedright\arraybackslash}p{2.4cm}%
   @{}%
 }%
   \caption{The steps of ref.~\cite{Chandrasekaran2026} from the algebra to the
   trace.}%
   \label{tab:pipeline}\\
   \toprule
-  Step & Output & ref.~\cite{Chandrasekaran2026} location & Tools; status \\
+  Step & Output & ref.~\cite{Chandrasekaran2026} location & Tools & Status \\
   \midrule
   \endfirsthead
   \toprule
-  Step & Output & ref.~\cite{Chandrasekaran2026} location & Tools; status \\
+  Step & Output & ref.~\cite{Chandrasekaran2026} location & Tools & Status \\
   \midrule
   \endhead
   \bottomrule
   \endfoot
   \labelcref{step:s1} & C*-algebra $\alg$ of source unitaries %
   & Section~4.1, (4.2), (4.3); App.~C.1, (C.6) %
-  & dynamical C*-algebra; \proved{} modulo A1--A3 \\
+  & universal C*-algebra of generators and relations; relative $S$-matrices %
+  & \proved{} (A1--A3) \\
   \labelcref{step:s2} & $\mathcal{M}_\area = \BH{\mathcal{K}_\area}$ %
   & Section~4.3, (4.9), (4.12), (4.13); App.~C.3, (C.20), (C.21) %
-  & incomplete tensor product, Weyl quantization; \proved{} given A4 \\
+  & Stone--von Neumann theorem; incomplete tensor product; irreducibility of the
+  Fock representation; Weyl quantization %
+  & \proved{} (A4) \\
   \labelcref{step:s3} & $\pi_\omega(\alg)'' = \BH{\Hom}$ %
   & Section~4.5, (4.27)--(4.29); Section~7.1 %
-  & pure extension, GNS; \argued{} (gap A5) \\
+  & Krein--Milman theorem (pure extensions); GNS construction; Radon--Nikodym
+  correspondence for the commutant; bicommutant theorem %
+  & \argued{} (A5); steps 2--6 \proved{} \\
   \labelcref{step:s4} & $\BH{\HD}$, $\HD = \PD \Hom \neq 0$ %
   & Sections 5.1--5.2, (5.5)--(5.7), (5.24), (5.25) %
-  & closed forms, corners; \argued{} (A6) \\
+  & Kato's representation theorem; spectral theorem; corners of
+  $\BH{\mathcal{H}}$ %
+  & \argued{} (A6) \\
   \labelcref{step:s5} & $\dim \HD < \infty$ %
   & Section~5.3, (5.35), (5.37), (5.43), (D.24) %
-  & sewing contradiction; \argued{} (A7, A8) \\
+  & spectral projections of the area; permutation of a basis; strong convergence
+  of nets of projections %
+  & \argued{} (A7, A8) \\
   \labelcref{step:s6} & $\rho_\diam$, $Z_{\diam, 1}$, a trace %
   & (5.28), (5.44); App.~E, (E.7a), (E.12) %
-  & Gibbs weight, Hilbert algebras; \argued{} (A9) \\
+  & functional calculus; trace in finite dimension; Hilbert algebras (App.~E
+  only) %
+  & \argued{} (A9) \\
 \end{longtable}
 %
 }
@@ -505,12 +519,14 @@ two-point function of ref.~\cite[App.~D.2]{Chandrasekaran2026}.
 \emph{Assumptions:} A7, which ref.~\cite{Chandrasekaran2026} derives from
 diffeomorphism invariance~\cite{ChandrasekaranQ-finite}, and A8. \emph{Status:}
 \argued{}. \emph{Lean:} steps~4--6 are abstracted by
-\lean{NormalizedSewing.lean:172} (\lean{finite_of_sewing}), which assumes a
-countable index set, whereas ref.~\cite{Chandrasekaran2026} orders the cycles by
-inclusion for an uncountable basis~\cite{ChandrasekaranQ-finite}. Two related
-criteria are \lean{KMS.lean:139} (\lean{finiteDimensional_of_kms}), for a state
-on all bounded operators that satisfies a KMS-type relation with an invertible
-weight $0 \le W \le 1$, and \lean{ExchangeTrace.lean:84}
+\lean{NullCone/CausalDiamond/Sewing/Normalized.lean:172}
+(\lean{finite_of_sewing}), which assumes a countable index set, whereas
+ref.~\cite{Chandrasekaran2026} orders the cycles by inclusion for an uncountable
+basis~\cite{ChandrasekaranQ-finite}. Two related criteria are
+\lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean:139}
+(\lean{finiteDimensional_of_kms}), for a state on all bounded operators that
+satisfies a KMS-type relation with an invertible weight $0 \le W \le 1$, and
+\lean{NullCone/CausalDiamond/FiniteDimension/ExchangeTrace.lean:84}
 (\lean{finrank_le_exp_mul_of_exchange}).
 
 \subsection{The trace, from \cref{tab:pipeline}}
@@ -543,9 +559,10 @@ algebra~\cite{Takesaki1970},~\cite[(E.7a)]{Chandrasekaran2026}, and the type~I
 sectors with integer weights
 of~\cite{CDMW2024},~\cite[(E.12)]{Chandrasekaran2026}, quoted
 in~\cite{ChandrasekaranQ-trace}. \emph{Assumptions:} A9. \emph{Status:}
-\argued{}. \emph{Lean:} \lean{KMS.lean:27} (\lean{kmsTrace}) defines the
-functional $X \mapsto \varphi(W^{-1/2} X W^{-1/2})$; physlib has weights and
-normal states.
+\argued{}. \emph{Lean:}
+\lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean:27} (\lean{kmsTrace})
+defines the functional $X \mapsto \varphi(W^{-1/2} X W^{-1/2})$; physlib has
+weights and normal states.
 
 % Back to the standard numbering.
 \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
@@ -588,10 +605,11 @@ support they need.
         invertible density matrix $\rho$, a state is KMS for $\mathrm{Ad} \,
         \rho^{\iu t}$ at inverse temperature $\beta$ if and only if it equals
         $\tr(\rho^\beta \, \cdot)/\tr \rho^\beta$. The relation assumed in
-        \lean{KMS.lean:139} (\lean{finiteDimensional_of_kms}) is the
-        analytically continued form of this condition, so this target connects
-        the existing file to the statement of ref.~\cite{Chandrasekaran2026}
-        that $\rho_\diam$ is the Gibbs state of the boost.
+        \lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean:139}
+        (\lean{finiteDimensional_of_kms}) is the analytically continued form of
+        this condition, so this target connects the existing file to the
+        statement of ref.~\cite{Chandrasekaran2026} that $\rho_\diam$ is the
+        Gibbs state of the boost.
     \end{enumerate}
     %
   \item \emph{Needs new infrastructure.} The irreducibility of the Fock
@@ -651,7 +669,8 @@ statement that ref.~\cite{Chandrasekaran2026} leaves open.
   A1 & Countably many canonical pairs parametrize smooth expanding null data,
   with cutoff $\epsilon > 0$ and an invertible angular identification %
   & \labelcref{step:s1} & derived, App.~A.4 %
-  & Physical input, in part: argument \lean{b} of \lean{FiniteDimension.lean:36}
+  & Physical input, in part: argument \lean{b} of
+  \lean{NullCone/CausalDiamond/FiniteDimension/Basic.lean:36}
   (\lean{finiteDimensional_of_focusing}), a Hilbert basis indexed by the
   occupation numbers of the modes. \\
   A2 & The admissible deformations, including time evolution $V_\mathscr{M}$,
@@ -664,7 +683,8 @@ statement that ref.~\cite{Chandrasekaran2026} leaves open.
   & To prove; none. \\
   A4 & Choice of Gaussian centers and widths %
   & \labelcref{step:s2} & choice %
-  & Parameter: the widths as \lean{GravitonPairAmplitude.lean:25}
+  & Parameter: the widths as
+  \lean{NullCone/CausalDiamond/GravitonPairAmplitude.lean:25}
   (\lean{modeVariance}); the centers do not appear. \\
   A5 & A pure state extends the Gaussian state and reproduces the reflected
   overlap %
@@ -675,22 +695,26 @@ statement that ref.~\cite{Chandrasekaran2026} leaves open.
   $\PD \ket{\Omega_\area} \neq 0$ for $\ell(\diam)$ large enough %
   & \labelcref{step:s4} & \argued{}, Section~7.2 %
   & Physical input; none. The clock and $\PD$ are not defined, and $\HD$ is the
-  ambient type \lean{E} of \lean{KMS.lean}. \\
+  ambient type \lean{E} of
+  \lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean}. \\
   A7 & Sewing: for every exhaustion by finite unions of cycles, the cut
   amplitudes converge to the uncut amplitude %
   & \labelcref{step:s5} & \assumed{} %
-  & Physical input: argument \lean{hsew} of \lean{NormalizedSewing.lean:172}
+  & Physical input: argument \lean{hsew} of
+  \lean{NullCone/CausalDiamond/Sewing/Normalized.lean:172}
   (\lean{finite_of_sewing}), for exhaustions indexed by $\mathbb{N}$ of a
   countable basis. \\
   A8 & The one-loop two-point function across $S$ and its boost dependence %
   & \labelcref{step:s5} & computed, App.~D.2 %
   & Physical input: arguments \lean{hD}, the bound (5.37) on the response, and
-  \lean{hne}, a nonzero uncut value, of \lean{NormalizedSewing.lean:172}
+  \lean{hne}, a nonzero uncut value, of
+  \lean{NullCone/CausalDiamond/Sewing/Normalized.lean:172}
   (\lean{finite_of_sewing}). \\
   A9 & Continuing the boost to rapidity $\iu \pi$ gives the weight
   $\eu^{-\hat{\area}/(4 G_N \hbar)}$ %
   & \labelcref{step:s6} & \assumed{} %
-  & Physical input: argument \lean{W} of \lean{KMS.lean:27} (\lean{kmsTrace}),
+  & Physical input: argument \lean{W} of
+  \lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean:27} (\lean{kmsTrace}),
   an invertible weight $0 \le W \le 1$ in the role of $\tilde{\rho}_\diam$. \\
 \end{longtable}
 %

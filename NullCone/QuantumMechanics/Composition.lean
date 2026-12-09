@@ -5,7 +5,7 @@ Authors: Sabrina Pasterski
 -/
 module
 
-public import HilbertBasisSums
+public import NullCone.ForMathlib.HilbertBasis.Sums
 
 /-! # Composing transition amplitudes through projected cuts -/
 

@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import TraceClassBounds
+public import NullCone.ForMathlib.ProbabilisticTheory.TraceClassBounds
 
 /-! # The gravitational clock of a JT gravity causal diamond -/
 

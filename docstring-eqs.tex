@@ -1,4 +1,4 @@
-% unreviewed:claude-code-claude-opus-5-5 (2026-12-08)
+% under-review:claude-code-claude-opus-5-5 (2026-12-08)
 %
 \documentclass[a4paper,11pt]{article}%
 \usepackage{amsmath,amssymb}%
@@ -85,10 +85,11 @@ $\epsilon$ between 0 and 1:
   \tag{2.4c}
 \end{equation}
 %
-This is \lean{CausalDiamondClock.lean:24} (\lean{clockReading}), with arguments
-\lean{L}, $\varepsilon$ and \lean{w} for $\Lads$, $\epsilon$ and $w$. The
-declaration \lean{CausalDiamondClock.lean:31} (\lean{unitClockReading}) is the
-same reading divided by $\Lads$, as a function of $x = w/(2 \Lads)$.
+This is \lean{NullCone/JTGravity/CausalDiamondClock.lean:24}
+(\lean{clockReading}), with arguments \lean{L}, $\varepsilon$ and \lean{w} for
+$\Lads$, $\epsilon$ and $w$. The declaration
+\lean{NullCone/JTGravity/CausalDiamondClock.lean:31} (\lean{unitClockReading})
+is the same reading divided by $\Lads$, as a function of $x = w/(2 \Lads)$.
 
 The paper then holds the matter field in a normalized state $\ket{\xi}$ and
 varies the phase of a normalized smooth clock wavefunction $h(u_*)$. Let $F$ be
@@ -106,10 +107,11 @@ orthonormal:
 \end{align}
 %
 The integral in (2.14c) equals the Kronecker delta $\delta_{mn}$. The
-declarations \lean{CausalDiamondClock.lean:79} (\lean{cumulativeProbability})
-and \lean{CausalDiamondClock.lean:82} (\lean{phaseState}) are $F$ and the
-wavefunction of $\Psi_n$, without the factor $\ket{\xi}$; the overlap (2.14c) is
-the lemma \lean{CausalDiamondClock.lean:102}
+declarations \lean{NullCone/JTGravity/CausalDiamondClock.lean:79}
+(\lean{cumulativeProbability}) and
+\lean{NullCone/JTGravity/CausalDiamondClock.lean:82} (\lean{phaseState}) are $F$
+and the wavefunction of $\Psi_n$, without the factor $\ket{\xi}$; the overlap
+(2.14c) is the lemma \lean{NullCone/JTGravity/CausalDiamondClock.lean:102}
 (\lean{integral_phaseState_overlap}).
 
 \section{The graviton pair and the composition of cuts}
@@ -130,9 +132,10 @@ integrated from the cutoff $\epsilon$ to $v$:
 \end{equation}
 %
 It is nonnegative, since $\eu^{2 \hat{z}^1}$ is positive. The declaration
-\lean{RadialClockBound.lean:49} (\lean{radialCost}) is a convex combination
-$\sum_k p_k \Xi_k$ of Hermitian matrices $\Xi_k$, which I read as values of
-$\hat{\Xi}_y(v)$ at points $v_k$ of one generator, truncated to finite matrices.
+\lean{NullCone/CausalDiamond/RadialClockBound.lean:49} (\lean{radialCost}) is a
+convex combination $\sum_k p_k \Xi_k$ of Hermitian matrices $\Xi_k$, which I
+read as values of $\hat{\Xi}_y(v)$ at points $v_k$ of one generator, truncated
+to finite matrices.
 
 \paragraph{The translated graviton pair.}
 The paper emits two gravitons in one polarization and one spherical harmonic on
@@ -152,7 +155,8 @@ is
 \end{equation}
 %
 The paper writes $c_k$ also as $\sqrt{2} (\Delta q_k)^2$, before the last
-fraction. The declaration \lean{GravitonPairAmplitude.lean:25}
+fraction. The declaration
+\lean{NullCone/CausalDiamond/GravitonPairAmplitude.lean:25}
 (\lean{modeVariance}) is the variance $(\Delta q_n)^2$, with argument \lean{s}
 for $s_b$; its docstring cites the text before (4.35), where the variance is
 chosen.
@@ -178,9 +182,10 @@ Its last step uses $\sum_k 1/k^2 = \pi^2/6$, the value of the dilogarithm at~1.
 In version~1, eq.~(4.33) instead multiplied each $c_k^2$ by the phase $\eu^{-2
 \iu k/s}$, with $s$ for $s_b$, and summed the result into the dilogarithm
 $\mathrm{Li}_2$ at $\eu^{-2 \iu/s}$, divided by $2 s^2$. The declaration
-\lean{GravitonPairAmplitude.lean:28} (\lean{pairOverlap}) is the term $c_k^2
-\eu^{-2 \iu k/s}$, whose modulus is the summand $c_k^2$ of $\norm{\psi_{2,
-N}}^2$ in (4.39), and \lean{Dilogarithm.lean:21} (\lean{dilog}) is the series of
+\lean{NullCone/CausalDiamond/GravitonPairAmplitude.lean:28} (\lean{pairOverlap})
+is the term $c_k^2 \eu^{-2 \iu k/s}$, whose modulus is the summand $c_k^2$ of
+$\norm{\psi_{2, N}}^2$ in (4.39), and
+\lean{NullCone/ForMathlib/Dilogarithm.lean:21} (\lean{dilog}) is the series of
 $\mathrm{Li}_2$.
 
 At first order in $G_N$ at fixed $N$, the leading ultraviolet contribution to
@@ -196,13 +201,14 @@ the same matrix element is a harmonic sum, which diverges logarithmically:
   \tag{4.40}
 \end{equation}
 %
-The declaration \lean{GravitonPairAmplitude.lean:83} (\lean{truncatedPair}) is
-the truncated sum of version~1, eq.~(4.34): the sum of $\eu^{-2 \iu g n}/n^2$
-over $n \le N$, times $g^2/2$, where $g = 1/s$. The lemma
-\lean{GravitonPairAmplitude.lean:121} (\lean{cubicCoeff_truncatedPair}) shows
-that its coefficient of $g^3$ is $-\iu \sum_{n \le N} 1/n$, the harmonic sum of
-version~1. \cld{The sign is opposite to (4.40), which computes a commutator
-rather than the overlap of version~1, so the docstring says only ``cf.''.}
+The declaration \lean{NullCone/CausalDiamond/GravitonPairAmplitude.lean:83}
+(\lean{truncatedPair}) is the truncated sum of version~1, eq.~(4.34): the sum of
+$\eu^{-2 \iu g n}/n^2$ over $n \le N$, times $g^2/2$, where $g = 1/s$. The lemma
+\lean{NullCone/CausalDiamond/GravitonPairAmplitude.lean:121}
+(\lean{cubicCoeff_truncatedPair}) shows that its coefficient of $g^3$ is $-\iu
+\sum_{n \le N} 1/n$, the harmonic sum of version~1. \cld{The sign is opposite to
+(4.40), which computes a commutator rather than the overlap of version~1, so the
+docstring says only ``cf.''.}
 
 \paragraph{Intermediate states on several cuts.}
 Let $U_j$ be the time evolution between consecutive caps, $P_j$ the projection
@@ -220,11 +226,13 @@ bounded cut by cut:
   \tag{4.54}
 \end{equation}
 %
-The two products in (4.54) are \lean{Composition.lean:22} (\lean{fullEvolution})
-and \lean{Composition.lean:27} (\lean{projectedEvolution}), with the steps
-indexed from~0. \cld{The Lean recursion also projects before the first step, so
-it agrees with (4.54) when the first projection is the identity.} The bound is
-the lemma \lean{Composition.lean:49}
+The two products in (4.54) are
+\lean{NullCone/QuantumMechanics/Composition.lean:22} (\lean{fullEvolution}) and
+\lean{NullCone/QuantumMechanics/Composition.lean:27}
+(\lean{projectedEvolution}), with the steps indexed from~0. \cld{The Lean
+recursion also projects before the first step, so it agrees with (4.54) when the
+first projection is the identity.} The bound is the lemma
+\lean{NullCone/QuantumMechanics/Composition.lean:49}
 (\lean{norm_inner_projected_evolution_sub_le}).
 
 \section{The clock, the area variance and the trace}
@@ -246,9 +254,10 @@ exponential of the focusing operator (4.16) over the generators:
   \tag{5.4}
 \end{equation}
 %
-The declaration \lean{RadialClockBound.lean:44} (\lean{clockIntegral}) is the
-sum $\sum_k \Delta_k \exp(\Xi_k)$, which I read as a Riemann sum of the inner
-integral over $v$ on one generator, without the factors $\hat{\varrho}_S(y)$.
+The declaration \lean{NullCone/CausalDiamond/RadialClockBound.lean:44}
+(\lean{clockIntegral}) is the sum $\sum_k \Delta_k \exp(\Xi_k)$, which I read as
+a Riemann sum of the inner integral over $v$ on one generator, without the
+factors $\hat{\varrho}_S(y)$.
 
 \paragraph{The weight of the preparation.}
 Let $C_\diam$ prepare the state of the causal diamond, let $C_b$ be the same
@@ -264,9 +273,10 @@ intermediate states and the minimum of the Gaussian factor are
 \end{equation}
 %
 The paper then shows that $\tilde{\rho}_\diam$ is positive and bounded by the
-identity. The declaration \lean{KMS.lean:27} (\lean{kmsTrace}) builds, from a
-state $\varphi$ and an invertible weight $W$, the functional that sends $X$ to
-$\varphi(W^{-1/2} X W^{-1/2})$; the weight plays the role of
+identity. The declaration
+\lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean:27} (\lean{kmsTrace})
+builds, from a state $\varphi$ and an invertible weight $W$, the functional that
+sends $X$ to $\varphi(W^{-1/2} X W^{-1/2})$; the weight plays the role of
 $\tilde{\rho}_\diam$. Its docstring also cites the density matrix, the partition
 function and the dimension of the diamond's Hilbert space $\HD$, which are
 %
@@ -312,8 +322,8 @@ interval of width $\Delta s$ and $N$ states inside it:
 \end{equation}
 %
 In the eigenbasis of $\shat$ the spread is the weighted variance
-\lean{NormalizedSewing.lean:27} (\lean{areaVar}), whose arguments \lean{lam} and
-\lean{t} are the eigenvalues and their weights.
+\lean{NullCone/CausalDiamond/Sewing/Normalized.lean:27} (\lean{areaVar}), whose
+arguments \lean{lam} and \lean{t} are the eigenvalues and their weights.
 
 \section{The logarithmic correction}
 \label{sec:log}
@@ -331,8 +341,9 @@ tends to a power law:
   \tag{5.68}
 \end{equation}
 %
-The declaration \lean{LogarithmicCorrection.lean:73} (\lean{areaMoment}) is the
-moment $\int_0^1 a^r \dd{(a^p)}$ of this law, with $p = q/[2(1 - q)]$.
+The declaration \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:73}
+(\lean{areaMoment}) is the moment $\int_0^1 a^r \dd{(a^p)}$ of this law, with $p
+= q/[2(1 - q)]$.
 
 \paragraph{The one-loop coefficient.}
 Let $W_\ell(s)$ be the density of states per unit area weighted by $\eu^{-s}$,
@@ -351,14 +362,15 @@ $\ell_P$ the Planck length. The graviton and ghost heat kernels give
   \tag{5.93}
 \end{equation}
 %
-The declaration \lean{LogarithmicCorrection.lean:23}
+The declaration \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:23}
 (\lean{heatKernelCoefficient}) is the factor $53/45$, and
-\lean{LogarithmicCorrection.lean:26} (\lean{clockExponent}) is the contribution
-$106/45$ of the curvature term to the coefficient of $\log s$. \cld{The term $n
-- 1$ adds $-1/2$, so that $167/90 = 106/45 - 1/2$. The Lean file multiplies
-$53/45$ by $64 \pi^2/(4 \pi)^2$, where $64 \pi^2$ is the curvature integral over
-the Euclidean black hole shown in Fig.~35 of the paper, and by $1/2$, which
-converts $\log(b/\ell_P)$ into $\log s$.}
+\lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:26}
+(\lean{clockExponent}) is the contribution $106/45$ of the curvature term to the
+coefficient of $\log s$. \cld{The term $n - 1$ adds $-1/2$, so that $167/90 =
+106/45 - 1/2$. The Lean file multiplies $53/45$ by $64 \pi^2/(4 \pi)^2$, where
+$64 \pi^2$ is the curvature integral over the Euclidean black hole shown in
+Fig.~35 of the paper, and by $1/2$, which converts $\log(b/\ell_P)$ into $\log
+s$.}
 
 Integrating $W_\ell$ over an area band of width proportional to $s_*$, with $y =
 s/s_*$ between the fractions $a_1$ and $a_2$, adds one to the coefficient:
@@ -380,10 +392,11 @@ fixes the exponent $q$ of (5.68):
 \end{equation}
 %
 The paper writes $167/90 + 1$ between the two fractions for $c_\diam$. The
-declaration \lean{LogarithmicCorrection.lean:35} (\lean{qOfExponent}) inverts
-the first equality, $q = 2 p/(2 p + 1)$ at $p = c_\diam$, and the lemma
-\lean{LogarithmicCorrection.lean:48} (\lean{q_eq}) evaluates it at $p = 106/45 +
-1/2$.
+declaration \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:35}
+(\lean{qOfExponent}) inverts the first equality, $q = 2 p/(2 p + 1)$ at $p =
+c_\diam$, and the lemma
+\lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:48} (\lean{q_eq})
+evaluates it at $p = 106/45 + 1/2$.
 
 \paragraph{Fixed mass.}
 Let $M$ be the mass of the black hole measured at infinity and $s_M = 4 \pi G_N
@@ -397,30 +410,32 @@ at fixed mass:
   \tag{5.104}
 \end{equation}
 %
-The declaration \lean{LogarithmicCorrection.lean:94}
+The declaration \lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:94}
 (\lean{fixedMassCoefficientOf}) is $c_M$ as a function of a curvature exponent
 $\kappa$ and a shift $\mu$, with $c_\diam = \kappa + 1 - \mu$; the values
 $\kappa = 106/45$ and $\mu = 1/2$ give (5.95) and (5.104). The declaration
-\lean{LogarithmicCorrection.lean:64} (\lean{senLocalCoefficient}) is $424/90$,
-which equals $2 c_M$. It is the coefficient $212/45$ of $\log(b/\ell_P)$ shown
-with $W_\ell(s)$ in Fig.~35 of the paper, which has no equation number and is
-therefore not displayed here.
+\lean{NullCone/Schwarzschild/LogarithmicCorrection.lean:64}
+(\lean{senLocalCoefficient}) is $424/90$, which equals $2 c_M$. It is the
+coefficient $212/45$ of $\log(b/\ell_P)$ shown with $W_\ell(s)$ in Fig.~35 of
+the paper, which has no equation number and is therefore not displayed here.
 
 \section{Declarations without a paper equation}
 \label{sec:helpers}
 
 Seven docstrings describe helpers and cite no equation. The declaration
-\lean{GibbsJensen.lean:62} (\lean{eigenCoeff}) gives the coefficients of a
-vector in the eigenbasis of a Hermitian matrix. The declarations
-\lean{HilbertBasisIsometries.lean:25} (\lean{rangeSubspace}),
-\lean{HilbertBasisIsometries.lean:45} (\lean{rangeBasis}) and
-\lean{HilbertBasisIsometries.lean:72} (\lean{rangeIsometry}) build an isometry
-from an injective map of the indices of a Hilbert basis, for the lemma
-\lean{exists_two_isometries} used by \lean{KMS.lean}. The declarations
-\lean{NormalizedSewing.lean:184} (\lean{twoAreaLam}),
-\lean{NormalizedSewing.lean:187} (\lean{twoAreaCutoff}) and
-\lean{NormalizedSewing.lean:198} (\lean{twoAreaResponse}) set up an example with
-two area eigenvalues.
+\lean{NullCone/ForMathlib/GibbsJensen.lean:62} (\lean{eigenCoeff}) gives the
+coefficients of a vector in the eigenbasis of a Hermitian matrix. The
+declarations \lean{NullCone/ForMathlib/HilbertBasis/Isometries.lean:25}
+(\lean{rangeSubspace}),
+\lean{NullCone/ForMathlib/HilbertBasis/Isometries.lean:45} (\lean{rangeBasis})
+and \lean{NullCone/ForMathlib/HilbertBasis/Isometries.lean:72}
+(\lean{rangeIsometry}) build an isometry from an injective map of the indices of
+a Hilbert basis, for the lemma \lean{exists_two_isometries} used by
+\lean{NullCone/ForMathlib/ProbabilisticTheory/KMS.lean}. The declarations
+\lean{NullCone/CausalDiamond/Sewing/Normalized.lean:184} (\lean{twoAreaLam}),
+\lean{NullCone/CausalDiamond/Sewing/Normalized.lean:187} (\lean{twoAreaCutoff})
+and \lean{NullCone/CausalDiamond/Sewing/Normalized.lean:198}
+(\lean{twoAreaResponse}) set up an example with two area eigenvalues.
 %
 \begin{thebibliography}{9}
   \bibitem{Chandrasekaran2026}
