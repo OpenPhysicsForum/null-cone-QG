@@ -23,6 +23,7 @@ open ComplexOrder InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
+/-- Functional X ↦ φ(W^{-1/2} X W^{-1/2}) of a state φ; W plays ρ̃_D of v3 eqs. (5.35b), (5.44). -/
 def kmsTrace (φ : 𝓢[ℂ, E →L[ℂ] E]) (W : E →L[ℂ] E) : 𝓟[ℂ, E →L[ℂ] E] :=
   φ.toPositiveLinearMap.comp (PositiveLinearMap.conjugateₚ ℂ (CFC.sqrt (Ring.inverse W)))
 

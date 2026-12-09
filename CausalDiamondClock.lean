@@ -20,12 +20,14 @@ noncomputable section
 
 open Real
 
+/-- JT clock reading u_*(w) at width w, with L = L_AdS and λ_c = εw/2; v3 eq. (2.4c). -/
 def clockReading (L ε w : ℝ) : ℝ :=
   L * (sinh (w / (2 * L)) - sinh (ε * w / (2 * L))) / cosh (ε * w / (2 * L))
 
 lemma clockReading_zero (L ε : ℝ) : clockReading L ε 0 = 0 := by
   simp [clockReading]
 
+/-- The clock reading of v3 eq. (2.4c) in units of L, at x = w/(2L); see `clockReading_eq`. -/
 def unitClockReading (ε x : ℝ) : ℝ := (sinh x - sinh (ε * x)) / cosh (ε * x)
 
 lemma clockReading_eq (L ε w : ℝ) :
@@ -73,8 +75,10 @@ lemma clockReading_strictMonoOn {L ε : ℝ} (hL : 0 < L) (hε : 0 < ε) (hε1 :
   · exact div_nonneg hw' h2L.le
   · exact div_lt_div_of_pos_right hww' h2L
 
+/-- Cumulative probability F(u) = ∫₀ᵘ |h(v)|² dv of the clock wavefunction h; v3 eq. (2.14b). -/
 def cumulativeProbability (h : ℝ → ℂ) (u : ℝ) : ℝ := ∫ v in (0 : ℝ)..u, ‖h v‖ ^ 2
 
+/-- Phase state Ψₙ(u) = h(u) exp(2πi n F(u)) of the JT clock; v3 eq. (2.14a). -/
 def phaseState (h : ℝ → ℂ) (n : ℤ) (u : ℝ) : ℂ :=
   h u * Complex.exp (↑(2 * π * n * cumulativeProbability h u) * Complex.I)
 

@@ -17,6 +17,7 @@ noncomputable section
 
 open Real
 
+/-- Dilogarithm Li₂(z) = ∑_{k≥1} zᵏ/k² of v1 eq. (4.33); v3 keeps only Li₂(1) = π²/6, eq. (4.39). -/
 def dilog (z : ℂ) : ℂ := ∑' k : ℕ, z ^ (k + 1) / ((k + 1 : ℕ) : ℂ) ^ 2
 
 lemma summable_norm_dilog_term {z : ℂ} (hz : ‖z‖ ≤ 1) :

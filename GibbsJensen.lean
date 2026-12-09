@@ -58,6 +58,7 @@ lemma re_dotProduct_sum_smul_mulVec {ι : Type*} [Fintype ι] (A : ι → Matrix
 
 namespace IsHermitian
 
+/-- Coefficients of ψ in the eigenbasis of the Hermitian matrix X (helper; no paper equation). -/
 def eigenCoeff {X : Matrix n n ℂ} (hX : X.IsHermitian) (ψ : n → ℂ) : n → ℂ :=
   star (hX.eigenvectorUnitary : Matrix n n ℂ) *ᵥ ψ
 

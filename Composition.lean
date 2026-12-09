@@ -18,10 +18,12 @@ open Filter Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
+/-- The state U_{j-1} ⋯ U_0 ψ after j steps, keeping all intermediate states; v3 eq. (4.54). -/
 def fullEvolution (U : ℕ → E →L[ℂ] E) (ψ : E) : ℕ → E
   | 0 => ψ
   | j + 1 => U j (fullEvolution U ψ j)
 
+/-- The state U_{j-1} P_{j-1} ⋯ U_0 P_0 ψ, keeping only the range of each P_i; v3 eq. (4.54). -/
 def projectedEvolution (U P : ℕ → E →L[ℂ] E) (ψ : E) : ℕ → E
   | 0 => ψ
   | j + 1 => U j (P j (projectedEvolution U P ψ j))

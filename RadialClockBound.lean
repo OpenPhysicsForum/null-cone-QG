@@ -40,10 +40,12 @@ lemma regulated_radial_bound {ι : Type*} [Fintype ι] (Ξ : ι → Matrix n n �
   have := log_le_log hpos hmono
   linarith
 
+/-- Riemann sum ∑ₖ Δₖ exp(Ξₖ) of the v-integral of e^{Ξ_y(v)} in the clock, v3 eq. (5.4). -/
 def clockIntegral {ι : Type*} [Fintype ι] (Ξ : ι → Matrix n n ℂ) (Δ : ι → ℝ) :
     Matrix n n ℂ :=
   ∑ k, (Δ k : ℂ) • cfc Real.exp (Ξ k)
 
+/-- Average ∑ₖ pₖ Ξₖ of focusing operators Ξₖ, as Ξ_y(v) of v3 eq. (4.16), with weights pₖ. -/
 def radialCost {ι : Type*} [Fintype ι] (Ξ : ι → Matrix n n ℂ) (p : ι → ℝ) : Matrix n n ℂ :=
   ∑ k, (p k : ℂ) • Ξ k
 
