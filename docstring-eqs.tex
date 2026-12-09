@@ -1,0 +1,431 @@
+% unreviewed:claude-code-claude-opus-5-5 (2026-12-08)
+%
+\documentclass[a4paper,11pt]{article}%
+\usepackage{amsmath,amssymb}%
+\usepackage{claudenotes}%
+\notesmodel{claude-opus-5-5}%
+%
+\usepackage{bm}%
+\usepackage{mathtools}%
+\usepackage{mathrsfs}%
+\input{base-macros.tex}%
+%
+\usepackage[%
+  pdfusetitle,%
+  bookmarksnumbered,%
+  colorlinks,%
+  allcolors=blue,%
+]{hyperref}%
+\usepackage{cleveref}%
+%
+\usepackage{graphicx}%
+\usepackage[most]{tcolorbox}%
+\usepackage[T1]{fontenc}%
+\usepackage{microtype}%
+%
+\input{macros.tex}%
+%
+\DeclareUrlCommand{\lean}{\urlstyle{tt}}%
+\newcommand{\area}{\mathscr{A}}%
+\newcommand{\shat}{\hat{s}}%
+\newcommand{\diam}{\mathscr{D}}%
+\newcommand{\HD}{\mathcal{H}_{\mathscr{D}}}%
+\newcommand{\clock}{\hat{\bar{u}}_{*}}%
+\newcommand{\Lads}{L_{\mathrm{AdS}}}%
+\newcommand{\ahat}{\hat{\mathsf{a}}}%
+\newcommand{\rhoP}{\rho_{P}}%
+%
+\begin{document}
+
+\title{The version-3 equations cited in the docstrings of the Lean files}
+\author{}
+\date{2026-12-08}
+%
+\makeshorttitle
+
+\section{Scope}
+\label{sec:scope}
+
+On 2026-12-08 each of the 27 declarations \lean{def} of the Lean files that had
+no docstring received a one-line docstring. Twenty of these docstrings cite
+version~3 of the paper~\cite{Chandrasekaran2026}: nineteen cite equations and
+one cites a figure. Three of them also cite version~1, whose numbers the Lean
+files otherwise use. The remaining seven declarations are mathematical helpers
+without a paper equation; \cref{sec:helpers} lists them.
+
+These notes copy the cited equations from version~3 and summarize each in a
+sentence, together with the declarations whose docstrings cite it. Every display
+carries its number in version~3; I computed the numbers from the source and
+checked each against the text of the compiled
+\lean{arXiv-2611.34924v3/main.pdf}. Equations of version~1 are described in
+words, so that every number displayed here is a version-3 number. The notation
+is that of the paper, except that the imaginary unit, Euler's number and
+differentials are set upright and the trace is written $\tr$. Lean code is cited
+as in \lean{main-defs.tex}: a declaration by its file, the line of its keyword
+\lean{def} after the docstrings were added, and its name in parentheses.
+
+\section{The clock of JT gravity}
+\label{sec:jt}
+
+In the JT gravity prologue of Section~2 of the paper, the causal diamond has a
+spacelike geodesic of length $w$ joining its two corners, in anti-de~Sitter
+space of radius $\Lads$. The clock reading $u_*(w)$ is the affine parameter $u$
+along the right null generator from its past tip to the corner, multiplied by
+the derivative $\partial_u \lambda$ of the proper distance $\lambda$ on the
+slice $\Sigma_0$, whose ends lie at $\lambda_c = \epsilon w/2$ for a fixed
+$\epsilon$ between 0 and 1:
+%
+\begin{equation}
+  \begin{split}
+    u_*(w)
+    &= (\partial_u \lambda)|_{\Sigma_0} [u(w/2) - u(\lambda_c)] \\
+    &= \Lads \frac{\sinh[w/(2 \Lads)] - \sinh(\lambda_c/\Lads)}
+      {\cosh(\lambda_c/\Lads)} .
+  \end{split}
+  \tag{2.4c}
+\end{equation}
+%
+This is \lean{CausalDiamondClock.lean:24} (\lean{clockReading}), with arguments
+\lean{L}, $\varepsilon$ and \lean{w} for $\Lads$, $\epsilon$ and $w$. The
+declaration \lean{CausalDiamondClock.lean:31} (\lean{unitClockReading}) is the
+same reading divided by $\Lads$, as a function of $x = w/(2 \Lads)$.
+
+The paper then holds the matter field in a normalized state $\ket{\xi}$ and
+varies the phase of a normalized smooth clock wavefunction $h(u_*)$. Let $F$ be
+the cumulative probability of $\abs{h}^2$. The phase states $\Psi_n$, $n \in
+\mathbb{Z}$, all have the probability density $\abs{h}^2$, and they are
+orthonormal:
+%
+\begin{align}
+  \Psi_n(u_*) &= h(u_*) \eu^{2 \pi \iu n F(u_*)} \ket{\xi} ,
+  \tag{2.14a} \\
+  F(u_*) &= \int_0^{u_*} \abs{h(v)}^2 \dd{v} ,
+  \tag{2.14b} \\
+  \braket{\Psi_m}{\Psi_n} &= \int_0^1 \eu^{2 \pi \iu (n - m) s} \dd{s} .
+  \tag{2.14c}
+\end{align}
+%
+The integral in (2.14c) equals the Kronecker delta $\delta_{mn}$. The
+declarations \lean{CausalDiamondClock.lean:79} (\lean{cumulativeProbability})
+and \lean{CausalDiamondClock.lean:82} (\lean{phaseState}) are $F$ and the
+wavefunction of $\Psi_n$, without the factor $\ket{\xi}$; the overlap (2.14c) is
+the lemma \lean{CausalDiamondClock.lean:102}
+(\lean{integral_phaseState_overlap}).
+
+\section{The graviton pair and the composition of cuts}
+\label{sec:gravitons}
+
+\paragraph{The focusing operator.}
+Section~4 of the paper quantizes the conformal metric on the incoming null cone
+through the coordinates $\hat{z}^1$ and $\hat{z}^2$, functions of the affine
+parameter $s$ along the null generator through the point $y$ of the corner $S$.
+The focusing operator $\hat{\Xi}_y(v)$ is a sum of squares of their derivatives,
+integrated from the cutoff $\epsilon$ to $v$:
+%
+\begin{equation}
+  \hat{\Xi}_y(v) = \frac{1}{4} \int_\epsilon^v s \left[ (\partial_s
+  \hat{z}^1)^\dagger \partial_s \hat{z}^1 + (\partial_s \hat{z}^2)^\dagger
+  \eu^{2 \hat{z}^1} \partial_s \hat{z}^2 \right] \dd{s} .
+  \tag{4.16}
+\end{equation}
+%
+It is nonnegative, since $\eu^{2 \hat{z}^1}$ is positive. The declaration
+\lean{RadialClockBound.lean:49} (\lean{radialCost}) is a convex combination
+$\sum_k p_k \Xi_k$ of Hermitian matrices $\Xi_k$, which I read as values of
+$\hat{\Xi}_y(v)$ at points $v_k$ of one generator, truncated to finite matrices.
+
+\paragraph{The translated graviton pair.}
+The paper emits two gravitons in one polarization and one spherical harmonic on
+the incoming null cone. Let $\ket{\chi}$ be the incoming Gaussian state, $s_b$
+its mean area in units of $4 G_N \hbar$, $\hat{q}_k$ the position of the Fourier
+mode $k$ along the generators, and $\ket{2_k}$ the state with two gravitons in
+mode $k$. The variance of $\hat{q}_k$ in $\ket{\chi}$ is $(\Delta q_k)^2$, which
+the paper chooses to be $1/(2 s_b k)$, and the pair state with modes up to $N$
+is
+%
+\begin{equation}
+  \ket{\psi_{2, N}} = \sum_{k = 1}^N \left[ \hat{q}_k^{2} - (\Delta q_k)^2
+  \right] \ket{\chi} = \sum_{k = 1}^N c_k \ket{2_k} ,
+  \quad
+  c_k = \frac{1}{\sqrt{2} s_b k} .
+  \tag{4.35}
+\end{equation}
+%
+The paper writes $c_k$ also as $\sqrt{2} (\Delta q_k)^2$, before the last
+fraction. The declaration \lean{GravitonPairAmplitude.lean:25}
+(\lean{modeVariance}) is the variance $(\Delta q_n)^2$, with argument \lean{s}
+for $s_b$; its docstring cites the text before (4.35), where the variance is
+chosen.
+
+The paper bounds the change in corner area produced by the pair. Let $b$ be the
+radius of the mean area $4 \pi b^2$, $\hat{\area}$ the area operator,
+$\mathcal{Q}(H_c)$ the quantized generator of the null translation, and
+$\expval{\cdot}_c$ the connected expectation value in $\ket{\psi_{2, N}}$. The
+bound is uniform in $N$:
+%
+\begin{equation}
+  \begin{split}
+    \frac{1}{8 \pi b \hbar}
+    \abs[\big]{\expval{[\hat{\area}, \mathcal{Q}(H_c)]}_c}
+    &\le 4 \norm{\psi_{2, N}}^2
+    = \frac{2}{s_b^2} \sum_{k = 1}^N \frac{1}{k^2} \\
+    &\le \frac{\pi^2}{3 s_b^2} .
+  \end{split}
+  \tag{4.39}
+\end{equation}
+%
+Its last step uses $\sum_k 1/k^2 = \pi^2/6$, the value of the dilogarithm at~1.
+In version~1, eq.~(4.33) instead multiplied each $c_k^2$ by the phase $\eu^{-2
+\iu k/s}$, with $s$ for $s_b$, and summed the result into the dilogarithm
+$\mathrm{Li}_2$ at $\eu^{-2 \iu/s}$, divided by $2 s^2$. The declaration
+\lean{GravitonPairAmplitude.lean:28} (\lean{pairOverlap}) is the term $c_k^2
+\eu^{-2 \iu k/s}$, whose modulus is the summand $c_k^2$ of $\norm{\psi_{2,
+N}}^2$ in (4.39), and \lean{Dilogarithm.lean:21} (\lean{dilog}) is the series of
+$\mathrm{Li}_2$.
+
+At first order in $G_N$ at fixed $N$, the leading ultraviolet contribution to
+the same matrix element is a harmonic sum, which diverges logarithmically:
+%
+\begin{equation}
+  \begin{split}
+    \iu \sum_{k = 1}^N k^2 \expval{\hat{q}_k^{2}}_c
+    &= 4 \iu \sum_{k = 1}^N c_k^2 k^2 (\Delta q_k)^2
+    = \frac{\iu}{s_b^3} \sum_{k = 1}^N \frac{1}{k} \\
+    &= \frac{\iu}{s_b^3} [\log N + O(1)] .
+  \end{split}
+  \tag{4.40}
+\end{equation}
+%
+The declaration \lean{GravitonPairAmplitude.lean:83} (\lean{truncatedPair}) is
+the truncated sum of version~1, eq.~(4.34): the sum of $\eu^{-2 \iu g n}/n^2$
+over $n \le N$, times $g^2/2$, where $g = 1/s$. The lemma
+\lean{GravitonPairAmplitude.lean:121} (\lean{cubicCoeff_truncatedPair}) shows
+that its coefficient of $g^3$ is $-\iu \sum_{n \le N} 1/n$, the harmonic sum of
+version~1. \cld{The sign is opposite to (4.40), which computes a commutator
+rather than the overlap of version~1, so the docstring says only ``cf.''.}
+
+\paragraph{Intermediate states on several cuts.}
+Let $U_j$ be the time evolution between consecutive caps, $P_j$ the projection
+onto the states kept on cap $j$, and $\ket{\phi}$ and $\ket{\psi}$ the final and
+initial states. The error from omitting states on $m - 1$ intermediate cuts is
+bounded cut by cut:
+%
+\begin{equation}
+  \begin{split}
+    &\abs{\mel{\phi}{(U_m \cdots U_1 - U_m P_{m - 1} U_{m - 1} \cdots P_1 U_1)}
+    {\psi}} \\
+    &\quad \le \sqrt{\braket{\phi}{\phi}} \sum_{j = 1}^{m - 1} \norm{(1 - P_j)
+    U_j \cdots U_1 \ket{\psi}} .
+  \end{split}
+  \tag{4.54}
+\end{equation}
+%
+The two products in (4.54) are \lean{Composition.lean:22} (\lean{fullEvolution})
+and \lean{Composition.lean:27} (\lean{projectedEvolution}), with the steps
+indexed from~0. \cld{The Lean recursion also projects before the first step, so
+it agrees with (4.54) when the first projection is the identity.} The bound is
+the lemma \lean{Composition.lean:49}
+(\lean{norm_inner_projected_evolution_sub_le}).
+
+\section{The clock, the area variance and the trace}
+\label{sec:clock}
+
+\paragraph{The clock operator.}
+Let $\hat{\varrho}_S(y)$ be the area density operator at the point $y$ of the
+corner $S$ and $\bm{\epsilon}_0$ the area form of the unit sphere. The total
+area operator $\ahat$ normalizes the clock $\clock$, which averages the
+exponential of the focusing operator (4.16) over the generators:
+%
+\begin{equation}
+  \begin{split}
+    \ahat &= \int_S \hat{\varrho}_S(y) \bm{\epsilon}_0 , \\
+    \clock &= \ahat^{-1/2} \left[ \int_S \bm{\epsilon}_0(y) \int_\epsilon^1
+    \dd{v} \hat{\varrho}_S(y) \eu^{\hat{\Xi}_y(v)} \hat{\varrho}_S(y) \right]
+    \ahat^{-1/2} .
+  \end{split}
+  \tag{5.4}
+\end{equation}
+%
+The declaration \lean{RadialClockBound.lean:44} (\lean{clockIntegral}) is the
+sum $\sum_k \Delta_k \exp(\Xi_k)$, which I read as a Riemann sum of the inner
+integral over $v$ on one generator, without the factors $\hat{\varrho}_S(y)$.
+
+\paragraph{The weight of the preparation.}
+Let $C_\diam$ prepare the state of the causal diamond, let $C_b$ be the same
+preparation with a Gaussian factor $f_b$ of the dimensionless area $\shat$, and
+let $s_*$ be the largest area allowed by focusing. The weight of the
+intermediate states and the minimum of the Gaussian factor are
+%
+\begin{equation}
+  \tilde{\rho}_\diam = C_\diam^\dagger C_\diam ,
+  \quad
+  m_{b, \diam} = \min_{0 \le s \le s_*} f_b(s) > 0 .
+  \tag{5.35b}
+\end{equation}
+%
+The paper then shows that $\tilde{\rho}_\diam$ is positive and bounded by the
+identity. The declaration \lean{KMS.lean:27} (\lean{kmsTrace}) builds, from a
+state $\varphi$ and an invertible weight $W$, the functional that sends $X$ to
+$\varphi(W^{-1/2} X W^{-1/2})$; the weight plays the role of
+$\tilde{\rho}_\diam$. Its docstring also cites the density matrix, the partition
+function and the dimension of the diamond's Hilbert space $\HD$, which are
+%
+\begin{align}
+  \rho_\diam &= \frac{\eu^{-\hat{\area}/(4 G_N \hbar)}}{Z_{\diam, 1}} ,
+  \tag{5.44a} \\
+  Z_{\diam, 1} &= \tr_{\HD} \eu^{-\hat{\area}/(4 G_N \hbar)} < \infty ,
+  \tag{5.44b} \\
+  d_\diam = \dim \HD
+  &= Z_{\diam, 1}
+  \tr \left( \rho_\diam \eu^{\hat{\area}/(4 G_N \hbar)} \right) .
+  \tag{5.44c}
+\end{align}
+%
+The paper derives (5.44) from the finite dimension of $\HD$ and the bound on
+$\tilde{\rho}_\diam$.
+
+\paragraph{The area variance.}
+Let $P$ project onto finitely many intermediate states, $\rhoP$ be the
+normalized state that $C_b$ induces on them, $\hat{\mathcal{O}}$ a boundary
+observable with expectation value $\expval{\hat{\mathcal{O}}}_{\eta, P}$ after a
+boost by $\eta$, and $s_0$ a reference area. The change under the boost is
+bounded by the spread of the area about $s_0$:
+%
+\begin{equation}
+  \begin{split}
+    \rhoP &= \frac{P C_b^\dagger C_b P}{\tr(P C_b^\dagger C_b)} , \\
+    \abs{\expval{\hat{\mathcal{O}}}_{\eta, P} -
+    \expval{\hat{\mathcal{O}}}_{0, P}}
+    &\le \frac{\abs{\eta}}{\pi} \norm{\hat{\mathcal{O}}}
+    \sqrt{\tr[\rhoP (\shat - s_0)^2]} .
+  \end{split}
+  \tag{5.37}
+\end{equation}
+%
+Appendix~D bounds this spread when the cut keeps $k$ states outside an area
+interval of width $\Delta s$ and $N$ states inside it:
+%
+\begin{equation}
+  \tr[\rhoP (\shat - s_0)^2] \le (\Delta s)^2 + \frac{s_*^2 k}{(k + N)
+  \eu^{-s_*} m_{b, \diam}} .
+  \tag{D.24}
+\end{equation}
+%
+In the eigenbasis of $\shat$ the spread is the weighted variance
+\lean{NormalizedSewing.lean:27} (\lean{areaVar}), whose arguments \lean{lam} and
+\lean{t} are the eigenvalues and their weights.
+
+\section{The logarithmic correction}
+\label{sec:log}
+
+\paragraph{The area law.}
+Let $\rho_\diam$ be the density matrix (5.44a), $s_i$ its area eigenvalues in
+units of $4 G_N \hbar$, and $a$ a fraction of the largest area $s_*$, with $a$
+between 0 and 1. Let $q$ be the limit of the ratio of the mean clock reading to
+its maximum as the horizon grows, defined in eq.~(5.59b) of the paper, where it
+is shown to lie strictly between 0 and 1. The fraction of weight below $a s_*$
+tends to a power law:
+%
+\begin{equation}
+  \Pr_{\rho_\diam}(s_i \le a s_*) \to a^{q/[2(1 - q)]} .
+  \tag{5.68}
+\end{equation}
+%
+The declaration \lean{LogarithmicCorrection.lean:73} (\lean{areaMoment}) is the
+moment $\int_0^1 a^r \dd{(a^p)}$ of this law, with $p = q/[2(1 - q)]$.
+
+\paragraph{The one-loop coefficient.}
+Let $W_\ell(s)$ be the density of states per unit area weighted by $\eu^{-s}$,
+at maximum clock reading $\ell$. Let $\mathcal{I}_n$ be the integral of the
+curvature term over the $n$-th replica geometry, $b$ the horizon radius and
+$\ell_P$ the Planck length. The graviton and ghost heat kernels give
+%
+\begin{equation}
+  \begin{split}
+    \log W_\ell(s)
+    &= - \partial_n \left. \left[ \frac{53 (\mathcal{I}_n - n
+    \mathcal{I}_1)}{45 (4 \pi)^2} + n - 1 \right] \right|_{n = 1} \log
+    \left( \frac{b}{\ell_P} \right) + O(1) \\
+    &= \frac{167}{90} \log s + O(1) .
+  \end{split}
+  \tag{5.93}
+\end{equation}
+%
+The declaration \lean{LogarithmicCorrection.lean:23}
+(\lean{heatKernelCoefficient}) is the factor $53/45$, and
+\lean{LogarithmicCorrection.lean:26} (\lean{clockExponent}) is the contribution
+$106/45$ of the curvature term to the coefficient of $\log s$. \cld{The term $n
+- 1$ adds $-1/2$, so that $167/90 = 106/45 - 1/2$. The Lean file multiplies
+$53/45$ by $64 \pi^2/(4 \pi)^2$, where $64 \pi^2$ is the curvature integral over
+the Euclidean black hole shown in Fig.~35 of the paper, and by $1/2$, which
+converts $\log(b/\ell_P)$ into $\log s$.}
+
+Integrating $W_\ell$ over an area band of width proportional to $s_*$, with $y =
+s/s_*$ between the fractions $a_1$ and $a_2$, adds one to the coefficient:
+%
+\begin{equation}
+  \log Z_{\mathrm{band}} = \log \left( s_* \int_{a_1}^{a_2} W_\ell(y s_*)
+  \dd{y} \right) = \left( \frac{167}{90} + 1 \right) \log s_* + O(1) .
+  \tag{5.94}
+\end{equation}
+%
+This sum is the coefficient $c_\diam$ of the logarithm in the entropy, which
+fixes the exponent $q$ of (5.68):
+%
+\begin{equation}
+  c_\diam = \frac{q}{2 (1 - q)} = \frac{257}{90}
+  \implies
+  q = \frac{257}{302} .
+  \tag{5.95}
+\end{equation}
+%
+The paper writes $167/90 + 1$ between the two fractions for $c_\diam$. The
+declaration \lean{LogarithmicCorrection.lean:35} (\lean{qOfExponent}) inverts
+the first equality, $q = 2 p/(2 p + 1)$ at $p = c_\diam$, and the lemma
+\lean{LogarithmicCorrection.lean:48} (\lean{q_eq}) evaluates it at $p = 106/45 +
+1/2$.
+
+\paragraph{Fixed mass.}
+Let $M$ be the mass of the black hole measured at infinity and $s_M = 4 \pi G_N
+M^2/\hbar$. The paper recovers Sen's coefficient of the logarithm in the entropy
+at fixed mass:
+%
+\begin{equation}
+  S(M) = s_M + c_M \log s_M + O(1) ,
+  \quad
+  c_M = c_\diam - 1 + \frac{1}{2} = \frac{106}{45} .
+  \tag{5.104}
+\end{equation}
+%
+The declaration \lean{LogarithmicCorrection.lean:94}
+(\lean{fixedMassCoefficientOf}) is $c_M$ as a function of a curvature exponent
+$\kappa$ and a shift $\mu$, with $c_\diam = \kappa + 1 - \mu$; the values
+$\kappa = 106/45$ and $\mu = 1/2$ give (5.95) and (5.104). The declaration
+\lean{LogarithmicCorrection.lean:64} (\lean{senLocalCoefficient}) is $424/90$,
+which equals $2 c_M$. It is the coefficient $212/45$ of $\log(b/\ell_P)$ shown
+with $W_\ell(s)$ in Fig.~35 of the paper, which has no equation number and is
+therefore not displayed here.
+
+\section{Declarations without a paper equation}
+\label{sec:helpers}
+
+Seven docstrings describe helpers and cite no equation. The declaration
+\lean{GibbsJensen.lean:62} (\lean{eigenCoeff}) gives the coefficients of a
+vector in the eigenbasis of a Hermitian matrix. The declarations
+\lean{HilbertBasisIsometries.lean:25} (\lean{rangeSubspace}),
+\lean{HilbertBasisIsometries.lean:45} (\lean{rangeBasis}) and
+\lean{HilbertBasisIsometries.lean:72} (\lean{rangeIsometry}) build an isometry
+from an injective map of the indices of a Hilbert basis, for the lemma
+\lean{exists_two_isometries} used by \lean{KMS.lean}. The declarations
+\lean{NormalizedSewing.lean:184} (\lean{twoAreaLam}),
+\lean{NormalizedSewing.lean:187} (\lean{twoAreaCutoff}) and
+\lean{NormalizedSewing.lean:198} (\lean{twoAreaResponse}) set up an example with
+two area eigenvalues.
+%
+\begin{thebibliography}{9}
+  \bibitem{Chandrasekaran2026}
+  V.~Chandrasekaran, \emph{An algebraic quantization of gravity from the null
+  cone}, arXiv:2611.34924v3 (2026).
+\end{thebibliography}
+%
+\end{document}

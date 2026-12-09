@@ -1,0 +1,810 @@
+% unreviewed:claude-code-claude-opus-5-5 (2026-12-08)
+%
+\documentclass[a4paper,11pt]{article}%
+\usepackage{amsmath,amssymb}%
+\usepackage{claudenotes}%
+\notesmodel{claude-opus-5-5}%
+%
+\usepackage{bm}%
+\usepackage{mathtools}%
+\usepackage{mathrsfs}%
+\input{base-macros.tex}%
+%
+\usepackage[%
+  pdfusetitle,%
+  bookmarksnumbered,%
+  colorlinks,%
+  allcolors=blue,%
+]{hyperref}%
+\usepackage{cleveref}%
+%
+\usepackage{graphicx}%
+\usepackage[most]{tcolorbox}%
+\usepackage[T1]{fontenc}%
+\usepackage{microtype}%
+%
+\input{macros.tex}%
+%
+\newcommand{\idop}{\hat{1}}%
+\newcommand{\ind}{\mathbf{1}}%
+\newcommand{\area}{\mathscr{A}}%
+\newcommand{\Ahat}{\hat{\mathscr{A}}}%
+\newcommand{\shat}{\hat{s}}%
+\newcommand{\diam}{\mathscr{D}}%
+\newcommand{\HD}{\mathcal{H}_{\mathscr{D}}}%
+\newcommand{\PD}{P_{\mathscr{D}}}%
+\newcommand{\clock}{\hat{\bar{u}}_{*}}%
+\newcommand{\ahat}{\hat{\mathsf{a}}}%
+\newcommand{\alg}{\mathcal{A}}%
+\newcommand{\KA}{\mathcal{K}_{\mathscr{A}}}%
+\newcommand{\Homega}{\mathcal{H}_{\omega}}%
+\newcommand{\Lads}{L_{\mathrm{AdS}}}%
+\newcommand{\rhoP}{\rho_{P}}%
+\newcommand{\rhotD}{\tilde{\rho}_{\mathscr{D}}}%
+\newcommand{\Ohat}{\hat{\mathcal{O}}}%
+\DeclareMathOperator{\Sym}{Sym}%
+%
+\begin{document}
+
+\title{Central definitions and concepts of arXiv:2611.34924v3}
+\author{}
+\date{2026-12-08}
+%
+\makeshorttitle
+
+\section{Source and conventions}
+\label{sec:conventions}
+
+These notes collect the central definitions and concepts of V.~Chandrasekaran,
+\emph{An algebraic quantization of gravity from the null
+cone}~\cite{Chandrasekaran2026}, in the version~3 source
+\texttt{arXiv-2611.34924v3/main.tex}. Each entry gives one concept, the display
+that defines or states it, and a sentence on its use. Every display carries the
+number of the equation of version~3 that it reproduces. \cld{I computed these
+numbers from the source and checked each against the text of the compiled
+\texttt{arXiv-2611.34924v3/main.pdf}.} Where a display omits an intermediate
+step of the paper, the text says so. The paper calls several of its steps
+arguments rather than proofs; the statements below are given as in the paper.
+
+The notation is that of the paper, with the following changes. The imaginary
+unit, Euler's number, differentials and the trace are set upright. Vectors are
+written as kets, $\idop$ is the identity operator and $\ind_{I}$ the indicator
+function of a set $I$. The shift of the fields, written $s$ in the paper, is
+written $\chi$, and the integration variable along a null generator is written
+$w$, because $\shat$ denotes the dimensionless area operator. The Lean files are
+compared with these entries in \texttt{lean-index.md} and
+\texttt{main-defs.tex}, which cite them by their equation numbers.
+
+\section{A prologue in JT gravity}
+\label{sec:jt}
+
+\paragraph{Clock reading.}
+In anti-de~Sitter space of radius $\Lads$, let a causal diamond have a spacelike
+geodesic of length $w$ joining its two corners, and let its slice $\Sigma_0$ end
+at the proper distance $\lambda_c = \epsilon w/2$, for a fixed $\epsilon$
+between 0 and 1. The clock reading is the affine parameter $u$ along a null
+generator from the past tip to the corner, scaled by the derivative of the
+proper distance $\lambda$ on $\Sigma_0$:
+%
+\begin{equation}\label{eq:jt-clock}
+  \begin{split}
+    u_*(w)
+    &= (\partial_u \lambda)|_{\Sigma_0} [u(w/2) - u(\lambda_c)] \\
+    &= \Lads \frac{\sinh[w/(2 \Lads)] - \sinh(\lambda_c/\Lads)}
+      {\cosh(\lambda_c/\Lads)} .
+  \end{split}
+  \tag{2.4c}
+\end{equation}
+%
+The reading increases with $w$, so it measures the size of the diamond.
+
+\paragraph{Phase states.}
+Let $\ket{\xi}$ be a normalized state of the matter field, $h$ a normalized
+smooth wavefunction of the clock reading, and $F$ the cumulative probability of
+$\abs{h}^2$. The phase states $\Psi_n$, $n \in \mathbb{Z}$, share the
+probability density $\abs{h}^2$ and are orthonormal:
+%
+\begin{align}
+  \Psi_n(u_*) &= h(u_*) \eu^{2 \pi \iu n F(u_*)} \ket{\xi} ,
+  \label{eq:jt-phase-states}
+  \tag{2.14a} \\
+  F(u_*) &= \int_0^{u_*} \abs{h(v)}^2 \dd{v} ,
+  \tag{2.14b} \\
+  \braket{\Psi_m}{\Psi_n} &= \int_0^1 \eu^{2 \pi \iu (n - m) s} \dd{s} .
+  \tag{2.14c}
+\end{align}
+%
+The last integral equals $\delta_{mn}$, so each clock wavefunction carries
+infinitely many orthogonal states.
+
+\paragraph{Divergent trace.}
+Let $\mathscr{K}_L$ and $\mathscr{K}_R$ be the values of the dilaton at the two
+corners and $W = C_\diam^\dagger C_\diam$ the unnormalized density operator
+obtained by gluing the preparation $C_\diam$ of the future half of the diamond
+to its time reflection. After the time evolution cancels by unitarity, the phase
+states give
+%
+\begin{align}
+  \mel{\Psi_m}{W}{\Psi_n}
+  &= \eu^{-2 \pi (\mathscr{K}_L + \mathscr{K}_R)/\hbar} \delta_{mn} ,
+  \label{eq:jt-trace}
+  \tag{2.17a} \\
+  \tr_{\HD} W
+  &\ge \sum_{n = 1}^N \mel{\Psi_n}{W}{\Psi_n}
+  = N \eu^{-2 \pi (\mathscr{K}_L + \mathscr{K}_R)/\hbar} .
+  \tag{2.17b}
+\end{align}
+%
+Since $N$ is arbitrary, the trace of $W$ diverges, and $W$ cannot be normalized
+to a density matrix in JT gravity.
+
+\section{The causal diamond and its classical clock}
+\label{sec:diamond}
+
+\paragraph{Causal diamond and phase space.}
+A causal diamond $\diam$ is bounded by the future null cone of its past tip and
+the past null cone of its future tip, which meet at a spacelike two-sphere $S$,
+the corner. Small spacelike caps $\Sigma_0$ and $\Sigma_1$ cut off the tips;
+their edges carry the area element of $S$ times $\epsilon^2$, for a fixed
+$\epsilon \in (0, 1)$ (Eq.~(3.18)). The area element of a cut is $\varrho^2
+\bm{\epsilon}_0$, where $\bm{\epsilon}_0$ is a fixed area form of total area $4
+\pi$ and the conformal metric $\bar{q}_{AB}$ has unit determinant (Eq.~(3.17c)).
+The reduced phase space $\mathcal{P}(\diam)$ of Eq.~(3.19) is the set of vacuum
+solutions, $R_{ab} = \Lambda g_{ab}$, with these boundary conditions, modulo
+diffeomorphisms and local Lorentz transformations that act on the fields and the
+boundary data together.
+
+\paragraph{Focusing and the clock of a generator.}
+Coordinates $y^A$ label the null generators, and the cuts are labelled by $v =
+\varrho/\varrho_S(y)$, where $\varrho_S$ is the value of $\varrho$ at $S$, so
+that the cap edge lies at $v = \epsilon$ and $S$ at $v = 1$. The shear enters
+through the focusing observable $\Xi_y(v)$ and the capped clock reading $u_*(y)$
+of each generator:
+%
+\begin{align}
+  \Xi_y(v) &\doteq \frac{1}{8} \int_\epsilon^v
+  w (\partial_w \bar{q})^{AB} \partial_w \bar{q}_{AB} \dd{w} ,
+  \label{eq:clock-classical}
+  \tag{3.26c} \\
+  u_*(y) &\doteq \varrho_S(y) \int_\epsilon^1 \eu^{\Xi_y(v)} \dd{v} .
+  \tag{3.27}
+\end{align}
+%
+Indices are raised with the inverse conformal metric. Since $\Xi_y \ge 0$, shear
+can only delay the clock.
+
+\paragraph{Area and averaged clock.}
+The corner area and the clock reading averaged over the generators with weight
+$\varrho_S$ are
+%
+\begin{equation}\label{eq:area-clock}
+  \begin{split}
+    \area &\doteq \int_S \varrho_S^2 \bm{\epsilon}_0 , \\
+    \bar{u}_* &\doteq
+    \frac{\int_S \varrho_S u_* \bm{\epsilon}_0}
+    {\int_S \varrho_S \bm{\epsilon}_0} .
+  \end{split}
+  \tag{3.28}
+\end{equation}
+%
+The size of $\diam$ is fixed later by an upper bound $\ell(\diam)$ on
+$\bar{u}_*$.
+
+\section{Quantization on the null cone}
+\label{sec:quantization}
+
+\paragraph{Source operators.}
+Let $I$ be the reduced action in canonical coordinates $\phi = (q, p)$,
+$\hat{H}(t)$ its Hamiltonian and $U_I$ the time-ordered exponential of
+$-(\iu/\hbar) \hat{H}$. A deformation $F$ is the time integral of real functions
+$f_t$ of $\phi(t)$ with bounded support in time, such as a source coupled to an
+observable. The source operator is
+%
+\begin{equation}\label{eq:source}
+  S_I(F) \doteq U_I^\dagger U_{I + F} .
+  \tag{4.1}
+\end{equation}
+%
+Derivatives with respect to the source give time-ordered correlation functions.
+
+\paragraph{Relations and the algebra.}
+For a shift $\chi$ of the fields that vanishes near the boundary, let
+$F^\chi[\phi] \doteq F[\phi + \chi]$ and $\Delta_\chi I \doteq I^\chi - I$, and
+let $N$ be a further deformation. Besides $S_I(0) = \idop$, the generators
+satisfy invariance under field redefinitions and causal factorization when $F$
+acts later than $G$:
+%
+\begin{align}
+  S_I(F^\chi + \Delta_\chi I) &= S_I(F) ,
+  \label{eq:relations}
+  \tag{4.2d} \\
+  S_I(F + N) S_I(N)^{-1} S_I(G + N) &= S_I(F + G + N) .
+  \label{eq:factorization}
+  \tag{4.2e}
+\end{align}
+%
+The C$^*$-algebra $\alg$ is obtained from finite combinations of products of the
+$S_I(F)$ and their adjoints by quotienting the kernel of the seminorm $\sup_\pi
+\norm{\pi(x)}$, over unitary representations $\pi$ of the relations, and
+completing.
+
+\paragraph{Gaussian state at fixed area.}
+At fixed corner area $\area$ the incoming data have canonical pairs $(q_j,
+p_j)$, $j \in \mathbb{N}$, including the edge modes at $S$. For centres $(q_j^0,
+p_j^0)$ and widths $\Delta q_j > 0$ the Gaussian state is
+%
+\begin{equation}\label{eq:gaussian}
+  \begin{split}
+    \ket{\Omega_\area} &\doteq \bigotimes_{j = 1}^{\infty} \ket{\Omega_j} , \\
+    \braket{q_j}{\Omega_j} &\doteq
+    \frac{\eu^{\theta_j(q_j)}}{[2 \pi (\Delta q_j)^2]^{1/4}} , \\
+    \theta_j(q) &\doteq -\frac{(q - q_j^0)^2}{4 (\Delta q_j)^2}
+    + \frac{\iu}{\hbar} p_j^0 (q - q_j^0) .
+  \end{split}
+  \tag{4.9}
+\end{equation}
+%
+Product states that differ from $\ket{\Omega_\area}$ in finitely many factors
+span a dense subspace of the Hilbert space $\KA$ below.
+
+\paragraph{Fock space.}
+The ladder operators of Eq.~(4.11) identify $\KA$ with a bosonic Fock space, and
+the incoming observables at fixed area, which form the algebra
+$\mathcal{M}_\area$, generate all bounded operators on it:
+%
+\begin{align}
+  \KA &\simeq \bigoplus_{m = 0}^{\infty} \Sym^m \ell^2(\mathbb{N}) ,
+  \label{eq:fock}
+  \tag{4.12c} \\
+  \mathcal{M}_\area &= \mathcal{B}(\KA) .
+  \tag{4.13}
+\end{align}
+%
+The focusing bounds of Appendix~D count states in its basis of occupation
+numbers.
+
+\paragraph{Focusing operator.}
+The conformal metric on the incoming null cone is quantized through the
+coordinates $\hat{z}^1$ and $\hat{z}^2$, functions of the affine parameter $s$
+along the generator through the point $y$ of $S$. The focusing operator is the
+quantized $\Xi_y(v)$ of \cref{eq:clock-classical}:
+%
+\begin{equation}\label{eq:focusing-operator}
+  \hat{\Xi}_y(v) = \frac{1}{4} \int_\epsilon^v s \left[ (\partial_s
+  \hat{z}^1)^\dagger \partial_s \hat{z}^1 + (\partial_s \hat{z}^2)^\dagger
+  \eu^{2 \hat{z}^1} \partial_s \hat{z}^2 \right] \dd{s} .
+  \tag{4.16}
+\end{equation}
+%
+It is nonnegative, since $\eu^{2 \hat{z}^1}$ is positive, and it enters the
+clock operator of \cref{sec:hilbert-diamond}.
+
+\paragraph{State and GNS space.}
+The state $\omega$ is a pure state on $\alg$ that agrees with the expectation
+value in $\ket{\Omega_\area}$ on the incoming subalgebra and reproduces the
+overlaps computed with the full reduced action (Eq.~(4.22)). Two preparations
+$a, b \in \alg$ have the GNS inner product (4.27), and since $\omega$ is pure,
+its representation $\pi_\omega$ generates a type~I factor (4.28):
+%
+\begin{align}
+  \braket{a}{b}_\omega &\doteq \omega(a^\dagger b) ,
+  \label{eq:gns}
+  \tag{4.27} \\
+  \pi_\omega(\alg)'' &= \mathcal{B}(\Homega) .
+  \label{eq:type-I}
+  \tag{4.28}
+\end{align}
+%
+The GNS space $\Homega$ is the completion of $\alg$ modulo null vectors, and
+$\pi_\omega(a) \ket{b} \doteq \ket{ab}$.
+
+\paragraph{Translated graviton pair.}
+Let $\ket{\chi}$ be the incoming Gaussian state, $s_b$ its mean area in units of
+$4 G_N \hbar$, $\hat{q}_k$ the position of the Fourier mode $k$, and $\ket{2_k}$
+the state with two gravitons in mode $k$. With the variance $(\Delta q_k)^2 =
+1/(2 s_b k)$ chosen before the display, the pair state with modes up to $N$ is
+%
+\begin{equation}\label{eq:graviton-pair}
+  \begin{split}
+    \ket{\psi_{2, N}} &= \sum_{k = 1}^N \left[ \hat{q}_k^{2} - (\Delta q_k)^2
+    \right] \ket{\chi} \\
+    &= \sum_{k = 1}^N c_k \ket{2_k} ,
+    \quad
+    c_k = \frac{1}{\sqrt{2} s_b k} .
+  \end{split}
+  \tag{4.35}
+\end{equation}
+%
+The paper also writes $c_k = \sqrt{2} (\Delta q_k)^2$.
+
+\paragraph{Focusing bound on the pair.}
+Let $b$ be the radius of the mean area $4 \pi b^2$, $\mathcal{Q}(H_c)$ the
+quantized generator of the null translation, and $\expval{\cdot}_c$ the
+connected expectation value in $\ket{\psi_{2, N}}$. The change in corner area is
+bounded uniformly in $N$:
+%
+\begin{equation}\label{eq:pair-area-bound}
+  \begin{split}
+    \frac{1}{8 \pi b \hbar}
+    \abs[\big]{\expval{[\Ahat, \mathcal{Q}(H_c)]}_c}
+    &\le 4 \norm{\psi_{2, N}}^2
+    = \frac{2}{s_b^2} \sum_{k = 1}^N \frac{1}{k^2} \\
+    &\le \frac{\pi^2}{3 s_b^2} .
+  \end{split}
+  \tag{4.39}
+\end{equation}
+%
+The last step uses $\sum_k 1/k^2 = \pi^2/6$.
+
+\paragraph{Loop divergence at first order.}
+At first order in $G_N$ and fixed $N$, the leading ultraviolet contribution to
+the same matrix element is a harmonic sum:
+%
+\begin{equation}\label{eq:pair-harmonic-sum}
+  \begin{split}
+    \iu \sum_{k = 1}^N k^2 \expval{\hat{q}_k^{2}}_c
+    &= 4 \iu \sum_{k = 1}^N c_k^2 k^2 (\Delta q_k)^2
+    = \frac{\iu}{s_b^3} \sum_{k = 1}^N \frac{1}{k} \\
+    &= \frac{\iu}{s_b^3} [\log N + O(1)] .
+  \end{split}
+  \tag{4.40}
+\end{equation}
+%
+Expanding first in $G_N$ thus gives a logarithmic divergence that the bound
+(4.39) does not have.
+
+\paragraph{Sewing across a cut.}
+Let $U_{\mathscr{M}_1}$ and $U_{\mathscr{M}_2}$ be the evolutions before and
+after a spacelike cut $\Sigma$, $\ket{e_\alpha}$ an orthonormal basis of states
+on $\Sigma$, and $\ket{\psi}$ and $\ket{\phi}$ the initial and final states.
+Amplitudes compose, and the sum over intermediate states converges absolutely:
+%
+\begin{align}
+  \mel{\phi}{U_{\mathscr{M}_2} U_{\mathscr{M}_1}}{\psi}
+  &= \sum_\alpha \mel{\phi}{U_{\mathscr{M}_2}}{e_\alpha}
+  \mel{e_\alpha}{U_{\mathscr{M}_1}}{\psi} ,
+  \label{eq:sewing}
+  \tag{4.52} \\
+  \sum_\alpha \abs[\big]{\mel{\phi}{U_{\mathscr{M}_2}}{e_\alpha}
+  \mel{e_\alpha}{U_{\mathscr{M}_1}}{\psi}}
+  &\le \sqrt{\braket{\phi}{\phi} \braket{\psi}{\psi}} .
+  \tag{4.53}
+\end{align}
+%
+The bound (4.53) follows from the Cauchy--Schwarz inequality, since time
+evolution preserves norms.
+
+\paragraph{Intermediate states on several cuts.}
+Let $U_j$ be the time evolution between consecutive caps and $P_j$ the
+projection onto the states kept on cap $j$. The error from omitting states on $m
+- 1$ intermediate cuts is bounded cut by cut:
+%
+\begin{equation}\label{eq:intermediate-states}
+  \begin{split}
+    &\abs{\mel{\phi}{(U_m \cdots U_1 - U_m P_{m - 1} U_{m - 1} \cdots P_1 U_1)}
+    {\psi}} \\
+    &\quad \le \sqrt{\braket{\phi}{\phi}} \sum_{j = 1}^{m - 1} \norm{(\idop -
+    P_j) U_j \cdots U_1 \ket{\psi}} .
+  \end{split}
+  \tag{4.54}
+\end{equation}
+%
+Each term tends to zero as the states on its cut are restored.
+
+\section{The Hilbert space of the diamond}
+\label{sec:hilbert-diamond}
+
+\paragraph{Clock operator.}
+On $\KA$ the operator $\hat{\varrho}_S(y)$ quantizes $\varrho_S$; it is
+normalized by Eq.~(5.2) so that its square integrates over $S$ to $\area \idop$
+(Eq.~(5.3)). The total operator $\ahat$ normalizes the clock $\clock$, which
+averages the exponential of the focusing operator \cref{eq:focusing-operator}
+over the generators:
+%
+\begin{equation}\label{eq:clock-operator}
+  \begin{split}
+    \ahat &= \int_S \hat{\varrho}_S(y) \bm{\epsilon}_0 , \\
+    \clock &= \ahat^{-1/2} \left[ \int_S \bm{\epsilon}_0(y) \int_\epsilon^1
+    \dd{v} \hat{\varrho}_S(y) \eu^{\hat{\Xi}_y(v)} \hat{\varrho}_S(y) \right]
+    \ahat^{-1/2} .
+  \end{split}
+  \tag{5.4}
+\end{equation}
+%
+This is the quantization of $\bar{u}_*$ in \cref{eq:area-clock}.
+
+\paragraph{Clock as a quadratic form.}
+Since $\clock$ is unbounded, the paper defines it as the self-adjoint operator
+of the closed quadratic form
+%
+\begin{equation}\label{eq:clock-form}
+  \norm{\clock^{1/2} \ket{\psi}}^2 =
+  \int_S \bm{\epsilon}_0(y) \int_\epsilon^1 \dd{v}
+  \norm{\eu^{\hat{\Xi}_y(v)/2} \hat{\varrho}_S(y) \ahat^{-1/2} \ket{\psi}}^2 .
+  \tag{5.5}
+\end{equation}
+%
+Appendix~C argues that the form is finite on a dense set of wavefunctions.
+
+\paragraph{Hilbert space of the diamond.}
+Restricting the clock readings to $[0, \ell(\diam)]$ defines the Hilbert space
+of $\diam$:
+%
+\begin{align}
+  \HD &\doteq \PD \Homega ,
+  \label{eq:HD}
+  \tag{5.6} \\
+  \PD &\doteq \ind_{[0, \ell(\diam)]}(\clock) .
+  \tag{5.7}
+\end{align}
+%
+Section~5.3 argues that $\HD$ is finite-dimensional.
+
+\paragraph{Area bounded by the clock.}
+By focusing, the clock reading is at least $(1 - \epsilon) (\Ahat/4 \pi)^{1/2}$,
+where $\Ahat$ is the corner area operator (Eq.~(5.26c)). The projection $\PD$
+therefore bounds the area:
+%
+\begin{equation}\label{eq:area-bound}
+  0 \le \PD \Ahat \PD \le \frac{4 \pi \ell(\diam)^2}{(1 - \epsilon)^2} \PD .
+  \tag{5.26d}
+\end{equation}
+%
+This bound gives the largest dimensionless area $s_*$ in (5.35a).
+
+\paragraph{Preparation and its gluing.}
+Let $U$ be the evolution from $S$ to $\Sigma_1$. Continuing the boost to
+imaginary rapidity $\iu \pi$ prepares the future half of $\diam$, and gluing it
+to its time reflection leaves only the area weight and the clock restriction:
+%
+\begin{equation}\label{eq:preparation}
+  \begin{split}
+    C_\diam &\doteq U \eu^{-\Ahat/(8 G_N \hbar)} \PD , \\
+    C_\diam^\dagger C_\diam &= \PD \eu^{-\Ahat/(4 G_N \hbar)} \PD .
+  \end{split}
+  \tag{5.28}
+\end{equation}
+%
+The weight of the intermediate states is $\rhotD \doteq C_\diam^\dagger
+C_\diam$.
+
+\paragraph{Dimensionless area and centred preparation.}
+Let $s_b = \pi b^2/(G_N \hbar)$ be a centre and $\sigma_s$ a width. The
+dimensionless area operator and the preparation centred at $s_b$ are
+%
+\begin{align}
+  \shat &\doteq \frac{\Ahat}{4 G_N \hbar} ,
+  \label{eq:dimensionless-area}
+  \tag{5.29} \\
+  C_b &\doteq C_\diam f_b(\shat)^{1/2} ,
+  \quad
+  f_b(s) = \exp[-(s - s_b)^2/(2 \sigma_s^2)] .
+  \tag{5.30}
+\end{align}
+%
+The Gaussian factor $f_b$ concentrates the trace near $s_b$.
+
+\paragraph{Bounds on the weight.}
+By \cref{eq:area-bound}, the dimensionless area is bounded by the largest area
+$s_*$:
+%
+\begin{equation}\label{eq:weight-bounds}
+  \begin{split}
+    0 \le \shat &\le s_* , \\
+    s_* &= \frac{\pi \ell(\diam)^2}{G_N \hbar (1 - \epsilon)^2} .
+  \end{split}
+  \tag{5.35a}
+\end{equation}
+%
+On this range $f_b$ has a positive minimum $m_{b, \diam}$, so the weights are
+bounded above and below:
+%
+\begin{align}
+  m_{b, \diam} &= \min_{0 \le s \le s_*} f_b(s) > 0 ,
+  \tag{5.35b} \\
+  \eu^{-s_*} m_{b, \diam} \idop &\le m_{b, \diam} \rhotD \le C_b^\dagger C_b ,
+  \tag{5.35c} \\
+  C_b^\dagger C_b &\le \rhotD \le \idop .
+  \notag
+\end{align}
+%
+The paper writes (5.35c) as one chain, with $C_b^\dagger C_b = f_b(\shat)
+\rhotD$ in the middle, and repeats $\rhotD = C_\diam^\dagger C_\diam$ in
+(5.35b).
+
+\paragraph{Boost spread.}
+Let $P$ project onto finitely many intermediate states, $\rhoP$ be the
+normalized state that $C_b$ induces on them, $\Ohat$ a bounded observable with
+expectation value $\expval{\Ohat}_{\eta, P}$ after a boost by $\eta$, and $s_0$
+a reference area. The change under the boost is bounded by the spread of the
+area about $s_0$:
+%
+\begin{equation}\label{eq:boost-spread}
+  \begin{split}
+    \rhoP &= \frac{P C_b^\dagger C_b P}{\tr(P C_b^\dagger C_b)} , \\
+    \abs{\expval{\Ohat}_{\eta, P} - \expval{\Ohat}_{0, P}}
+    &\le \frac{\abs{\eta}}{\pi} \norm{\Ohat}
+    \sqrt{\tr[\rhoP (\shat - s_0)^2]} .
+  \end{split}
+  \tag{5.37}
+\end{equation}
+%
+Appendix~D bounds the spread, \cref{eq:area-spread}.
+
+\paragraph{Sewing contradiction.}
+Let $\Ohat$ be a product of two smeared graviton insertions, $\Delta_\eta \Ohat$
+its change under the boost, and $\delta_\eta \neq 0$ the vacuum expectation
+value of that change. The insertion $X$, which subtracts $\delta_\eta/2$ times
+the identity from $\Delta_\eta \Ohat$ (Eq.~(5.42a)), has a positive amplitude
+$Z[X]$ in the uncut preparation, whereas on every finite union of cycles of
+intermediate states
+%
+\begin{equation}\label{eq:sewing-contradiction}
+  \begin{split}
+    Z_P[X] &= \tr(P C_b^\dagger C_b) \left( \expval{\Delta_\eta \Ohat}_P -
+    \frac{\delta_\eta}{2} \right) \\
+    &\le 0 < Z[X] .
+  \end{split}
+  \tag{5.43}
+\end{equation}
+%
+By \cref{eq:sewing} the partial sums must approach $Z[X]$, so an infinite
+dimension of $\HD$ is impossible.
+
+\paragraph{Density operator and partition function.}
+Since $0 < \rhotD \le \idop$ and $\HD$ is finite-dimensional, the thermal trace
+is finite:
+%
+\begin{align}
+  \rho_\diam &\doteq \frac{\eu^{-\Ahat/(4 G_N \hbar)}}{Z_{\diam, 1}} ,
+  \label{eq:density}
+  \tag{5.44a} \\
+  Z_{\diam, 1} &\doteq \tr_{\HD} \eu^{-\Ahat/(4 G_N \hbar)} < \infty ,
+  \tag{5.44b} \\
+  d_\diam = \dim \HD
+  &= Z_{\diam, 1}
+  \tr \left( \rho_\diam \eu^{\Ahat/(4 G_N \hbar)} \right) .
+  \tag{5.44c}
+\end{align}
+%
+Normalized amplitudes of a boundary insertion $\Ohat$ are $\tr(\rho_\diam
+\Ohat)$.
+
+\section{Entropy and its logarithmic correction}
+\label{sec:entropy}
+
+\paragraph{Entropy.}
+The von Neumann entropy of $\rho_\diam$ is
+%
+\begin{equation}\label{eq:entropy}
+  -\tr(\rho_\diam \log \rho_\diam)
+  = \expval{\shat} + \log Z_{\diam, 1} .
+  \tag{5.55}
+\end{equation}
+%
+For a black hole the corner is marginally trapped, with vanishing expansion
+along $\ell$ and negative expansion along $n$ (Eq.~(5.56)), and the first term
+is then the Bekenstein--Hawking entropy.
+
+\paragraph{Depth of the clock.}
+Let $r_h$ be the horizon radius, $4 \pi r_h^2 = \expval{\Ahat}$, and $\ell_P$
+the Planck length. The ratio $q$ of the mean clock reading to its maximum
+satisfies a Jensen bound through
+%
+\begin{align}
+  \expval{\Ahat^{1/2}} &\le \expval{\Ahat}^{1/2} = \sqrt{4 \pi} r_h ,
+  \label{eq:clock-depth}
+  \tag{5.59a} \\
+  q &\doteq \lim_{r_h/\ell_P \to \infty} \frac{\expval{\clock}}{\ell(\diam)} .
+  \tag{5.59b}
+\end{align}
+%
+Concavity and focusing bound $q$ strictly between 0 and 1 (Eqs.~(5.59b) and
+(5.59c)).
+
+\paragraph{Coefficient from the second moment.}
+Let $x = (1 - \epsilon) r_h/\ell$, where $\ell$ is the maximum clock reading.
+The second moment of the clock fixes $q$ through $q = x^2 (2 - q)$, so
+%
+\begin{equation}\label{eq:clock-coefficient}
+  \begin{split}
+    q &= \frac{2 x^2}{1 + x^2} , \\
+    \frac{q}{2 (1 - q)} &= \frac{x^2}{1 - x^2} .
+  \end{split}
+  \tag{5.66}
+\end{equation}
+%
+The combination $q/[2 (1 - q)]$ is the coefficient of the logarithm below.
+
+\paragraph{Area law.}
+Let $s_i$ be the area eigenvalues of $\rho_\diam$ and $a$ a fraction of the
+largest area $s_*$, with $0 < a \le 1$. As the horizon grows, the fraction of
+weight below $a s_*$ tends to a power law:
+%
+\begin{equation}\label{eq:area-law}
+  \Pr_{\rho_\diam}(s_i \le a s_*) \to a^{q/[2 (1 - q)]} .
+  \tag{5.68}
+\end{equation}
+%
+The exponent is the coefficient $c_\diam$ of \cref{eq:entropy-log}.
+
+\paragraph{Logarithmic correction.}
+The entropy of a large Schwarzschild black hole is
+%
+\begin{equation}\label{eq:entropy-log}
+  S(\rho_\diam) = \frac{\expval{\Ahat}}{4 G_N \hbar} + \frac{q}{2 (1 - q)}
+  \log \left( \frac{\expval{\Ahat}}{4 G_N \hbar} \right) + o(\log
+  \expval{\shat}) .
+  \tag{5.70}
+\end{equation}
+%
+The paper calls the coefficient of the logarithm $c_\diam$.
+
+\paragraph{Integrating over centres.}
+Let $Z(\ell)$ be the thermal trace with $\ind_{[0, \ell]}(\clock)$ in place of
+$\PD$, and $\sigma_s^2 = \lambda s_b$ for a fixed $\lambda > 0$. Integrating
+over the centres $s_b$ recovers $Z(\ell)$ exactly:
+%
+\begin{equation}\label{eq:window}
+  \begin{split}
+    \int_0^\infty \frac{\dd{s_b}}{\sqrt{2 \pi \lambda s_b}}
+    \exp \left[ -\frac{(s - s_b)^2}{2 \lambda s_b} \right] &= 1 ,
+    \quad (s \ge 0) , \\
+    Z(\ell) &= \int_0^\infty \frac{\dd{s_b}}{\sqrt{2 \pi \lambda s_b}}
+    \tr(C_b^\dagger C_b) .
+  \end{split}
+  \tag{5.74}
+\end{equation}
+%
+The weight per unit area near $s_b$ is then computed at one loop.
+
+\paragraph{One-loop coefficient.}
+Let $W_\ell(s)$ be the density of states per unit area weighted by $\eu^{-s}$ at
+maximum clock reading $\ell$, $\mathcal{I}_n$ the integral of the curvature term
+over the $n$-th replica geometry, and $b$ the horizon radius. The graviton and
+ghost heat kernels give
+%
+\begin{equation}\label{eq:one-loop}
+  \begin{split}
+    \log W_\ell(s)
+    &= - \partial_n \left. \left[ \frac{53 (\mathcal{I}_n - n
+    \mathcal{I}_1)}{45 (4 \pi)^2} + n - 1 \right] \right|_{n = 1} \log
+    \left( \frac{b}{\ell_P} \right) + O(1) \\
+    &= \frac{167}{90} \log s + O(1) .
+  \end{split}
+  \tag{5.93}
+\end{equation}
+%
+The term $n - 1$ comes from removing one mode on each replica from the trace of
+the heat kernel (Eq.~(5.92)).
+
+\paragraph{Band and the value of $q$.}
+Integrating $W_\ell$ over a band of areas of width proportional to $s_*$, with
+$y = s/s_*$ between the fractions $a_1$ and $a_2$, adds one to the coefficient:
+%
+\begin{equation}\label{eq:band}
+  \log Z_{\mathrm{band}} = \log \left( s_* \int_{a_1}^{a_2} W_\ell(y s_*)
+  \dd{y} \right) = \left( \frac{167}{90} + 1 \right) \log s_* + O(1) .
+  \tag{5.94}
+\end{equation}
+%
+By \cref{eq:entropy-log} this sum is $c_\diam$, which fixes $q$:
+%
+\begin{equation}\label{eq:c-diamond}
+  \begin{split}
+    c_\diam = \frac{q}{2 (1 - q)} &= \frac{257}{90} , \\
+    q &= \frac{257}{302} .
+  \end{split}
+  \tag{5.95}
+\end{equation}
+%
+The paper writes $167/90 + 1$ between the two fractions for $c_\diam$.
+
+\paragraph{Fixed mass.}
+Let $M$ be the mass measured at infinity and $s_M = 4 \pi G_N M^2/\hbar$. At
+fixed mass the paper recovers Sen's coefficient:
+%
+\begin{equation}\label{eq:fixed-mass}
+  \begin{split}
+    S(M) &= s_M + c_M \log s_M + O(1) , \\
+    c_M &= c_\diam - 1 + \frac{1}{2} = \frac{106}{45} .
+  \end{split}
+  \tag{5.104}
+\end{equation}
+%
+Figure~35 of the paper shows the corresponding coefficient $212/45 = 2 c_M$ of
+$\log(b/\ell_P)$.
+
+\section{Appendices}
+\label{sec:appendices}
+
+\paragraph{Spread of the area on a cut.}
+Suppose $\HD$ were infinite-dimensional, and let the cut keep $k$ states outside
+an area interval of width $\Delta s$ and $N$ states inside it. By
+\cref{eq:weight-bounds} the spread in \cref{eq:boost-spread} satisfies
+%
+\begin{equation}\label{eq:area-spread}
+  \tr[\rhoP (\shat - s_0)^2] \le (\Delta s)^2 + \frac{s_*^2 k}{(k + N)
+  \eu^{-s_*} m_{b, \diam}} .
+  \tag{D.24}
+\end{equation}
+%
+Grouping the states into cycles of length $r$ turns the second term into
+$s_*^2/(r \eu^{-s_*} m_{b, \diam})$ (Eq.~(D.25)).
+
+\paragraph{Occupation numbers below the focusing budget.}
+Let $d(s)$ be the number of states at area $s$ allowed by focusing, $\nu_i$ the
+increase of the focusing functional $Q[h]$ by a graviton in mode $i$, $Q_*$ the
+bound on $Q[h]$, and $\beta > 0$. At most $C_\epsilon (s \nu)^3$ modes have
+$\nu_i \le \nu$ (Eq.~(D.45a)), and
+%
+\begin{align}
+  \log d(s) &\le \beta Q_* - \sum_i \log(1 - \eu^{-\beta \nu_i}) ,
+  \label{eq:occupation}
+  \tag{D.45b} \\
+  \beta &= (s^3/Q_*)^{1/4} ,
+  \tag{D.46b} \\
+  \log d(s) &\lesssim_\epsilon 1 + (s Q_*)^{3/4} .
+  \tag{D.46c}
+\end{align}
+%
+The choice (D.46b) minimizes the bound over $\beta$.
+
+\paragraph{Cyclic two-copy trace.}
+Let $\mathcal{V}$ be a finite-dimensional subspace of intermediate states, $C$
+an operator with $0 \le C^\dagger C \le \idop$, $\tilde{\rho}_{\mathcal{V}}$ the
+compression of $C^\dagger C$ to $\mathcal{V}$, and $Z_{\mathcal{V}}$ its trace.
+For $n > 1$, cyclic and separate gluing of $n$ copies compare as
+%
+\begin{equation}\label{eq:cyclic-trace}
+  \begin{split}
+    R_{\mathcal{V}}(n) &= \frac{\tr_{\mathcal{V}}
+    (\tilde{\rho}_{\mathcal{V}}^{n})}{Z_{\mathcal{V}}^n} \le
+    Z_{\mathcal{V}}^{1 - n} , \\
+    \tr(C^\dagger C) &\le R(n)^{-1/(n - 1)} ,
+  \end{split}
+  \tag{D.47}
+\end{equation}
+%
+where the second line holds if $R_{\mathcal{V}}(n)$ tends to a limit $R(n) > 0$
+as $\mathcal{V}$ grows.
+
+\paragraph{Regular two-copy ratio.}
+Let $k_a(s) \ge 0$, $a \le d(s)$, be the one-loop weights of the states at area
+$s$, with $0 \le s \le s_*$. One copy and two cyclically glued copies give
+%
+\begin{equation}\label{eq:regular-integrals}
+  \begin{split}
+    Z_1^{\mathrm{reg}} &= \int \dd{s} \sum_{a = 1}^{d(s)} k_a(s) , \\
+    Z_{2, \mathrm{cyc}}^{\mathrm{reg}} &= \int \dd{s} \eu^{-s} \sum_{a =
+    1}^{d(s)} k_a(s)^2 .
+  \end{split}
+  \tag{D.48}
+\end{equation}
+%
+The Cauchy--Schwarz inequality bounds their ratio from below:
+%
+\begin{equation}\label{eq:regular-return}
+  \begin{split}
+    R_2^{\mathrm{reg}} &= \frac{Z_{2, \mathrm{cyc}}^{\mathrm{reg}}}
+    {(Z_1^{\mathrm{reg}})^2} \\
+    &\ge \frac{1}{\int \dd{s} \eu^s d(s)} > 0 .
+  \end{split}
+  \tag{D.49}
+\end{equation}
+%
+By (D.46c) the lower bound stays positive when all graviton states are included.
+
+\paragraph{Axioms on amplitudes.}
+Appendix~E recovers $\HD$ and the trace from axioms on the unnormalized
+amplitudes $\zeta_L$ of closed cobordisms: reality and positivity (Eq.~(E.1)),
+factorization (Eq.~(E.2)), diffeomorphism invariance, unitary time evolution,
+and a spectral finiteness condition.
+%
+\begin{thebibliography}{9}
+  \bibitem{Chandrasekaran2026}
+  V.~Chandrasekaran, \emph{An algebraic quantization of gravity from the null
+  cone}, arXiv:2611.34924v3 (2026).
+\end{thebibliography}
+%
+\end{document}

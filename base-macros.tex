@@ -1,0 +1,50 @@
+% Replacement for physics.sty: shared template (from classical-nats-kms,
+% 2026-11-23). Copy it next to a note's main file and read it with
+% \input{base-macros.tex} right after mathtools and before any project macro
+% file.
+%
+% physics.sty sizes its delimiters automatically, which makes them too big.
+% Here every paired delimiter has normal size by default; the starred form,
+% as in \ket*{...}, grows with its content, and an optional size, as in
+% \ket[\big]{...}, sets it by hand. The star is the opposite of physics.sty,
+% where \norm*{...} meant "do not grow".
+%
+% Needs mathtools. Only the commands of physics.sty that notes have used are
+% defined, with the argument forms they used.
+
+% Dirac notation.
+\DeclarePairedDelimiter{\ket}{\lvert}{\rangle}
+\DeclarePairedDelimiter{\bra}{\langle}{\rvert}
+\DeclarePairedDelimiterX{\braket}[2]{\langle}{\rangle}{#1 \delimsize\vert #2}
+\DeclarePairedDelimiterX{\mel}[3]{\langle}{\rangle}%
+  {#1 \delimsize\vert #2 \delimsize\vert #3}
+\DeclarePairedDelimiterX{\ketbra}[2]{\lvert}{\rvert}%
+  {#1 {\delimsize\rangle}\!{\delimsize\langle} #2}
+% expectation value <A>, used as \expval{A}_\rho
+\DeclarePairedDelimiter{\expval}{\langle}{\rangle}
+
+% Absolute value and norm.
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+% Operators. \tr and \trace are the same. \Re and \Im are upright, not the
+% default fraktur letters.
+\DeclareMathOperator{\trace}{tr}
+\DeclareMathOperator{\tr}{tr}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+% Upright differential with the spacing of an operator. \dd{x} and \dd x both
+% work; the optional argument is a power, \dd[2]{z} for d^2 z.
+\NewDocumentCommand{\dd}{o}{\mathop{}\!\mathrm{d}\IfValueT{#1}{^{#1}}}
+
+% Derivatives. \dv{t} is the operator d/dt, and \dv*{t} writes it on one
+% line. \pdv{f}{x} is the partial df/dx. (The form \dv{f}{t} of physics.sty
+% needs the argument type g, which the kernel accepts only with xparse; no
+% note uses it.)
+\NewDocumentCommand{\dv}{s m}{%
+  \IfBooleanTF{#1}
+    {\mathrm{d}/\mathrm{d}#2}
+    {\frac{\mathrm{d}}{\mathrm{d}#2}}%
+}
+\NewDocumentCommand{\pdv}{m m}{\frac{\partial #1}{\partial #2}}

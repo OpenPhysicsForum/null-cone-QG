@@ -4,6 +4,12 @@ Lean formalizations accompanying Venkatesa Chandrasekaran’s *An algebraic quan
 
 Imported from [Sabrina Pasterski’s original gist](https://gist.github.com/SabrinaPasterski/a8ec631003ee162f1c3abc2854af1662). See the individual files for hypotheses and scope.
 
+## Approach
+
+Distill mathematical arguments into what's formalizable and what are strict assumptions.
+
+Focusing equation, determines the "amount of time"
+
 ## Build
 
 With Lean and Lake installed, run `lake update` followed by `lake build`. Dependencies and toolchain are specified in `lakefile.toml` and `lean-toolchain`. This repository import has not yet been build-verified.
