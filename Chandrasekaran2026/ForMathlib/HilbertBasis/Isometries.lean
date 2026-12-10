@@ -21,6 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteS
 
 variable {ι : Type*} (b : HilbertBasis ι ℂ E)
 
+/-- Closed span of the basis vectors `b (f i)` (helper for `exists_two_isometries`). -/
 def rangeSubspace (f : ι → ι) : Submodule ℂ E :=
   (Submodule.span ℂ (b '' (Set.range f)ᶜ))ᗮ
 
@@ -40,6 +41,7 @@ lemma mem_rangeSubspace (f : ι → ι) (i : ι) : b (f i) ∈ rangeSubspace b f
   have hji : j ≠ f i := fun h => hj ⟨i, h.symm⟩
   exact b.orthonormal.2 hji
 
+/-- The vectors `b (f i)` as a Hilbert basis of `rangeSubspace b f` (helper; no paper equation). -/
 def rangeBasis (f : ι → ι) (hf : Function.Injective f) :
     HilbertBasis ι ℂ (rangeSubspace b f) :=
   HilbertBasis.mkOfOrthogonalEqBot (v := fun i => ⟨b (f i), mem_rangeSubspace b f i⟩)
@@ -66,6 +68,7 @@ def rangeBasis (f : ι → ι) (hf : Function.Injective f) :
       ext
       simpa using this)
 
+/-- Isometry of `E` sending `b i` to `b (f i)`, for injective `f` (helper; no paper equation). -/
 def rangeIsometry (f : ι → ι) (hf : Function.Injective f) : E →L[ℂ] E :=
   ((rangeSubspace b f).subtypeₗᵢ.comp
     (b.repr.trans (rangeBasis b f hf).repr.symm).toLinearIsometry).toContinuousLinearMap

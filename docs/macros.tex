@@ -1,0 +1,33 @@
+% For beige (#F5F5DE) background
+% \definecolor{aubluew}{HTML}{1F4E79}
+% \definecolor{augreenw}{HTML}{2E6B3F}
+% \definecolor{auredw}{HTML}{8B2E4A}
+% For white (#FFFFFF) background
+\definecolor{aublue}{HTML}{1C5AA6}
+\definecolor{augreen}{HTML}{2E7D32}
+\definecolor{aured}{HTML}{9B2743}
+
+\newcommand{\rrs}[1]{\textcolor{aublue}{#1}}
+
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\eu}{\mathrm{e}}
+
+\newcommand{\slot}{\mathord{\makebox[1.5ex][c]{\text{\underline{\v{}}}}}}
+
+\definecolor{codebg}{HTML}{F6F8FA}
+% \newcommand{\code}[1]{%
+%   \colorbox{codebg}{\ttfamily #1}%
+% }
+\newtcbox{\code}{
+    on line,
+    boxsep=1pt,
+    left=2pt,
+    right=2pt,
+    top=1pt,
+    bottom=1pt,
+    colback=codebg!85!black,
+    colframe=codebg,
+    arc=2pt,
+    boxrule=0pt,
+    fontupper=\ttfamily
+}

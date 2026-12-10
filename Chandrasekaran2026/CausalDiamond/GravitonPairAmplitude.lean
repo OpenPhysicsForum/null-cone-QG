@@ -5,7 +5,7 @@ Authors: Sabrina Pasterski
 -/
 module
 
-public import Dilogarithm
+public import Chandrasekaran2026.ForMathlib.Dilogarithm
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.NumberTheory.Harmonic.Bounds
@@ -21,8 +21,10 @@ noncomputable section
 
 open Real Filter
 
+/-- Mode variance (Δq_n)² = 1/(2 s n), with s = s_b; v3, text before eq. (4.35). -/
 def modeVariance (s : ℝ) (n : ℕ) : ℝ := 1 / (2 * s * n)
 
+/-- Pair term 2 (Δq_n)⁴ e^{-2in/s} of v1 eq. (4.33); its modulus c_n² enters v3 eq. (4.39). -/
 def pairOverlap (s : ℝ) (n : ℕ) : ℂ :=
   2 * (modeVariance s n : ℂ) ^ 2 * Complex.exp (↑(-(2 * n / s)) * Complex.I)
 
@@ -77,6 +79,7 @@ lemma norm_pairAmplitude_le {s : ℝ} (hs : 0 < s) :
   field_simp
   ring
 
+/-- Truncated pair sum (g²/2) ∑_{n≤N} e^{-2ign}/n² of v1 eq. (4.34); cf. v3 eq. (4.40). -/
 def truncatedPair (N : ℕ) (g : ℂ) : ℂ :=
   g ^ 2 / 2 * ∑ n ∈ Finset.Icc 1 N, Complex.exp (-2 * Complex.I * n * g) / (n : ℂ) ^ 2
 

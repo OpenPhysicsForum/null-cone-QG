@@ -23,6 +23,7 @@ open Filter Topology
 
 variable {ι : Type*}
 
+/-- Weighted area variance ∑ tᵢ(λᵢ - s₀)² / ∑ tᵢ, i.e. Tr[ρ_P(ŝ - s₀)²]; v3 eqs. (5.37), (D.24). -/
 def areaVar (lam t : ι → ℝ) (F : Finset ι) (s₀ : ℝ) : ℝ :=
   (∑ i ∈ F, t i * (lam i - s₀) ^ 2) / ∑ i ∈ F, t i
 
@@ -179,8 +180,10 @@ lemma finite_of_sewing [Countable ι] {lam t : ι → ℝ} {S c K Duncut : ℝ} 
   obtain ⟨F, hmono, hex, h0⟩ := exists_exhaustion_tendsto_zero hc hlam ht hD
   exact hne (tendsto_nhds_unique (hsew F hmono hex) h0)
 
+/-- Two area eigenvalues `a` and `b` on index set `ℕ × Bool` (toy example; no paper equation). -/
 def twoAreaLam (a b : ℝ) : ℕ × Bool → ℝ := fun x => if x.2 then b else a
 
+/-- Cutoff keeping `Na` states of area `a` and `Nb` of area `b` (toy example; no paper equation). -/
 def twoAreaCutoff (Na Nb : ℕ) : Finset (ℕ × Bool) :=
   Finset.range Na ×ˢ {false} ∪ Finset.range Nb ×ˢ {true}
 
@@ -191,6 +194,7 @@ lemma exists_mem_twoAreaCutoff_biased (x : ℕ × Bool) :
   have hN2 : N ≤ N ^ 2 := by nlinarith
   cases b <;> simp [twoAreaCutoff] <;> omega
 
+/-- Response 2 N_b √(t_a t_b) κ / (N_a t_a + N_b t_b) of the two-area toy example (no paper eq.). -/
 def twoAreaResponse (ta tb κ : ℝ) (Na Nb : ℕ) : ℝ :=
   2 * Nb * √(ta * tb) * κ / (Na * ta + Nb * tb)
 

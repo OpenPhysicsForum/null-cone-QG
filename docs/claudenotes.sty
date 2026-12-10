@@ -1,0 +1,219 @@
+\NeedsTeXFormat{LaTeX2e}[2020/10/01]%
+\ProvidesPackage{claudenotes}%
+  [2026/12/06 REVTeX-like layout for notes written by Claude, v2]%
+%
+% The layout of REVTeX 4.2 with the options of the user's notes template (aps,
+% physrev, 12pt, tightenlines), on the standard article class. Values come from
+% revtex4-2.cls, aps4-2.rtx and aps12pt4-2.rtx (TeX Live 2024), except the
+% headings, which are article's in a discreet form (user, 2026-12-06). Different
+% on purpose, so that these notes are told apart from the user's own: Claude's
+% colour on the long-form title and the bibliography rule, and a running header
+% with the draft tag.
+%
+% Load it right after \documentclass[a4paper,12pt]{article} (one column, or
+% twocolumn) and amsmath, and before hyperref (natbib must come first).
+%
+\RequirePackage{xcolor}%
+\RequirePackage{titlesec}%
+\RequirePackage{caption}%
+\RequirePackage[numbers,sort&compress]{natbib}%
+%
+% Page: text block 468pt x 665.5pt, centred on the paper; 1in to the top of the
+% text; 12pt + 25pt header, 30pt footer; margin notes 44pt + 10pt.
+\RequirePackage[%
+  textwidth=468pt,%
+  textheight=665.5pt,%
+  top=1in,%
+  hcentering,%
+  headheight=12pt,%
+  headsep=25pt,%
+  footskip=30pt,%
+  columnsep=10pt,%
+  marginparwidth=44pt,%
+  marginparsep=10pt,%
+]{geometry}%
+%
+\definecolor{claudecolor}{HTML}{D97757}%
+%
+% Claude's marker for own derivations and unchecked claims.
+\newcommand{\cld}[1]{%
+  \marginpar{\raggedright\scriptsize\textcolor{claudecolor}{claude}}%
+  \textcolor{claudecolor}{#1}}%
+%
+% Lines: REVTeX sets 12pt on 14pt (tightenlines), article on 14.5pt.
+\linespread{0.966}%
+\setlength{\parindent}{15pt}%
+\setlength{\parskip}{0pt plus 1pt}%
+%
+% Draft tag: until the user has reviewed the note, it carries
+% under-review:claude-code-<model-id> in the running header of every page and in
+% the PDF subject, and (written by hand) on the first source line. Set the model
+% in the preamble with \notesmodel{claude-opus-5-5}; that switches the tag on.
+% After review the user deletes \notesmodel (empty header, no PDF subject) or
+% writes \notesheader{...}, which replaces the header and also drops the tag
+% from the PDF subject.
+\newif\ifclaudenotes@tagged%
+\newif\ifclaudenotes@reviewed%
+\newcommand*{\claudenotes@model}{}%
+\newcommand*{\notesmodel}[1]{%
+  \renewcommand*{\claudenotes@model}{#1}%
+  \claudenotes@taggedtrue}%
+\newcommand*{\claudenotes@tag}{under-review:claude-code-\claudenotes@model}%
+\newcommand*{\claudenotes@header}{%
+  \ifclaudenotes@tagged\texttt{\claudenotes@tag}\fi}%
+\newcommand*{\notesheader}[1]{%
+  \renewcommand*{\claudenotes@header}{#1}%
+  \claudenotes@reviewedtrue}%
+\AtBeginDocument{%
+  \ifclaudenotes@tagged\ifclaudenotes@reviewed\else%
+    \ifdefined\hypersetup\hypersetup{pdfsubject={\claudenotes@tag}}\fi%
+  \fi\fi%
+}%
+%
+% Running header: the tag on the left, the page number on the right.
+\def\ps@claudenotes{%
+  \def\@oddhead{%
+    {\footnotesize\color{claudecolor}\claudenotes@header}%
+    \hfil\thepage}%
+  \let\@evenhead\@oddhead%
+  \let\@oddfoot\@empty%
+  \let\@evenfoot\@empty%
+  \let\@mkboth\@gobbletwo%
+}%
+\pagestyle{claudenotes}%
+%
+% Headings: as in the article class (numbering 1, 1.1, 1.1.1, \appendix gives
+% A, A.1; sizes \Large, \large and text size; article's spacing), left-aligned
+% and in black (user, 2026-12-06). Subsubsections are bold, as in article;
+% \paragraph is an unnumbered run-in italic heading.
+\titleformat{\section}%
+  {\normalfont\Large\bfseries}{\thesection}{1em}{}%
+\titleformat{\subsection}%
+  {\normalfont\large\bfseries}{\thesubsection}{1em}{}%
+\titleformat{\subsubsection}%
+  {\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}%
+\titleformat{\paragraph}[runin]%
+  {\normalfont\normalsize\itshape}{\theparagraph}{1em}{}%
+\titlespacing*{\section}{0pt}{3.5ex plus 1ex minus .2ex}{2.3ex plus .2ex}%
+\titlespacing*{\subsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}%
+\titlespacing*{\subsubsection}{0pt}{3.25ex plus 1ex minus .2ex}%
+  {1.5ex plus .2ex}%
+\titlespacing*{\paragraph}{0pt}{3.25ex plus 1ex minus .2ex}{1em}%
+%
+% Captions: "FIG. 1." and "TABLE I." in small type, centred when short.
+\captionsetup{font=small,labelsep=period}%
+\renewcommand{\figurename}{FIG.}%
+\renewcommand{\tablename}{TABLE}%
+\renewcommand{\thetable}{\Roman{table}}%
+%
+% Front matter, as in REVTeX: \title, \author, \affiliation, \email, \date and
+% the abstract environment come before \maketitle, which sets them across both
+% columns. Notes with a draft tag have no author line: \author{}.
+\newcommand*{\claudenotes@affiliations}{}%
+\newcommand*{\claudenotes@email}{}%
+\newcommand*{\claudenotes@abstract}{}%
+\newcommand{\affiliation}[1]{%
+  \g@addto@macro\claudenotes@affiliations{#1\par}}%
+\newcommand{\email}[1]{\gdef\claudenotes@email{#1}}%
+\RenewDocumentEnvironment{abstract}{+b}%
+  {\gdef\claudenotes@abstract{#1}}{}%
+\newcommand{\claudenotes@titleblock}{%
+  \begingroup%
+    \let\and\claudenotes@and%
+    \centering%
+    \vspace*{6pt}%
+    {\large\bfseries\color{claudecolor}\@title\par}%
+    \ifx\@author\@empty\else%
+      \vspace{11.5pt}%
+      {\@author%
+        \ifx\claudenotes@email\@empty\else\textsuperscript{*}\fi\par}%
+    \fi%
+    \ifx\claudenotes@affiliations\@empty\else%
+      \vspace{3.5pt}%
+      {\small\itshape\claudenotes@affiliations}%
+    \fi%
+    \vspace{6pt}%
+    {\small(Dated: \@date)\par}%
+    \ifx\claudenotes@abstract\@empty\else%
+      \vspace{12pt}%
+      \begin{minipage}{400pt}%
+        \small\setlength{\parindent}{1em}%
+        \claudenotes@abstract\par%
+      \end{minipage}\par%
+    \fi%
+    \vspace{18pt}%
+  \endgroup%
+}%
+\newcommand*{\claudenotes@and}{\unskip, }%
+\renewcommand{\maketitle}{%
+  \if@twocolumn%
+    \twocolumn[\claudenotes@titleblock]%
+  \else%
+    \claudenotes@titleblock%
+  \fi%
+  \ifx\claudenotes@email\@empty\else%
+    \begingroup%
+      \def\@thefnmark{*}%
+      \@footnotetext{\claudenotes@email}%
+    \endgroup%
+  \fi%
+}%
+%
+% Short notes, under ten pages of content: no title block, abstract or table of
+% contents. \makeshorttitle, right after \begin{document} and \title, sets the
+% title as one bold line at the top of the text; the paragraph after it starts
+% unindented, as after a heading. The draft tag stays in the running header.
+\newcommand{\makeshorttitle}{%
+  \par\noindent{\bfseries\@title\par}%
+  \@afterindentfalse\@afterheading%
+}%
+%
+% Bibliography: no heading, a short centred rule instead, small type with no
+% space between items, [1] labels, compressed citations [1-3].
+\setlength{\bibsep}{0pt}%
+\renewcommand{\bibfont}{\small}%
+\newcommand{\claudenotes@tocentry}[1]{%
+  \ifdefined\phantomsection\phantomsection\fi%
+  \addcontentsline{toc}{section}{#1}}%
+\renewcommand{\bibsection}{%
+  \par\vspace{19pt}%
+  {\centering\color{claudecolor}\rule{0.6\columnwidth}{0.5pt}\par}%
+  \vspace{12pt}%
+  \claudenotes@tocentry{\refname}%
+}%
+%
+% Quotations: a second, hand-written list after the BibTeX one, whose numbering
+% continues it (natbib's list counter is NAT@ctr, reset at the start of each
+% list and set globally). Use it as a thebibliography environment.
+\newcounter{claudenotes@nsources}%
+\newenvironment{quotations}{%
+  \setcounter{claudenotes@nsources}{\value{NAT@ctr}}%
+  \renewcommand{\bibsection}{%
+    \section*{Quotations}%
+    \claudenotes@tocentry{Quotations}%
+  }%
+  \begin{thebibliography}{99}%
+  \setcounter{NAT@ctr}{\value{claudenotes@nsources}}%
+}{%
+  \end{thebibliography}%
+}%
+%
+% Cross-reference names in APS style, set when cleveref is loaded.
+\AddToHook{package/cleveref/after}{%
+  \crefname{section}{Sec.}{Secs.}%
+  \Crefname{section}{Section}{Sections}%
+  \crefname{subsection}{Sec.}{Secs.}%
+  \Crefname{subsection}{Section}{Sections}%
+  \crefname{subsubsection}{Sec.}{Secs.}%
+  \Crefname{subsubsection}{Section}{Sections}%
+  \crefname{appendix}{Appendix}{Appendixes}%
+  \Crefname{appendix}{Appendix}{Appendixes}%
+  \crefname{equation}{Eq.}{Eqs.}%
+  \Crefname{equation}{Equation}{Equations}%
+  \crefname{figure}{Fig.}{Figs.}%
+  \Crefname{figure}{Figure}{Figures}%
+  \crefname{table}{Table}{Tables}%
+  \Crefname{table}{Table}{Tables}%
+}%
+%
+\endinput

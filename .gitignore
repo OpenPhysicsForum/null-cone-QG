@@ -1,0 +1,7 @@
+.lake
+anc
+# ancillary files of pdfTeX compilation (aux, log, out, ...)
+anc/
+arXiv*
+*synctex*
+*.pdf

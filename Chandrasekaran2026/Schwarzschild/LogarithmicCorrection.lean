@@ -19,8 +19,10 @@ noncomputable section
 
 open Real
 
+/-- Coefficient 53/45 of the curvature term in the graviton and ghost heat kernel; v3 eq. (5.93). -/
 def heatKernelCoefficient : ℝ := 53 / 45
 
+/-- Curvature part 106/45 of the coefficient of log s in v3 eq. (5.93), which adds -1/2: 167/90. -/
 def clockExponent : ℝ := heatKernelCoefficient / (4 * π) ^ 2 * (8 * π * (8 * π)) * (1 / 2)
 
 lemma clockExponent_eq : clockExponent = 106 / 45 := by
@@ -29,6 +31,7 @@ lemma clockExponent_eq : clockExponent = 106 / 45 := by
   field_simp
   ring
 
+/-- Inverse q = 2p/(2p+1) of p = q/(2(1-q)); v3 eq. (5.95) has q = 257/302 at p = 257/90. -/
 def qOfExponent (p : ℝ) : ℝ := 2 * p / (2 * p + 1)
 
 lemma qOfExponent_div {p : ℝ} (hp : 0 ≤ p) : qOfExponent p / (1 - qOfExponent p) = 2 * p := by
@@ -57,6 +60,7 @@ lemma fixedMassCoefficient_eq :
       - 1 / 2 = 106 / 45 := by
   rw [fixedMassCoefficient_qOfExponent (by rw [clockExponent_eq]; norm_num), clockExponent_eq]
 
+/-- Coefficient 212/45 = 424/90 in v3 Fig. 35 (comparison with Sen's ensemble); equals 2 c_M. -/
 def senLocalCoefficient : ℝ := 424 / 90
 
 lemma fixedMassCoefficient_eq_sen :
@@ -65,6 +69,7 @@ lemma fixedMassCoefficient_eq_sen :
   rw [fixedMassCoefficient_eq, senLocalCoefficient]
   norm_num
 
+/-- Moment ∫₀¹ p a^(r+p-1) da = E[a^r] of the area law Pr(s ≤ a s_*) → a^p; v3 eq. (5.68). -/
 def areaMoment (p r : ℝ) : ℝ := ∫ a in (0 : ℝ)..1, p * a ^ (r + p - 1)
 
 lemma areaMoment_eq {p r : ℝ} (hp : 0 < p) (hr : 0 < r + p) : areaMoment p r = p / (r + p) := by
@@ -85,6 +90,7 @@ lemma areaMoment_one_at_exponent : areaMoment (clockExponent + 1 / 2) 1 = 257 / 
     clockExponent_eq]
   norm_num
 
+/-- c_M = c_D - 1/2 with c_D = κ + 1 - μ, written through `qOfExponent`; v3 eqs. (5.95), (5.104). -/
 def fixedMassCoefficientOf (κ μ : ℝ) : ℝ :=
   qOfExponent (κ + 1 - μ) / (2 * (1 - qOfExponent (κ + 1 - μ))) - 1 / 2
 

@@ -1,0 +1,7 @@
+import Chandrasekaran2026
+
+#print axioms GeneralRelativity.CausalDiamond.Exchange.finrank_le_exp_mul_of_exchange
+#print axioms PhyslibAlpha.ProbabilisticTheory.KMS.finiteDimensional_of_kms
+#print axioms GeneralRelativity.CausalDiamond.finiteDimensional_of_focusing
+#print axioms GeneralRelativity.CausalDiamond.Sewing.finite_of_sewing
+#print axioms GeneralRelativity.Schwarzschild.fixedMassCoefficient_eq
