@@ -4,6 +4,14 @@ Lean formalizations accompanying Venkatesa Chandrasekaran’s *An algebraic quan
 
 Imported from [Sabrina Pasterski’s original gist](https://gist.github.com/SabrinaPasterski/a8ec631003ee162f1c3abc2854af1662). See the individual files for hypotheses and scope.
 
+## Interactive claim graph
+
+Open [docs/claim-circuit.html](docs/claim-circuit.html) in a browser after cloning or pulling the repository. It works offline. **Blocks** shows the paper sections. **Circuit** shows the individual claims. Select a claim to see its direct inputs, later uses and source page. Search by title or ID, then press Enter.
+
+The timeline combines five paper versions with repository commits through [e989e5a](https://github.com/OpenPhysicsForum/null-cone-QG/commit/e989e5a78e7719526d9806ec8593ad0f811701ff). **Updates → Check GitHub** checks for newer commits online. Changes to the reader or Lean files do not change the paper’s claim statuses automatically.
+
+The colors distinguish open questions, conditional statements, reported results and proposals. **Lean** links related declarations and explains their assumptions. A link alone does not certify a paper claim. Two sections can have arrows in both directions when different claims in each section use results from the other.
+
 ## Approach
 
 Distill mathematical arguments into what's formalizable and what are strict assumptions.
