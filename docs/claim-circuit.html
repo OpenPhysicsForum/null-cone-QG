@@ -777,6 +777,14 @@ main #claimIndex{top:0}
 }
 @media(min-width:741px){main:has(#detail:not([hidden])) #ymKey{right:min(360px,90vw)}}
 #detail .bar #status{white-space:normal}
+#info .ncCross{margin:16px 0 0;color:#58326d;font:500 13px/1.5 var(--sans)}
+#info .ncCross summary{padding-block:5px}
+#info .ncCross[open] summary{font-weight:600}
+#info .ncBoundary{display:flex;flex-wrap:wrap;gap:5px 9px;margin:10px 0}
+#info .ncBoundary>span{flex-basis:100%;color:#56505d;font-weight:500}
+#info .ncPair{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+#info .ncPair .ref{padding:4px 6px;margin:0;color:#533568;border-color:#d8ccdf;background:#f7f3f9}
+#info .ncPair .ref:hover{background:#e9dcef}
 </style>
 <header><h1 id="heading"></h1><button type="button" id="partition" hidden aria-label="Switch grouping" title="Switch grouping">Physics</button><input id="search" type="search" aria-label="Search" placeholder="Search" enterkeyhint="search" autocomplete="off"><span id="found" aria-live="polite"></span></header>
 <nav><input id="range" type="range" aria-label="Research log time"><time id="when"></time><span id="count"></span></nav>
@@ -1616,15 +1624,33 @@ function augmentClaim(c,box){
   }
   const linked=ids.filter(k=>ymRouted.has(k)).length;
   if(linked)$('status').textContent+=' · '+linked+' with Lean links';
+  const connections=el('details',null,{class:'ncCross'});
+  const summary=el('summary','Claim pairs across sections');
+  connections.append(summary);
   const pairs=box.querySelectorAll('.groupRefs');
   for(const row of pairs)for(const a of row.querySelectorAll('a')){
    const id=a.dataset.id,g=groups.get(id);
    if(!g)continue;
    const inbound=row.previousElementSibling.textContent==='Inputs';
    const mapped=[];
-   for(const k of ids)for(const other of live.get(k)[inbound?'inputs':'outputs'])if(parent.get(other)===id)mapped.push((inbound?[other,k]:[k,other]).map(number).join(' → '));
-   a.title=g.title+' · '+mapped.join(', ');
+   for(const k of ids)for(const other of live.get(k)[inbound?'inputs':'outputs'])if(parent.get(other)===id)mapped.push(inbound?[other,k]:[k,other]);
+   a.title=g.title+' · '+mapped.map(pair=>pair.map(number).join(' → ')).join(', ');
+   if(!mapped.length)continue;
+   const entry=el('div',null,{class:'ncBoundary'});
+   entry.append(el('span',(inbound?'From ':'To ')+number(id)+' · '+g.title));
+   for(const [src,dest] of mapped){
+    const pair=el('div',null,{class:'ncPair'});
+    for(const k of [src,dest]){
+     if(k===dest)pair.append(el('span','→'));
+     const b=ymBtn(number(k),()=>ncSelect(k),'ref');
+     b.title=number(k)+' · '+live.get(k).title;
+     b.setAttribute('aria-label',b.title);b.dataset.id=k;pair.append(b)
+    }
+    entry.append(pair)
+   }
+   connections.append(entry)
   }
+  if(connections.childElementCount>1)box.querySelector('h3:last-of-type')?.before(connections);
   return
  }
  $('status').textContent=ymAddress(c.id)+' · '+ncType(c.status);
@@ -2089,7 +2115,7 @@ async function checkUpdates(){
   }
   const diff=await get('/compare/'+current+'...'+head);
   if(diff.status!=='ahead'||!diff.commits.length)throw Error();
-  note.replaceChildren(ymHref(diff.ahead_by+' newer commits on GitHub ↗',url),el('span','The graph is pinned to '+current.slice(0,7)+'.'));
+  note.replaceChildren(ymHref(diff.ahead_by+' newer commit'+(diff.ahead_by===1?'':'s')+' on GitHub ↗',url),el('span','The graph is pinned to '+current.slice(0,7)+'.'));
   for(const item of diff.commits.slice(-10).reverse()){
    if(!/^[a-f0-9]{40}$/.test(item.sha))continue;
    const a=ymHref(item.commit.message.split('\n')[0]+' ↗',D.repo+'/commit/'+item.sha);
