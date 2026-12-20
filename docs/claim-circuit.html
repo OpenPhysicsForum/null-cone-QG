@@ -33,6 +33,16 @@ aside a[href^='https']{text-decoration:underline}aside details{margin-top:8px;fo
 #wireOptions{position:fixed;inset:auto auto 45px 2.4vw;margin:0;padding:8px 10px;border:1px solid #c9c5b8;background:#fffefa;color:#343632;border-radius:4px}
 #wireOptions #wiring{margin:4px 0 0;gap:5px}
 #total{padding:0;color:inherit;font-variant-numeric:tabular-nums}
+#graph .chip.unrelated{opacity:.16}
+#graph .frame.unrelated{opacity:.25}
+#graph .wire.unrelated{opacity:.075}
+#graph .chip.terminal, #graph .chip.hit, #graph .chip.unrelated:hover{opacity:1}
+#graph .chip.input rect{stroke:#433c31;stroke-width:2.1}
+#graph .chip.active rect{stroke:#ad3d14;stroke-width:3.2}
+#graph .wire.incoming{stroke-width:2.35}
+#graph .wire.incoming.cross{stroke:#476273}
+#graph.tracing #wires .wire.unrelated{opacity:.06}
+#info .ref{padding:3px 6px;margin-right:4px}
 .frame rect{fill:#f1efe65e;stroke:#716d5d;stroke-width:2.5}.frame .frameLabel{font:bold 21px Georgia,serif;fill:#2b2820} #secsel{background:none;border:none;max-width:135px;font:14px system-ui}#info p{text-align:justify;hyphens:auto}@media(max-width:700px){h1{flex-basis:100%}#secsel{max-width:42vw}#search{flex:1}#level{min-width:30px}footer{gap:3px}footer button{white-space:nowrap}}#secsel{color:inherit}</style>
 <header><h1><a id="heading" href="https://arxiv.org/abs/2611.34924" target="_blank" rel="noopener noreferrer" title="An algebraic quantization of gravity from the null cone · Venkatesa Chandrasekaran · arXiv:2611.34924" style="text-decoration:none"></a></h1><select id="secsel" title="Section boundaries follow v5 throughout" aria-label="Zoom to section"><option value="">v5 sections</option></select><input id="search" type="search" aria-label="Find a result" placeholder="Find a result" autocomplete="off"><span id="found" aria-live="polite"></span><button id="jump" hidden>Next ↵</button></header>
 <nav><input id="range" type="range" aria-label="Research log time"><time id="when"></time><span id="count"></span></nav>
@@ -259,16 +269,60 @@ function hoverWire(e){
 svg.addEventListener('pointermove',hoverWire);
 for(const event of ['pointerleave','pointercancel','pointerdown','wheel'])svg.addEventListener(event,()=>highlight(null));
 
+let ancestry=new Set(),direct=new Set(),beforeFocus=null;
 function mark(){
- const c=current.get(active),near=new Set(c?[...c.inputs,...c.outputs]:[]);
- for(const [id,g] of nodes){g.classList.toggle('active',id===active);g.classList.toggle('near',near.has(id))}
- for(const p of $('wires').children)p.classList.toggle('near',p.dataset.from===active||p.dataset.to===active)
+ highlight(null);
+ const c=current.get(active);
+ // Follow actual live inputs, including direct inputs hidden by the skeleton.
+ // A collapsed box can expose several independent results. Traverse only
+ // the exact leaf that supplied this claim, not all outputs of the box.
+ const selected=c?members(active).filter(k=>live.has(k)):[],own=new Set(selected);
+ const todo=selected.slice(),seen=new Set(),focus=new Set(),used=new Set();
+ direct=new Set();ancestry=new Set();
+ while(todo.length){
+  const k=todo.pop();if(seen.has(k))continue;seen.add(k);
+  const dest=representative(k);focus.add(dest);
+  for(const u of live.get(k).inputs){
+   const src=representative(u);
+   if(!own.has(u)){
+    ancestry.add(src);
+    if(own.has(k))direct.add(src)
+   }
+   if(src!==dest)used.add(src+':'+dest);
+   todo.push(u)
+  }
+ }
+ for(const k of focus)for(let p=parent.get(k);p;p=parent.get(p))focus.add(p);
+ for(const [id,g] of nodes){
+  g.classList.toggle('active',id===active);
+  g.classList.toggle('input',direct.has(id));
+  g.classList.toggle('ancestor',ancestry.has(id));
+  g.classList.toggle('unrelated',!!c&&!focus.has(id))
+ }
+ for(const p of $('wires').children){
+  const {from,to}=p.dataset;
+  p.classList.toggle('incoming',to===active);
+  p.classList.toggle('unrelated',!!c&&!used.has(from+':'+to))
+ }
+}
+function fitInputs(){
+ const pts=[active,...ancestry].filter(k=>pos[k]&&!expanded.has(k));
+ if(!pts.length)return;
+ const xx=pts.map(k=>pos[k][0]), yy=pts.map(k=>pos[k][1]);
+ const l=Math.min(...xx)-D.width/2-34,r=Math.max(...xx)+D.width/2+34;
+ const t=Math.min(...pts.map(k=>pos[k][1]-cardHeight(k)/2))-34;
+ const b=Math.max(...pts.map(k=>pos[k][1]+cardHeight(k)/2))+34;
+ auto=false;z=Math.min(1.24,(svg.clientWidth-12)/(r-l),(svg.clientHeight-12)/(b-t));
+ x=(svg.clientWidth-z*(l+r))/2;y=(svg.clientHeight-z*(t+b))/2;apply()
 }
 function select(id,focus=false){
- if(groups.has(id)&&frames.has(id)){active='';$('detail').hidden=true;mark();const {l,t,r,b}=frames.get(id);auto=false;z=Math.min(1.6,(svg.clientWidth-50)/(r-l),(svg.clientHeight-55)/(b-t));x=(svg.clientWidth-z*(l+r))/2;y=(svg.clientHeight-z*(t+b))/2;apply();return}
+ if(groups.has(id)&&frames.has(id)){active='';beforeFocus=null;$('detail').hidden=true;mark();try{history.replaceState(null,'',urlFor(''))}catch{}const {l,t,r,b}=frames.get(id);auto=false;z=Math.min(1.6,(svg.clientWidth-50)/(r-l),(svg.clientHeight-55)/(b-t));x=(svg.clientWidth-z*(l+r))/2;y=(svg.clientHeight-z*(t+b))/2;apply();return}
 
  if(live.has(id)&&reveal(id)){active=id;paint();if(focus)center(id);return}
- const c=current.get(id);active=c?id:'';mark();$('detail').hidden=!c;
+ const c=current.get(id);
+ if(c&&!beforeFocus)beforeFocus={x,y,z,auto};
+ active=c?id:'';mark();$('detail').hidden=!c;
+ if(!c&&beforeFocus){({x,y,z,auto}=beforeFocus);beforeFocus=null;apply()}
  const loc=urlFor(active);if(location.hash!==loc){try{history.replaceState(null,'',loc)}catch{}}
  if(!c){if(auto)fit();return}
  const box=$('info');box.replaceChildren(el('h2',c.title),el('p',c.claim));
@@ -287,11 +341,13 @@ function select(id,focus=false){
  if(c.modified_at)box.append(el('small','Revised '+stamp(c.modified_at)),el('br'));
  for(const a of c.attachments||[])addLink(a.kind+' · '+a.scope+' · '+a.result,a.source);
  for(const a of c.checks||[])addLink(a.status+' · '+author(a)+' · '+stamp(a.at),a.source);
- for(const [label,ids] of [['Inputs',c.inputs],['Used by',c.outputs],['Inside',(c.members||[]).filter(k=>live.has(k))]]){
+ const older=[...ancestry].filter(k=>!direct.has(k)).sort((a,b)=>numbers.get(a)-numbers.get(b));
+ for(const [label,ids] of [['Inputs',[...direct]],['Earlier inputs',older],['Used by',c.outputs],['Inside',(c.members||[]).filter(k=>live.has(k))]]){
   if(!ids.length)continue;box.append(el('h3',label));
   for(const k of ids){const btn=el('a',number(k),{href:urlFor(k),class:'ref','data-id':k,title:k+' · '+live.get(k).title,'aria-label':number(k)});btn.onclick=ev=>{if(!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey){ev.preventDefault();history.pushState(null,'',urlFor(k));select(k,true)}};box.append(btn)}
  }
  $('detail').scrollTop=0;
+ if(D.clean){fitInputs();return}
  if(focus)center(id);else if(auto)fit();
  else {const [cx,cy]=pos[id];if(x+cx*z<0||x+cx*z>svg.clientWidth||y+cy*z<0||y+cy*z>svg.clientHeight)center(id)}
 }
@@ -386,7 +442,7 @@ document.onkeydown=e=>{
 function restore(){
  const m=location.hash.match(/^#\/(\d+)\/([a-z0-9_-]*)$/);
  if(m&&Number(m[1])>=first&&Number(m[1])<=last){slider.value=Number(m[1]);active=m[2];reveal(active)}
- paint();if(active)center(active)
+ paint();if(active&&!D.clean)center(active)
 }
-window.onpopstate=restore;window.onhashchange=restore;new ResizeObserver(()=>{if(auto)fit()}).observe(svg);restore();
+window.onpopstate=restore;window.onhashchange=restore;new ResizeObserver(()=>{if(auto)fit();else if(D.clean&&active)fitInputs()}).observe(svg);restore();
 for(const [k,g] of groups)$('secsel').add(new Option(g.title,k));$('secsel').onchange=()=>{select($('secsel').value);$('secsel').value=''};if(!active&&Number(slider.value)===5)select('sec-6');</script></html>
