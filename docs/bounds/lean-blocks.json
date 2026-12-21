@@ -1,0 +1,116 @@
+{
+  "version": "4.36.0",
+  "files": {
+    "CornerBoost.lean": "98070c98a69bc56920c53c40ff78b69663e5d51684bd9fe345af9da7b2bba47b",
+    "Focusing.lean": "ff558bb1307a4bc4e1d2c670bb6d1ec196bc6f680ef188f73a05345c43579f42",
+    "OrderedClock.lean": "bc26c3e39fe09e4d0ce9b902cd374da88bff4c2cc354156cb79e3c86707dca92",
+    "OrderedShear.lean": "268c3d720920e16c8af262a246d9df7b0020aa9b8f9ba606b6ba15f35d8f9a9c",
+    "PositiveFocusing.lean": "5fdb34b4acf59f5a5ad8d4d6b1cd48f9b64459abe93e237eeea0031c4a915ea2",
+    "Pullback.lean": "b1044806b204a872e5bfae1fed6e69885740f58c6d30660698190b0a757508d6",
+    "Radius.lean": "f0b8aa527a99763fd0b870b3b24bac973686e77690a384a50db3825d7e5e338e",
+    "Reference.lean": "111687de977b666b77d27c67a28d2b5672c7b6429ddd5af301d290ba3ff62c90",
+    "SupportedWindow.lean": "9538811ef9f33369aabf8a16156f093adc3cd91d42188384628936a939d40e2e"
+  },
+  "statements": [
+    {
+      "file": "CornerBoost.lean",
+      "decl": "NullCone.Corner.normal_boost_charge",
+      "line": 15,
+      "end": 68,
+      "inputs": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Focusing.lean",
+      "decl": "NullCone.Focusing.shear_delays_affine_clock",
+      "line": 20,
+      "end": 77,
+      "inputs": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "OrderedClock.lean",
+      "decl": "NullCone.OrderedClock.uniform_lower_bound",
+      "line": 23,
+      "end": 196,
+      "inputs": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "OrderedShear.lean",
+      "decl": "NullCone.Shear.positive_ordered_shear",
+      "line": 12,
+      "end": 35,
+      "inputs": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "PositiveFocusing.lean",
+      "decl": "NullCone.Focusing.positive_focusing",
+      "line": 22,
+      "end": 97,
+      "inputs": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Pullback.lean",
+      "decl": "NullCone.Pullback.second_variation",
+      "line": 20,
+      "end": 39,
+      "inputs": [],
+      "axioms": []
+    },
+    {
+      "file": "Radius.lean",
+      "decl": "NullCone.Area.integrated_radius",
+      "line": 23,
+      "end": 130,
+      "inputs": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Reference.lean",
+      "decl": "NullCone.Reference.reference_action",
+      "line": 27,
+      "end": 135,
+      "inputs": [],
+      "axioms": []
+    },
+    {
+      "file": "SupportedWindow.lean",
+      "decl": "NullCone.Area.supported_window_area_bound",
+      "line": 25,
+      "end": 110,
+      "inputs": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

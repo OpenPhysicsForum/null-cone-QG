@@ -12,7 +12,7 @@ The area bound and the dimension of a clock window are different questions. With
 
 ## Following the clock argument
 
-[One corner mode](docs/one-mode/OneMode.pdf) · [Reflected cap](docs/boost/README.md) · [One matched cut](docs/upstream/README.md) · [Reader release procedure](docs/reader/README.md)
+[One corner mode](docs/one-mode/OneMode.pdf) · [Reflected cap](docs/boost/README.md) · [One matched cut](docs/upstream/README.md) · [Boosts and clock bounds](docs/bounds/README.md) · [Reader release procedure](docs/reader/README.md)
 
 A cost for momentum bounds the number of states in the one-coordinate test. The physical origin of that cost remains open. For the reflected cap, the area bound gives each allowed state a weight bounded away from zero. A finite trace would therefore already imply finite rank.
 

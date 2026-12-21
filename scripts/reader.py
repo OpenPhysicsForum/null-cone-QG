@@ -75,6 +75,11 @@ def verify_matches(data, manifest, tree=None):
         cards=json.loads(read("docs/"+entry["directory"]+"/cards.json",tree))
         state=next(st for st in data["states"] if st["key"]==entry["id"])
         before=data["states"][state["index"]-2]
+        if cards and all("discharge" in c for c in cards.values()):
+            # A proof-only update must leave the rest of the map intact.
+            expected={**before["statuses"], **dict.fromkeys(cards,"solved")}
+            require(state["statuses"]==expected and set(state["changed"])==set(cards),
+                    "Unexpected chip or revision in proof update "+entry["id"])
         for k,c in cards.items():
             if "discharge" not in c:
                 continue
@@ -107,16 +112,18 @@ def check(tree=None):
     page=read(PAGE,tree)
     require(lock["page"]==digest(page), "Reader HTML differs from its release")
     data=extract(page)
+    manifest=json.loads(read(RELEASES,tree))
+    credits={event["id"]:event["credit"] for event in manifest["updates"]}
+    credits["clock-window"]="local:sabrina-pasterski"
     for state in data["states"]:
-        if state["key"] in {"clock-window", "mode-window", "boost-weight"}:
-            credit="local:sabrina-pasterski"
+        if state["key"] in credits:
+            credit=credits[state["key"]]
             require(all(row["author"]==data["aliases"][credit] for row in state["rows"]),
                     "Incorrect contribution byline for "+state["key"])
             require(all(row["credit"]==[credit] for rows in data["records"].values()
                         for row in rows if row["step"]==state["index"]),
                     "Incorrect claim credit for "+state["key"])
     # Check the recorded statuses against the actual proof evidence in this tree.
-    manifest=json.loads(read(RELEASES,tree))
     verify_matches(data,manifest,tree)
     for entry in manifest["updates"]:
         folder="docs/"+entry["directory"]+"/"

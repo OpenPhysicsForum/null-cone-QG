@@ -1,0 +1,119 @@
+{
+  "geo-boost": {
+    "code": "C008",
+    "title": "Corner area generates normal boosts",
+    "claim": "For the regular null corner, area density divided by 8 pi G is conjugate to boundary-frame rapidity, and the generator of a uniform boost is total area divided by 8 pi G.",
+    "decl": "NullCone.Corner.normal_boost_charge",
+    "block": "geo-boost",
+    "anchor": "c008",
+    "same": true,
+    "discharge": {
+      "previous": "reported",
+      "scope": "Given C007 and a pure frame boost at fixed geometric data, Lean checks the local conjugate density and the integrated charge."
+    }
+  },
+  "quant-reference-action": {
+    "code": "C019",
+    "title": "Change of reference action",
+    "claim": "For admissible deformations on the same reduced phase space, the relative S matrix identifies the source algebras of I and I+V; transporting the state and boundary phases preserves the GNS inner product.",
+    "decl": "NullCone.Reference.reference_action",
+    "block": "quant-reference-action",
+    "anchor": "c019",
+    "same": true,
+    "discharge": {
+      "previous": "reported",
+      "scope": "Given the universal algebras of C018 and the same admissible total actions, Lean derives inverse relative maps, the transported GNS pairing and cancellation of endpoint phases."
+    }
+  },
+  "lim-dressing": {
+    "code": "C049",
+    "title": "Metric variations move the reference event",
+    "claim": "When a metric is pulled back by a field-dependent map X, the second variation at fixed reference point includes both first variations transported by the other displacement, the variation of the displacement field itself and the iterated Lie derivative of the background, in addition to the bulk second variation.",
+    "decl": "NullCone.Pullback.second_variation",
+    "block": "lim-dressing",
+    "anchor": "c049",
+    "same": true,
+    "discharge": {
+      "previous": "reported",
+      "scope": "Lean derives all five terms from the moving pullback rule and the product rule for Lie derivatives."
+    }
+  },
+  "m06": {
+    "code": "M06",
+    "title": "Shear delays the affine clock",
+    "claim": "On an expanding vacuum generator set v = ϱ/ϱ_S, running from ε to 1. The focusing integral Ξ_y(v) = (1/8) ∫_ε^v w |∂_w q̄|²_q̄ dw is nonnegative for the conformal metric q̄. The affine reading u*(y) = ϱ_S(y) ∫_ε¹ exp(Ξ_y(v)) dv is therefore at least (1−ε)ϱ_S(y) at fixed final area density.",
+    "decl": "NullCone.Focusing.shear_delays_affine_clock",
+    "block": "m06",
+    "anchor": "m06",
+    "same": true,
+    "discharge": {
+      "previous": "reported",
+      "scope": "For a positive cut metric, Lean derives the sign of the shear contraction and the affine bound from the clock formula."
+    }
+  },
+  "m13": {
+    "code": "M13",
+    "title": "Positive ordering of the focusing operator",
+    "claim": "For the two quantum coordinates z₁ and z₂ of the null conformal metric, write z′ for the derivative along the generator. The ordered focusing operator Ξ_y(v) = (1/4) ∫_ε^v s [(z₁′)†z₁′ + (z₂′)† exp(2z₁) z₂′] ds is nonnegative on its form domain because exp(2z₁) is positive.",
+    "decl": "NullCone.Shear.positive_ordered_shear",
+    "block": "m13",
+    "anchor": "m13",
+    "same": true,
+    "discharge": {
+      "previous": "reported",
+      "scope": "On the common form domain Lean uses the two squared norms, with exp(z₁) acting on the derivative of z₂. The full exponential need not act on that vector."
+    }
+  },
+  "positive-focusing": {
+    "code": "N81",
+    "title": "Positive focusing",
+    "claim": "For the ordered sum of squares Ξ the bounded cutoff exponential E=exp(min(Ξ,R)/2) obeys I ≤ E ≤ exp(R/2) I for R≥0.",
+    "decl": "NullCone.Focusing.positive_focusing",
+    "block": "positive-focusing",
+    "anchor": "n81",
+    "same": true,
+    "discharge": {
+      "previous": "reported",
+      "scope": "Given a self-adjoint realization of the M13 form and the spectral theorem, Lean derives nonnegative spectrum and both bounds on the exponential."
+    }
+  },
+  "radius-estimate": {
+    "code": "N82",
+    "title": "Integrated radius",
+    "claim": "The integrated radius a=∫ρᵧ dμ is positive and injective with norm at most √(4πA). B=a⁻¹ᐟ² is densely defined and ∫‖ρᵧBx‖² dμ = A‖Bx‖².",
+    "decl": "NullCone.Area.integrated_radius",
+    "block": "radius-estimate",
+    "anchor": "n82",
+    "same": true,
+    "discharge": {
+      "previous": "reported",
+      "scope": "From N80, positive radii and standard Hilbert space and integration laws, Lean proves the norm estimate, injectivity and density of the inverse square root domain."
+    }
+  },
+  "clock-coercivity": {
+    "code": "N83",
+    "title": "Uniform clock bound",
+    "claim": "The closed ordered forms at every cutoff and on the limiting support obey Q[x] ≥ (1−ε)√(A/4π) ‖x‖². The bound needs no commutation between the radii and focusing.",
+    "decl": "NullCone.OrderedClock.uniform_lower_bound",
+    "block": "clock-coercivity",
+    "anchor": "n83",
+    "same": true,
+    "discharge": {
+      "previous": "reported",
+      "scope": "Given N81, N82 and the closed inverse square root, Lean derives both cutoff estimates and proves closedness at every cutoff and in the limit. The bound holds on the form support."
+    }
+  },
+  "supported-window": {
+    "code": "N84",
+    "title": "Area in the clock window",
+    "claim": "For the sectorwise ordered form on its natural support, every finite-window projection extended by zero satisfies P A P ≤ 4πℓ² P/(1−ε)², even if the form domain is not dense in the ambient sector.",
+    "decl": "NullCone.Area.supported_window_area_bound",
+    "block": "supported-window",
+    "anchor": "n84",
+    "same": true,
+    "discharge": {
+      "previous": "reported",
+      "scope": "Given the supported spectral projections and N83 in each sector, Lean checks exclusion above the threshold, area domain membership and the integrated bound. This leaves the rank of the projection undetermined."
+    }
+  }
+}

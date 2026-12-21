@@ -1,0 +1,66 @@
+[
+  {
+    "id": "geo-boost",
+    "inputs": [
+      "geo-symplectic"
+    ],
+    "lean": "normal_boost_charge"
+  },
+  {
+    "id": "quant-reference-action",
+    "inputs": [
+      "algebra"
+    ],
+    "lean": "reference_action"
+  },
+  {
+    "id": "lim-dressing",
+    "inputs": [
+      "dressed"
+    ],
+    "lean": "second_variation"
+  },
+  {
+    "id": "m06",
+    "inputs": [
+      "m05"
+    ],
+    "lean": "shear_delays_affine_clock"
+  },
+  {
+    "id": "m13",
+    "inputs": [
+      "m06"
+    ],
+    "lean": "positive_ordered_shear"
+  },
+  {
+    "id": "positive-focusing",
+    "inputs": [
+      "m13"
+    ],
+    "lean": "positive_focusing"
+  },
+  {
+    "id": "radius-estimate",
+    "inputs": [
+      "density-normalization"
+    ],
+    "lean": "integrated_radius"
+  },
+  {
+    "id": "clock-coercivity",
+    "inputs": [
+      "positive-focusing",
+      "radius-estimate"
+    ],
+    "lean": "uniform_lower_bound"
+  },
+  {
+    "id": "supported-window",
+    "inputs": [
+      "clock-coercivity"
+    ],
+    "lean": "supported_window_area_bound"
+  }
+]
