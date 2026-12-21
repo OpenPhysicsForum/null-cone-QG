@@ -12,7 +12,7 @@ Choose **Paper**, **Lean**, **Notes** or a file under **Files** to highlight its
 
 Blocks keeps each section near its position in Circuit. Arrows point from an input to the claim that uses it. Two sections can depend on one another through different claims.
 
-Gold outlines mark nine main results selected from the v5 abstract. Under **Files**, highlight a result’s argument on the map or show the argument alone. The argument includes all the paper inputs recorded for that result in the selected edition. There may be shorter derivations outside the graph.
+Cobalt blue outlines mark nine main results selected from the v5 abstract. Under **Files**, highlight a result’s argument on the map or show the argument alone. The argument includes all the paper inputs recorded for that result in the selected edition. There may be shorter derivations outside the graph.
 
 The fill colors have the same meaning across sources.
 

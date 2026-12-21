@@ -812,9 +812,10 @@ body>header #slices .ncSourceBar small{font-size:11px;font-variant-numeric:tabul
 #slices .ncIsolated span{max-width:none}
 @media(max-width:500px){#slices .ncIsolated svg{display:none}}
 @media(max-width:365px){#slices .ncIsolated svg{display:block}}
-#graph .chip.mainResult:not(.ymMuted,.active,.input,.matchesFilter)>rect:first-of-type{stroke:#c18b17;stroke-width:3.5}
-#graph.overview .chip.mainResult:not(.ymMuted,.active,.input,.matchesFilter)>rect:first-of-type{stroke-width:1.6}
-#graph.dots .chip.mainResult:not(.ymMuted,.active,.input,.matchesFilter) .dotCore{stroke:#c18b17;stroke-width:4}
+#graph .chip.mainResult:not(.ymMuted,.active,.input,.matchesFilter)>rect:first-of-type{stroke:#1765eb;stroke-width:4}
+#graph.overview .chip.mainResult:not(.ymMuted,.active,.input,.matchesFilter)>rect:first-of-type{stroke-width:2.2;vector-effect:non-scaling-stroke}
+#graph.overview .chip.mainResult.recent:not(.ymMuted)>rect.ymMoving{x:-20px;y:-20px;width:298px;height:100px}
+#graph.dots .chip.mainResult:not(.ymMuted,.active,.input,.matchesFilter) .dotCore{stroke:#1765eb;stroke-width:2.2}
 #graph:not(.blocks,.dots) .frame>rect{fill:#f4f1eb;stroke:#948699}
 #graph.overview:not(.blocks,.dots) .frame>rect{stroke-width:.95}
 #graph.overview:not(.blocks,.dots,.tracing) .wire.cross:not(.ncSourceEdge,.busy,.incoming,.outgoing,.ymLit){stroke-opacity:.14}
