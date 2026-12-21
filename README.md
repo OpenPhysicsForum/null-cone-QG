@@ -4,9 +4,17 @@ Lean formalizations accompanying Venkatesa Chandrasekaran’s *An algebraic quan
 
 Imported from [Sabrina Pasterski’s original gist](https://gist.github.com/SabrinaPasterski/a8ec631003ee162f1c3abc2854af1662). See the individual files for hypotheses and scope.
 
+## What does a clock bound count?
+
+[Four-page proof note](docs/diamond/clock.pdf) · [Proof blocks and Lean](docs/diamond/README.md) · [Five-block argument](https://openphysicsforum.com/papers/null-cone-d90573a8e6a92b22f35e.html?layout=circuit&target=window-rank&only=route#/117/window-rank)
+
+The area bound and the dimension of a clock window are different questions. With a continuous corner coordinate and the fiberwise Weyl clock, each selected fixed-area space has rank zero or infinity. Page 2 constructs infinitely many orthogonal states from any one state in the window. This obstructs the finite-dimension conclusion C034 in that realization. Pages 3 and 4 prove the area bound and the pure-extension factor theorem.
+
 ## Interactive claim graph
 
-Open [docs/claim-circuit.html](docs/claim-circuit.html) locally. The reader works offline. **All** shows one map of Venkatesa Chandrasekaran’s paper (v1–v5), the Lean library and three notes contributed by Rodolfo R. Soldati. The notes are Claude-assisted drafts under review.
+[Live reader](https://openphysicsforum.com/papers/null-cone-d90573a8e6a92b22f35e.html?layout=circuit) · [Paper v5 snapshot](https://openphysicsforum.com/papers/null-cone-d90573a8e6a92b22f35e.html?layout=circuit#/5/)
+
+Open [docs/claim-circuit.html](docs/claim-circuit.html) locally. The reader works offline. **All** shows one map of Venkatesa Chandrasekaran’s paper (v1–v5), the Lean library, three Claude-assisted notes contributed by Rodolfo R. Soldati and the AI-assisted fixed-area note with its Lean files.
 
 Choose **Paper**, **Lean**, **Notes** or a file under **Files** to highlight its claims and arrows. Other claims turn gray and stay in place. A shared claim appears once and can light up for several sources. To hide everything else, choose **Paper only**, **Lean only** or **Notes only** in the **Files** menu. Select **All** to restore the complete map. **Blocks** groups the claims into eleven physics sections. **Circuit** shows individual dependencies. The timeline follows changes to the physics sources.
 
@@ -14,7 +22,7 @@ Blocks keeps each section near its position in Circuit. Arrows point from an inp
 
 Select a claim to see all its inputs. Click the inset to switch between their original positions and a compact circuit grouped by section. Close the claim to restore the previous view.
 
-Rose pink outlines mark six principal results, starting with finite dimensionality of the causal diamond (C034). Three further arguments remain available under **Other arguments**. Under **Files**, highlight a result’s argument on the map or show the argument alone. The argument includes all the paper inputs recorded for that result in the selected edition. There may be shorter derivations outside the graph.
+Rose pink outlines mark six principal results, starting with finite dimensionality of the causal diamond (C034). Six further arguments remain available under **Other arguments**. Under **Files**, highlight a result’s argument on the map or show the argument alone. The argument includes all the paper inputs recorded for that result in the selected edition. There may be shorter derivations outside the graph.
 
 The fill colors have the same meaning across sources.
 
@@ -24,11 +32,11 @@ The fill colors have the same meaning across sources.
 - **Reported** (light purple) marks a definition or result stated in a source.
 - **Solved** (dark purple) marks a statement checked by Lean with only standard axioms.
 
-The Lean audit covered 151 distinct theorem and lemma statements. Of these, 135 passed the axiom check. Twelve proofs contain `sorry` and four more depend on them. Definitions and instances are counted separately.
+The original Lean audit covered 151 distinct theorem and lemma statements. Of these, 135 passed the axiom check. Twelve proofs contain `sorry` and four more depend on them. Definitions and instances are counted separately.
 
-At the latest step, 128 cards are Solved. Seven more checked statements establish parts of four broader paper claims. Search for **L077** to see one on **C027**. The broader claim retains its paper status.
+The fixed-area update adds 22 checked proofs and 20 definitions and structures. The latest step has 466 cards, 754 links and 150 Solved cards. Seven more checked statements establish parts of four broader paper claims. Search for **L077** to see one on **C027**. The broader claim retains its paper status.
 
-Each card shows the claim, credit, source and status. **Inputs** lists its immediate premises. **Used by** lists the results that cite it as an input. The combined map covers selected claims and can combine steps from different documents. For the audited Lean revision, the graph uses references to local declarations in compiled types and proof terms. Grouping declarations into claims and relating them to the paper require judgment.
+Each card shows the claim, credit, source and status. **Inputs** lists its immediate premises. **Used by** lists the results that cite it as an input. The combined map covers selected claims and can combine steps from different documents. For the original audited Lean revision, the graph uses references to local declarations in compiled types and proof terms. For the standalone files under `docs/diamond`, the graph uses compiler source references. Related statements link to other formulations without changing the proof inputs. Grouping declarations into claims and relating them to the paper require judgment.
 
 ## Approach
 
