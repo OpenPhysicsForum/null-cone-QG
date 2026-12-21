@@ -6,11 +6,23 @@ Imported from [Sabrina Pasterski’s original gist](https://gist.github.com/Sabr
 
 ## Interactive claim graph
 
-Open [docs/claim-circuit.html](docs/claim-circuit.html) in a browser after cloning or pulling the repository. It works offline. **Blocks** shows the paper sections. **Circuit** shows the individual claims. Select a claim to see its direct inputs, later uses and source page. Search by title or ID, then press Enter.
+Open [docs/claim-circuit.html](docs/claim-circuit.html) locally. The reader works offline. **All** shows one map of Venkatesa Chandrasekaran’s paper (v1–v5), the Lean library and three notes contributed by Rodolfo R. Soldati. The notes are Claude-assisted drafts under review.
 
-The timeline combines five paper versions with repository commits through [e989e5a](https://github.com/OpenPhysicsForum/null-cone-QG/commit/e989e5a78e7719526d9806ec8593ad0f811701ff). **Updates → Check GitHub** checks for newer commits online. Changes to the reader or Lean files do not change the paper’s claim statuses automatically.
+Choose **Paper**, **Lean**, **Notes** or a file under **Files** to highlight its claims and arrows. Other claims turn gray and stay in place. A shared claim appears once and can light up for several sources. **Blocks** groups the claims into eleven physics sections. **Circuit** shows individual dependencies. The timeline follows changes to the physics sources.
 
-The colors distinguish open questions, conditional statements, reported results and proposals. **Lean** links related declarations and explains their assumptions. A link alone does not certify a paper claim. Two sections can have arrows in both directions when different claims in each section use results from the other.
+The colors have the same meaning across sources.
+
+- **Open** (gray) marks an unresolved question.
+- **Proposed** (yellow) marks a suggested construction or interpretation.
+- **Conditional** (blue) marks a result that depends on an outstanding assumption or an incomplete proof, including direct and indirect uses of `sorry`.
+- **Reported** (light purple) marks a definition or result stated in a source.
+- **Solved** (dark purple) marks a statement checked by Lean with only standard axioms.
+
+The Lean audit covered 151 distinct theorem and lemma statements. Of these, 135 passed the axiom check. Twelve proofs contain `sorry` and four more depend on them. Definitions and instances are counted separately.
+
+At the latest step, 128 cards are Solved. Seven more checked statements establish parts of four broader paper claims. Search for **L077** to see one on **C027**. The declaration has its own status, inputs and paper references. The broader claim retains its paper status.
+
+Open **Sources and inputs** to trace an arrow to its source. The map covers selected claims and can combine steps from different documents. The dependency scan follows explicit references and can miss implicit arguments, instances and tactic dependencies. The comparison below the contributions list shows where the paper and Lean paths agree or differ.
 
 ## Approach
 
@@ -37,7 +49,14 @@ Tools used: `oOo0oOo/lean-lsp-mcp`, `cameronfreer/lean4-skills`.
 
 ## Build
 
-With Lean and Lake installed, run `lake update` followed by `lake build`. Dependencies and toolchain are specified in `lakefile.toml` and `lean-toolchain`. This repository import has not yet been build-verified.
+Use the toolchain in `lean-toolchain` and the pinned dependencies in `lake-manifest.json`.
+
+```sh
+lake build Chandrasekaran2026 Solution
+lake env lean AxiomCheck.lean
+```
+
+A successful build can include `sorryAx`. The reader records a separate Lean 4.36.0 audit using `#print axioms` on the [audited sources](https://github.com/OpenPhysicsForum/null-cone-QG/tree/d784a7eedb4d29ef51a8db814e48196ac3c98e5d). The accepted axioms are `propext`, `Classical.choice` and `Quot.sound`. The audit checks each formal statement as written. Agreement with the physics claim still requires review.
 
 ## Contributing
 
