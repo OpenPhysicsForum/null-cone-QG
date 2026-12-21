@@ -4,14 +4,6 @@ Lean formalizations accompanying Venkatesa Chandrasekaran’s *An algebraic quan
 
 Imported from [Sabrina Pasterski’s original gist](https://gist.github.com/SabrinaPasterski/a8ec631003ee162f1c3abc2854af1662). See the individual files for hypotheses and scope.
 
-## How many states fit in a causal diamond?
-
-[Four-page chalk talk](docs/diamond/diamond.pdf) · [TeX](docs/diamond/diamond.tex) · [Lean](docs/diamond/Diamond.lean)
-
-The note derives the clock-window area bound on the natural domain of the ordered clock. For finite dimensionality, it suffices to bound one shifted cut amplitude from below along the specified groupings. The last page shows why sewing between fixed external states alone leaves this physical input open.
-
-Check the standalone file with `lean -DwarningAsError=true docs/diamond/Diamond.lean` using Lean 4.36.0. It uses only Lean core. The six axiom checks cover the scalar area estimate, finite-set concentration and the implications of the stated sewing hypotheses. The operator construction and the gravitational sewing estimate lie outside those checks.
-
 ## Interactive claim graph
 
 Open [docs/claim-circuit.html](docs/claim-circuit.html) locally. The reader works offline. **All** shows one map of Venkatesa Chandrasekaran’s paper (v1–v5), the Lean library and three notes contributed by Rodolfo R. Soldati. The notes are Claude-assisted drafts under review.
