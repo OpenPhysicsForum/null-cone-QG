@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=5.18cm,y=1.19cm,every node/.style={font=\sffamily\footnotesize},edge/.style={-latex,draw=plum,line width=.72pt,rounded corners=2pt}]
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.57cm,minimum height=7.7mm,align=center,fill=light,draw=lav] (vA) at (0,0) {\bfseries One density mode\\[-1pt]{\scriptsize A}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.57cm,minimum height=7.7mm,align=center,fill=light,draw=lav] (vB) at (0,1) {\bfseries The clock potential\\[-1pt]{\scriptsize B}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.57cm,minimum height=7.7mm,align=center,fill=light,draw=rose,line width=1.15pt] (vC) at (0,2) {\bfseries Zero or infinite rank\\[-1pt]{\scriptsize C}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.57cm,minimum height=7.7mm,align=center,fill=light,draw=lav] (vD) at (1,2) {\bfseries Upper bound by bins\\[-1pt]{\scriptsize D}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.57cm,minimum height=7.7mm,align=center,fill=light,draw=lav] (vE) at (2,2) {\bfseries Lower bound by sines\\[-1pt]{\scriptsize E}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.57cm,minimum height=7.7mm,align=center,fill=light,draw=rose,line width=1.15pt] (vF) at (1.5,3) {\bfseries Rank grows as $1/\sqrt{\delta}$\\[-1pt]{\scriptsize F}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.57cm,minimum height=7.7mm,align=center,fill=light,draw=lav] (vP) at (1,1) {\bfseries Add momentum cost\\[-1pt]{\scriptsize P}};
+\draw[edge] (vA.north) -- (vB.south);
+\draw[edge] (vB.north) -- (vC.south);
+\draw[edge] (vP.north) -- (vD.south);
+\draw[edge] ([xshift=34pt]vP.north) -- ++(0,0.17) -| ([xshift=-36pt]vE.south);
+\draw[edge] ([xshift=34pt]vD.north) -- ++(0,0.17) -| ([xshift=-36pt]vF.south);
+\draw[edge] ([xshift=-34pt]vE.north) -- ++(0,0.17) -| ([xshift=36pt]vF.south);
+\draw[edge] (vB.east) -- (vP.west);
+\end{tikzpicture}

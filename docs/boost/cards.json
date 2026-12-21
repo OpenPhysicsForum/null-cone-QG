@@ -1,0 +1,110 @@
+{
+  "ent-cap": {
+    "code": "C030",
+    "title": "An upper clock reading bounds the area",
+    "claim": "If the ordered clock acts on every area sector and multiplicity, the window has area at most 4πℓ²/(1−ε)². A single embedded incoming sector does not establish this hypothesis.",
+    "status": "conditional",
+    "review": "proposed",
+    "block": "ent-cap",
+    "anchor": "c030",
+    "same": true,
+    "reason": "The estimate follows for the ordered clock on every area sector. Its realization on all of the gravitational Hilbert space remains an assumption."
+  },
+  "boost-continuation": {
+    "code": "N97",
+    "title": "Continue the boost on the window",
+    "claim": "On an area-reducing clock window with bounded area the real boosts extend to an entire operator family. At iπ their value is exp(−A/(8Gℏ)) on that window.",
+    "block": "boost-continuation",
+    "anchor": "n97",
+    "argument": "Notes"
+  },
+  "boost-prescription": {
+    "code": "N98",
+    "title": "The half-turn prescription",
+    "claim": "The physical cap preparation must agree with the continued boost followed by an isometry U. This identification is an input to the weight argument.",
+    "status": "conditional",
+    "block": "boost-prescription",
+    "anchor": "n98"
+  },
+  "ent-boost": {
+    "code": "C031",
+    "title": "A reflected half turn fixes the trace weight",
+    "claim": "Under the half-turn prescription C = UWP with W = exp(−A/(8Gℏ)), reflection gives C†C = PW²P. Each unit state in the window at area a has weight exp(−a/(4Gℏ)).",
+    "status": "conditional",
+    "block": "ent-boost",
+    "anchor": "c031",
+    "same": true
+  },
+  "boost-trace": {
+    "code": "N99",
+    "title": "Finite trace iff finite rank",
+    "claim": "Given the reflected weight and a uniform area bound, the trace of C†C is finite exactly when the window has finite rank. A finite trace cannot serve as independent evidence unless established separately.",
+    "related": [
+      "diamond"
+    ],
+    "argument": "Notes",
+    "block": "boost-trace",
+    "anchor": "n99"
+  },
+  "cap-pairing": {
+    "code": "D069",
+    "title": "An adjoint pair",
+    "claim": "A and B are adjoint if pairing Ax with y gives the pairing of x with By.",
+    "decl": "NullCone.Cap.Adjoint"
+  },
+  "cap-map": {
+    "code": "D070",
+    "title": "Prepare the cap",
+    "claim": "Apply the projection P, the weight W and then evolution U.",
+    "decl": "NullCone.Cap.cap"
+  },
+  "cap-reflection": {
+    "code": "D071",
+    "title": "Reverse the cap",
+    "claim": "Apply the reverse evolution D, then W and P.",
+    "decl": "NullCone.Cap.reflected"
+  },
+  "cap-adjoint": {
+    "code": "L187",
+    "title": "Reflection gives the adjoint",
+    "claim": "If D is adjoint to U and W and P are self-adjoint, PWD is adjoint to UWP.",
+    "decl": "NullCone.Cap.cap_adjoint"
+  },
+  "cap-product": {
+    "code": "L188",
+    "title": "The two evolutions cancel",
+    "claim": "If DU = I, then (PWD)(UWP) = PW²P. The order of W and P stays fixed.",
+    "decl": "NullCone.Cap.reflected_product"
+  },
+  "cap-filter-adjoint": {
+    "code": "L189",
+    "title": "Move a self-adjoint filter",
+    "claim": "For adjoint U,D and self-adjoint W,P,F, the reflected map for UWP followed on the input side by F is FPWD.",
+    "decl": "NullCone.Cap.filtered_adjoint"
+  },
+  "cap-filter-product": {
+    "code": "L190",
+    "title": "A commuting filter enters twice",
+    "claim": "When DU = I and F commutes with P and W, the filtered product equals F²PW²P.",
+    "decl": "NullCone.Cap.filtered_product"
+  },
+  "cap-diagonal": {
+    "code": "L191",
+    "title": "A diagonal weight",
+    "claim": "Given the adjoint relations, DU = I and right linearity of the pairing, Px = x and Wx = wx imply ⟨Cx,Cx⟩ = w²⟨x,x⟩.",
+    "decl": "NullCone.Cap.diagonal_weight"
+  },
+  "cap-fixed": {
+    "code": "L192",
+    "title": "Weight of an allowed unit state",
+    "claim": "With the adjoint and isometry identities and right linearity, a unit vector fixed by P with Wx = wx has squared preparation norm w².",
+    "decl": "NullCone.Cap.fixed_area_weight",
+    "argument": "Lean"
+  },
+  "cap-filter-weight": {
+    "code": "L193",
+    "title": "Filter a unit state",
+    "claim": "With the stated adjoint and homogeneity laws, a unit vector fixed by P with filter eigenvalue r and half-boost eigenvalue w has filtered weight r²w².",
+    "decl": "NullCone.Cap.filtered_weight"
+  }
+}

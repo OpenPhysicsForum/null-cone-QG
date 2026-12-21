@@ -1,0 +1,130 @@
+{
+  "version": "4.36.0",
+  "files": {
+    "Cap.lean": "8b9e8eba04a76211e49e25995b8c2c3558a2820eafe41caa32f49582520fcce6"
+  },
+  "statements": [
+    {
+      "file": "Cap.lean",
+      "decl": "NullCone.Cap.Adjoint",
+      "line": 16,
+      "end": 17,
+      "inputs": []
+    },
+    {
+      "file": "Cap.lean",
+      "decl": "NullCone.Cap.cap",
+      "line": 19,
+      "end": 19,
+      "inputs": []
+    },
+    {
+      "file": "Cap.lean",
+      "decl": "NullCone.Cap.reflected",
+      "line": 21,
+      "end": 21,
+      "inputs": []
+    },
+    {
+      "file": "Cap.lean",
+      "decl": "NullCone.Cap.cap_adjoint",
+      "line": 26,
+      "end": 30,
+      "inputs": [
+        "NullCone.Cap.Adjoint",
+        "NullCone.Cap.cap",
+        "NullCone.Cap.reflected"
+      ],
+      "axioms": []
+    },
+    {
+      "file": "Cap.lean",
+      "decl": "NullCone.Cap.reflected_product",
+      "line": 33,
+      "end": 37,
+      "inputs": [
+        "NullCone.Cap.cap",
+        "NullCone.Cap.reflected"
+      ],
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "Cap.lean",
+      "decl": "NullCone.Cap.filtered_adjoint",
+      "line": 40,
+      "end": 45,
+      "inputs": [
+        "NullCone.Cap.Adjoint",
+        "NullCone.Cap.cap",
+        "NullCone.Cap.cap_adjoint",
+        "NullCone.Cap.reflected"
+      ],
+      "axioms": []
+    },
+    {
+      "file": "Cap.lean",
+      "decl": "NullCone.Cap.filtered_product",
+      "line": 48,
+      "end": 54,
+      "inputs": [
+        "NullCone.Cap.cap",
+        "NullCone.Cap.reflected",
+        "NullCone.Cap.reflected_product"
+      ],
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Cap.lean",
+      "decl": "NullCone.Cap.diagonal_weight",
+      "line": 61,
+      "end": 70,
+      "inputs": [
+        "NullCone.Cap.Adjoint",
+        "NullCone.Cap.cap",
+        "NullCone.Cap.cap_adjoint",
+        "NullCone.Cap.reflected",
+        "NullCone.Cap.reflected_product"
+      ],
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "Cap.lean",
+      "decl": "NullCone.Cap.fixed_area_weight",
+      "line": 73,
+      "end": 78,
+      "inputs": [
+        "NullCone.Cap.Adjoint",
+        "NullCone.Cap.cap",
+        "NullCone.Cap.diagonal_weight"
+      ],
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "Cap.lean",
+      "decl": "NullCone.Cap.filtered_weight",
+      "line": 83,
+      "end": 96,
+      "inputs": [
+        "NullCone.Cap.Adjoint",
+        "NullCone.Cap.cap",
+        "NullCone.Cap.filtered_adjoint",
+        "NullCone.Cap.reflected",
+        "NullCone.Cap.reflected_product"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

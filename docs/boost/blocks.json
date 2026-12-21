@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ent-cap",
+    "inputs": [
+      "clock",
+      "clock-coercivity",
+      "supported-window"
+    ]
+  },
+  {
+    "id": "boost-continuation",
+    "inputs": [
+      "ent-cap"
+    ]
+  },
+  {
+    "id": "boost-prescription",
+    "inputs": []
+  },
+  {
+    "id": "ent-boost",
+    "inputs": [
+      "boost-continuation",
+      "boost-prescription",
+      "cap-adjoint",
+      "cap-product",
+      "cap-fixed"
+    ]
+  },
+  {
+    "id": "boost-trace",
+    "inputs": [
+      "ent-cap",
+      "ent-boost"
+    ]
+  }
+]

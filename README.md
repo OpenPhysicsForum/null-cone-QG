@@ -10,11 +10,17 @@ Imported from [Sabrina Pasterski’s original gist](https://gist.github.com/Sabr
 
 The area bound and the dimension of a clock window are different questions. With a continuous corner coordinate and the fiberwise Weyl clock, each selected fixed-area space has rank zero or infinity. Page 2 constructs infinitely many orthogonal states from any one state in the window. This obstructs the finite-dimension conclusion C034 in that realization. Pages 3 and 4 prove the area bound and the pure-extension factor theorem.
 
+## Following the clock argument
+
+[One corner mode](docs/one-mode/OneMode.pdf) · [Reflected cap](docs/boost/README.md) · [One matched cut](docs/upstream/README.md) · [Reader release procedure](docs/reader/README.md)
+
+A cost for momentum bounds the number of states in the one-coordinate test. The physical origin of that cost remains open. For the reflected cap, the area bound gives each allowed state a weight bounded away from zero. A finite trace would therefore already imply finite rank.
+
 ## Interactive claim graph
 
 [Live reader](https://openphysicsforum.com/papers/null-cone-d90573a8e6a92b22f35e.html?layout=circuit) · [Paper v5 snapshot](https://openphysicsforum.com/papers/null-cone-d90573a8e6a92b22f35e.html?layout=circuit#/5/)
 
-Open [docs/claim-circuit.html](docs/claim-circuit.html) locally. The reader works offline. **All** shows one map of Venkatesa Chandrasekaran’s paper (v1–v5), the Lean library, three Claude-assisted notes contributed by Rodolfo R. Soldati and the AI-assisted fixed-area note with its Lean files.
+Open [docs/claim-circuit.html](docs/claim-circuit.html) locally. The reader works offline. **All** shows one map of Venkatesa Chandrasekaran’s paper (v1–v5), the Lean library, three Claude-assisted notes contributed by Rodolfo R. Soldati and the AI-assisted clock and cap calculations with their Lean files.
 
 Choose **Paper**, **Lean**, **Notes** or a file under **Files** to highlight its claims and arrows. Other claims turn gray and stay in place. A shared claim appears once and can light up for several sources. To hide everything else, choose **Paper only**, **Lean only** or **Notes only** in the **Files** menu. Select **All** to restore the complete map. **Blocks** groups the claims into eleven physics sections. **Circuit** shows individual dependencies. The timeline follows changes to the physics sources.
 

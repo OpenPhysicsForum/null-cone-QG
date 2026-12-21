@@ -1,0 +1,136 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.96in,top=0.95in,bottom=0.91in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype,xcolor,fancyhdr,tikz}
+\definecolor{plum}{HTML}{613767}
+\definecolor{rose}{HTML}{C64E88}
+\definecolor{lav}{HTML}{AB8EBB}
+\definecolor{light}{HTML}{EEE4F4}
+\definecolor{ink}{HTML}{26212D}
+\definecolor{slate}{HTML}{575360}
+\usepackage[colorlinks,urlcolor=plum,linkcolor=plum]{hyperref}
+\hypersetup{pdftitle={How much does one more mode cost?},pdfsubject={One corner coordinate and a kinetic modification}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\K}{\mathcal K_A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\e}{\epsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sub}[2]{\par{\color{plum}\sffamily\small\bfseries #1}\enspace\textbf{#2}\quad}
+\newcommand{\titleline}[2]{{\color{plum}\sffamily\small\bfseries #1\par}{\LARGE\bfseries #2\par}}
+\newcommand{\diagram}[1]{\par\vspace{4pt}\centerline{\input{#1-graph.tex}}\par\vspace{2pt}}
+\newcommand{\where}[1]{\par\vfill{\footnotesize\color{slate}\textbf{Source.} \texttt{main.tex}, v5, lines #1.\par}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}Null Cone QG\quad / \quad One corner mode}
+\fancyhead[R]{\sffamily\small\color{slate}Local calculation\quad $\cdot$\quad AI-assisted}
+\fancyfoot[L]{\small\color{slate}\href{https://arxiv.org/abs/2611.34924v5}{V.\ Chandrasekaran, \emph{An algebraic quantization of gravity from the null cone}, v5}}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\begin{document}
+\color{ink}
+
+\titleline{1\quad A SMALL THEOREM \hfill Checked in Lean 4.36}{How much does one more mode cost?}
+
+Give the clock an excess budget $B\ge0$ above a fixed floor. If the clock is blind to oscillations, any wavefunction in an allowed interval can acquire arbitrarily fine structure at no cost. What changes if we charge for it?
+
+Consider a single sequence of amplitudes $x_1,x_2,\ldots$. Give mode $n$ the excess cost $\delta n^2$. The closed window and its rank are
+\[
+ (P_{\delta,B}x)_n=\one_{\{\delta n^2\le B\}}x_n,\qquad
+ \boxed{\displaystyle\operatorname{rank}P_{\delta,B}=
+ \begin{cases}
+ \infty&\delta=0,\\
+ \lfloor\sqrt{B/\delta}\rfloor&\delta>0 .
+ \end{cases}}
+\]
+For example, with $\delta=4$, budgets 35 and 36 admit two and three modes respectively.
+
+\diagram{count}
+
+\sub{1--3}{Can fewer amplitudes suffice?} A set of $d$ spanning columns would express every output as their linear combination. If $d+1$ coordinate vectors can be read back, the restriction to these coordinates would give $d+1$ linear combinations of $d$ columns equal to the identity matrix. This is impossible by induction. For $d=0$ the only combination is zero. Otherwise, if the last column is unused, drop it and one row and coordinate. If it is used, pick a row with nonzero last coefficient, subtract multiples of that row to eliminate the last coefficient in all other rows, then delete the pivot row and its coordinate. The remaining identity has size $d$ on $d-1$ columns.
+
+\sub{4--6}{Count.} At $\delta=0$ all coordinate vectors survive. Otherwise the cutoff inequality $\delta n^2\le B$ reads $n\le\sqrt{B/\delta}$. Exactly the first $\lfloor\sqrt{B/\delta}\rfloor$ survive. They span the range and the preceding argument proves minimality. For $B=1$ and $\delta=1/m^2$ the rank is exactly $m$. Thus there is no bound uniform as $\delta$ decreases to zero. One additional free channel of modes already restores infinite rank, since the projection then fixes each of its coordinate vectors. \hfill$\square$
+
+\textbf{What Lean checks.} The proof starts with the displayed diagonal rule on coefficient streams over a field. It verifies linearity, idempotence, both rank bounds and the free-channel example. Integer units cover rational costs and budgets by common rescaling. The bounds apply unchanged in $\ell^2$ because the spanning vectors and all lower-bound tests have finite support. In a box of length $\pi$, the Dirichlet sine modes have precisely these costs for $-\delta\,\partial_q^2$. The identification with a differential operator is analytic.
+
+\textbf{Why this example?} Page 3 uses these same sine modes as trial states for a clock with a varying potential. There they give a lower bound. Here the potential is constant and the count is exact.
+
+\par\vfill{\footnotesize\color{slate}\textbf{Source.} \texttt{ModeWindow.lean}, with the dependence on individual lemmas recorded in \texttt{lean-blocks.json}. The diagram shows the two rank arguments with definitions suppressed.\par}
+
+\newpage
+\titleline{2\quad THE CORNER \hfill One real degree of freedom}{What does the original clock see?}
+
+Hold the corner area $A>0$ fixed. On a round reference sphere with standard solid angle $\dd\Omega$, retain one mode $h(q,\theta)=q\cos\theta$ of the log area density. Take zero incoming shear, and quantize this reduced model on $L^2(\mathbb R,\dd q)$. Here $q$ is a continuous amplitude even though we retained only one angular harmonic.
+
+\diagram{potential}
+
+\sub{A}{Fix the total area.} With $y=(\theta,\phi)$ define
+\[
+ Z(q)=\int_{S^2}e^{q\cos\theta}\dd\Omega=4\pi\frac{\sinh q}{q},
+ \qquad \rho_y^2=A\,\frac{e^{q\cos\theta}}{Z(q)},\qquad
+ a(q)=\int_{S^2}\rho_y\dd\Omega=\sqrt A\,\frac{Z(q/2)}{\sqrt{Z(q)}}.
+\]
+At zero take the continuous limits. For instance in flat spacetime the embedding
+$X(v,y)=v\rho_y(1,\mathbf n(y))$ with $\mathbf n$ the radial unit vector has induced cut metric $v^2\rho_y^2\dd\Omega^2$. The radial terms cancel by nullness. The conformal metric is independent of $v$, so the shear vanishes on the sheet.
+
+\sub{B}{Compute the clock.} For $\e\le v\le1$, $0<\e<1$, zero shear sets the focusing exponent to zero. The ordered numerator is $(1-\e)A$. Put $c=(1-\e)\sqrt{A/(4\pi)}$ and $x=|q|/2$. The clock acts by multiplication by
+\[
+ V(q)=\frac{(1-\e)A}{a(q)}=c\sqrt{x\coth x},\quad V(0)=c,
+ \qquad
+ x\le x\coth x=x+\frac{2x}{e^{2x}-1}\le x+1 .
+\]
+The inequalities use $e^{2x}\ge1+2x$. Also $x\coth x>1$ for $x>0$ since $\tanh x<x$.
+
+\sub{C}{Count the states at fixed area.} For $\ell\le c$ the projection onto $V\le\ell$ vanishes since a point has zero Lebesgue measure. For $\ell>c$ the allowed set contains an interval by continuity, yet lies inside $|q|\le2(\ell/c)^2$. Normalized indicators of disjoint subintervals already give infinitely many orthogonal states. A bound on the amplitude of $q$ leaves its oscillations free. \hfill$\square$
+
+\textbf{A relative boost.} Smear the corner charge with $e=\cos\theta$. With $\dd\mathbb P_q=e^{qe}\dd\Omega/Z(q)$, the charge is $J(q)=A\mathbb E_q[e]/(8\pi G_N)$. Differentiating the normalized integral gives $J'(q)=A\operatorname{Var}_q(e)/(8\pi G_N)>0$. Thus for $t\ne0$ every level set of $e^{itJ(q)/\hbar}$ is countable. This phase commutes with the clock and has no eigenvector, giving the same rank obstruction.
+
+This example reduces one sheet before quantizing. It does not assume that the zero-shear sector is an invariant subspace of the full quantum theory. In the full fiberwise realization the same phase symmetry is the subject of \href{https://openphysicsforum.com/papers/null-cone-d90573a8e6a92b22f35e.html?layout=circuit\#/117/window-rank}{N79}.
+\where{642--676, 993--1005, 1146--1165, 1231--1239, 2071--2125 and 3951--3962}
+
+\newpage
+\titleline{3\quad A MODIFIED CLOCK \hfill Analytic proof}{A finite window with an explicit price}
+
+\sub{P}{Change the clock.} Add a cost for the momentum conjugate to $q$. For $\delta>0$ take the form
+\[
+ Q_\delta[\psi]=\int_{\mathbb R}\big(V(q)|\psi(q)|^2+\delta|\psi'(q)|^2\big)\dd q,\qquad
+ \psi\in H^1(\mathbb R)\cap L^2(V\dd q).
+\]
+It is densely defined since it contains smooth compactly supported functions. A form-norm Cauchy sequence converges in both spaces to the same $L^2$ limit, so the form is closed. Let $P$ be the spectral projection of its positive operator onto $[0,\ell]$. For $\ell\le c$ the projection vanishes because $V>c$ almost everywhere. Fix $\ell>c$.
+
+\sub{D}{An upper bound from interval averages.} Outside $[-R,R]$, $R=8(\ell/c)^2$, the lower estimate on page 2 gives $V\ge2\ell$. Divide the interval into
+\[
+ M=\left\lceil 2R\sqrt{2\ell/\delta}\right\rceil
+\]
+equal bins of length $b$. If $\psi$ has zero mean on a bin $I$, subtract the average from $\psi(q)$. Writing differences as integrals of $\psi'$ gives
+\[
+ |\psi(q)|\le\frac1b\int_I|\psi(q)-\psi(s)|\dd s\le\sqrt b\,\norm{\psi'}_{L^2(I)},
+ \qquad
+ \int_I|\psi|^2\dd q\le b^2\int_I|\psi'|^2\dd q .
+\]
+Since $\delta/b^2\ge2\ell$, vanishing of all $M$ averages gives $Q_\delta[\psi]\ge2\ell\norm\psi^2$ by adding the interior and exterior bounds. But on the range of $P$, $Q_\delta[\psi]\le\ell\norm\psi^2$. Only zero has all averages zero. Thus the $M$ averages inject this range into $\mathbb C^M$.
+
+\sub{E}{A lower bound from sine modes.} Put $r=(\ell/c)^2-1$ and $v_*=\sqrt{(\ell^2+c^2)/2}$. The upper estimate on page 2 gives $V\le v_*<\ell$ for $|q|\le r$. Take the first $N$ Dirichlet sines on $[-r,r]$ and extend them by zero. They belong to the form domain. Orthogonality of the sines and separately of their cosine derivatives gives
+\[
+ Q_\delta[\psi]\le \big[v_*+\delta(\pi N/(2r))^2\big]\norm\psi^2
+\]
+throughout their span. If the bracket is at most $\ell$, $P$ is injective on the span since every nonzero vector in $\ker P$ of finite energy has Rayleigh quotient strictly above $\ell$.
+
+\sub{F}{Take the limit.} The two estimates give
+\[
+ \boxed{\displaystyle
+ \left\lfloor\frac{2r}{\pi}\sqrt{\frac{\ell-v_*}{\delta}}\right\rfloor
+ \le\operatorname{rank}P\le
+ \left\lceil 2R\sqrt{\frac{2\ell}{\delta}}\right\rceil.}
+\]
+For fixed $\ell>c$ the rank grows as $\delta^{-1/2}$ as $\delta$ decreases to zero. \hfill$\square$
+
+\textbf{Physical scope.} The added term is $\delta\norm{p_q\psi}^2/\hbar^2$ for $p_q=-i\hbar\partial_q$. It changes the v5 clock. The calculation identifies a sufficient change for one coordinate. For example, $\partial_q(e^{itq}\psi)=e^{itq}(\partial_q\psi+it\psi)$, so the extra cost grows quadratically in $t$ for a fixed nonzero state. An argument for C034 would have to derive the relevant control from gravity for all surviving modes.
+\end{document}

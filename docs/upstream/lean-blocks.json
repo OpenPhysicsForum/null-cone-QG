@@ -1,0 +1,40 @@
+{
+  "version": "4.36.0",
+  "files": {
+    "Cycles.lean": "9edebe46955ec1e7cf58231606eb71c3fe7ac70f0e8b1c9d96382ee2a74a334c",
+    "GNS.lean": "b34060ffaf19f19bd3fc53bf28276b19c030be6b0b6c69a861c7c2d6e9b87ab6",
+    "Gluing.lean": "c7e23a4f9ae8623d4a3ed868d8c8d4b1bda5ae4291c5fe198c3c56e5267e9fe7"
+  },
+  "statements": [
+    {
+      "file": "Cycles.lean",
+      "decl": "NullCone.Cycles.cycle_projections",
+      "line": 10,
+      "end": 56,
+      "inputs": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "GNS.lean",
+      "decl": "NullCone.GNS.cap_evolution",
+      "line": 17,
+      "end": 82,
+      "inputs": [],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "file": "Gluing.lean",
+      "decl": "NullCone.Gluing.one_cut",
+      "line": 16,
+      "end": 42,
+      "inputs": [],
+      "axioms": []
+    }
+  ]
+}

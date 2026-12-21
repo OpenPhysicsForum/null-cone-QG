@@ -1,0 +1,230 @@
+{
+  "mode-density": {
+    "code": "N90",
+    "title": "One continuous density amplitude",
+    "claim": "Fix area A > 0 on a shear-free sheet. Keep h = q cos θ and normalize ρ² = A exp(h)/Z(q), with Z(q) = 4π sinh(q)/q. Quantize this reduced model on L²(ℝ,dq).",
+    "page": 2,
+    "block": "A",
+    "related": [
+      "corner-mode"
+    ]
+  },
+  "mode-potential": {
+    "code": "N91",
+    "title": "The clock acts by multiplication",
+    "claim": "With c = (1−ε)√(A/4π), 0 < ε < 1 and x = |q|/2, the clock multiplies by V(q) = c√(x coth x). Its unique minimum is c. For x > 0, x ≤ x coth x ≤ x+1.",
+    "page": 2,
+    "block": "B"
+  },
+  "mode-flat": {
+    "code": "N92",
+    "title": "One mode still gives infinite rank",
+    "claim": "For ℓ ≤ c the window vanishes. For ℓ > c, the allowed amplitudes contain an interval. Disjoint subintervals support infinitely many orthogonal states even though q is bounded.",
+    "page": 2,
+    "block": "C",
+    "related": [
+      "window-rank"
+    ],
+    "argument": "Notes"
+  },
+  "mode-cost": {
+    "code": "N93",
+    "title": "Add a momentum cost",
+    "claim": "Change the clock in the reduced model. For δ > 0 add δ ∫|ψ′(q)|² dq to the expectation of V. This extra term penalizes rapid oscillations. The v5 derivation does not supply it.",
+    "page": 3,
+    "block": "P",
+    "related": [
+      "clock-symmetry"
+    ]
+  },
+  "mode-upper": {
+    "code": "N94",
+    "title": "Bin averages bound the rank",
+    "claim": "At ℓ > c put R = 8(ℓ/c)². On the spectral window the averages on M = ⌈2R√(2ℓ/δ)⌉ bins in [−R,R] determine the state. A state with all averages zero would cost at least 2ℓ per unit norm squared. Thus the rank is at most M.",
+    "page": 3,
+    "block": "D"
+  },
+  "mode-lower": {
+    "code": "N95",
+    "title": "Sine modes give a lower bound",
+    "claim": "For ℓ > c put r = (ℓ/c)²−1 and v* = √((ℓ²+c²)/2). On [−r,r] the potential is at most v*. The projection is injective on the first N Dirichlet sines extended by zero when v* + δ(πN/2r)² ≤ ℓ.",
+    "page": 3,
+    "block": "E"
+  },
+  "mode-growth": {
+    "code": "N96",
+    "title": "Finite rank at positive cost",
+    "claim": "In the modified one-coordinate model the rank is finite for every δ > 0. For fixed ℓ > c it grows as δ⁻¹ᐟ² as the cost goes to zero. C034 would require physical control of every surviving mode.",
+    "page": 3,
+    "block": "F",
+    "related": [
+      "mode-flat",
+      "diamond"
+    ],
+    "argument": "Notes"
+  },
+  "mode-dot": {
+    "code": "D062",
+    "title": "A finite linear combination",
+    "claim": "Sum the first d coefficient products over a field.",
+    "decl": "NullCone.ModeWindow.dot"
+  },
+  "mode-unitVec": {
+    "code": "D063",
+    "title": "A coordinate vector",
+    "claim": "The jth vector has value one at j and zero elsewhere.",
+    "decl": "NullCone.ModeWindow.unitVec"
+  },
+  "mode-RankLE": {
+    "code": "D064",
+    "title": "Rank at most d",
+    "claim": "A fixed family of d columns spans all output streams.",
+    "decl": "NullCone.ModeWindow.RankLE"
+  },
+  "mode-RankEq": {
+    "code": "D065",
+    "title": "Exact rank",
+    "claim": "Rank d means d columns suffice and every smaller number fails.",
+    "decl": "NullCone.ModeWindow.RankEq"
+  },
+  "mode-dot-sub": {
+    "code": "L174",
+    "title": "Subtract a multiple of a row",
+    "claim": "Subtracting r times a coefficient row subtracts r times its linear combination.",
+    "decl": "NullCone.ModeWindow.dot_sub"
+  },
+  "mode-dot-unit": {
+    "code": "L175",
+    "title": "Read a coordinate",
+    "claim": "Pairing with the ith coordinate vector returns the ith entry for i < d and zero otherwise.",
+    "decl": "NullCone.ModeWindow.dot_unit"
+  },
+  "mode-too-few": {
+    "code": "L176",
+    "title": "Eliminate a column",
+    "claim": "The identity of size d+1 cannot factor through a space of dimension d over a field.",
+    "decl": "NullCone.ModeWindow.too_few",
+    "block": "1",
+    "page": 1
+  },
+  "mode-rank-lower": {
+    "code": "L177",
+    "title": "A lower bound from coordinates",
+    "claim": "If d+1 outputs read back the identity on d+1 coordinates, no d columns span all outputs.",
+    "decl": "NullCone.ModeWindow.rank_lower",
+    "block": "2",
+    "page": 1
+  },
+  "mode-truncate": {
+    "code": "D066",
+    "title": "Keep the first N modes",
+    "claim": "Set every coefficient with zero-based index i ≥ N to zero.",
+    "decl": "NullCone.ModeWindow.truncate"
+  },
+  "mode-truncate-rank": {
+    "code": "L178",
+    "title": "Truncation has rank N",
+    "claim": "Projection onto the first N coordinates of a coefficient stream has rank exactly N.",
+    "decl": "NullCone.ModeWindow.truncate_rank",
+    "block": "3",
+    "page": 1
+  },
+  "mode-window": {
+    "code": "D067",
+    "title": "The diagonal window",
+    "claim": "For integer units δ,B ≥ 0 retain the coefficient of mode n ≥ 1 exactly when δn² ≤ B.",
+    "decl": "NullCone.ModeWindow.window",
+    "page": 1,
+    "inputs": []
+  },
+  "mode-idempotent": {
+    "code": "L179",
+    "title": "A second cutoff changes nothing",
+    "claim": "Applying the diagonal window twice gives the same output as applying it once.",
+    "decl": "NullCone.ModeWindow.idempotent",
+    "page": 1,
+    "inputs": [
+      "mode-window"
+    ]
+  },
+  "mode-linear": {
+    "code": "L180",
+    "title": "The diagonal window is linear",
+    "claim": "The cutoff commutes with linear combinations of two streams over a field.",
+    "decl": "NullCone.ModeWindow.linear",
+    "page": 1,
+    "inputs": [
+      "mode-window"
+    ]
+  },
+  "mode-cutoff-iff": {
+    "code": "L181",
+    "title": "The last allowed mode",
+    "claim": "In integer units with δ > 0, mode i+1 satisfies δ(i+1)² ≤ B exactly when i < ⌊√(B/δ)⌋.",
+    "decl": "NullCone.ModeWindow.cutoff_iff",
+    "block": "6",
+    "page": 1
+  },
+  "mode-kinetic-rank": {
+    "code": "L182",
+    "title": "Exact diagonal rank",
+    "claim": "In integer units δ > 0 and B ≥ 0, the window on coefficient streams has rank ⌊√(B/δ)⌋. A mode exactly at the threshold survives.",
+    "decl": "NullCone.ModeWindow.kinetic_rank",
+    "block": "5",
+    "page": 1,
+    "related": [
+      "mode-lower"
+    ],
+    "argument": "Lean"
+  },
+  "mode-flat-infinite": {
+    "code": "L183",
+    "title": "Free modes give infinite rank",
+    "claim": "At δ = 0, every mode survives for every nonnegative integer budget B, including zero. No finite family spans the range.",
+    "decl": "NullCone.ModeWindow.flat_infinite",
+    "block": "4",
+    "page": 1,
+    "related": [
+      "mode-flat"
+    ]
+  },
+  "mode-vanishing-cost": {
+    "code": "L184",
+    "title": "Ranks grow without bound",
+    "claim": "For every positive integer m the window with δ = 1 and B = m² has rank m. Dividing both by m² gives the same cutoff at unit budget and cost 1/m².",
+    "decl": "NullCone.ModeWindow.vanishing_cost",
+    "page": 1,
+    "inputs": [
+      "mode-truncate-rank"
+    ],
+    "related": [
+      "mode-growth"
+    ]
+  },
+  "mode-spectator": {
+    "code": "D068",
+    "title": "One free channel",
+    "claim": "Keep every even-indexed coordinate. Impose the diagonal cutoff on the odd-indexed subsequence.",
+    "decl": "NullCone.ModeWindow.spectator"
+  },
+  "mode-charged-channel": {
+    "code": "L185",
+    "title": "The odd channel pays the cost",
+    "claim": "At index 2j+1 the two-channel map applies the one-channel rule with cost δ(j+1)².",
+    "decl": "NullCone.ModeWindow.charged_channel"
+  },
+  "mode-spectator-infinite": {
+    "code": "L186",
+    "title": "A free channel defeats the bound",
+    "claim": "The two-channel window has infinite rank at every nonnegative integer cost and budget. All even-indexed coordinate vectors survive.",
+    "decl": "NullCone.ModeWindow.spectator_infinite",
+    "page": 1,
+    "inputs": [
+      "mode-rank-lower"
+    ],
+    "related": [
+      "mode-growth"
+    ],
+    "argument": "Lean"
+  }
+}

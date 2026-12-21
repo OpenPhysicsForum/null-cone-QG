@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+while read -r local_ref commit remote_ref old; do
+    [ "$remote_ref" = refs/heads/main ] || continue
+    [ "$commit" != 0000000000000000000000000000000000000000 ] || continue
+    python3 -B scripts/reader.py check --tree "$commit"
+done

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=5.18cm,y=1.19cm,every node/.style={font=\sffamily\footnotesize},edge/.style={-latex,draw=plum,line width=.72pt,rounded corners=2pt}]
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.57cm,minimum height=7.7mm,align=center,fill=plum,text=white,draw=lav] (v1) at (0,0) {\bfseries Eliminate a column\\[-1pt]{\scriptsize 1 $\cdot$ too\_few}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.57cm,minimum height=7.7mm,align=center,fill=plum,text=white,draw=lav] (v2) at (1,0) {\bfseries Rank lower bound\\[-1pt]{\scriptsize 2 $\cdot$ rank\_lower}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.57cm,minimum height=7.7mm,align=center,fill=plum,text=white,draw=lav] (v3) at (1,1) {\bfseries Rank of a truncation\\[-1pt]{\scriptsize 3 $\cdot$ truncate\_rank}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.57cm,minimum height=7.7mm,align=center,fill=plum,text=white,draw=rose,line width=1.15pt] (v4) at (0,1) {\bfseries No cost, infinite rank\\[-1pt]{\scriptsize 4 $\cdot$ flat\_infinite}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.57cm,minimum height=7.7mm,align=center,fill=plum,text=white,draw=rose,line width=1.15pt] (v5) at (1,2) {\bfseries Exact finite count\\[-1pt]{\scriptsize 5 $\cdot$ kinetic\_rank}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.57cm,minimum height=7.7mm,align=center,fill=plum,text=white,draw=lav] (v6) at (2,1) {\bfseries Cutoff inequality\\[-1pt]{\scriptsize 6 $\cdot$ cutoff\_iff}};
+\draw[edge] (v1.east) -- (v2.west);
+\draw[edge] (v2.north) -- (v3.south);
+\draw[edge] ([xshift=-34pt]v2.north) -- ++(0,0.17) -| ([xshift=36pt]v4.south);
+\draw[edge] (v3.north) -- (v5.south);
+\draw[edge] ([xshift=-34pt]v6.north) -- ++(0,0.17) -| ([xshift=36pt]v5.south);
+\end{tikzpicture}

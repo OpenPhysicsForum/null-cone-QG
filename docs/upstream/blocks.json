@@ -1,0 +1,24 @@
+[
+  {
+    "id": "quant-unitary",
+    "inputs": [
+      "algebra",
+      "full-state",
+      "hamiltonian"
+    ]
+  },
+  {
+    "id": "gluing",
+    "inputs": [
+      "geo-boundary-cancel",
+      "algebra",
+      "quant-unitary"
+    ]
+  },
+  {
+    "id": "f50",
+    "inputs": [
+      "f47"
+    ]
+  }
+]

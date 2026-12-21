@@ -1,0 +1,147 @@
+[
+  {
+    "id": "1",
+    "xy": [
+      0,
+      0
+    ],
+    "title": "Eliminate a column",
+    "lean": "too_few",
+    "inputs": []
+  },
+  {
+    "id": "2",
+    "xy": [
+      1,
+      0
+    ],
+    "title": "Rank lower bound",
+    "lean": "rank_lower",
+    "inputs": [
+      "1"
+    ]
+  },
+  {
+    "id": "3",
+    "xy": [
+      1,
+      1
+    ],
+    "title": "Rank of a truncation",
+    "lean": "truncate_rank",
+    "inputs": [
+      "2"
+    ]
+  },
+  {
+    "id": "4",
+    "xy": [
+      0,
+      1
+    ],
+    "title": "No cost, infinite rank",
+    "lean": "flat_infinite",
+    "inputs": [
+      "2"
+    ]
+  },
+  {
+    "id": "5",
+    "xy": [
+      1,
+      2
+    ],
+    "title": "Exact finite count",
+    "lean": "kinetic_rank",
+    "inputs": [
+      "3",
+      "6"
+    ]
+  },
+  {
+    "id": "A",
+    "xy": [
+      0,
+      0
+    ],
+    "title": "One density mode",
+    "inputs": []
+  },
+  {
+    "id": "B",
+    "xy": [
+      0,
+      1
+    ],
+    "title": "The clock potential",
+    "inputs": [
+      "A"
+    ]
+  },
+  {
+    "id": "C",
+    "xy": [
+      0,
+      2
+    ],
+    "title": "Zero or infinite rank",
+    "inputs": [
+      "B"
+    ]
+  },
+  {
+    "id": "D",
+    "xy": [
+      1,
+      2
+    ],
+    "title": "Upper bound by bins",
+    "inputs": [
+      "P"
+    ]
+  },
+  {
+    "id": "E",
+    "xy": [
+      2,
+      2
+    ],
+    "title": "Lower bound by sines",
+    "inputs": [
+      "P"
+    ]
+  },
+  {
+    "id": "F",
+    "xy": [
+      1.5,
+      3
+    ],
+    "title": "Rank grows as $1/\\sqrt{\\delta}$",
+    "inputs": [
+      "D",
+      "E"
+    ]
+  },
+  {
+    "id": "P",
+    "xy": [
+      1,
+      1
+    ],
+    "title": "Add momentum cost",
+    "inputs": [
+      "B"
+    ]
+  },
+  {
+    "id": "6",
+    "xy": [
+      2,
+      1
+    ],
+    "title": "Cutoff inequality",
+    "lean": "cutoff_iff",
+    "inputs": []
+  }
+]

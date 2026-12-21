@@ -1,0 +1,76 @@
+{
+  "quant-unitary": {
+    "code": "C025",
+    "title": "Reduced evolution preserves GNS norms",
+    "claim": "For a real admissible Hamiltonian deformation on the same reduced phase space, the corresponding source unitary preserves GNS null states and norms and extends to invertible unitary evolution between caps.",
+    "decl": "NullCone.GNS.cap_evolution",
+    "block": "quant-unitary",
+    "anchor": "c025",
+    "same": true,
+    "discharge": {
+      "previous": "reported",
+      "scope": "Given the source unitary and GNS representation, Lean checks the null states, norm, extension and inverse."
+    }
+  },
+  "gluing": {
+    "code": "C027",
+    "title": "Intermediate-state sum converges",
+    "claim": "For fixed finite-norm external states, matching oppositely oriented caps gives composition of unitary amplitudes; the absolute sum over any orthonormal intermediate basis is bounded by the product of the external norms.",
+    "decl": "NullCone.Gluing.one_cut",
+    "block": "gluing",
+    "anchor": "c027",
+    "same": true,
+    "discharge": {
+      "previous": "reported",
+      "scope": "One matched cut with fixed external vectors. Lean combines the cap hypotheses with L072, L076 and L077, checked separately. The closed trace in F51 needs its own argument.",
+      "lemmas": {
+        "L072": {
+          "name": "HilbertBasis.hasSum_inner_comp",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "source": "Chandrasekaran2026/ForMathlib/HilbertBasis/Sums.lean",
+          "sha256": "c7dac3645a8ac87f9d5f7a9a0783460c7927be118fe9187a1eb0132bb8ed1c7e",
+          "signature": "lemma hasSum_inner_comp [CompleteSpace E] (b : HilbertBasis ι ℂ E) (U₁ U₂ : E →L[ℂ] E) (φ ψ : E) : HasSum (fun i => inner ℂ φ (U₂ (b i)) * inner ℂ (b i) (U₁ ψ)) (inner ℂ φ ((U₂ * U₁) ψ))"
+        },
+        "L076": {
+          "name": "HilbertBasis.summable_norm_inner_comp",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "source": "Chandrasekaran2026/ForMathlib/HilbertBasis/Sums.lean",
+          "sha256": "c7dac3645a8ac87f9d5f7a9a0783460c7927be118fe9187a1eb0132bb8ed1c7e",
+          "signature": "lemma summable_norm_inner_comp [CompleteSpace E] (b : HilbertBasis ι ℂ E) (U₁ U₂ : E →L[ℂ] E) (φ ψ : E) : Summable (fun i => ‖inner ℂ φ (U₂ (b i)) * inner ℂ (b i) (U₁ ψ)‖)"
+        },
+        "L077": {
+          "name": "HilbertBasis.tsum_norm_inner_unitary_comp_le",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "source": "Chandrasekaran2026/ForMathlib/HilbertBasis/Sums.lean",
+          "sha256": "c7dac3645a8ac87f9d5f7a9a0783460c7927be118fe9187a1eb0132bb8ed1c7e",
+          "signature": "lemma tsum_norm_inner_unitary_comp_le [CompleteSpace E] (b : HilbertBasis ι ℂ E) {U₁ U₂ : E →L[ℂ] E} (hU₁ : U₁ ∈ unitary (E →L[ℂ] E)) (hU₂ : U₂ ∈ unitary (E →L[ℂ] E)) (φ ψ : E) : ∑' i, ‖inner ℂ φ (U₂ (b i)) * inner ℂ (b i) (U₁ ψ)‖ ≤ ‖φ‖ * ‖ψ‖"
+        }
+      }
+    }
+  },
+  "f50": {
+    "code": "F50",
+    "title": "Cycle projections converge strongly",
+    "claim": "Because every basis vector belongs to a cycle, the projections onto finite unions of cycles ordered by inclusion converge strongly to the identity.",
+    "decl": "NullCone.Cycles.cycle_projections",
+    "block": "f50",
+    "anchor": "f50",
+    "same": true,
+    "discharge": {
+      "previous": "reported",
+      "scope": "Lean covers the full net of finite selections of cycles, including an uncountable basis."
+    }
+  }
+}

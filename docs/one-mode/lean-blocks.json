@@ -1,0 +1,261 @@
+{
+  "version": "4.36.0",
+  "files": {
+    "ModeWindow.lean": "93b2ec4eb4956204ec89f59bced1156817dc423fcc2f4102cf184465312f9e71"
+  },
+  "statements": [
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.dot",
+      "line": 17,
+      "end": 19,
+      "inputs": []
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.unitVec",
+      "line": 21,
+      "end": 21,
+      "inputs": []
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.RankLE",
+      "line": 24,
+      "end": 25,
+      "inputs": [
+        "NullCone.ModeWindow.dot"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.RankEq",
+      "line": 27,
+      "end": 28,
+      "inputs": [
+        "NullCone.ModeWindow.RankLE"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.dot_sub",
+      "line": 30,
+      "end": 34,
+      "inputs": [
+        "NullCone.ModeWindow.dot"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.dot_unit",
+      "line": 36,
+      "end": 45,
+      "inputs": [
+        "NullCone.ModeWindow.dot",
+        "NullCone.ModeWindow.unitVec"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.too_few",
+      "line": 50,
+      "end": 85,
+      "inputs": [
+        "NullCone.ModeWindow.dot",
+        "NullCone.ModeWindow.dot_sub",
+        "NullCone.ModeWindow.unitVec"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.rank_lower",
+      "line": 89,
+      "end": 97,
+      "inputs": [
+        "NullCone.ModeWindow.RankLE",
+        "NullCone.ModeWindow.too_few",
+        "NullCone.ModeWindow.unitVec"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.truncate",
+      "line": 100,
+      "end": 101,
+      "inputs": []
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.truncate_rank",
+      "line": 103,
+      "end": 111,
+      "inputs": [
+        "NullCone.ModeWindow.RankEq",
+        "NullCone.ModeWindow.dot_unit",
+        "NullCone.ModeWindow.rank_lower",
+        "NullCone.ModeWindow.truncate",
+        "NullCone.ModeWindow.unitVec"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.window",
+      "line": 115,
+      "end": 116,
+      "inputs": []
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.idempotent",
+      "line": 118,
+      "end": 122,
+      "inputs": [
+        "NullCone.ModeWindow.window"
+      ],
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.linear",
+      "line": 124,
+      "end": 129,
+      "inputs": [
+        "NullCone.ModeWindow.window"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.cutoff_iff",
+      "line": 131,
+      "end": 144,
+      "inputs": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.kinetic_rank",
+      "line": 147,
+      "end": 153,
+      "inputs": [
+        "NullCone.ModeWindow.RankEq",
+        "NullCone.ModeWindow.cutoff_iff",
+        "NullCone.ModeWindow.truncate",
+        "NullCone.ModeWindow.truncate_rank",
+        "NullCone.ModeWindow.window"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.flat_infinite",
+      "line": 156,
+      "end": 160,
+      "inputs": [
+        "NullCone.ModeWindow.RankLE",
+        "NullCone.ModeWindow.rank_lower",
+        "NullCone.ModeWindow.unitVec",
+        "NullCone.ModeWindow.window"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.vanishing_cost",
+      "line": 164,
+      "end": 182,
+      "inputs": [
+        "NullCone.ModeWindow.RankEq",
+        "NullCone.ModeWindow.truncate",
+        "NullCone.ModeWindow.truncate_rank",
+        "NullCone.ModeWindow.window"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.spectator",
+      "line": 186,
+      "end": 187,
+      "inputs": []
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.charged_channel",
+      "line": 189,
+      "end": 192,
+      "inputs": [
+        "NullCone.ModeWindow.spectator",
+        "NullCone.ModeWindow.window"
+      ],
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ModeWindow.lean",
+      "decl": "NullCone.ModeWindow.spectator_infinite",
+      "line": 194,
+      "end": 200,
+      "inputs": [
+        "NullCone.ModeWindow.RankLE",
+        "NullCone.ModeWindow.rank_lower",
+        "NullCone.ModeWindow.spectator",
+        "NullCone.ModeWindow.unitVec"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}
