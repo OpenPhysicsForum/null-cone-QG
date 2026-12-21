@@ -8,7 +8,7 @@ Imported from [Sabrina Pasterski’s original gist](https://gist.github.com/Sabr
 
 Open [docs/claim-circuit.html](docs/claim-circuit.html) locally. The reader works offline. **All** shows one map of Venkatesa Chandrasekaran’s paper (v1–v5), the Lean library and three notes contributed by Rodolfo R. Soldati. The notes are Claude-assisted drafts under review.
 
-Choose **Paper**, **Lean**, **Notes** or a file under **Files** to highlight its claims and arrows. Other claims turn gray and stay in place. A shared claim appears once and can light up for several sources. **Blocks** groups the claims into eleven physics sections. **Circuit** shows individual dependencies. The timeline follows changes to the physics sources.
+Choose **Paper**, **Lean**, **Notes** or a file under **Files** to highlight its claims and arrows. Other claims turn gray and stay in place. A shared claim appears once and can light up for several sources. To hide everything else, choose **Paper only**, **Lean only** or **Notes only** in the **Files** menu. Select **All** to restore the complete map. **Blocks** groups the claims into eleven physics sections. **Circuit** shows individual dependencies. The timeline follows changes to the physics sources.
 
 The colors have the same meaning across sources.
 
@@ -20,9 +20,9 @@ The colors have the same meaning across sources.
 
 The Lean audit covered 151 distinct theorem and lemma statements. Of these, 135 passed the axiom check. Twelve proofs contain `sorry` and four more depend on them. Definitions and instances are counted separately.
 
-At the latest step, 128 cards are Solved. Seven more checked statements establish parts of four broader paper claims. Search for **L077** to see one on **C027**. The declaration has its own status, inputs and paper references. The broader claim retains its paper status.
+At the latest step, 128 cards are Solved. Seven more checked statements establish parts of four broader paper claims. Search for **L077** to see one on **C027**. The broader claim retains its paper status.
 
-Open **Sources and inputs** to trace an arrow to its source. The map covers selected claims and can combine steps from different documents. The dependency scan follows explicit references and can miss implicit arguments, instances and tactic dependencies. The comparison below the contributions list shows where the paper and Lean paths agree or differ.
+Each card shows the claim, credit, source and status. **Inputs** lists its immediate premises. **Used by** lists the results that cite it as an input. The combined map covers selected claims and can combine steps from different documents. The dependency scan follows explicit references and can miss implicit arguments, instances and tactic dependencies.
 
 ## Approach
 

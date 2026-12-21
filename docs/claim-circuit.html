@@ -568,9 +568,6 @@ main.page-scroll #graph,main.page-scroll .rg-chart{touch-action:pan-y}
 #info .groupRefs{display:flex;flex-wrap:wrap;gap:5px}
 #info .groupRefs .ref{margin:0;color:#533568;border-color:#d8ccdf;background:#f7f3f9;font:500 13px var(--sans);font-variant-numeric:tabular-nums}
 #info .groupRefs .ref:hover{background:#e9dcef}
-#detail .zoomSelection{display:grid;place-items:center;flex:none;width:32px;height:32px;margin-left:auto;color:#57316e;border-radius:4px}
-#detail .zoomSelection:hover{background:#ede2f4}
-#detail .zoomSelection svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 main:has(#detail:not([hidden])) #mapCamera{right:calc(min(360px,90vw) + var(--gutter))}
 @media(max-width:740px){
  main #detail{inset:auto 0 0;width:100%;height:42%;padding:8px 16px;border-top:1px solid #d8ccdf;border-left:0}
@@ -610,8 +607,6 @@ main:has(#detail:not([hidden])) #mapCamera{right:calc(min(360px,90vw) + var(--gu
 #info button.blockRef[hidden]{display:none}
 #info button.blockRef.hasLean:after{content:'  ↗';font-size:12px}
 #info button.blockRef{white-space:normal;line-height:1.4}
-#info .leanNotes a{display:block;font:500 12px/1.55 ui-monospace,monospace;color:#653779;overflow-wrap:anywhere;margin:10px 0 0}
-#info .leanNotes p{font-size:13px;line-height:1.48;text-align:left;margin-top:5px;color:#46434b}
 #info small{line-height:1.65}
 #detail h2{line-height:1.16}
 main #detail{overscroll-behavior:contain}
@@ -661,15 +656,6 @@ main #claimIndex{top:0}
 }
 @media(min-width:741px){main:has(#detail:not([hidden])) #ymKey{right:min(360px,90vw)}}
 #detail .bar #status{white-space:normal}
-#info .ncCross{margin:16px 0 0;color:#58326d;font:500 13px/1.5 var(--sans)}
-#info .ncCross summary{padding-block:5px}
-#info .ncCross[open] summary{font-weight:600}
-#info .ncBoundary{display:flex;flex-wrap:wrap;gap:5px 9px;margin:10px 0}
-#info .ncBoundary>span{flex-basis:100%;color:#56505d;font-weight:500}
-#info .ncPair{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
-#info .ncPair .ref{padding:4px 6px;margin:0;color:#533568;border-color:#d8ccdf;background:#f7f3f9}
-#info .ncPair .ref:hover{background:#e9dcef}
-#info .leanNotes a.ncJump{display:block;font:600 13px/1.4 var(--sans);margin:5px 0 2px;color:#58326d}
 /* Compact Arena history. Each step has the same width. */
 body>nav.arenaTimeline{
  --a-ink:#623775;--a-soft:#b59ec1;
@@ -752,32 +738,19 @@ body>nav.arenaTimeline{
 }
 #slices .ncDocs{font:inherit;max-width:min(29vw,300px);min-width:94px;background:#32223a;color:#fff;border:1px solid #745a80;border-radius:6px;padding:4px 6px}
 #slices .ncDocs:has(option[value=""]:checked){width:100px}
-#info .ncSource{border-top:1px solid #ddd6e0;padding:8px 0;font-size:12px;overflow-wrap:anywhere}
-#info .ncSource summary{cursor:pointer;color:#67367c;font-weight:550}
 #info p{overflow-wrap:anywhere;text-align:left}
-#info .ncSource p,#info .ncExplain{font-size:13px;line-height:1.45;margin:6px 0}
-#info .ncCard{color:#603376;font-weight:550;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:620px){#slices .ymCats{gap:10px}#slices .ymCats button.ymChip[aria-pressed]{font-size:12px;min-width:0;padding-inline:0}#slices .ymChoices{gap:3px}#slices .ymChoices .ymChip{min-width:25px;padding-inline:5px}#slices .ncDocs{font-size:12px;min-width:74px}}
 @media(max-width:400px){#slices .ymCats{gap:7px}#slices .ymCats button.ymChip[aria-pressed]{font-size:11px}}
-#ncProof{width:min(1080px,calc(100% - 40px));box-sizing:border-box;margin:0 auto 24px;font:13px/1.55 var(--sans);color:#453b49}
-#ncProof summary{cursor:pointer;font-weight:550;color:#653477;padding:12px 0}
-#ncProof table{width:100%;text-align:left;border-collapse:collapse}
-#ncProof :is(th,td){padding:5px 4px;border-bottom:1px solid #ded6df}
-#ncProof .ncTarget{font:500 13px/1.4 ui-monospace,monospace;color:#5f3072}
-#ncProof .ncTarget:hover{text-decoration:underline}
 #graph .chip.external>rect:first-of-type{stroke-dasharray:5 3}
 #slices .ncDocs{font-family:var(--sans);font-size:13px}
 #slices .ymChoices:has(.ncDocs) .ymChip{border-radius:5px}
 #slices .ymChoices:has(.ncDocs) .ncDocs{order:1;margin-left:4px}
 @media(max-width:460px){
- #ncProof{width:calc(100% - 32px)}
- #ncProof,#ncProof .ncTarget{font-size:12px}
  #slices .ncDocs{max-width:100%;font-size:12px}
  #slices .ymChoices:has(.ncDocs) .ncDocs{margin-left:0}
  #slices .ymChoices:has(.ncDocs:not(:has(option[value=""]:checked))){flex-wrap:wrap}
 }
 
-#ncProof p{font:inherit;text-align:left;max-width:86ch}
 .arenaTimeline.arenaTimeline{border:0}
 #slices .ncDocs{max-width:min(25vw,290px)}
 #slices .ymChoices .ncDocs:not(:has(option[value=""]:checked)){width:auto}
@@ -834,6 +807,9 @@ body>header #slices .ncSourceBar small{font-size:11px;font-variant-numeric:tabul
  #slices .ncFilter span{display:none}
  body>header #slices .ncSourceBar .ymChip{padding-inline:6px}
 }
+#slices .ncIsolated span{max-width:none}
+@media(max-width:500px){#slices .ncIsolated svg{display:none}}
+@media(max-width:365px){#slices .ncIsolated svg{display:block}}
 #graph .chip.ymMuted:not(.active,:hover)>rect:first-of-type{fill:#e8e6e4;stroke:#aaa8a7}
 #graph .chip.ymMuted:not(.active,:hover) text:is(.by,.name){fill:#716d71}
 #graph .chip.ymMuted:not(.active,:hover) .ymMoving{display:none}
@@ -850,12 +826,6 @@ body>nav.arenaTimeline{box-sizing:border-box;width:min(372px,calc(100% - 26px));
 .arenaTimeline .arenaBar::before{bottom:11px;left:0;right:0;height:calc(var(--height)*.68);border-radius:5px 5px 2px 2px}
 .arenaTimeline .arenaDates strong{font-weight:400}
 body>header .brand-line{width:auto}
-#info .ncDeclarations{display:flex;align-items:center;gap:4px;margin:8px 0 10px;color:#58316a;font:13px var(--sans)}
-#info .ncDeclarations strong{margin-right:5px}
-#info .ncDeclarations .ref[data-status=solved]{background:#67437f;color:white;border-color:#47245e}
-#info .ncDeclarations .ref[data-status=conditional]{background:#cce5ef;color:#214050;border-color:#6394a4}
-#info .ncDeclarations .ref[data-status=reported]{background:#d7bfe9;color:#442b54;border-color:#9d73b5}
-#info .ncDeclarations .ref{margin:0;padding:4px 7px;color:#613576;cursor:pointer;font-size:12px}
 #info .ncMark{color:#67357e;font:500 11px var(--sans);margin-left:7px}
 #info .ncGroupLean{margin:4px 9px 6px 0;padding:3px 8px;border:1px solid #cfb8da;border-radius:4px;color:#56306a;font:13px var(--sans)}
 #info .ncGroupLean[aria-pressed=true]{background:#e9dcf1}
@@ -906,10 +876,6 @@ D.states=ncResearch;
 for(const [code,id] of Object.entries(NC.ids))D.ids[id]=code;
 for(const g of D.groups)g.members=NC.sections[g.id].filter(k=>!NC.fold[k]);
 Object.assign(D.aliases,{'local:sabrina-pasterski':'Sabrina Pasterski','local:tom-ole-diem':'Tom Ole Diem','github:rodolfor-s':'Rodolfo R. Soldati','local:rodolfo-r-soldati':'Rodolfo R. Soldati'});
-const ncGapText={
- sorry:'This Lean proof is unfinished. It contains sorry.',
- affected:'This Lean proof relies on a declaration containing sorry.'
-};
 D.labels=D.states.map(s=>s.label);
 D.versions=D.states.flatMap((s,i)=>s.kind==='paper'?[{v:s.v,at:s.at,index:i+D.first}]:[]);
 const params=new URLSearchParams(location.search);
@@ -932,7 +898,7 @@ function ymMapLabel(value){
 }
 const linkTarget=location.hash.split('/')[2]||'';
 const leafLink=linkTarget&&(Object.hasOwn(D.ids||{},linkTarget)||Object.values(D.ids||{}).includes(ymMapLabel(linkTarget)));
-let ymBlocks=!requested&&!leafLink&&(!params.has('layout')||params.get('layout')==='blocks');
+let ymBlocks=!requested&&!leafLink&&((!params.has('layout')&&!params.has('only'))||params.get('layout')==='blocks');
 
 const $=id=>document.getElementById(id),svg=$('graph'),slider=$('range'),ns='http://www.w3.org/2000/svg';
 function el(tag,text,attrs,svg=false){const x=svg?document.createElementNS(ns,tag):document.createElement(tag);if(text!=null)x.textContent=text;for(const [k,v] of Object.entries(attrs||{}))x.setAttribute(k,v);return x}
@@ -1381,8 +1347,8 @@ function select(id,focus=false){
  }
  if(typeof augmentClaim==='function')augmentClaim(c,box);
  $('detail').scrollTop=0;
- if(edges){if(auto)fit();return}
- if(D.clean){if(focus&&!ymBlocks)ymZoomToBox(id);return}
+ if(edges){if(focus)ymZoomToBox(id);else if(auto)fit();return}
+ if(D.clean){if(focus)ymZoomToBox(id);return}
  if(focus)center(id);else if(auto)fit();
  else {const [cx,cy]=pos[id];if(x+cx*z<0||x+cx*z>svg.clientWidth||y+cy*z<0||y+cy*z>svg.clientHeight)center(id)}
 }
@@ -1403,7 +1369,7 @@ function search(){
  const highlighted=new Set(hits.map(representative));for(const [id,node] of nodes)node.classList.toggle('hit',highlighted.has(id));
  $('found').textContent=q?hits.length:''
 }
-function jump(delta=1){if(hits.length){ix=ix<0?(delta<0?hits.length-1:0):(ix+delta+hits.length)%hits.length;const index=ix,id=hits[ix],code=ymMapLabel($('search').value.trim());select(id,true);if(!ymBlocks)ymZoomToBox(id);if(code&&NC.ids[code]&&ncKey(NC.ids[code])===id)ncShowDeclaration(NC.ids[code]);ix=index;$('found').textContent=(ix+1)+' / '+hits.length}}
+function jump(delta=1){if(hits.length){ix=ix<0?(delta<0?hits.length-1:0):(ix+delta+hits.length)%hits.length;const index=ix,id=hits[ix];select(id,true);if(!ymBlocks)ymZoomToBox(id);ix=index;$('found').textContent=(ix+1)+' / '+hits.length}}
 let showAll=true;
 $('alllinks').onclick=()=>{showAll=!showAll;paint()};
 function skeleton(edges){
@@ -1487,9 +1453,9 @@ $('read').onclick=()=>{const best=[...current.values()].sort((a,b)=>(b.inputs.le
 svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey&&svg.closest('main')?.classList.contains('page-scroll'))return;e.preventDefault();const b=svg.getBoundingClientRect();zoom(Math.exp(-Math.sign(e.deltaY)*Math.min(.3,Math.abs(e.deltaY)*.005)),e.clientX-b.left,e.clientY-b.top)},{passive:false});
 svg.onpointerdown=e=>{if(e.button||e.target.closest('.frameSource'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:x,b:y,target:e.target.closest('.mini')?.dataset.child||e.target.closest('.chip,.frame')?.dataset.id};moved=false;svg.setPointerCapture(e.pointerId)};
 svg.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;svg.classList.add('drag');auto=false;x=drag.a+dx;y=drag.b+dy;apply()};
-svg.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;if(!moved)select(drag.target,!!drag.target&&z<.68);drag=null;svg.classList.remove('drag')};
+svg.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;if(!moved)select(drag.target,!!drag.target);drag=null;svg.classList.remove('drag')};
 svg.onpointercancel=()=>{drag=null;svg.classList.remove('drag')};
-svg.onclick=e=>{if(!e.target.closest('.frameSource')&&e.detail===0&&e.target.closest('.chip,.frame'))select(e.target.closest('.mini')?.dataset.child||e.target.closest('.chip,.frame').dataset.id)};
+svg.onclick=e=>{if(!e.target.closest('.frameSource')&&e.detail===0&&e.target.closest('.chip,.frame'))select(e.target.closest('.mini')?.dataset.child||e.target.closest('.chip,.frame').dataset.id,true)};
 document.onkeydown=e=>{if(e.target.closest('.frameSource'))return;
  if(e.key==='Escape'){select('');$('search').value='';search();return}
  if(['INPUT','SELECT'].includes(e.target.tagName))return;
@@ -1500,8 +1466,8 @@ document.onkeydown=e=>{if(e.target.closest('.frameSource'))return;
 };
 function restore(){
  const m=location.hash.match(/^#\/(\d+)\/([a-zA-Z0-9_-]*)$/);
- if(m){const ix=D.states.findIndex(s=>String(s.bookmark)===(ncBookmarks.get(m[1])||m[1]));if(ix>=0)m[1]=String(ix+first)}if(m&&Number(m[1])>=first&&Number(m[1])<=last){slider.value=Number(m[1]);active=m[2];const lbl=ymMapLabel(active);if(lbl)active=[...numbers.keys()].find(k=>number(k)===lbl)||"";if(D.numeric&&/^\d+$/.test(active))active=[...numbers].find(([,n])=>n===Number(active))?.[0]||'';reveal(active)}
- paint();if(active&&!ymBlocks&&live.has(active)){ymZoomToBox(active);ncShowDeclaration(NC.ids[ymMapLabel(m?.[2])]||m?.[2])}
+ if(m){const ix=D.states.findIndex(s=>String(s.bookmark)===(ncBookmarks.get(m[1])||m[1]));if(ix>=0)m[1]=String(ix+first)}if(m&&Number(m[1])>=first&&Number(m[1])<=last){slider.value=Number(m[1]);active=m[2];const lbl=ymMapLabel(active);if(lbl)active=ncKey(NC.ids[lbl]||[...numbers.keys()].find(k=>number(k)===lbl)||"");if(D.numeric&&/^\d+$/.test(active))active=[...numbers].find(([,n])=>n===Number(active))?.[0]||'';reveal(active)}
+ paint();if(active&&!ymBlocks&&live.has(active)){ymZoomToBox(active)}
 }
 const ymHeader=document.querySelector('header'),ymMain=document.querySelector('main');
 $('heading').textContent=document.title='Null Cone QG';
@@ -1530,7 +1496,7 @@ function nextGeometry(data){return {...Object.values(data.layouts)[0],clean:data
 let ymKeepCamera=false;
 function viewGeometry(){
  if(ymBlocks)return NC.blocks;
- if(+slider.value<4)return NC.paperProjection;
+ if(+slider.value<4||(ncOnly&&ncTab==='Paper'))return NC.paperProjection;
  return NC.circuit
 }
 
@@ -1688,6 +1654,7 @@ const ymRecent=new Set(), ymRouted=new Set();
 const ncFeed=el('section',null,{id:'contributions'}),ncSlices=el('div',null,{id:'slices'}),ncCats=el('div',null,{class:'ymCats'}),ncTop=el('div',null,{class:'ymChoices ncFiles'});
 const routeGoal='';
 let ymFilter=null,ymRings=false,ncTab='All',ncDoc='',ncLinks=[],changesOnly=false;
+let ncOnly=false;
 const ncStage=()=>D.states[+slider.value-first];
 function leanText(k){return ncLinks.filter(l=>l.id===k).map(l=>l.decl+' '+l.file+' '+l.note).join(' ')}
 function ymState(c){return c.status||''}
@@ -1697,6 +1664,7 @@ function ymProjected(){return ncTab!=='All'||!!ncDoc}
 function ymSync(){
  const next=new URL(location.href);
  next.searchParams.delete('tab');
+ if(ncOnly)next.searchParams.set('only',ncTab.toLowerCase());else next.searchParams.delete('only');
  next.searchParams.set('layout',listing?'list':ymBlocks?'blocks':ymDots?'dots':'circuit');
  try{history.replaceState(null,'',next)}catch{}
 }
@@ -1720,7 +1688,7 @@ function selectSlice(claims,step){
  claims.clear();ymRecent.clear();ymRouted.clear();
  ncLinks=D.links[s.lean]||[];
  for(const l of ncLinks)ymRouted.add(l.id);
- if((ncTab==='Lean'&&step<4)||(ncTab==='Notes'&&step<6)){ncTab='All';ncDoc=''}
+ if((ncTab==='Lean'&&step<4)||(ncTab==='Notes'&&step<6)){ncTab='All';ncDoc='';ncOnly=false;ymSync()}
  ncDocs=new Map();ncIndex=new Map();
  const available=new Map();
  for(const id of Object.keys(NC.records)){
@@ -1738,7 +1706,6 @@ function selectSlice(claims,step){
   if(s.changed.includes(id)&&s.kind==='paper'&&sources.some(r=>r.kind==='Paper'))ymRecent.add(k);
   if(sources.some(r=>r.step===step&&!NC.records[id].some(q=>q.kind===r.kind&&q.origin===r.origin&&q.step<step)))ymRecent.add(k);
  }
- ncCompare();
  if(step>=4){
   const root=step<9?'NullCone.lean':'Chandrasekaran2026.lean';
   ncDocs.set(root,new Set([...ncIndex].filter(([,rows])=>rows.some(r=>r.kind==='Lean'&&(step<9||r.doc.startsWith('Chandrasekaran2026/')))).map(([k])=>ncKey(k))))
@@ -1753,7 +1720,8 @@ function selectSlice(claims,step){
   const primary=ncPrimary(rows), kinds=new Set(rows.map(r=>r.kind));
   let evidence=chosen?rows.filter(r=>r.doc===ncDoc):rows.filter(r=>ncTab==='All'||r.kind===ncTab);
   if(chosen&&!evidence.length)evidence=rows.filter(r=>r.kind==='Lean');
-  const inputs=[...new Set(rows.flatMap(r=>r.inputs).map(ncKey))].filter(k=>k!==id);
+  if(ncOnly&&!ymInside(id))continue;
+  const inputs=[...new Set((ncOnly?evidence:rows).flatMap(r=>r.inputs).map(ncKey))].filter(k=>k!==id);
   if(ymInside(id))for(const input of evidence.flatMap(r=>r.inputs).map(ncKey)){
    if(input!==id&&ymInside(input))ncEdges.add(input+':'+id)
   }
@@ -1768,88 +1736,6 @@ function selectSlice(claims,step){
  for(const id of ymRecent)if(!ymInside(id))ymRecent.delete(id);
  active=ncKey(active)
 }
-function ncJump(id){
- if(!ncIndex.has(id))return;
- const k=ncKey(id);
- if(!live.has(k))changeTab('All');
- ncSelect(k);ncShowDeclaration(id)
-}
-function ncShowDeclaration(id){
- if(!NC.records[id])return;
- const record=$('info').querySelector('[data-declaration="'+id+'"]');
- if(record){record.open=true;const panel=$('detail');panel.scrollTop+=record.getBoundingClientRect().top-panel.getBoundingClientRect().top-55}
-}
-
-// A declaration can illustrate a step in a claim without proving it.
-// Search only the Lean subgraph for the selected revision.
-let ncComparisons=[];
-const ncOutcome={absent:'No explicit path',direct:'Direct input',reversed:'Reversed direction',indirect:'Via a helper'};
-function ncCompare(){
- ncComparisons=[];
- if(!ncLinks.length)return;
- const aligned=new Map(),dependents=new Map();
- for(const link of ncLinks){
-  const lean=NC.ids[ncLeanCards.ids[link.decl]];
-  if(!ncIndex.get(lean)?.some(r=>r.kind==='Lean'))continue;
-  if(!aligned.has(link.id))aligned.set(link.id,new Set());
-  aligned.get(link.id).add(lean)
- }
- for(const [k,rows] of ncIndex){
-  for(const r of rows)if(r.kind==='Lean')for(const p of r.inputs){
-   if(!dependents.has(p))dependents.set(p,[]);
-   dependents.get(p).push(k)
-  }
- }
- function trace(a,b){
-  const queue=Array.from(aligned.get(a),k=>[k]),seen=new Set(aligned.get(a));
-  for(const run of queue)for(const next of dependents.get(run.at(-1))||[]){
-   if(aligned.get(b).has(next))return run.concat(next);
-   if(!seen.has(next)){seen.add(next);queue.push(run.concat(next))}
-  }
-  return []
- }
- for(const b of aligned.keys()){
-  const claim=ncIndex.get(b)?.find(r=>r.kind==='Paper');
-  for(const a of claim?.inputs||[]){
-   if(!aligned.has(a))continue;
-   const forward=trace(a,b),back=forward.length?[]:trace(b,a);
-   const result=forward.length===2?'direct':forward.length?'indirect':back.length?'reversed':'absent';
-   ncComparisons.push({a,b,result,path:forward.length?forward:back})
-  }
- }
-}
-const ncProof=el('details',null,{id:'ncProof'});
-function ncComparisonPanel(){
- ncProof.replaceChildren();ncProof.hidden=!ncLinks.length;
- if(ncProof.hidden)return;
- const v=ncStage().v;
- const named=new Set(ncLinks.map(l=>l.id)).size;
- ncProof.append(el('summary','Paper v'+v+' and Lean · '+named+' related claims · '+ncLinks.length+' declarations'));
- const total=[...ncIndex.values()].reduce((n,rs)=>n+(rs.find(r=>r.kind==='Paper')?.inputs.length||0),0);
- ncProof.append(el('p','Of the '+total+' paper dependencies, '+ncComparisons.length+' have related Lean declarations at both ends. The table follows explicit source references between them. A match can cover just one part of an argument.'));
- function link(k){
-  const b=ymBtn(number(k),()=>{ncJump(k);window.scrollTo({top:0,behavior:'instant'})},'ncTarget');
-  b.title=ncPrimary(ncIndex.get(k)).title;return b
- }
- const table=el('table'),header=el('tr');
- for(const cell of ['Paper input','Direction in Lean','Lean path'])header.append(el('th',cell));
- table.append(header);
- for(const row of ncComparisons){
-  const tr=el('tr'),paper=el('td'),lean=el('td');
-  paper.append(link(row.a),' → ',link(row.b));
-  row.path.forEach((k,j)=>{if(j)lean.append(' → ');lean.append(link(k))});
-  if(!row.path.length)lean.append('—');
-  tr.append(paper,el('td',ncOutcome[row.result]),lean);table.append(tr)
- }
- ncProof.append(table);
- const holes=[...ncIndex.values()].flat().filter(r=>r.kind==='Lean'&&r.origin.startsWith('L'));
- const n=gap=>holes.filter(r=>r.proofGap===gap).length;
- const checked=holes.filter(ncVerified).length;
- const statement=checked?'Lean '+NC.check.version+' checked '+checked+' of '+holes.length+' theorem and lemma statements using only standard axioms. '+n('sorry')+' proofs contain sorry and '+n('affected')+' more depend on one.':'This earlier source revision has no recorded Lean check.';
- ncProof.append(el('p',statement+' A checked step can cover only part of a paper claim.'))
-}
-
-
 function ncSelect(id){
  if(listing||ymDots||ymBlocks)ymView('Circuit');
  if(active!==id)select(id);
@@ -1882,15 +1768,18 @@ function ymMask(){
   if(!ymBlocks){
    const inside=ncEdges.has(from+':'+to);
    p.classList.toggle('ymMuted',ymProjected()&&!inside);
-   p.classList.toggle('ncSourceEdge',ymProjected()&&inside)
+   p.classList.toggle('ncSourceEdge',ymProjected()&&!ncOnly&&inside)
   }
   p.classList.toggle('outsideFilter',filtering&&!(chosen.has(from)||chosen.has(to)))
  }
  for(const b of ymKey.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(ymFilter?.name===b.dataset.filter));
 }
-function changeTab(tab){
+function changeTab(tab,only=false){
+ if(only||ncOnly){active='';beforeFocus=null;auto=true}
+ ncOnly=only&&tab!=='All';
  ncTab=tab;ymFilter=null;ncDoc='';changesOnly=false;
  if((tab==='Lean'&&+slider.value<4)||(tab==='Notes'&&+slider.value<6))slider.value=last;
+ if(ncOnly&&(ymBlocks||listing||ymDots))ymView('Circuit');
  ymSync();paint()
 }
 const ncLeanCards={"snapshot":"d50fdc9","ids":{"clockReading_strictMonoOn":"L127","IsPure.eq_smul_one_of_mem_gnsCommutant":"L101","IsPure.gnsAlgebra_eq_top":"L102","gnsAlgebra_isTypeIFactor_of_isPure":"L103","hasSum_inner_comp":"L072","tsum_norm_inner_unitary_comp_le":"L077","tendsto_projected_evolution_inner":"L135","radialCost_le_log_clockIntegral":"L032","compress_surjective_of_isPure":"L104","norm_boostPhase_sub_le":"L033","exists_biased_exhaustion":"L040","finite_of_sewing":"L042","isTraceClass_closedCut_iff_finiteDimensional":"L001","finiteDimensional_of_kms":"L099","typeI_corner_of_isPure":"L151","finiteDimensional_of_focusing":"L003","finite_admitted":"L084","log_card_admitted_le":"L087","exists_beta_bound":"L088","dim_le_of_purity_ge":"L012","areaLaw_moments_consistent":"L144","entropyCoefficient_eq":"L140","fixedMassCoefficient_eq":"L141","norm_pairAmplitude_le":"L020","tendsto_norm_taylorCoeff_truncatedPair":"L029"}};
@@ -1917,7 +1806,7 @@ function ncControls(){
  }
  const menu=el('select',null,{class:'ncDocs','aria-label':'Filter sources'});
  const source=el('optgroup',null,{label:'Sources'});
- for(const [value,label] of [['','All sources'],['@Paper','Paper'],['@Lean','Lean'],['@Notes','Notes']]){
+ for(const [value,label] of [['','All sources'],['@Paper','Paper only'],['@Lean','Lean only'],['@Notes','Notes only']]){
   source.append(el('option',label,{value}))
  }
  menu.append(source);
@@ -1939,20 +1828,22 @@ function ncControls(){
   }
   for(const [type,docs] of Object.entries(byType))batch(type,docs);
   if(now>=9)batch('Earlier references',[['docstring-eqs.tex','docstring-eqs.tex · Dec 9']]);
-  menu.value=ncDoc||(ncTab==='All'?'':'@'+ncTab);
+  menu.value=ncDoc||(ncOnly?'@'+ncTab:'');
   menu.onchange=()=>{
-   if(!menu.value||menu.value.startsWith('@'))return changeTab(menu.value.slice(1)||'All');
+   if(!menu.value||menu.value.startsWith('@'))return changeTab(menu.value.slice(1)||'All',!!menu.value);
+   if(ncOnly){active='';beforeFocus=null;auto=true;ncOnly=false}
    ncTab='All';ncDoc=menu.value;ymFilter=null;changesOnly=false;
    if(ncDoc.endsWith('.pdf'))slider.value=D.versions.find(t=>'v'+t.v+'.pdf'===ncDoc).index;
    if(ncDoc==='docstring-eqs.tex'&&now>=9)slider.value=8;
    ymSync();paint()
   };
-  const filtered=!!ncDoc;
+  const filtered=ncOnly||!!ncDoc;
   const group=el('label',null,{class:'ncFilter'});
   const icon=draw('svg',{viewBox:'0 0 20 20','aria-hidden':'true'});
   icon.append(draw('path',{d:'M2 4h16M5 10h10M8 16h4',stroke:'currentColor','stroke-width':1.7,'stroke-linecap':'round'}));
-  group.append(icon,el('span',filtered?ncDocName(ncDoc):'Files'),menu);
-  group.title=filtered?ncDoc:'Filter by file';
+  group.append(icon,el('span',ncOnly?ncTab+' only':ncDoc?ncDocName(ncDoc):'Files'),menu);
+  group.classList.toggle('ncIsolated',ncOnly);
+  group.title=ncOnly?ncTab+' only':ncDoc||'Filter by file';
   ncTop.append(group);
   if(filtered){
    const clear=ymBtn('×',()=>changeTab('All'),'clearSource');
@@ -1972,132 +1863,11 @@ function augmentClaim(c,box){
   }
   const withLean=ids.filter(k=>live.get(k).kinds.has('Lean'));
   if(withLean.length){const show=ymBtn('Lean · '+withLean.length,()=>{const only=show.getAttribute('aria-pressed')!=='true';show.setAttribute('aria-pressed',String(only));for(const b of box.querySelectorAll('.blockRef'))b.hidden=only&&!b.querySelector('.ncMark')},'ncGroupLean');show.setAttribute('aria-pressed','false');heading.after(show)}
-
-  const connections=el('details',null,{class:'ncCross'});
-  const summary=el('summary','Claim pairs across sections');
-  connections.append(summary);
-  const pairs=box.querySelectorAll('.groupRefs');
-  for(const row of pairs)for(const a of row.querySelectorAll('a')){
-   const id=a.dataset.id,g=groups.get(id);
-   if(!g)continue;
-   const inbound=row.previousElementSibling.textContent==='Inputs';
-   const mapped=[];
-   for(const k of ids)for(const other of live.get(k)[inbound?'inputs':'outputs'])if(parent.get(other)===id)mapped.push(inbound?[other,k]:[k,other]);
-   a.title=g.title+' · '+mapped.map(pair=>pair.map(number).join(' → ')).join(', ');
-   if(!mapped.length)continue;
-   const entry=el('div',null,{class:'ncBoundary'});
-   entry.append(el('span',(inbound?'From ':'To ')+number(id)+' · '+g.title));
-   for(const [src,dest] of mapped){
-    const pair=el('div',null,{class:'ncPair'});
-    for(const k of [src,dest]){
-     if(k===dest)pair.append(el('span','→'));
-     const b=ymBtn(number(k),()=>ncSelect(k),'ref');
-     b.title=number(k)+' · '+live.get(k).title;
-     b.setAttribute('aria-label',b.title);b.dataset.id=k;pair.append(b)
-    }
-    entry.append(pair)
-   }
-   connections.append(entry)
-  }
-  if(connections.childElementCount>1)box.querySelector('h3:last-of-type')?.before(connections);
   return
  }
  $('status').textContent=ymAddress(c.id)+(c.status?' · '+ncType(c.status):'');
  $('status').title=D.legend[c.status]||c.title;
  for(const a of box.querySelectorAll('a.ref[data-id]'))a.setAttribute('aria-label',a.title);
- const code=number(c.id),rows=c.keys.flatMap(k=>ncRows(k));
- function card(k,full=false){
-  if(!ncIndex.has(k))return el('span',number(k));
-  const title=ncPrimary(ncIndex.get(k)).title;
-  const b=ymBtn(number(k)+(full?'  '+title:''),()=>ncJump(k),full?'blockRef ncCard':'ref');
-  b.title=number(k)+' · '+title;b.dataset.id=k;return b
- }
- const declarations=rows.filter(r=>r.kind==='Lean');
- if(declarations.length){
-  const line=el('div',null,{class:'ncDeclarations'});
-  line.append(el('strong','Lean'));
-  for(const r of declarations){
-   const button=card(NC.ids[r.origin]);
-   const status=ncVerified(r)?'solved':r.proofGap?'conditional':r.status;
-   button.dataset.status=status;
-   button.title=ncType(status)+' · '+button.title;
-   button.setAttribute('aria-label',button.title);
-   line.append(button)
-  }
-  box.querySelector('h2').after(line);
-  const gap=declarations.find(r=>r.proofGap);
-  if(gap)line.after(el('p',ncGapText[gap.proofGap],{class:'ncExplain'}));
-  else if(declarations.some(ncVerified)){
-   const scope=c.kind==='Paper'?' checked the mathematical step under its stated hypotheses. The paper claim is broader.':' checked this statement under its stated hypotheses.';
-   line.after(el('p','Lean '+NC.check.version+scope,{class:'ncExplain'}))
-  }
- }
- const links=ncLinks.map(l=>({...l,key:NC.ids[ncLeanCards.ids[l.decl]]})).filter(l=>(l.id===c.id||ncKey(l.key)===c.id)&&ncKey(l.key)!==l.id&&ncIndex.has(l.key)&&ncIndex.has(l.id));
- if(links.length){
-  const area=el('div',null,{class:'leanNotes'});
-  area.append(el('h3',links.every(l=>l.id!==c.id)?'Related paper claims':'Related Lean declarations'));
-  for(const l of links){
-   const other=l.id===c.id?l.key:l.id;
-   const label=card(other,true);area.append(label,el('p',l.note))
-  }
-  box.append(area)
- }
- if(ncComparisons.length&&code.startsWith('C')){
-  const comparisons=ncComparisons.filter(r=>r.b===c.id);
-  if(comparisons.length){
-   box.append(el('h3','Paper inputs in Lean'));
-
-   for(const r of comparisons){
-    const p=el('p',null,{class:'ncExplain'});
-    p.append(card(r.a),' → '+number(r.b)+' · '+ncOutcome[r.result]);
-    if(r.path?.length)p.append(el('br'));
-    (r.path||[]).forEach((k,i)=>{if(i)p.append(' → ');p.append(card(k))});
-    box.append(p)
-   }
-  }
- }
- const related=new Set(rows.filter(r=>ncEdition(r,ncStage())).flatMap(r=>r.related).filter(k=>ncIndex.has(k)&&ncKey(k)!==c.id));
- if(related.size){
-  box.append(el('h3','Related cards'));
-  for(const id of related)box.append(card(id))
- }
- box.append(el('h3','Sources and inputs'));
- const priority=r=>r.kind==='Lean'?0:r.kind==='Reference'?3:r.kind==='Paper'?2:1;
- for(const r of rows.sort((a,b)=>priority(a)-priority(b)||b.step-a.step)){
-  const item=el('details',null,{class:'ncSource'});
-  const status=r.kind==='Reference'?ncType(r.role):ncType(r.status);
-  const label=r.kind==='Paper'?'Paper '+r.role:ncDocName(r.doc);
-  item.append(el('summary',r.kind==='Lean'?'Lean '+r.origin+' · '+label:label+' · '+status),el('p',r.claim));
-  if(r.kind==='Lean'){
-   const k=NC.ids[r.origin],info=NC.shared[k];
-   item.dataset.declaration=k;
-   if(r.axioms){
-    const label=ncVerified(r)?'Solved':'Conditional';
-    item.append(el('p',label+' · Lean '+NC.check.version+' · '+r.axioms.join(', '),{class:'ncExplain'}))
-   }
-   if(info){
-    const editions=Object.entries(info.refs).filter(([v])=>+v<=ncStage().v);
-    if(editions.length)item.append(el('p',info.scope));
-    for(const [v,cite] of editions.reverse()){
-     const note=el('div');
-     note.append(ymHref('Paper v'+v+' · p. '+cite.page+' · '+cite.equation+' ↗','https://arxiv.org/pdf/2611.34924v'+v+'#page='+cite.page));
-     item.append(note)
-    }
-   }
-   if(r.proofGap)item.append(el('p',ncGapText[r.proofGap]));
-   for(const h of NC.holes[r.origin]||[])if(h!==r.origin)item.append(card(NC.ids[h],true))
-  }
-  if(r.role==='target')item.append(el('p','The challenge states this as a target with sorry. The implementation has its own status.'));
-  if(r.role==='restatement')item.append(el('p','This restates the library result on this card.'));
-  if(r.inputs.length){
-   item.append(el('strong','Inputs '));
-   for(const id of r.inputs)item.append(card(id))
-  }
-  const meta=el('div');
-  const loc=r.url.split('#').at(-1).replace('page=','p. ');
-  meta.append(ymHref([r.archive,loc].filter(Boolean).join(' · ')+' ↗',r.url),' · '+author(r));
-  item.append(meta);box.append(item)
- }
 }
 
 
@@ -2138,10 +1908,10 @@ function didPaint(){
   b.setAttribute('aria-pressed',String(changesOnly));ymKey.append(b)
  }
  const total=NC.sizes[s.key].nodes;
- const summary=ymProjected()?claims.length+' of '+total+' claims':countLabel(total);
+ const summary=ymProjected()&&!ncOnly?claims.length+' of '+total+' claims':countLabel(claims.length);
  const t=el('span',summary+' · '+ncEdges.size+' links',{class:'ncTotal'});
  ymKey.append(t);
- ncControls();ymMask();ymList();ymDotMode();ymArena();ncComparisonPanel();
+ ncControls();ymMask();ymList();ymDotMode();ymArena();
  const wh=$('when');wh.replaceChildren(el('span',stamp(s.at)+' UTC'),' · ',ymHref(s.label+' ↗',s.url));
  $('count').hidden=true;
  renderNCFeed(ncFeed,ncEvents.filter(h=>h.index<=+slider.value));
@@ -2211,7 +1981,7 @@ cameraControls.innerHTML=lensSource+'<button aria-label="Reset view" title="Rese
 ymMain.append(cameraControls);
 $('dotLess').onclick=()=>ymCameraStep(.75);$('dotMore').onclick=()=>ymCameraStep(4/3);$('dotFit').onclick=fit;
 // Sabrina: reset view only zooms out. It keeps the route, filters, search and selection.
-$('resetCamera').onclick=()=>{auto=true;fit()};
+$('resetCamera').onclick=()=>{select('');beforeFocus=null;fit()};
 svg.addEventListener('pointermove',e=>{
  if(!drag||drag.id!==e.pointerId||moved)return;
  const distance=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);
@@ -2376,7 +2146,7 @@ function ymBlockWires(){
   const key=p.dataset.from+':'+p.dataset.to;
   p.classList.toggle('busy',activeEdges.has(key));
   p.classList.toggle('ymMuted',ymProjected()&&!projected.has(key));
-  p.classList.toggle('ymLit',ymProjected()&&projected.has(key));
+  p.classList.toggle('ymLit',ymProjected()&&!ncOnly&&projected.has(key));
   p.classList.remove('ymBoundary');
   const count=+p.dataset.count;
   const label=activeEdges.get(key)?.join(', ')||count+' direct '+(count===1?'dependency':'dependencies');
@@ -2385,8 +2155,6 @@ function ymBlockWires(){
  }
 }
 
-// Selection only highlights the dependency chain. Zooming is an explicit
-// action, also available when the selected block came from a link or search.
 // Fit to the visible paper, excluding the inspector and the camera controls.
 function ymPaper(){
  const r=svg.getBoundingClientRect();
@@ -2420,13 +2188,6 @@ function ymZoomToBox(id){
  z=Math.max(.01,Math.min(frame?2.4:Math.max(z,1.65),(w-2*pad)/width,(h-2*pad)/height));
  x=w/2-cx*z;y=h/2-cy*z;apply()
 }
-const ymZoomButton=ymBtn('',()=>ymZoomToBox(active),'zoomSelection');
-ymZoomButton.title='Zoom to selection';
-ymZoomButton.setAttribute('aria-label',ymZoomButton.title);
-const ymZoomGlyph=draw('svg',{viewBox:'0 0 24 24','aria-hidden':true});
-ymZoomGlyph.append(draw('path',{d:'M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6M4 4l6 6m10-6-6 6m6 10-6-6M4 20l6-6'}));
-ymZoomButton.append(ymZoomGlyph);
-$('close').before(ymZoomButton);
 // The SVG captures the pointer. At overview scale a frame's border can
 // also fall between device pixels. Hit-test only otherwise empty clicks.
 svg.addEventListener('pointerup',e=>{
@@ -2506,11 +2267,12 @@ function ymArena(){
 
 ymHeader.append(ncSlices);ncSlices.append(ncSourceBar,ncTop,finder,selector);
 document.body.append(ncFeed);
-document.body.append(ncProof);
 if(params.get('layout')==='list'){
  listing=true;ymIndex.hidden=false;for(const b of selector.children)b.setAttribute('aria-pressed',String(b.title==='List'))
 }
-if(params.has('tab'))ymSync();
+const requestedOnly=ncSourceNames.find(([k])=>k!=='All'&&k.toLowerCase()===params.get('only')?.toLowerCase());
+if(requestedOnly){ncTab=requestedOnly[0];ncOnly=true}
+if(params.has('tab')||requestedOnly)ymSync();
 window.onpopstate=restore;window.onhashchange=restore;new ResizeObserver(()=>{if(auto)fit();else if(active&&!ymBlocks)ymZoomToBox(active)}).observe(svg);restore();
 
 if(!active&&D.focus&&frames.has(D.focus))frameZoom(D.focus);
