@@ -1,0 +1,42 @@
+eval|Polynomial evaluation|Evaluate a polynomial by Horner recursion, with its leading coefficient specified separately.
+quotient|Synthetic division|Construct the coefficients for division by a linear factor.
+quotient_length|Quotient degree|Synthetic division removes one degree.
+difference|Polynomial difference|Factoring out x−z relates the difference of the two evaluations to the quotient.
+roots_bounded|A finite root set|A polynomial with nonzero leading coefficient has at most its degree many distinct roots.
+AE|Almost everywhere|Predicates holding almost everywhere admit countable conjunction and weakening.
+Diffuse|Diffuse multiplier|Each level set of the scalar multiplier has measure zero.
+diffuse_of_countable_fibers|Countable fibers are null|Null singletons and countable level sets suffice for a diffuse multiplier.
+poly_ne_zero|A polynomial stays nonzero|A nonzero polynomial evaluated on a diffuse multiplier is nonzero almost everywhere.
+MultiplicationModel|Vector representatives|Represent vectors by functions modulo null sets with scalar action, addition and pointwise multiplication by the phase.
+combination|Finite relation|Form a linear combination with a designated leading coefficient.
+orbit|Powers of the multiplier|Iterate the operator on a vector.
+rep_combination|Evaluate a relation pointwise|A relation among powers of the multiplier is represented by its polynomial times the original vector almost everywhere.
+no_eigenvector|No nonzero eigenvectors|A diffuse scalar multiplier has only the zero vector solving the eigenvalue equation.
+orbit_independent|Independent powers|For a nonzero vector no finite relation with nonzero leading coefficient among its successive phase multiples can vanish.
+RankAtMost|A bound on the rank|Rank at most d means the first d+1 vectors of every sequence in the range admit a nontrivial linear relation.
+orbit_in_range|The orbit stays in the range|A map commuting with the multiplier maps each successive power to the corresponding power of its image.
+infinite_window|Infinite rank from commutation|In the multiplication model a nonzero map commuting with a diffuse multiplier has no finite rank bound. Commutation is a hypothesis.
+area_bound_of_clock|Scalar area inequality|Given a² ≤ 4πA, (1−ε)A ≤ clock·a, nonnegative A, a and π, ε < 1 and clock ≤ ℓ, conclude A ≤ 4πℓ²/(1−ε)².
+Cone|The positive cone|Specify addition, scalar multiplication and the unit of the positive cone.
+RealLinear|Linearity on the cone|A functional respects sums and scaling by nonnegative real numbers.
+State|Normalized positivity|A state is a positive linear functional on the cone with value one at the unit.
+Pure|Midpoint purity|A pure state admits only trivial midpoint decompositions.
+perturbed_state|Perturb a state|A dominated centered real functional gives a normalized positive perturbation within the specified bound.
+proportional|Domination forces proportionality|A real linear functional dominated in magnitude by a multiple of a pure state is proportional to it.
+pure_of_extreme_extension|Purity of an extreme extension|If a restriction is pure, an extreme state among its extensions is pure on the full cone.
+CyclicData|A cyclic representation|Record positive roots, vacuum coefficients, operator bounds and density identities for the representation.
+InCommutant|Commuting operators|An operator in the commutant commutes with every represented positive element.
+InBicommutant|The double commutant|An operator in the bicommutant commutes with every operator in the commutant.
+coefficient_bound|Bound the vacuum coefficient|The real components of a commutant coefficient are bounded by a multiple of the vacuum state.
+commutant_scalar|The commutant is scalar|Purity in the cyclic model forces every commuting operator to be scalar.
+bicommutant_all|The full bicommutant|Every modeled operator belongs to the bicommutant for a pure cyclic state.
+Projection|Orthogonal projection|An idempotent self-adjoint operator projects orthogonally.
+Minimal|Minimal projection|A nonzero projection in the algebra has no proper nonzero subprojection there.
+IsFactor|Scalar center|Central operators of the represented von Neumann algebra are scalar.
+IsTypeIFactor|Type I criterion|A factor containing a minimal projection is type I.
+vacuumProjection|Project onto the vacuum|Use the vacuum coefficient of the input to define the rank-one operator.
+factor|Purity gives a factor|The bicommutant of a pure cyclic state has scalar center in the model.
+minimal_of_vacuum|Vacuum minimality|If the vacuum projection belongs to the bicommutant it is minimal for the normalized state.
+typeI_of_pure|Type I from purity|The bicommutant in the cyclic model of a pure state is a type I factor.
+pure_of_localization|Purity by localization|The stated localization and variance estimates force a trivial midpoint decomposition of the incoming state.
+typeI_of_extreme_extension|Type I from an extreme extension|An extreme extension of a pure restriction gives a type I factor under the cyclic representation hypotheses.

@@ -1,0 +1,316 @@
+{
+  "paper": "2611.34924v5",
+  "archive_sha256": "bc0dc618f4826859418f3480c8e855ea24fa8724092f6e3b85acc038534973a1",
+  "panels": [
+    {
+      "target": 79,
+      "name": "window",
+      "section": "sec-5",
+      "order": [
+        "N75",
+        "N76",
+        "N77",
+        "N78",
+        "N79"
+      ]
+    },
+    {
+      "target": 84,
+      "name": "area",
+      "section": "sec-5",
+      "order": [
+        "N80",
+        "N81",
+        "N82",
+        "N83",
+        "N84"
+      ]
+    },
+    {
+      "target": 89,
+      "name": "factor",
+      "section": "sec-c",
+      "order": [
+        "N85",
+        "N86",
+        "N88",
+        "N87",
+        "N89"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "corner-mode",
+      "code": "N75",
+      "xy": [
+        0,
+        0
+      ],
+      "title": "One continuous corner mode",
+      "claim": "Fix A>0. The incoming representation retains a nonconstant logarithmic density mode q with Hilbert factor L²(ℝ,dq). Its phases Uₜ act by multiplication by exp(itq).",
+      "inputs": [],
+      "v5": "1146–1165, 3951–3958, 4504",
+      "compare": [
+        "fock"
+      ],
+      "section": "sec-5",
+      "panel": "window"
+    },
+    {
+      "id": "shear-symbol",
+      "code": "N76",
+      "xy": [
+        1,
+        0
+      ],
+      "title": "No conjugate momentum",
+      "claim": "At fixed area the reconstruction uses the density, angular coordinates and the radiative pair. The shift of the corner momenta leaves it independent of the momentum conjugate to q.",
+      "inputs": [],
+      "v5": "1148, 3919–3926, 3949–3962",
+      "compare": [
+        "canonical-pairs"
+      ],
+      "section": "sec-5",
+      "panel": "window"
+    },
+    {
+      "id": "diffuse-phase",
+      "code": "N77",
+      "xy": [
+        0,
+        1
+      ],
+      "title": "The phase has no eigenvector",
+      "claim": "For t≠0 each level set of exp(itq) is countable and has Lebesgue measure zero. A square-integrable eigenvector would vanish.",
+      "inputs": [
+        "N75"
+      ],
+      "v5": "1150–1165",
+      "compare": [],
+      "section": "sec-5",
+      "panel": "window"
+    },
+    {
+      "id": "clock-symmetry",
+      "code": "N78",
+      "xy": [
+        1,
+        1
+      ],
+      "title": "The clock preserves the phase",
+      "claim": "For the supported closed clock in the fiberwise Weyl realization, regulated focusing and the ordered clock form commute with the corner phase. The resolvent limit and every finite-window projector inherit this symmetry, including on the form support.",
+      "inputs": [
+        "N75",
+        "N76"
+      ],
+      "v5": "1215–1239, 2071–2112, 4283–4301",
+      "compare": [
+        "clock",
+        "m22"
+      ],
+      "section": "sec-5",
+      "panel": "window"
+    },
+    {
+      "id": "window-rank",
+      "code": "N79",
+      "xy": [
+        0.5,
+        2
+      ],
+      "title": "Zero or infinite rank",
+      "claim": "With a continuous corner mode and the fiberwise Weyl clock, every finite clock window at fixed area has rank zero or infinity. A nonzero window projection rules out finite dimension of the larger selected space that contains it.",
+      "inputs": [
+        "N77",
+        "N78"
+      ],
+      "v5": "2117–2125, 2278–2285, 2577, 4426",
+      "compare": [
+        "diamond",
+        "ent-tail"
+      ],
+      "section": "sec-5",
+      "panel": "window"
+    },
+    {
+      "id": "density-normalization",
+      "code": "N80",
+      "xy": [
+        0,
+        0
+      ],
+      "title": "Normalized corner density",
+      "claim": "In a positive area sector the positive radii satisfy ∫‖ρᵧx‖² dμ = A‖x‖² and μ(S)=4π. This is the area normalization of the ordered clock.",
+      "inputs": [],
+      "v5": "2071–2093",
+      "compare": [
+        "m22"
+      ],
+      "section": "sec-5",
+      "panel": "area"
+    },
+    {
+      "id": "positive-focusing",
+      "code": "N81",
+      "xy": [
+        1,
+        1
+      ],
+      "title": "Positive focusing",
+      "claim": "For the ordered sum of squares Ξ the bounded cutoff exponential E=exp(min(Ξ,R)/2) obeys I ≤ E ≤ exp(R/2) I for R≥0.",
+      "inputs": [],
+      "v5": "1231–1239, 4283–4289",
+      "compare": [
+        "m13"
+      ],
+      "section": "sec-5",
+      "panel": "area"
+    },
+    {
+      "id": "radius-estimate",
+      "code": "N82",
+      "xy": [
+        0,
+        1
+      ],
+      "title": "Integrated radius",
+      "claim": "The integrated radius a=∫ρᵧ dμ is positive and injective with norm at most √(4πA). B=a⁻¹ᐟ² is densely defined and ∫‖ρᵧBx‖² dμ = A‖Bx‖².",
+      "inputs": [
+        "N80"
+      ],
+      "v5": "2384–2394, 4283",
+      "compare": [],
+      "section": "sec-5",
+      "panel": "area"
+    },
+    {
+      "id": "clock-coercivity",
+      "code": "N83",
+      "xy": [
+        0.5,
+        2
+      ],
+      "title": "Uniform clock bound",
+      "claim": "The closed ordered forms at every cutoff and on the limiting support obey Q[x] ≥ (1−ε)√(A/4π) ‖x‖². The bound needs no commutation between the radii and focusing.",
+      "inputs": [
+        "N81",
+        "N82"
+      ],
+      "v5": "2094–2112, 2384–2394, 4283–4301",
+      "compare": [
+        "clock"
+      ],
+      "section": "sec-5",
+      "panel": "area"
+    },
+    {
+      "id": "supported-window",
+      "code": "N84",
+      "xy": [
+        0.5,
+        3
+      ],
+      "title": "Area in the clock window",
+      "claim": "For the sectorwise ordered form on its natural support, every finite-window projection extended by zero satisfies P A P ≤ 4πℓ² P/(1−ε)², even if the form domain is not dense in the ambient sector.",
+      "inputs": [
+        "N83"
+      ],
+      "v5": "2384–2394, 4297–4301",
+      "compare": [
+        "ent-cap"
+      ],
+      "section": "sec-5",
+      "panel": "area"
+    },
+    {
+      "id": "incoming-vector",
+      "code": "N85",
+      "xy": [
+        0,
+        0
+      ],
+      "title": "The incoming vacuum",
+      "claim": "On the fixed-area incomplete tensor product the finite-mode matrix units make the vacuum cyclic. The one-mode excitations already span an infinite-dimensional space.",
+      "inputs": [],
+      "v5": "1152–1208, 4396–4424",
+      "compare": [
+        "fock"
+      ],
+      "section": "sec-c",
+      "panel": "factor"
+    },
+    {
+      "id": "pure-restriction",
+      "code": "N86",
+      "xy": [
+        1,
+        1
+      ],
+      "title": "A pure extension exists",
+      "claim": "A pure state on a unital C*-subalgebra extends to a pure state on the full unital algebra with common unit. This existence statement prescribes only the restriction.",
+      "inputs": [],
+      "v5": "1529–1539, 1569",
+      "compare": [
+        "full-state"
+      ],
+      "section": "sec-c",
+      "panel": "factor"
+    },
+    {
+      "id": "vacuum-pure",
+      "code": "N87",
+      "xy": [
+        0,
+        1
+      ],
+      "title": "The vacuum is pure",
+      "claim": "Finite-mode vacuum projections converge strongly to the rank-one vacuum projection. The vacuum is cyclic on the infinite-dimensional incoming space. Positivity and localization make its state pure.",
+      "inputs": [
+        "N85"
+      ],
+      "v5": "1194–1208, 4396–4424",
+      "compare": [
+        "quant-rank-one"
+      ],
+      "section": "sec-c",
+      "panel": "factor"
+    },
+    {
+      "id": "gns-scalar",
+      "code": "N88",
+      "xy": [
+        2,
+        1
+      ],
+      "title": "The commutant is scalar",
+      "claim": "For a pure state the cyclic GNS representation has scalar commutant. A nonscalar positive contraction in the commutant would split the state.",
+      "inputs": [],
+      "v5": "1575–1580",
+      "compare": [],
+      "section": "sec-c",
+      "panel": "factor"
+    },
+    {
+      "id": "factor-theorem",
+      "code": "N89",
+      "xy": [
+        1,
+        2
+      ],
+      "title": "Type I before the clock",
+      "claim": "The incoming vacuum admits pure extensions. Every such extension contains the incoming space isometrically and generates the von Neumann algebra B(H), a factor of type I∞. This includes any pure extension meeting additional overlap prescriptions.",
+      "inputs": [
+        "N86",
+        "N87",
+        "N88"
+      ],
+      "v5": "1569–1580",
+      "compare": [
+        "quant-type-i"
+      ],
+      "section": "sec-c",
+      "panel": "factor"
+    }
+  ]
+}

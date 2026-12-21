@@ -1,0 +1,536 @@
+{
+  "version": "4.36.0",
+  "files": {
+    "Window.lean": "1a0f83546253be677df8430410d435b0eb8b1462ee787076b313fc6178a03ca6",
+    "Area.lean": "e3d240aff0d7680fb311ce423662c171b7f132063d082c560b9273256faad7a8",
+    "Factor.lean": "59be83df61ad003c88866cfcda53e3f5c7eba41ae7415ecab58bf4552060cff0"
+  },
+  "statements": [
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.eval",
+      "line": 23,
+      "end": 25,
+      "inputs": []
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.quotient",
+      "line": 28,
+      "end": 30,
+      "inputs": [
+        "NullCone.Window.eval"
+      ]
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.quotient_length",
+      "line": 32,
+      "end": 36,
+      "inputs": [
+        "NullCone.Window.quotient"
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.difference",
+      "line": 38,
+      "end": 46,
+      "inputs": [
+        "NullCone.Window.eval",
+        "NullCone.Window.quotient"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.roots_bounded",
+      "line": 50,
+      "end": 85,
+      "inputs": [
+        "NullCone.Window.difference",
+        "NullCone.Window.eval",
+        "NullCone.Window.quotient",
+        "NullCone.Window.quotient_length"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.AE",
+      "line": 90,
+      "end": 95,
+      "inputs": []
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.Diffuse",
+      "line": 98,
+      "end": 99,
+      "inputs": [
+        "NullCone.Window.AE"
+      ]
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.diffuse_of_countable_fibers",
+      "line": 104,
+      "end": 113,
+      "inputs": [
+        "NullCone.Window.AE",
+        "NullCone.Window.Diffuse"
+      ],
+      "axioms": []
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.Diffuse.poly_ne_zero",
+      "line": 118,
+      "end": 127,
+      "inputs": [
+        "NullCone.Window.AE",
+        "NullCone.Window.Diffuse",
+        "NullCone.Window.eval",
+        "NullCone.Window.roots_bounded"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.MultiplicationModel",
+      "line": 133,
+      "end": 144,
+      "inputs": [
+        "NullCone.Window.AE"
+      ]
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.combination",
+      "line": 149,
+      "end": 152,
+      "inputs": []
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.orbit",
+      "line": 155,
+      "end": 157,
+      "inputs": []
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.MultiplicationModel.rep_combination",
+      "line": 163,
+      "end": 177,
+      "inputs": [
+        "NullCone.Window.AE",
+        "NullCone.Window.MultiplicationModel",
+        "NullCone.Window.combination",
+        "NullCone.Window.eval",
+        "NullCone.Window.orbit"
+      ],
+      "axioms": []
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.MultiplicationModel.no_eigenvector",
+      "line": 181,
+      "end": 196,
+      "inputs": [
+        "NullCone.Window.AE",
+        "NullCone.Window.Diffuse",
+        "NullCone.Window.MultiplicationModel"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.MultiplicationModel.orbit_independent",
+      "line": 201,
+      "end": 216,
+      "inputs": [
+        "NullCone.Window.AE",
+        "NullCone.Window.Diffuse",
+        "NullCone.Window.Diffuse.poly_ne_zero",
+        "NullCone.Window.MultiplicationModel",
+        "NullCone.Window.MultiplicationModel.rep_combination",
+        "NullCone.Window.combination",
+        "NullCone.Window.eval",
+        "NullCone.Window.orbit"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.RankAtMost",
+      "line": 223,
+      "end": 226,
+      "inputs": [
+        "NullCone.Window.combination"
+      ]
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.orbit_in_range",
+      "line": 231,
+      "end": 235,
+      "inputs": [
+        "NullCone.Window.orbit"
+      ],
+      "axioms": []
+    },
+    {
+      "file": "Window.lean",
+      "decl": "NullCone.Window.infinite_window",
+      "line": 239,
+      "end": 247,
+      "inputs": [
+        "NullCone.Window.Diffuse",
+        "NullCone.Window.MultiplicationModel.orbit_independent",
+        "NullCone.Window.RankAtMost",
+        "NullCone.Window.orbit",
+        "NullCone.Window.orbit_in_range"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Area.lean",
+      "decl": "NullCone.Area.area_bound_of_clock",
+      "line": 10,
+      "end": 35,
+      "inputs": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.Cone",
+      "line": 14,
+      "end": 17,
+      "inputs": []
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.RealLinear",
+      "line": 23,
+      "end": 25,
+      "inputs": [
+        "NullCone.PureState.Cone"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.State",
+      "line": 27,
+      "end": 28,
+      "inputs": [
+        "NullCone.PureState.Cone",
+        "NullCone.PureState.RealLinear"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.Pure",
+      "line": 31,
+      "end": 33,
+      "inputs": [
+        "NullCone.PureState.Cone",
+        "NullCone.PureState.State"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.perturbed_state",
+      "line": 38,
+      "end": 54,
+      "inputs": [
+        "NullCone.PureState.Cone",
+        "NullCone.PureState.RealLinear",
+        "NullCone.PureState.State"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.Pure.proportional",
+      "line": 58,
+      "end": 102,
+      "inputs": [
+        "NullCone.PureState.Cone",
+        "NullCone.PureState.Pure",
+        "NullCone.PureState.RealLinear",
+        "NullCone.PureState.perturbed_state"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.pure_of_extreme_extension",
+      "line": 107,
+      "end": 120,
+      "inputs": [
+        "NullCone.PureState.Cone",
+        "NullCone.PureState.Pure",
+        "NullCone.PureState.State"
+      ],
+      "axioms": []
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData",
+      "line": 127,
+      "end": 160,
+      "inputs": [
+        "NullCone.PureState.Cone",
+        "NullCone.PureState.RealLinear"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData.InCommutant",
+      "line": 169,
+      "end": 170,
+      "inputs": [
+        "NullCone.PureState.CyclicData"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData.InBicommutant",
+      "line": 172,
+      "end": 173,
+      "inputs": [
+        "NullCone.PureState.CyclicData",
+        "NullCone.PureState.CyclicData.InCommutant"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData.coefficient_bound",
+      "line": 178,
+      "end": 191,
+      "inputs": [
+        "NullCone.PureState.CyclicData",
+        "NullCone.PureState.CyclicData.InCommutant"
+      ],
+      "axioms": []
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData.commutant_scalar",
+      "line": 194,
+      "end": 208,
+      "inputs": [
+        "NullCone.PureState.CyclicData",
+        "NullCone.PureState.CyclicData.InCommutant",
+        "NullCone.PureState.CyclicData.coefficient_bound",
+        "NullCone.PureState.Pure",
+        "NullCone.PureState.Pure.proportional"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData.bicommutant_all",
+      "line": 211,
+      "end": 215,
+      "inputs": [
+        "NullCone.PureState.CyclicData",
+        "NullCone.PureState.CyclicData.InBicommutant",
+        "NullCone.PureState.CyclicData.commutant_scalar",
+        "NullCone.PureState.Pure"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData.Projection",
+      "line": 217,
+      "end": 218,
+      "inputs": [
+        "NullCone.PureState.CyclicData"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData.Minimal",
+      "line": 220,
+      "end": 223,
+      "inputs": [
+        "NullCone.PureState.CyclicData",
+        "NullCone.PureState.CyclicData.InBicommutant",
+        "NullCone.PureState.CyclicData.Projection"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData.IsFactor",
+      "line": 225,
+      "end": 227,
+      "inputs": [
+        "NullCone.PureState.CyclicData",
+        "NullCone.PureState.CyclicData.InBicommutant"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData.IsTypeIFactor",
+      "line": 229,
+      "end": 229,
+      "inputs": [
+        "NullCone.PureState.CyclicData.IsFactor",
+        "NullCone.PureState.CyclicData.Minimal"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData.vacuumProjection",
+      "line": 231,
+      "end": 231,
+      "inputs": [
+        "NullCone.PureState.CyclicData"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData.factor",
+      "line": 234,
+      "end": 238,
+      "inputs": [
+        "NullCone.PureState.CyclicData",
+        "NullCone.PureState.CyclicData.InCommutant",
+        "NullCone.PureState.CyclicData.IsFactor",
+        "NullCone.PureState.CyclicData.bicommutant_all",
+        "NullCone.PureState.CyclicData.commutant_scalar",
+        "NullCone.PureState.Pure"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData.minimal_of_vacuum",
+      "line": 243,
+      "end": 295,
+      "inputs": [
+        "NullCone.PureState.Cone",
+        "NullCone.PureState.CyclicData",
+        "NullCone.PureState.CyclicData.InBicommutant",
+        "NullCone.PureState.CyclicData.Minimal",
+        "NullCone.PureState.CyclicData.Projection",
+        "NullCone.PureState.CyclicData.vacuumProjection",
+        "NullCone.PureState.State"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.CyclicData.typeI_of_pure",
+      "line": 298,
+      "end": 300,
+      "inputs": [
+        "NullCone.PureState.CyclicData",
+        "NullCone.PureState.CyclicData.IsTypeIFactor",
+        "NullCone.PureState.CyclicData.bicommutant_all",
+        "NullCone.PureState.CyclicData.factor",
+        "NullCone.PureState.CyclicData.minimal_of_vacuum",
+        "NullCone.PureState.CyclicData.vacuumProjection",
+        "NullCone.PureState.Pure"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.pure_of_localization",
+      "line": 310,
+      "end": 353,
+      "inputs": [
+        "NullCone.PureState.Pure",
+        "NullCone.PureState.State"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Factor.lean",
+      "decl": "NullCone.PureState.typeI_of_extreme_extension",
+      "line": 358,
+      "end": 363,
+      "inputs": [
+        "NullCone.PureState.Cone",
+        "NullCone.PureState.CyclicData",
+        "NullCone.PureState.CyclicData.IsTypeIFactor",
+        "NullCone.PureState.CyclicData.typeI_of_pure",
+        "NullCone.PureState.Pure",
+        "NullCone.PureState.State",
+        "NullCone.PureState.pure_of_extreme_extension"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

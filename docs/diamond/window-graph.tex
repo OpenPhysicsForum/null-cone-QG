@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=4.94cm,y=1.12cm,every node/.style={font=\sffamily\footnotesize},edge/.style={-latex,draw=plum,line width=.72pt,rounded corners=2pt}]
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=lav] (N75) at (0,0) {\bfseries One continuous corner mode\\[-1pt]{\scriptsize\color{plum}N75}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=lav] (N76) at (1,0) {\bfseries No conjugate momentum\\[-1pt]{\scriptsize\color{plum}N76}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=lav] (N77) at (0,1) {\bfseries The phase has no eigenvector\\[-1pt]{\scriptsize\color{plum}N77}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=lav] (N78) at (1,1) {\bfseries The clock preserves the phase\\[-1pt]{\scriptsize\color{plum}N78}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=rose,line width=1.1pt] (N79) at (0.5,2) {\bfseries Zero or infinite rank\\[-1pt]{\scriptsize\color{plum}N79}};
+\draw[edge] (N75.north) -- ([xshift=0pt]N77.south);
+\draw[edge] ([xshift=32pt]N75.north) -- ++(0,0.16) -| ([xshift=-30pt]N78.south);
+\draw[edge] (N76.north) -- ([xshift=0pt]N78.south);
+\draw[edge] ([xshift=32pt]N77.north) -- ++(0,0.16) -| ([xshift=-30pt]N79.south);
+\draw[edge] ([xshift=-32pt]N78.north) -- ++(0,0.16) -| ([xshift=30pt]N79.south);
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=4.94cm,y=1.12cm,every node/.style={font=\sffamily\footnotesize},edge/.style={-latex,draw=plum,line width=.72pt,rounded corners=2pt}]
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=lav] (N85) at (0,0) {\bfseries The incoming vacuum\\[-1pt]{\scriptsize\color{plum}N85}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=lav] (N86) at (1,1) {\bfseries A pure extension exists\\[-1pt]{\scriptsize\color{plum}N86}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=lav] (N88) at (2,1) {\bfseries The commutant is scalar\\[-1pt]{\scriptsize\color{plum}N88}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=lav] (N87) at (0,1) {\bfseries The vacuum is pure\\[-1pt]{\scriptsize\color{plum}N87}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=rose,line width=1.1pt] (N89) at (1,2) {\bfseries Type I before the clock\\[-1pt]{\scriptsize\color{plum}N89}};
+\draw[edge] (N85.north) -- ([xshift=0pt]N87.south);
+\draw[edge] (N86.north) -- ([xshift=0pt]N89.south);
+\draw[edge] ([xshift=32pt]N87.north) -- ++(0,0.16) -| ([xshift=-30pt]N89.south);
+\draw[edge] ([xshift=-32pt]N88.north) -- ++(0,0.16) -| ([xshift=30pt]N89.south);
+\end{tikzpicture}

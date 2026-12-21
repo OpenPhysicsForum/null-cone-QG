@@ -1,0 +1,150 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.96in,top=0.95in,bottom=0.91in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype,xcolor,fancyhdr,tikz}
+\definecolor{plum}{HTML}{613767}
+\definecolor{rose}{HTML}{C64E88}
+\definecolor{lav}{HTML}{AB8EBB}
+\definecolor{light}{HTML}{EEE4F4}
+\definecolor{ink}{HTML}{26212D}
+\definecolor{slate}{HTML}{575360}
+\usepackage[colorlinks,urlcolor=plum,linkcolor=plum]{hyperref}
+\hypersetup{pdftitle={What does a clock bound count?},pdfsubject={Fixed-area clock windows and the incoming algebra}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\K}{\mathcal K_A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\e}{\epsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sub}[2]{\par{\color{plum}\sffamily\small\bfseries #1}\enspace\textbf{#2}\quad}
+\newcommand{\titleline}[2]{{\color{plum}\sffamily\small\bfseries #1\par}{\LARGE\bfseries #2\par}}
+\newcommand{\diagram}[1]{\par\vspace{4pt}\centerline{\input{#1-graph.tex}}\par\vspace{2pt}}
+\newcommand{\where}[1]{\par\vfill{\footnotesize\color{slate}\textbf{Source.} \texttt{main.tex}, v5, lines #1.\par}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}Null Cone QG\quad / \quad Proofs at fixed area}
+\fancyhead[R]{\sffamily\small\color{slate}Research note\quad $\cdot$\quad AI-assisted}
+\fancyfoot[L]{\small\color{slate}\href{https://arxiv.org/abs/2611.34924v5}{V.\ Chandrasekaran, \emph{An algebraic quantization of gravity from the null cone}, v5}}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\begin{document}
+\color{ink}
+
+\titleline{1\quad THE CLOCK WINDOW \hfill C034}{What does a clock bound count?}
+
+Fix the total area $A>0$ of the corner of a causal diamond. Change just the phase of the wavefunction of one mode of its area density. Can the clock see the change?
+
+\textbf{Theorem.} Retain one real corner mode in the incoming Hilbert space and use the fiberwise Weyl realization of the clock specified below. Every finite clock window in that sector has rank zero or infinity. In particular, a nonzero projection of the incoming Gaussian and a finite-dimensional diamond space are incompatible in this realization.
+
+\diagram{window}
+
+\sub{N75}{Hold the area fixed.} Write $\rho_y^2=Ae^{h(y)}/\int_S e^h\dd\mu$ for the density relative to the unit sphere measure. The constant part of $h$ drops out. Take $q$ to be one nonconstant real mode of $h$. In the Gaussian tensor product, all the other modes form a Hilbert space $K$, and the selected factor is $L^2(\mathbb R,\dd q)$. Thus
+\[
+ \K=L^2(\mathbb R,\dd q;K),\qquad (U_t\psi)(q)=e^{itq}\psi(q).
+\]
+For a normalized real spherical harmonic $e$ with zero mean, set $q=\int_S e h\dd\mu$. Changing $h$ by $se$ changes $q$ by $s$ and leaves the total area fixed by normalization. The Gaussian specifies a vector in this space.
+
+\sub{N76}{Which momentum enters?} The characteristic data for the two shear fields are the radiative coordinates $Q$ and their momenta $P$. On the auxiliary triangle, the value is $Q$ and $(\partial_r+\partial_l)Z$ is $16\pi G_N\,\mathsf g(Q)^{-1}P/(\e^2\rho_y^2)$ in the convention of v5. Here $\mathsf g$ is the metric on the two polarizations and $0<\e<1$ fixes the inner cut. Evolving these data to the axes uses $\rho_y$ but never the momentum $p_q$ conjugate to $q$. The shift of the corner momenta is inverted \emph{after} recovering the shear.
+
+\sub{N77}{One phase suffices.} Set $t=1$. An eigenvector of $U_1$ with eigenvalue $\lambda$ would vanish off $\{q:e^{iq}=\lambda\}$. This set is countable, so the vector is zero.
+
+\sub{N78}{Where the domain matters.} In Weyl quantization the kernel in this coordinate for a symbol independent of $p_q$ contains the factor
+\[
+ (2\pi\hbar)^{-1}\int_{\mathbb R}e^{i(q-q')p_q/\hbar}\dd p_q=\delta(q-q').
+\]
+This is a distributional identity on test functions. Quantize the remaining variables at each $q$, taking the measurable family of closed operators on its natural square-integrable domain. Multiplication by $e^{itq}$ preserves that domain and commutes with the action, as follows by integrating the squared fiber norms. The Weyl symbol alone does not specify a self-adjoint extension. The theorem uses the measurable fiber realizations of the shear operators and the associated positive forms. This excludes boundary conditions that couple distinct values of $q$.
+
+\where{1146--1165, 1215--1239, 3919--3926, 3949--3962 and 4504}
+\newpage
+\titleline{2\quad THE PROJECTION \hfill C028, C029, C034}{The whole clock distribution stays fixed}
+
+The ordered focusing operator $\Xi_y(v)$ is a positive sum of squares of shear derivatives. It acts fiberwise, as do its spectral functions and multiplication by $\rho_y$. Set $a=\int_S \rho_y\dd\mu(y)$. The regulated clock form is
+\[
+ Q_R[\psi]=\int_S\int_\e^1
+ \norm{e^{\min(\Xi_y(v),R)/2}\rho_y a^{-1/2}\psi}^2\dd v\dd\mu(y).
+\]
+In the natural domain all these products exist almost everywhere and the integral is finite. Since the phase passes through every factor, $Q_R[U_t\psi]=Q_R[\psi]$. The inverse phase gives equality of domains. Equivalently, a phase preserving a form and its core acts isometrically in form norm, so the symmetry survives closure. Taking the increasing limit preserves both facts for $Q=\sup_R Q_R$, including the possibility of an infinite value.
+
+Take the closed clock form of v5. Page 3 checks closedness directly. Write $M$ for the closure of the finite form domain. For $L>0$, the minimizer over that domain of $\norm{x-\psi}^2+Q[x]/L$ is $L(L+T)^{-1}P_M\psi$, where $T$ is the positive clock on $M$. This follows by completing the square in the spectral representation of $T$. Uniqueness of the minimizer shows that the resolvent extended by zero commutes with $U_t$. So does its spectral projector for $[L/(L+\ell),1]$. This projector is precisely
+\[
+ P_\ell=\one_{[0,\ell]}(T)P_M,\qquad 0\le\ell<\infty .
+\]
+The interval avoids zero. In particular $M^\perp$ contributes no states.
+
+\sub{N79}{Count the states.} If the range of $P_\ell$ were nonzero and finite dimensional, $U_1$ would restrict to a unitary on this range. A unitary on a nonzero finite-dimensional complex space has an eigenvector. This contradicts N77. Since the selected fixed-area space embeds in the selected full space, the theorem follows. \hfill$\square$
+
+\textbf{Exhibit the states.} For a unit vector $\psi$ in the window set
+\[
+ F(q)=\int_{-\infty}^q\norm{\psi(x)}^2\dd x,\qquad
+ \psi_n(q)=e^{2\pi i nF(q)}\psi(q),\qquad n=0,1,\ldots .
+\]
+The form argument works for every measurable phase, so all these vectors have the same clock probabilities. They are orthonormal since
+\[
+ \ip{\psi_m}{\psi_n}=\int_0^1e^{2\pi i(n-m)u}\dd u=\delta_{mn}.
+\]
+Indeed $F$ is absolutely continuous with derivative $\norm{\psi}^2$ and limits zero and one. The substitution follows by composing an antiderivative with $F$, even on intervals where $F$ is constant.
+
+\textbf{Implication for the paper.} V5 retains this mode, identifies $P_\ell\K$ with a subspace of the diamond, and asserts a nonzero projection for some finite $\ell$. These statements and finite dimension cannot all hold with the indicated realization. A quotient removing the mode or an operator domain coupling different $q$ values changes the problem. No assumption about convergence of a reflected trace enters this proof.
+
+\where{2071--2125, 2278--2285, 2543--2577, 4283--4305 and 4426}
+
+\newpage
+\titleline{3\quad THE AREA BOUND \hfill M22, C030}{What the clock does bound}
+
+A bound on the clock reading gives a sharp bound on the area. This estimate also works when the focusing operator mixes corner configurations.
+
+\diagram{area}
+
+\sub{N80, N81}{Inputs.} Fix $A>0$ and $\mu(S)=4\pi$. Use a measurable positive radius field such that $\int_S\norm{\rho_y x}^2\dd\mu=A\norm{x}^2$ for each vector. For the two polarizations $z_1,z_2$ the ordered focusing form is
+\[
+ \ip{x}{\Xi_y(v)x}=\tfrac14\int_\e^v s\left(\norm{z'_1x}^2+
+                 \norm{e^{z_1}z'_2x}^2\right)\dd s\ge0.
+\]
+We use its positive self-adjoint realization. Hence $1\le e^{\min(\Xi_y(v),R)}\le e^R$ for $R\ge0$.
+
+\sub{N82}{The radius.} Integrate the vector $\rho_y x$ to obtain $ax$. Cauchy--Schwarz gives $\norm{ax}^2\le4\pi A\norm{x}^2$. If $ax=0$, positivity makes $\ip{x}{\rho_y x}=0$ almost everywhere, so $\rho_y x=0$ there. Normalization gives $x=0$. Thus $0<a\le\sqrt{4\pi A}\,\one$ in the sense of an injective positive operator. Its inverse square root $B$ is densely defined.
+
+\sub{N83}{Keep the ordering.} Apply the exponential bounds to the vector $\rho_y Bx$ in the form on page 2. Integrating first over $v$ in the bounds gives
+\[
+ (1-\e)A\norm{Bx}^2\le Q_R[x]\le e^R(1-\e)A\norm{Bx}^2.
+\]
+The form norm is equivalent to the graph norm of $B$, so each capped form is closed. The increasing supremum is closed since a sequence Cauchy in the limiting form norm has the same Hilbert limit for every cap, with the Cauchy bound uniform in the cap. Taking the supremum preserves that bound. Functional calculus gives $Q[x]\ge (1-\e)\sqrt{A/(4\pi)}\norm{x}^2$.
+
+\sub{N84}{Select the window.} A unit vector in the window satisfies $Q[x]\le\ell$. Thus sectors with $A>4\pi\ell^2/(1-\e)^2$ have zero window projection. An area-zero sector automatically obeys the bound. Integrating the measurable sector projections gives
+\[
+ \boxed{\displaystyle 0\le P_\ell\widehat A P_\ell\le\frac{4\pi\ell^2}{(1-\e)^2}P_\ell.}
+\]
+A constant radius $\sqrt{A/(4\pi)}$ with zero focusing attains equality at threshold. \hfill$\square$
+\where{1231--1239, 2071--2112, 2384--2394 and 4283--4301}
+
+\newpage
+\titleline{4\quad THE INCOMING ALGEBRA \hfill C022, C024}{Which factor do we get before the cut?}
+
+Let $\B\subset\C$ be unital $C^*$-algebras with common unit. Let $\rho$ represent the incoming algebra $\B$ on the fixed-area Gaussian tensor product $\K$, with the finite-mode source operators of v5. Write $\Omega$ for the Gaussian and $\varphi$ for its vector state.
+
+\textbf{Theorem.} Pure state extensions of $\varphi$ to $\C$ exist. Every such extension $\omega$ has an irreducible GNS representation on a space containing $\K$ isometrically. It generates a type $\mathrm I_\infty$ factor.
+
+\diagram{factor}
+
+\sub{N85}{What the sources do.} On the first $n$ modes the Weyl symbol of a Schwartz unit vector's projector $p$ gives $e^{i\pi p}=1-2p$. Thus $p$ belongs to $\rho(\B)$. Polarization gives matrix units between Hermite excitations. Applied to $\Omega$ they span a dense subspace by the definition of the Gaussian tensor product. Already one oscillator gives infinitely many orthogonal vectors.
+
+\sub{N86}{An extension lemma.} A pure state on $\B$ has a norm-one extension by Hahn--Banach. Its value on the unit is one. For $a=a^*$ the inequality $|1+it\omega(a)|^2\le 1+t^2\norm{a}^2$ for real $t$ makes $\omega(a)$ real. For $0\le a\le1$, $|1-\omega(a)|\le1$ gives positivity. The extensions form a weak-star compact face of the state space by Banach--Alaoglu and purity of the restriction. An extreme point exists by Krein--Milman and is pure by the face property.
+
+\sub{N88}{Purity forces a scalar commutant.} In a cyclic representation $(\pi,H,\xi)$ of a pure state, let $0\le D\le1$ commute with $\pi(\C)$. The positive functional $\ip{\xi}{D\pi(\cdot)\xi}$ and its complement sum to the state. By purity the first is a scalar multiple of the state, including when a summand vanishes. Testing on $a^*b$ and using cyclicity gives $D=\ip{\xi}{D\xi}\one$. Linear combinations of positive contractions span the commutant.
+
+\sub{N87}{Check the incoming state.} The first-$n$ vacuum projections converge strongly to $|\Omega\rangle\langle\Omega|$ by testing finite excitations. Lift them to positive contractions $e_n$ of $\B$ by clipping self-adjoint lifts. In any midpoint decomposition $\varphi=(\psi+\chi)/2$, we have $\psi(1-e_n)=0$. For $d=b-\varphi(b)1$, Cauchy--Schwarz gives
+\[
+ |\psi(d)|^2=|\psi(e_n d)|^2\le\psi(d^*e_n d)\le2\norm{\rho(e_n)\rho(d)\Omega}^2\longrightarrow0.
+\]
+Thus the decomposition is trivial, which proves purity.
+
+\sub{N89}{Put the two spaces together.} In the GNS completion of $\C$ with inner product $\omega(a^*b)$ modulo null vectors, $\rho(b)\Omega\mapsto[b]$ is isometric on a dense set in the infinite-dimensional incoming space. Left multiplication is bounded since $a^*a\le\norm{a}^2 1$. The scalar commutant implies irreducibility, and $\pi_\omega(\C)^{\prime\prime}=B(H)$. This proves the theorem. The result applies to any pure extension satisfying additional source overlaps. Existence here prescribes only the incoming restriction. \hfill$\square$
+\where{1152--1208, 1529--1539, 1569--1580 and 4396--4424}
+\end{document}

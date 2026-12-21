@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=4.94cm,y=1.12cm,every node/.style={font=\sffamily\footnotesize},edge/.style={-latex,draw=plum,line width=.72pt,rounded corners=2pt}]
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=lav] (N80) at (0,0) {\bfseries Normalized corner density\\[-1pt]{\scriptsize\color{plum}N80}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=lav] (N81) at (1,1) {\bfseries Positive focusing\\[-1pt]{\scriptsize\color{plum}N81}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=lav] (N82) at (0,1) {\bfseries Integrated radius\\[-1pt]{\scriptsize\color{plum}N82}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=lav] (N83) at (0.5,2) {\bfseries Uniform clock bound\\[-1pt]{\scriptsize\color{plum}N83}};
+\node[rounded corners=2pt,inner sep=2pt,minimum width=4.65cm,minimum height=7.5mm,align=center,fill=light,draw=rose,line width=1.1pt] (N84) at (0.5,3) {\bfseries Area in the clock window\\[-1pt]{\scriptsize\color{plum}N84}};
+\draw[edge] (N80.north) -- ([xshift=0pt]N82.south);
+\draw[edge] ([xshift=-32pt]N81.north) -- ++(0,0.16) -| ([xshift=30pt]N83.south);
+\draw[edge] ([xshift=32pt]N82.north) -- ++(0,0.16) -| ([xshift=-30pt]N83.south);
+\draw[edge] (N83.north) -- ([xshift=0pt]N84.south);
+\end{tikzpicture}
