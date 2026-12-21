@@ -4,6 +4,14 @@ Lean formalizations accompanying Venkatesa Chandrasekaran’s *An algebraic quan
 
 Imported from [Sabrina Pasterski’s original gist](https://gist.github.com/SabrinaPasterski/a8ec631003ee162f1c3abc2854af1662). See the individual files for hypotheses and scope.
 
+## How many states fit in a causal diamond?
+
+[Four-page chalk talk](docs/diamond/diamond.pdf) · [TeX](docs/diamond/diamond.tex) · [Lean](docs/diamond/Diamond.lean)
+
+The note derives the clock-window area bound on the natural domain of the ordered clock. For finite dimensionality, it suffices to bound one shifted cut amplitude from below along the specified groupings. The last page shows why sewing between fixed external states alone leaves this physical input open.
+
+Check the standalone file with `lean -DwarningAsError=true docs/diamond/Diamond.lean` using Lean 4.36.0. It uses only Lean core. The six axiom checks cover the scalar area estimate, finite-set concentration and the implications of the stated sewing hypotheses. The operator construction and the gravitational sewing estimate lie outside those checks.
+
 ## Interactive claim graph
 
 Open [docs/claim-circuit.html](docs/claim-circuit.html) locally. The reader works offline. **All** shows one map of Venkatesa Chandrasekaran’s paper (v1–v5), the Lean library and three notes contributed by Rodolfo R. Soldati. The notes are Claude-assisted drafts under review.
@@ -12,7 +20,9 @@ Choose **Paper**, **Lean**, **Notes** or a file under **Files** to highlight its
 
 Blocks keeps each section near its position in Circuit. Arrows point from an input to the claim that uses it. Two sections can depend on one another through different claims.
 
-Cobalt blue outlines mark nine main results selected from the v5 abstract. Under **Files**, highlight a result’s argument on the map or show the argument alone. The argument includes all the paper inputs recorded for that result in the selected edition. There may be shorter derivations outside the graph.
+Select a claim to see all its inputs. Click the inset to switch between their original positions and a compact circuit grouped by section. Close the claim to restore the previous view.
+
+Rose pink outlines mark six principal results, starting with finite dimensionality of the causal diamond (C034). Three further arguments remain available under **Other arguments**. Under **Files**, highlight a result’s argument on the map or show the argument alone. The argument includes all the paper inputs recorded for that result in the selected edition. There may be shorter derivations outside the graph.
 
 The fill colors have the same meaning across sources.
 

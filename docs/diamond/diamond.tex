@@ -1,0 +1,180 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.91in,top=0.97in,bottom=0.94in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks,urlcolor=plum,linkcolor=plum]{hyperref}
+\definecolor{plum}{HTML}{623866}
+\definecolor{ink}{HTML}{272330}
+\definecolor{slate}{HTML}{585563}
+\hypersetup{pdftitle={How many states fit in a causal diamond?},pdfsubject={Finite clock windows, area bounds and sewing on a gravitational cut}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\D}{\mathscr D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\C}{C_b}
+\newcommand{\ep}{\epsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\U}{\widehat{\bar u}_*}
+\newcommand{\A}{\widehat{\mathscr A}}
+\newcommand{\st}{\hat s}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\sub}[1]{\par\smallskip{\color{plum}\bfseries #1}\quad}
+\newcommand{\board}[2]{{\color{plum}\sffamily\small\bfseries #1\par}\vspace{1pt}{\Large\bfseries #2\par}\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}Null Cone QG\quad / \quad Causal diamonds}
+\fancyhead[R]{\sffamily\small\color{slate}C034\quad / \quad Chalk talk}
+\fancyfoot[L]{\small\color{slate}\href{https://arxiv.org/abs/2611.34924v5}{V.\ Chandrasekaran, arXiv:2611.34924v5}\quad $\cdot$\quad \href{https://openphysicsforum.com/papers/null-cone-d90573a8e6a92b22f35e.html?layout=circuit\#/5/diamond}{Dependency graph}}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\begin{document}
+\color{ink}
+\board{1\quad THE CUT}{How many states fit in a causal diamond?}
+
+Suppose we can prepare the future half of a causal diamond and glue it to its time reflection. Where do we take the trace?
+
+The first gluing pairs the two copies of the final slice. We still have a cut at the corner $S$. If we insert $N$ orthonormal states there, each with weight at least $c>0$, the trace is at least $cN$. It would be enough to know that the trace is finite. We would like to see what we can conclude without assuming that.
+
+A causal diamond is the intersection of the causal future of one event with the causal past of another. On its null boundary, restrict the generator coordinate to $\ep\le v\le1$, with $0<\ep<1$. Our measure of the size of the diamond is an upper limit $\ell<\infty$ on the averaged clock reading. Allow readings in $[0,\ell]$ and call the resulting space $\Hh_{\D}$. In units with the speed of light equal to one, let $G_N,\hbar>0$. We will show on the next board that the dimensionless corner area satisfies
+\[
+  0\le \st=\frac{\A}{4G_N\hbar}\le s_*\one,\qquad
+  s_*=\frac{\pi\ell^2}{G_N\hbar(1-\ep)^2}.
+\]
+Assume unitary propagation $U$ from the cut to the final slice and the imaginary half turn of the boost. The generator is $\A/(8\pi G_N)$, so rapidity $i\pi$ gives $e^{-\st/2}$. With a continuous filter $0<f_b\le1$, for instance a Gaussian of fixed positive width, the preparation on $\Hh_{\D}$ is
+\[
+ \C=Ue^{-\st/2}\sqrt{f_b(\st)},\qquad
+ c\one\le \C^\dagger\C=e^{-\st}f_b(\st)\le\one,\qquad
+ c=e^{-s_*}\min_{[0,s_*]} f_b>0 .
+\]
+The filter and its normalization stay fixed as we add states.
+
+\sub{A finite cut.} Choose an orthonormal basis $\{e_i\}$ of $\Hh_{\D}$. For a finite set $F$ of labels, pair each ket with its conjugate on the other side of $S$. Then
+\[
+ \Omega_F=\sum_{i\in F}\C e_i\otimes\bar e_i,\qquad
+ W_F=\norm{\Omega_F}^2=\sum_{i\in F}\norm{\C e_i}^2\ge c\,|F|.
+\]
+For a bounded self-adjoint observable $O$ of norm at most one, boost the second side by $V=\one\otimes e^{i\eta\overline{\st}/(2\pi)}$. Fix $t>0$ and insert
+\[
+ X=V^\dagger O V-O-t\one,\qquad Z_F[X]=\ip{\Omega_F}{X\Omega_F}.
+\]
+Here the bar denotes the conjugate Hilbert space or the corresponding conjugate operator. The observable acts on the output of $U$ and the conjugate copy of $\Hh_{\D}$. Only the norm collapsed to a single sum. All the interference terms in $Z_F[X]$ are retained.
+
+\sub{Finite-dimension criterion.} Suppose that in every basis adapted to a finite partition of the area spectrum, for any grouping into cycles of a common finite length, $Z_F[X]$ is bounded below once a fixed finite set of cycles is included. Here $F$ runs over finite unions of complete cycles. Then $\dim\Hh_{\D}<\infty$.
+
+A cycle is just a finite group of distinct labels. The cycles partition the basis. The lower bound may depend on the basis and grouping. Convergence to a finite uncut amplitude for the grouping used in the proof suffices. We will see why this is a physical input.
+
+\newpage
+\board{2\quad THE CLOCK \hfill M22, C028, C030}{A bound on time gives a bound on area}
+
+Assume the full space at the cut decomposes into area sectors $\int^\oplus\mathcal K_A\dd\nu(A)$, including all multiplicities. The clock is built separately on each sector. Fix $A>0$. Write $\mu$ for the angular measure, with $\mu(S)=4\pi$. The corner radius $\rho_y$ is positive, and focusing gives a nonnegative self-adjoint operator $\Xi_y(v)$ for $\ep\le v\le1$. We assume measurable fields with the normalization
+\[
+  \int_S \norm{\rho_y x}^2\dd\mu(y)=A\norm{x}^2,\qquad x\in\mathcal K_A .
+\]
+Here $\rho_yx$ is defined almost everywhere for each $x$. Assume measurability also in $A$, including for the clock projections. The choice of ordering is the one in the paper.
+
+\sub{Where the square root enters.} Set $a x=\int_S\rho_y x\dd\mu(y)$. Vector Cauchy--Schwarz gives
+\[
+ \norm{a x}^2\le 4\pi \int_S\norm{\rho_yx}^2\dd\mu(y)
+          =4\pi A\norm{x}^2 .
+\]
+Thus $0\le a\le\sqrt{4\pi A}\,\one$. If $a x=0$, the nonnegative function $\ip{x}{\rho_yx}$ vanishes almost everywhere, so $\rho_yx=0$ there. Normalization gives $x=0$. The inverse square root $B=a^{-1/2}$ exists on a dense domain, though it may be unbounded.
+
+\sub{Keep the ordering.} Put $(Rx)(y,v)=\rho_y x$ in the space of square integrable $\mathcal K_A$-valued fields with measure $\dd\mu\dd v$. Let $E$ act there by $e^{\Xi_y(v)/2}$. The clock form is
+\[
+ q[x]=\norm{E R B x}^2
+   =\int_S\int_\ep^1 \norm{e^{\Xi_y(v)/2}\rho_y a^{-1/2}x}^2\dd v\dd\mu(y)
+\]
+on the domain where the product is defined. Since $E\ge\one$ and $R^\dagger R=(1-\ep)A\one$, functional calculus for $a$ gives
+\[
+ q[x]\ge (1-\ep)A\norm{Bx}^2
+       \ge (1-\ep)\sqrt{A/(4\pi)}\,\norm{x}^2.
+\]
+
+\sub{The domain.} If $x_n\to x$ and $ERBx_n\to z$, then $RBx_n\to E^{-1}z$ since $E^{-1}$ is bounded. The norm identity for $R$ makes $Bx_n$ Cauchy. Closedness of $B$ puts $x$ in its domain, and closedness of $E$ gives $ERBx=z$. Thus $T=ERB$ is closed. On $M=\overline{\Dom T}$ it is densely defined, so $\U=T^\dagger T$ is the positive self-adjoint clock there. Extend its finite-window projections by zero on $M^\perp$.
+
+\sub{Select the window.} Set $P_\ell(A)=\one_{[0,\ell]}(\U)$. For a unit vector in its range, $q[x]\le\ell$. The preceding bound therefore excludes every sector with $A>4\pi\ell^2/(1-\ep)^2$. With $P_\ell=\int^\oplus P_\ell(A)\dd\nu(A)$ and $\Hh_{\D}=\operatorname{ran} P_\ell$, we obtain
+\[
+ 0\le P_\ell\A P_\ell\le \frac{4\pi\ell^2}{(1-\ep)^2}\,P_\ell .
+\]
+At $A=0$ any separately specified nested family of windows satisfies the area bound. This argument uses area-preserving projections. It requires neither commutation of $\rho_y$ with $\Xi_y(v)$ nor density of the clock domain in the full space. Nonzero window weight requires a separate input. For example, any unit $x$ with $q[x]<\ell$ has $\norm{P_\ell(A)x}^2\ge 1-q[x]/\ell>0$ by the spectral theorem.
+\newpage
+\board{3\quad THE BOOST \hfill C031, C033, C034}{Put almost every state in a narrow area band}
+
+Let $F$ be nonempty. Divide by $W_F$ just long enough to estimate the change in the observable,
+\[
+ \psi_F=\Omega_F/\sqrt{W_F},\qquad
+ D_F=\ip{V\psi_F}{O V\psi_F}-\ip{\psi_F}{O\psi_F}.
+\]
+A common phase has no effect on an expectation value. Subtract the phase of a trial area $s_0\in[0,s_*]$, expand the difference in the two matrix elements and use $\norm{O}\le1$. This gives
+\[
+ |D_F|\le 2\norm{(V-e^{i\eta s_0/(2\pi)})\psi_F}.
+\]
+Write $P_F$ for the projection onto the chosen states and $K=\C^\dagger\C$. For real bounded $g$, expand the expectation on the second copy,
+\[
+ \ip{\Omega_F}{(\one\otimes\overline{g(\st)})\Omega_F}
+  =\sum_{i,j\in F}\ip{e_i}{K e_j}\ip{e_j}{g(\st)e_i}
+  =\tr(P_F K P_F g(\st)).
+\] Applying $|e^{iu}-1|\le |u|$ gives
+\[
+ |D_F|\le \frac{|\eta|}{\pi}
+ \left(\frac{\tr\!\left[P_F K P_F(\st-s_0)^2\right]}{W_F}\right)^{1/2}.
+ \tag{1}
+\]
+Every trace here has a finite-rank factor. We can make (1) small if almost all the weight lies near a single value of $s$.
+
+\sub{Which states do we add?} Suppose the diamond space is infinite dimensional. Divide $[0,s_*]$ into finitely many disjoint Borel intervals of width at most $h$. One spectral subspace has the full Hilbert dimension, since the dimension of a finite sum of spaces of infinite total dimension is the largest summand dimension. Call the corresponding interval $I$ and choose $s_0\in I$. An orthonormal basis adapted to these intervals works even for continuous spectrum.
+
+Choose an integer $r\ge2$. Put every outside vector with $r-1$ distinct inside vectors. Fill the remaining cycles with inside vectors alone. To see that there are enough, split the infinite basis of $I$ into $r$ sets of its own cardinality. Use one vector from each of the first $r-1$ sets per outside label, reserving the last set. What remains inside is infinite and partitions into sets of size $r$.
+
+For a union of complete cycles, at most $|F|/r$ labels lie outside $I$. On the inside subspace the squared deviation in (1) is at most $h^2$, and outside it is at most $s_*^2$. Since $P_F K P_F\le P_F$, the total outside weight is at most $|F|/r$. Hence
+\[
+ |D_F|\le \frac{|\eta|}{\pi}\sqrt{h^2+\frac{s_*^2}{rc}}.
+\]
+Choose $h$ small and then $r$ large so the right side is at most $t/2$. These choices work for \emph{every} nonempty finite union of the chosen cycles. Restore the normalization,
+\[
+ \boxed{\displaystyle Z_F[X]=W_F(D_F-t)\le -\tfrac12 ct\,|F|.}
+ \tag{2}
+\]
+Any fixed finite set of cycles has extensions of arbitrarily large size. Equation (2) contradicts the lower bound on board 1. This proves the criterion. \hfill$\square$
+
+\newpage
+\board{4\quad THE PHYSICAL INPUT \hfill C027, C032, C034}{Which limit does gluing have to control?}
+
+In the linearized calculation of v5, take the product of two sines of commuting smeared shear insertions on opposite sides of the cut. Fix the sources and a relative boost. Let $\delta_\eta>0$ be the vacuum response, choosing the sign of one source, and take $t=\delta_\eta/2$. The smooth preparation in v5 is intended to have response $D_{\rm smooth}>t$.
+
+\sub{Applying the criterion.} The sewing assumption in C034 is that the complete-cycle sums for this insertion approach the same finite unnormalized amplitude as the uncut geometry,
+\[
+ Z_F[X]\longrightarrow Z[X]
+     =N_{\rm smooth}\big(D_{\rm smooth}-t\big),\qquad
+ 0<N_{\rm smooth}<\infty .
+\]
+Here $N_{\rm smooth}$ must be defined independently. Identifying it with an already finite $\tr(\C^\dagger\C)$ would assume the conclusion. Convergence gives the required lower bound, even if we only know the limit is finite. If the stated response estimate holds, the limit is positive, whereas (2) is negative on every nonempty finite union of the chosen cycles. Thus C034 follows under its sewing hypothesis. Any smaller clock window is a subspace and is finite dimensional as well.
+
+\sub{Why the ordinary gluing calculation falls short.} For fixed external vectors $x,y$, Cauchy--Schwarz gives
+\[
+ \sum_i|\ip{x}{e_i}\ip{e_i}{y}|\le\norm{x}\,\norm{y}.
+\]
+In the reflected cut, the two external legs are instead paired over the same growing set of labels. The squared norm of $\Omega_F$ is at least $c|F|$. The preceding inequality gives no uniform estimate when the vectors vary this way.
+
+\sub{Try two area values.} Take orthonormal pairs $a_n,b_n$ with dimensionless areas $s_a,s_b$ and respective weights $u,v>0$. Let $U=\one$ and let $J$ interchange the two vectors in every pair. For $O=-J\otimes\bar J$, only complete pairs contribute to the boost difference. Before and after the boost each such pair contributes two conjugate terms of magnitude $\sqrt{uv}$, so for $m$ complete pairs among $n_a$ and $n_b$ labels,
+\[
+ W_F D_F=2m\sqrt{uv}\left[1-\cos\!\left(\frac{\eta(s_b-s_a)}{2\pi}\right)\right]
+    =m d,\qquad W_F=u n_a+v n_b .
+\]
+Choose the boost so $d>0$ and set $t=d/[2(u+v)]$. With $m$ whole pairs $Z_F[X]=md/2$. Group each $b$ label with $r-1$ distinct $a$ labels instead, exhausting both sets. For $p$ such cycles, $m\le p$ and
+\[
+ Z_F[X]\le p\{d-t[(r-1)u+v]\}.
+\]
+For large fixed $r$ this tends to minus infinity. Both families of projections tend strongly to the identity. This example concerns the operator identities alone.
+
+\sub{What remains.} In finite dimension the cut sum is eventually constant. The lower bound on board 1 therefore characterizes finite dimension in this setup. To infer finiteness in gravity we still need an independent derivation of the sewing estimate, valid for the biased groupings as well.
+
+{\footnotesize\color{slate}
+\textbf{Source and scope.} V.\ Chandrasekaran, \emph{An algebraic quantization of gravity from the null cone}, v5, Secs.\ 4--5 and the appendix on the boost response. See (4.57)--(4.59), (5.5), (5.34d), (5.46c)--(5.54), (C.12)--(C.14) and (D.22)--(D.25). The companion \texttt{Diamond.lean} checks scalar inequalities and finite-set implications. It takes the operator estimates and sewing inputs as hypotheses. This is an AI-assisted working note for review.\par}
+\end{document}
