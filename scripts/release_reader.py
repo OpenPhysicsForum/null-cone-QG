@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Run the release checks. --publish HOST also commits the generated pair, pushes and deploys."""
 import argparse
-import os
-from pathlib import Path
 import subprocess
 import sys
 
@@ -13,7 +11,7 @@ parser.add_argument("--publish", metavar="SSH_HOST")
 args = parser.parse_args()
 root = reader.ROOT
 artifacts = [reader.PAGE, reader.LOCK]
-rc = Path(os.environ.get("RESEARCH_CIRCUIT", root.parent / "CyclicHRT/ResearchCircuit")).resolve()
+rc = reader.harness_root()
 
 
 def run(*cmd):

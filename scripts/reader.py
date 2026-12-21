@@ -35,6 +35,34 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+# These are the ResearchCircuit modules used by the compiler and its offline
+# browser check. Only their relative names and digests enter the release.
+HARNESS_FILES = (
+    "projects/__init__.py",
+    "projects/null_cone/__init__.py",
+    "projects/null_cone/adapter.py",
+    "projects/null_cone/diamond.py",
+    "research_circuit/__init__.py",
+    "research_circuit/viewer/__init__.py",
+    "research_circuit/viewer/circuit.py",
+    "research_circuit/viewer/reader.html",
+    "research_circuit/viewer/reader.py",
+    "research_circuit/viewer/reader_layout.py",
+    "research_circuit/viewer/routing.py",
+    "tests/review_reader.cjs",
+)
+
+
+def harness_root():
+    return Path(os.environ.get("RESEARCH_CIRCUIT", ROOT.parent / "CyclicHRT/ResearchCircuit")).resolve()
+
+
+def harness_inputs(root):
+    missing = [name for name in HARNESS_FILES if not (root / name).is_file()]
+    require(not missing, "Set RESEARCH_CIRCUIT to the complete reader harness. Missing " + ", ".join(missing))
+    return {name: digest((root / name).read_bytes()) for name in HARNESS_FILES}
+
+
 def relevant(name):
     if name in (PAGE, LOCK, "README.md", "comparator.md", "docs/reader/README.md"):
         return False
@@ -106,6 +134,19 @@ def check(tree=None):
     if tree:
         require(re.fullmatch("[a-f0-9]{40}", tree), "Use a full commit ID")
     lock=json.loads(read(LOCK,tree))
+    # Older Git trees predate harness tracking. CI can verify the repository
+    # without the sibling checkout. Local readers also check the compiler.
+    if not tree or "harness" in lock or read("scripts/reader.py", tree) == Path(__file__).read_bytes():
+        pinned = lock.get("harness", {})
+        require(pinned.keys() == set(HARNESS_FILES) and all(
+            re.fullmatch("[0-9a-f]{64}", sha) for sha in pinned.values()
+        ), "Missing or malformed ResearchCircuit fingerprints")
+        rc = harness_root()
+        if "RESEARCH_CIRCUIT" in os.environ or rc.exists():
+            current = harness_inputs(rc)
+            changed = [name for name in HARNESS_FILES if current[name] != pinned[name]]
+            require(not changed, "ResearchCircuit changed. Run scripts/release_reader.py and review the release.\n"
+                    + "\n".join(changed))
     actual=inventory(tree)
     stale=sorted(k for k in actual.keys()|lock["inputs"].keys() if actual.get(k)!=lock["inputs"].get(k))
     require(not stale, "Reader inputs changed. Review the cards and run scripts/reader.py build.\n"+"\n".join(stale))
@@ -244,8 +285,8 @@ def add_update(s, event, reviews):
 
 
 def build():
-    rc=Path(os.environ.get("RESEARCH_CIRCUIT",ROOT.parent/"CyclicHRT/ResearchCircuit")).resolve()
-    require((rc/"projects/null_cone/diamond.py").is_file(),"Set RESEARCH_CIRCUIT to the reviewed harness checkout")
+    rc = harness_root()
+    harness = harness_inputs(rc)
     sys.path.insert(0,str(rc))
     from projects.null_cone.adapter import project
     from projects.null_cone.diamond import install
@@ -323,7 +364,8 @@ def build():
 """+entry)
     out=page.encode()
     require(initial==inventory(),"Reader inputs changed while building")
-    lock=dict(inputs=initial,page=digest(out),summary=summary(data))
+    require(harness == harness_inputs(rc), "ResearchCircuit changed while building")
+    lock=dict(inputs=initial,harness=harness,page=digest(out),summary=summary(data))
     for path,blob in ((PAGE,out),(LOCK,(json.dumps(lock,indent=2,ensure_ascii=False)+"\n").encode())):
         p=ROOT/path
         with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as tmp:

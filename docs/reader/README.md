@@ -16,6 +16,12 @@ The [one-cut example](../upstream/) updates C025, C027 and F50 in place. Compare
 
 Use `same` with a `discharge` entry in [cards.json](../upstream/cards.json). Record the previous status, the scope of the proof and any earlier checked components. The builder requires an active matching statement, an audited theorem and a change to Solved on the same ID. For separately checked components, it verifies the source hashes and signatures. For an update consisting entirely of proofs for existing claims, the release check also requires the same set of IDs and rejects any other revision or status change. See the [clock estimates](../bounds/) for an example with an additional input on N81. The correspondence between mathematical hypotheses still needs review. If a proof needs stronger hypotheses or proves only part of a chip, keep the broader claim at its current status and link the narrower result separately.
 
+## ResearchCircuit version
+
+The project supplies the reviewed evidence and research history. ResearchCircuit supplies the Null Cone adapter, graph compiler, layout, HTML renderer and offline browser test. The release [lock](lock.json) records their file hashes. A local check reports which harness files have changed. Run the release check after updating the harness, even if the research files are unchanged. CI can verify the recorded project inputs and page without a sibling checkout.
+
+The adapter loads the paper alignment from the pinned v5 export and the reviewed history through Clock windows from `cfc349a`. It uses only drawing coordinates and wire paths from `ed3339a` when the derived graph matches. The compiler replays the later cards, dependencies, contributions and proof records from [releases.json](releases.json). The interface lives in the harness at `research_circuit/viewer/reader.html`. The working page can be rebuilt from scratch.
+
 ## Local check
 
 Run from the repository root. Building needs full Git history, Python 3.11, Lean 4.36.0, Node with Playwright and Chromium, and the ResearchCircuit reader and Null Cone adapter. The default harness location is `../CyclicHRT/ResearchCircuit`. Set `RESEARCH_CIRCUIT` to use another checkout and `LEAN` to use a specific compiler.

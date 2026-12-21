@@ -89,7 +89,21 @@
     "lake-manifest.json": "c58490678dbbcde103f1ad8abefac4cba0047f1ccd516ea0d06d3690a5b5b818",
     "lean-toolchain": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
     "scripts/audit_reader.py": "72e76c5962b2c38526da806cd4ea1e8103be346fe4e1224b59778ead62f1fbf6",
-    "scripts/reader.py": "26e9f886beeb725265e5376185fa22edb3bbb71414edc9f5dde98eee8c6348a6"
+    "scripts/reader.py": "c06802c2864e9bb749ed8203731cb17560421bf2e7afb2933c57133902ea279f"
+  },
+  "harness": {
+    "projects/__init__.py": "4083bbb13267e7091e46764a2bc18f6666176b1ddfb13db65a1986805e9e9a3e",
+    "projects/null_cone/__init__.py": "0078ec2aef279cd5447e3d2dd28fc56ade107300ca79b8004025f9a189b3ccc1",
+    "projects/null_cone/adapter.py": "6cb0f937528029a99d5c893a181005c81f88824b463c33ce905d87f871d4842f",
+    "projects/null_cone/diamond.py": "fecb3404a2aa98e53158b979d73f5b19ab8a40514606160c6a8946693b648f9e",
+    "research_circuit/__init__.py": "cc717407fed4f195aa50397911543b7a837ddd0dc54be97e0f6e5f962aa18159",
+    "research_circuit/viewer/__init__.py": "712c1f90b06bae917ba7a920f6519e4e6db51ddcaa2e32b10bbb28595761215c",
+    "research_circuit/viewer/circuit.py": "899d510af6a064bc7385be925a19d8cdaee0d28043c85f2c38f2f4ca74d7d0f4",
+    "research_circuit/viewer/reader.html": "c0e2fd2ab456393f12151fe80a7e6a30e4ad726ff4b1b09bdba119a8c5203220",
+    "research_circuit/viewer/reader.py": "6e52d0ced35f0bd88b4c8d9c4c57737ed7f2456ad68e175a40c61b766b693e0e",
+    "research_circuit/viewer/reader_layout.py": "a809af4fdf940fe47c07dc9f249fe2f0522d1d9000ea2b2e52c66c225dde8082",
+    "research_circuit/viewer/routing.py": "7daddcf647f7127535f995a1e248ae7b58795fd945da1f18724ace677b072ba2",
+    "tests/review_reader.cjs": "c1739eafce51e59bae0e5ae928f15d476e898df2a168cc9559b75d2257967c5d"
   },
   "page": "d27058a8685ac52e32f64cf6eb82a69892f785464c3c9f4e3eeb2b623c64c8c6",
   "summary": {
