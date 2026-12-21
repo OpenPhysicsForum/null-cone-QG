@@ -10,7 +10,11 @@ Open [docs/claim-circuit.html](docs/claim-circuit.html) locally. The reader work
 
 Choose **Paper**, **Lean**, **Notes** or a file under **Files** to highlight its claims and arrows. Other claims turn gray and stay in place. A shared claim appears once and can light up for several sources. To hide everything else, choose **Paper only**, **Lean only** or **Notes only** in the **Files** menu. Select **All** to restore the complete map. **Blocks** groups the claims into eleven physics sections. **Circuit** shows individual dependencies. The timeline follows changes to the physics sources.
 
-The colors have the same meaning across sources.
+Blocks keeps each section near its position in Circuit. Arrows point from an input to the claim that uses it. Two sections can depend on one another through different claims.
+
+Gold outlines mark nine main results selected from the v5 abstract. Under **Files**, highlight a result’s argument on the map or show the argument alone. The argument includes all the paper inputs recorded for that result in the selected edition. There may be shorter derivations outside the graph.
+
+The fill colors have the same meaning across sources.
 
 - **Open** (gray) marks an unresolved question.
 - **Proposed** (yellow) marks a suggested construction or interpretation.
@@ -22,7 +26,7 @@ The Lean audit covered 151 distinct theorem and lemma statements. Of these, 135 
 
 At the latest step, 128 cards are Solved. Seven more checked statements establish parts of four broader paper claims. Search for **L077** to see one on **C027**. The broader claim retains its paper status.
 
-Each card shows the claim, credit, source and status. **Inputs** lists its immediate premises. **Used by** lists the results that cite it as an input. The combined map covers selected claims and can combine steps from different documents. The dependency scan follows explicit references and can miss implicit arguments, instances and tactic dependencies.
+Each card shows the claim, credit, source and status. **Inputs** lists its immediate premises. **Used by** lists the results that cite it as an input. The combined map covers selected claims and can combine steps from different documents. For the audited Lean revision, the graph uses references to local declarations in compiled types and proof terms. Grouping declarations into claims and relating them to the paper require judgment.
 
 ## Approach
 
