@@ -39,7 +39,6 @@
         "type": "string",
         "pattern": "\\S"
       },
-      "minItems": 1,
       "uniqueItems": true
     },
     "files": {
@@ -54,6 +53,14 @@
     "at": {
       "type": "string",
       "format": "date-time"
+    },
+    "commits": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{40}$"
+      },
+      "uniqueItems": true
     }
   },
   "required": [
