@@ -9,3 +9,9 @@ Give each research result its own title and summary. List affected chips in `cla
 Keep IDs stable. Preserve credit when someone else records the work. Use the Git diff for file and claim changes. A proposed proof leaves review open. For planned work, link the open claim and describe the next step in the contribution.
 
 This directory is part of Git history. Keep private discussions out of public repositories.
+
+## Project Slack log
+
+Use one [Slack log](slack.md) for the project. Any contributor with access can update it using their own Slack and GitHub accounts. Check the original permalink before writing. Update an existing entry for an edited message and retain the original timestamp.
+
+Use a heading with the UTC date and physics topic, then the author, original message link and full UTC timestamp. Record the approved physics, including open questions. Link the source in contributions.json. Keep attachment-only posts out of the message log. Classify shared work by content as Notes, Paper or Lean. Use Slack for results in the message itself.
