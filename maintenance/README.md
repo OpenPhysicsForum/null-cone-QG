@@ -28,3 +28,23 @@ python3 maintenance/tasks.py release slack-review @yourhandle
 ```
 
 Choose finish for completed work or release to hand it back. Share the updated task file. Finish records the last reviewed scope and outcome and makes the task available for the next batch. Use Git history for prior runs. Check for late replies, edits and unresolved gaps before advancing coverage. A queue entry never counts as a scientific contribution.
+
+## Scratch files
+
+Move work you want to set aside into the repository’s [scratch folder](../scratch/). Keep its original path under that folder so Bench can match the file exactly. For example, from the repository root run
+
+```sh
+mkdir -p scratch/Note
+git mv Note/example.md scratch/Note/example.md
+```
+
+After the move reaches the project and Bench refreshes its file list, the current map hides chips supported only by that file. A second active source keeps a chip visible. Copying a file leaves its original active. Earlier snapshots and contribution history remain available. Keep the old citations and credit.
+
+To restore the file, move it back and include the change in the next project update.
+
+```sh
+mkdir -p Note
+git mv scratch/Note/example.md Note/example.md
+```
+
+Skip scratch files when indexing new work, reviewing active evidence or preparing a release. Check imports and build instructions before moving source code. Anyone with repository access can still read these files and Git history.

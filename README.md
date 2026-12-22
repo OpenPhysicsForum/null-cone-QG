@@ -85,3 +85,7 @@ Suggestions and pull requests are welcome.
 ## License
 
 Apache 2.0; see [LICENSE](LICENSE) and the source-file notices.
+
+## Project maintenance
+
+[Maintenance tasks](maintenance/README.md) · [Set aside or restore scratch files](maintenance/README.md#scratch-files)

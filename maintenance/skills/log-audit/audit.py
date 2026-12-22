@@ -32,6 +32,12 @@ for row in claims + logs:
 for row in logs:
     for name in row.get("files", []):
         path = (root / name).resolve()
+        if root in path.parents:
+            relative = path.relative_to(root)
+            if relative.parts[0] == "scratch":
+                continue
+            if not path.exists() and (root / "scratch" / relative).is_file():
+                continue  # Historical citation to a retired source.
         if root not in path.parents or not path.is_file():
             issues.append(f"{row['id']} check file {name}")
     for link in row.get("sources", []):
