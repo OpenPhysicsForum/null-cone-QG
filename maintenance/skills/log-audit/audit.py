@@ -1,0 +1,43 @@
+"""Read-only checks of the project's current research records."""
+import json
+from pathlib import Path
+from collections import Counter
+
+root = Path(__file__).resolve().parents[3]
+base = root / ".openphysics/research"
+
+
+def read(name):
+    return json.loads((base / (name + ".json")).read_text())
+
+
+claims, logs, authors = read("claims"), read("contributions"), read("authors")
+slack = (base / "slack.md").read_text()
+issues = []
+for label, records in (("claims", claims), ("contributions", logs)):
+    if not records:
+        issues.append(label + " empty, coverage unknown")
+    for key, count in Counter(r.get("id") for r in records).items():
+        if not key or count > 1:
+            issues.append(f"{label} missing or duplicate ID {key}")
+ids = {r.get("id") for r in claims}
+for row in claims + logs:
+    key = row.get("id")
+    for person in row.get("authors", []) + row.get("credit", []):
+        if person not in authors:
+            issues.append(f"{key} unknown author {person}")
+    for ref in row.get("claims", []) + row.get("inputs", []):
+        if ref not in ids:
+            issues.append(f"{key} unresolved claim {ref}")
+for row in logs:
+    for name in row.get("files", []):
+        path = (root / name).resolve()
+        if root not in path.parents or not path.is_file():
+            issues.append(f"{row['id']} check file {name}")
+    for link in row.get("sources", []):
+        if ".slack.com/archives/" in link and link not in slack:
+            issues.append(f"{row['id']} check whether source was attachment-only")
+print(f"{len(logs)} contributions, {len(claims)} claims, {len(issues)} review items")
+for issue in issues:
+    print(issue)
+raise SystemExit(1 if issues else 0)
