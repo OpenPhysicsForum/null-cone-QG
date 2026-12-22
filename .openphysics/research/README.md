@@ -2,7 +2,9 @@
 
 Every contribution requires an `at` timestamp with a time zone. Use the original research event time, or the last contributing message for a grouped discussion. Preserve that time on import.
 
-Give each research result its own title and summary. List affected chips in `claims` and any existing commit hashes in `commits`. Both lists belong to the contribution. A single commit can support several contributions. Add its ID to each commit as a `Contribution-ID` trailer. Repeat the trailer for a commit that includes several contributions. A claim can change without a file edit, and a contribution can refer to a claim without changing its status.
+Before a research commit, use [openphysics-commit](../../maintenance/skills/openphysics-commit/SKILL.md). Review the credited author's latest log and propose the title, physics summary, affected chips and flags. Choose whether to update the entry or start one. Link existing chips, revise affected ones and ask about new open questions. A planned calculation uses `open` until evidence supports a change.
+
+Each new research commit has one `Contribution-ID` trailer. Reuse that ID across commits for the same contribution. Split independent work before committing. Pure moves and maintenance are exempt. Record applicable `flags` from Paper, Notes, Lean and Slack. Older entries can omit flags.
 
 - [Contributions](contributions.json) record the original authors, result and affected claim IDs. [Schema](contribution.schema.json)
 - [Claims](claims.json) record the statement, status, dependencies and research credit. [Schema](claim.schema.json)

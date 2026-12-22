@@ -61,6 +61,19 @@
         "pattern": "^[0-9a-f]{40}$"
       },
       "uniqueItems": true
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "Paper",
+          "Notes",
+          "Lean",
+          "Slack"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
     }
   },
   "required": [

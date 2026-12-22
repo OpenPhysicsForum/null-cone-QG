@@ -1,5 +1,7 @@
 # Project maintenance
 
+For staged research use [openphysics-commit](skills/openphysics-commit/SKILL.md). It asks which log to update and which chips to link, revise or create, including open questions. It runs separately from the maintenance queue.
+
 Ask your agent to **show the maintenance queue**. Choose one task and authorize a scope, for example “Review this week’s Slack thread for physics results and show me the draft. Leave the repository unchanged.” Use your own account, model and project access. No background job runs here.
 
 | Task | When to run | Output |
