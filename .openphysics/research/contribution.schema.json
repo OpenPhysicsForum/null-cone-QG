@@ -68,6 +68,7 @@
     "authors",
     "title",
     "summary",
+    "at",
     "claims"
   ],
   "additionalProperties": false

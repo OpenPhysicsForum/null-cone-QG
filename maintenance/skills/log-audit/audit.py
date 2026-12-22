@@ -1,5 +1,6 @@
 """Read-only checks of the project's current research records."""
 import json
+from datetime import datetime
 from pathlib import Path
 from collections import Counter
 
@@ -30,6 +31,12 @@ for row in claims + logs:
         if ref not in ids:
             issues.append(f"{key} unresolved claim {ref}")
 for row in logs:
+    stamp = row.get("at")
+    try:
+        if not isinstance(stamp, str) or "T" not in stamp.upper() or datetime.fromisoformat(stamp.upper().replace("Z", "+00:00")).tzinfo is None:
+            raise ValueError
+    except ValueError:
+        issues.append(f"{row['id']} missing or invalid at timestamp")
     for name in row.get("files", []):
         path = (root / name).resolve()
         if root in path.parents:
