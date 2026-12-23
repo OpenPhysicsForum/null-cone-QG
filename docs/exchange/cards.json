@@ -70,5 +70,15 @@
     ],
     "status": "proposed",
     "anchor": "commuting-cutoffs-can-reverse-the-sign"
+  },
+  "cut-budget": {
+    "code": "C809",
+    "title": "The cost of approximating the cut with fixed endpoints",
+    "claim": "For real amplitudes on finite unions of cycles, fixed endpoints with norm product at most B achieve uniform error at most ε exactly when every finite family passes the dual error bound. Interference can force a positive error for every B.",
+    "inputs": [
+      "cut-interference"
+    ],
+    "status": "proposed",
+    "anchor": "how-accurately-can-fixed-endpoints-reproduce-the-cut"
   }
 }

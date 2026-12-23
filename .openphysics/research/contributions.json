@@ -5,7 +5,7 @@
       "bench-research"
     ],
     "title": "Which limits recover the diamond amplitude?",
-    "summary": "Two exhaustive cutoffs can give opposite signs. A uniform lower bound on centered sums forces finite trace. The physical gluing argument still needs the correct cutoff prescription.",
+    "summary": "Two exhaustive cutoffs give opposite signs. A finite test bounds how well fixed endpoints can reproduce the cut. The physical gluing prescription still needs justification.",
     "claims": [
       "exchange-diagonal",
       "exchange-count",
@@ -14,22 +14,25 @@
       "cut-trace",
       "cut-error",
       "cut-pairs",
-      "cut-regulator"
+      "cut-regulator",
+      "cut-budget"
     ],
     "files": [
       "docs/exchange/boundary-exchange.md",
       "scripts/test_boundary_exchange.py",
       "scripts/test_sewing_limits.py",
-      "scripts/test_regulated_cycles.py"
+      "scripts/test_regulated_cycles.py",
+      "scripts/test_cycle_budget.py"
     ],
-    "at": "2026-12-23T04:49:46-05:00",
+    "at": "2026-12-23T05:05:18-05:00",
     "commits": [
       "38f3d731bdb73ebc30ffb797100020f0a14f138c",
       "8414f3a683a3e3ff11670ced271ee379b3d36254",
       "82bb4cc2f013593ffb39337a2ecb825be743b137",
       "04c996d9a1604857b02b5dd95143cedffd461a67",
       "93ae567177acada8182d4c781134f7898aa386c1",
-      "f3ba21e8fdf14c6c42e92f19da58ed2284a9bba8"
+      "f3ba21e8fdf14c6c42e92f19da58ed2284a9bba8",
+      "83ed2ab685eb66a2d936d78fed367d46d4611235"
     ]
   }
 ]
