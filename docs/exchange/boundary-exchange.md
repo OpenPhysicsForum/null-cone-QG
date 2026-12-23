@@ -245,3 +245,37 @@ For the second expression the branch below $z=1$ is a parabola with vertex at $m
 Consequently, arbitrarily large **finite** matrix dimensions are compatible with the absolute bound exactly when $ε\ge E(m)$. At equality the flat spectrum works in every dimension. Below the threshold, a nearest grid point loses at most $m^2/(4n^2)$ at an interior maximum, and the endpoints are exact. This yields $n\le m/(2\sqrt{E(m)-ε})$ whenever the bound is feasible. This statement concerns the matrix model. It does not supply a gravitational sewing rule.
 
 [Exact tests for both signs](../../scripts/test_absolute_exchange.py)
+
+## How finely must we resolve the area?
+
+Figure 35 closes two copies either separately or in a single cycle. If the normalized two-copy trace is a purity, it cannot exceed one. Could that fact alone tell us that the area spectrum is discrete?
+
+Equation (5.87) of arXiv:2611.34924v5 already writes a counting measure. To test the converse, replace it by an arbitrary nonzero finite positive measure $N$ on $[0,S]$. Keep the weights in (5.88) and put
+$$
+g(s)=e^{-s}e^{-(s-b)^2/(2σ^2)},\qquad
+R=\frac{\int g^2\,dN}{(\int g\,dN)^2}.
+$$
+For a genuine counting measure the denominator contains all pairs of states, including the equal pairs that contribute to the numerator.
+
+Suppose that at each point $b$ in the support we can take a sequence of widths tending to zero with $R≤1$, keeping the same measure. Then **every support point has mass at least one**. This includes singular measures and endpoints.
+
+Indeed, set $dP=g\,dN/\int g\,dN$ and let $B_r$ be the interval of radius $r$ about $b$, clipped to the window. Comparing the tail with the inner half of the interval gives
+$$
+P(B_r^c)≤e^S\frac{N([0,S])}{N(B_{r/2})}e^{-3r^2/(8σ^2)}.
+$$
+Cauchy–Schwarz gives $P(B_r)^2≤R N(B_r)$. First shrink the width at fixed $r$, then shrink $r$. The remaining point has mass at least one. Finiteness bounds the number of points by the total mass. Conversely, masses at least one suffice by expanding the square in the denominator. Even a single atom of mass $3/2$ passes. Integrality requires more input.
+
+## A continuous component that passes broad tests
+
+In (5.86) the variance is $σ^2=λb$. Scanning all positive centers need not resolve every part of the spectrum. Fix any $λ_0>0$ and test all $λ≥λ_0$. On $[0,3]$ take
+$$
+N=Mδ_1+\mathbf{1}_{[2,3]}\,ds,\qquad M=\exp(2\max(0,1/λ_0-1)).
+$$
+For $2≤s≤3$,
+$$
+\log\frac{g(s)}{g(1)}
+=(s-1)(1/λ-1)-\frac{s^2-1}{2λb}≤\log M.
+$$
+Thus $g≤M g(1)≤\int g\,dN$ on the full support. Multiplication by $g$ and integration give $R≤1$ for every tested center, despite the continuous interval. Near $b=0$ the width even tends to zero, but the center moves away from that interval.
+
+The restriction $λ≥λ_0$ belongs to this example. If the exact ratio bound is available for every positive $λ$ at fixed positive $b$, the first argument applies there. For the endpoint zero choose $λ=1$ and let $b$ decrease to zero. Then $g(s)=e^{-b/2}e^{-s^2/(2b)}$, exactly the endpoint Gaussian up to a constant that cancels. A semiclassical estimate at fixed $λ$ as the window grows does not by itself justify shrinking $λ$ in a fixed window. The four-boundary overlap remains a separate question.
