@@ -311,3 +311,27 @@ One candidate for the lightest rank-$r$ space uses the top $r-1$ eigenvectors an
 For the two areas above this forces $m≥(1+R)\sqrt{1-4ε}$. Thus even a width-dependent normalization cannot keep the empty weight bounded above and at least one half at fixed accuracy as $σ$ tends to zero. Letting the whole functional tend to zero would evade this test.
 
 This obstruction concerns the proposed weighted closure. It neither identifies the physical four-boundary functional nor assumes that the semiclassical preparation can reach arbitrarily small widths. At any one accessible width it gives a finite test of the normalization.
+
+## What do four copies tell us that two cannot?
+
+Suppose a common finite regulator gives calibrated moments $Z_j=\operatorname{Tr}(W^j)$ of the same nonzero positive matrix $W$. In the weighted closure model $τ(x)=\operatorname{Tr}(Wx)$, let $D$ be the largest one-sided violation of exchange over matrix contractions. How large a violation do the moments alone force if we do not know the number of states?
+
+Consider two spectra
+$$
+A=(1/2,1/2),\qquad B=(2/3,1/6,1/6).
+$$
+They have the same first two moments, $1$ and $1/2$. These data force a violation of at least $1/4$. Indeed, $Z_2/Z_1$ is a weighted average of eigenvalues. The rank-one test gives $D≥w_{\max}(1-w_{\min})≥1/4$. Spectrum $A$ attains the bound.
+
+For $B$ the next two moments are $11/36$ and $43/216$. To see why this matters, use the ratio
+$$
+R(c)=\frac{Z_4-2cZ_3+c^2Z_2}{Z_3-2cZ_2+c^2Z_1}.
+$$
+Whenever the denominator is positive, this is an average of the eigenvalues with nonnegative weights $w_i(w_i-c)^2$. Choosing $c=1/6$ suppresses the light states of $B$ and gives $2/3$. Choosing $c=2/3$ gives $1/6$. Every spectrum matching these four numbers therefore has maximum at least $2/3$ and minimum at most $1/6$. Its violation is at least $5/9$. The spectral formula gives $5/9$ at both ranks one and two for $B$, and zero at full rank. Thus the least possible violation rises **from $1/4$ to $5/9$**, even allowing arbitrarily many states.
+
+The separation survives measurement error. Give each moment of $B$ absolute uncertainty $δ=1/1000$. For either ratio the numerator and denominator each move by at most $(1+|c|)^2δ$. Lower the numerator and raise the denominator at $c=1/6$. Reverse these changes at $c=2/3$. Both denominator intervals stay positive. Substitution into the rank-one test certifies
+$$
+D≥3951/7627>1/2.
+$$
+With just the first two intervals, $A$ is still possible. The four-interval bound is a certificate, without a claim of optimality.
+
+The numbers here are a constructed test. Applying it to (5.88) in arXiv:2611.34924v5 requires a common normalization, controlled errors for all four traces, and the identification of the exchange functional with the weighted closure. The cyclic traces alone do not supply that last identification.
