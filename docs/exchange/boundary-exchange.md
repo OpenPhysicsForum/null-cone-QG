@@ -352,3 +352,15 @@ The exchange inequality follows from $\|S-X\|^2\geq 0$. We can tell which legs w
 The normalization matters even for one state. A rank-one projection $p$ has trace one. A fixed-area cap with $C_A^\dagger C_A=w_A I$ gives it weight $w_A$. Using this weighted functional in the exchange inequality with $a=b=p$ would require $w_A\leq w_A^2$, which fails for $0<w_A<1$. Preparing two copies with that cap gives two factors of $w_A$ in the mixed overlap as well as in the squared norm.
 
 The two-boundary construction in [§5.7, equations (5.118)–(5.121)](https://arxiv.org/abs/2611.34924v5) motivates the choice of pairing. To apply the calculation across an area window we still need to check which area-changing matrix units can be prepared and whether the regulated four-boundary gluing gives these same contractions for them.
+
+## A Phase Sensitive Test of Area Coherence
+
+Choose normalized area eigenstates $u$ and $v$ with distinct dimensionless eigenvalues $s_u$ and $s_v$, both in the range of the same clock projection $P_D$. Assume that $P_D$ commutes with the area spectral projections and that both states can be selected by the boundary sources. These are hypotheses of the test; the supplied evidence does not establish two such states for a particular cutoff.
+
+Equation (5.36) gives the cap operator, and equation (5.38) adds the positive Gaussian window. Write $w_i=e^{-s_i}f_b(s_i)$ for $i=u,v$. Restrict the paired cap state of equation (5.47) to these two states on both boundaries and normalize it. With $|i_L\rangle=U|i\rangle$ and $|i_R\rangle=|i^*\rangle$, the resulting state is $|\Psi\rangle=(\sqrt{w_u}|u_Lu_R\rangle+\sqrt{w_v}|v_Lv_R\rangle)/\sqrt{w_u+w_v}$.
+
+Measure the bounded observable $Q=|u_Lu_R\rangle\langle v_Lv_R|+|v_Lv_R\rangle\langle u_Lu_R|$. Direct substitution gives $\langle Q\rangle=2\sqrt{w_uw_v}/(w_u+w_v)>0$. Apply a relative boost to the intermediate states as in section 5.4. Since its phase is $e^{i\eta s/(2\pi)}$, the measurement becomes $\langle Q\rangle_\eta=2\sqrt{w_uw_v}\cos[\eta(s_u-s_v)/(2\pi)]/(w_u+w_v)$.
+
+For comparison, replace the coherent state by the sectorwise mixture $(w_u|u_Lu_R\rangle\langle u_Lu_R|+w_v|v_Lv_R\rangle\langle v_Lv_R|)/(w_u+w_v)$. It gives zero for $Q$ at every boost. Thus a nonzero value distinguishes these two specified preparations, while a boost scan also tests the predicted phase gap.
+
+Section 5.7 asserts that boundary sources generate the full operator algebra and permit superpositions of different areas. Under that assertion, the rank-one factors needed for $Q$ are available; an area-preserving source algebra would not supply them. The calculation does not identify a particular radiative source, prove the existence of the two eigenstates, or establish a regulated four-boundary sewing rule. It is conditional on the stated paired-state and source-algebra assumptions.
