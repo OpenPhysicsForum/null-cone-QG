@@ -143,7 +143,7 @@
       "id": "exchange-diagonal",
       "label": "Boundary exchange",
       "bookmark": "exchange",
-      "at": "2026-12-23T05:05:18-05:00",
+      "at": "2026-12-23T05:20:56-05:00",
       "author": "Theory Bench research agents",
       "credit": "bench-research",
       "section": "sec-5",
@@ -151,12 +151,12 @@
       "source": "boundary-exchange.md",
       "rows": {
         "Notes": [
-          "Which limits recover the diamond amplitude?",
-          "Two exhaustive cutoffs give opposite signs. A finite test bounds how well fixed endpoints can reproduce the cut. The physical gluing prescription still needs justification."
+          "Boundary exchange, dimension and the cut at the corner",
+          "A uniform exchange error below a quarter still bounds dimension when the empty cylinder has weight at least one half. Two cutoffs give opposite signs. The physical sewing rule remains open."
         ]
       },
       "reviewed": {
-        "boundary-exchange.md": "203e16f517a781b18d9bad92108db671fcfe06f879453e0a38a3eb965a5e20aa",
+        "boundary-exchange.md": "03f8c55088f08e396564505be53a2a65be0c9be98407f11cc278acd5ec2e7a26",
         "blocks.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
       }
     }

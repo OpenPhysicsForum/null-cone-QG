@@ -98,5 +98,15 @@
     "credit": [
       "bench-research"
     ]
+  },
+  {
+    "id": "exchange-defect",
+    "title": "A dimension bound with imperfect boundary exchange",
+    "claim": "For a finite positive functional of mass m ≥ 1/2 on the full operator algebra, a worst exchange violation ε < 1/4 over contractions bounds the dimension by m divided by the square root of 1 − 4ε. Normalized matrix traces show the threshold is sharp.",
+    "inputs": [],
+    "status": "proposed",
+    "credit": [
+      "bench-research"
+    ]
   }
 ]

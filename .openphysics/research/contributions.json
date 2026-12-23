@@ -4,8 +4,8 @@
     "authors": [
       "bench-research"
     ],
-    "title": "Which limits recover the diamond amplitude?",
-    "summary": "Two exhaustive cutoffs give opposite signs. A finite test bounds how well fixed endpoints can reproduce the cut. The physical gluing prescription still needs justification.",
+    "title": "Boundary exchange, dimension and the cut at the corner",
+    "summary": "A uniform exchange error below a quarter still bounds dimension when the empty cylinder has weight at least one half. Two cutoffs give opposite signs. The physical sewing rule remains open.",
     "claims": [
       "exchange-diagonal",
       "exchange-count",
@@ -15,16 +15,18 @@
       "cut-error",
       "cut-pairs",
       "cut-regulator",
-      "cut-budget"
+      "cut-budget",
+      "exchange-defect"
     ],
     "files": [
       "docs/exchange/boundary-exchange.md",
       "scripts/test_boundary_exchange.py",
       "scripts/test_sewing_limits.py",
       "scripts/test_regulated_cycles.py",
-      "scripts/test_cycle_budget.py"
+      "scripts/test_cycle_budget.py",
+      "scripts/test_exchange_defect.py"
     ],
-    "at": "2026-12-23T05:05:18-05:00",
+    "at": "2026-12-23T05:20:56-05:00",
     "commits": [
       "38f3d731bdb73ebc30ffb797100020f0a14f138c",
       "8414f3a683a3e3ff11670ced271ee379b3d36254",
@@ -32,7 +34,8 @@
       "04c996d9a1604857b02b5dd95143cedffd461a67",
       "93ae567177acada8182d4c781134f7898aa386c1",
       "f3ba21e8fdf14c6c42e92f19da58ed2284a9bba8",
-      "83ed2ab685eb66a2d936d78fed367d46d4611235"
+      "83ed2ab685eb66a2d936d78fed367d46d4611235",
+      "325b51d1906b63cc1d9e10abd570d60b0d5a45e7"
     ]
   }
 ]
