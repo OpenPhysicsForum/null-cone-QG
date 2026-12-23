@@ -259,7 +259,7 @@ def build():
     # Keep project records hashed in the lock without creating new proof releases.
     records = {
         ".openphysics/research/README.md", ".openphysics/research/slack.md",
-        "maintenance/README.md", "scratch/README.md",
+        "maintenance/README.md", "scratch/README.md", "external/README.md",
         *(f"docs/references/null-cone-v{i}.md" for i in range(1, 6)),
         *(f"maintenance/skills/{skill}/SKILL.md" for skill in
           ("claim-review", "log-audit", "openphysics-commit", "shared-files", "slack-review")),

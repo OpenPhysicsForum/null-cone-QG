@@ -23,3 +23,7 @@ After saving, set each decision in the private packet and run `python3 maintenan
 Write the title and description for a physicist scanning the log. Name the object and the result or open question in a short, distinctive title. In one or two sentences state what changed and the condition, evidence or unresolved step that matters. Keep signs, numbers, scope and uncertainty exact. Distinguish a check, proposal or reference from a proof. Keep researcher names, chip codes, version tags, links and commit boilerplate out of both fields. Use summary for the log description and claim for a self-contained chip statement. Never invent a result to fill a field.
 
 For this public project always substitute the packet's source_id for any Slack permalink in published files. Keep the link in the private review packet only.
+
+### Claims originating in Slack
+
+For an approved Slack message with a physics claim, create or revise a standalone Markdown note under notes/ using a stable filename. State the physics, assumptions, evidence and remaining question. Include the stable chip IDs. Link the note from the original entry in .openphysics/research/slack.md. Cite the note in the contribution's files and sources, with Notes first and Slack retained for provenance. Use the message author's time and credit. Future corrections update that note and those chip IDs. A reference alone needs no new chip. Preserve the original type of attachments. Respect project publication permissions.

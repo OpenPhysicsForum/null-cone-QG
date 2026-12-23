@@ -93,6 +93,7 @@
     "docs/upstream/blocks.json": "8d3df8d7754ff846f68546922da0163a7efe8a841ab48c70080f6604ae7aa64b",
     "docs/upstream/cards.json": "fe80279a3e937d9ed44fadc2188051a9a22817d60df905b643b8c796d0f5b56e",
     "docs/upstream/lean-blocks.json": "86ed54bb94253251d7f922d71f16b6ff64d8b7283ad6fff38ea1abde5929fb16",
+    "external/README.md": "e46f6c397a3e46dc9030bf27f9ed05933afc6321f4c4e8ad0e80ea3f1d364c34",
     "lake-manifest.json": "c58490678dbbcde103f1ad8abefac4cba0047f1ccd516ea0d06d3690a5b5b818",
     "lean-toolchain": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
     "maintenance/README.md": "d7e5eb82156d3393a08c44b9b0343334fbf1677060c6e88360965747c08ebaa9",
@@ -100,10 +101,10 @@
     "maintenance/skills/log-audit/SKILL.md": "6b9c792736f61ac4b13081c7e29bc4cdf681e79b9700b653043824e5b50699b6",
     "maintenance/skills/openphysics-commit/SKILL.md": "ebb178c50a6a0b7cea3119da89021726d56e01754a631cd8426a887470b7b3be",
     "maintenance/skills/shared-files/SKILL.md": "04170a7cd0a74e5fb52bd780f615f4c088ff93633aef93e024a9345bda8316c1",
-    "maintenance/skills/slack-review/SKILL.md": "ac8da56935485a7eeddee01d6764930077e30b1e5ac205389ed83810c74c0847",
+    "maintenance/skills/slack-review/SKILL.md": "ad1b93ed765649555b6ca7b6ad98e0e9ba31e5faa27d545370ec7bd106831e73",
     "scratch/README.md": "edb0ba34b52447df614dac822074030062fb896c7712ecc998763111bcce26da",
     "scripts/audit_reader.py": "72e76c5962b2c38526da806cd4ea1e8103be346fe4e1224b59778ead62f1fbf6",
-    "scripts/reader.py": "00249b75bd89b4a397b8dacc7caf6d64bab3ada337eb7545ac524b1bf977d4d4"
+    "scripts/reader.py": "f96e0c54babe8d370fa2d023cb9cd13f0fdaa15b97cb2a00dd3d8b244ba818e0"
   },
   "page": "d27058a8685ac52e32f64cf6eb82a69892f785464c3c9f4e3eeb2b623c64c8c6",
   "summary": {
