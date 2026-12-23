@@ -95,6 +95,26 @@ $$
 
 This needs neither a common eigenbasis of $s$ and $W$ nor a positive lower bound on $W$. The latter enters when turning finite trace into finite **dimension**. With $W\ge aI$, $a=e^{-s_*}m_{b,D}>0$ from (5.46c), one gets $\dim H_D\le\operatorname{Tr}(W)/a$. Without the floor, weights $2^{-j}$ for $j\ge1$ give finite trace in infinite dimension.
 
+## A quantitative bound from the boost phases
+
+The phase of a boost lies on a circle even if its generator is unbounded. This gives an explicit trace bound, and also reveals which choice of basis matters. This extension uses the centered observable above. It is a separate mathematical test of the gluing assumption.
+
+Partition the circle into $N$ disjoint arcs of width at most $2\pi/N$, taking $N$ large enough that $d=t-4\|O\|\sin(\pi/(2N))>0$. Choose the conjugate basis within their spectral subspaces. Suppose a finite seed $F_0$ satisfies $q_X(F)\ge-L$ for every finite extension $F\supseteq F_0$, including the seed. Set $A=q_X(F_0)+L$ and $B=\|Xv_{F_0}\|$. Then
+
+$$
+\operatorname{Tr} W\le w_{F_0}+\left(\frac{B+\sqrt{B^2+dNA}}{d}\right)^2.
+$$
+
+Take any finite set outside the seed and split it into arc sets $G_j$. On each arc, the boost differs from the central phase by at most $2\sin(\pi/(2N))$ in operator norm. Comparing the two expectations of $O$ gives $q_X(G_j)\le-dw_{G_j}$. Apply the lower bound separately to $F_0\cup G_j$. With $w=\sum_jw_{G_j}$, summing yields
+
+$$
+d w\le NA+2\operatorname{Re}\left\langle Xv_{F_0},\sum_j v_{G_j}\right\rangle\le NA+2B\sqrt{w}.
+$$
+
+The seed interferes with a single sum of orthogonal vectors. Bounding each cross term separately would lose a factor of $\sqrt N$. Solve the quadratic in $\sqrt w$ and take the supremum over finite sets.
+
+**Why the basis matters.** Take $C=I$, let the boost swap each consecutive pair on the conjugate factor, and let $O$ project onto the span of $e_i\otimes\bar e_{i\mathbin{\mathrm{xor}}1}$. With $t=1$, every finite subset of the original basis gives zero. In the swap eigenbasis, every finite subset of the positive eigenspace gives minus its size. The trace is infinite. A bound in one arbitrary basis misses the obstruction. The unresolved physical step is to justify a bound in an adapted basis, or a suitable alternative such as the complete cycles below.
+
 ## How much error can the cycle argument tolerate?
 
 For the cycles in (D.25), at most one weight per cycle lies outside the chosen interval, with weight at most one. The other $r-1$ weights are at least $a$. The outside fraction is therefore at most $f=1/(1+a(r-1))$. In an interval of radius $h\le s_*$, equation (5.48) gives the margin

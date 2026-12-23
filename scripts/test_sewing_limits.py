@@ -21,6 +21,19 @@ def cut(indices):
 
 
 class Sewing(unittest.TestCase):
+    def test_basis_obstruction(self):
+        # Coordinates of v_F in the original product basis, pair by pair.
+        for mask in range(256):
+            labels = [i for i in range(8) if mask & (1 << i)]
+            def q(v):
+                return sum(a*a*((i == j) - (i == (j ^ 1)) - 1)
+                           for (i,j),a in v.items())
+            self.assertEqual(q({(i,i): Q(1) for i in labels}), 0)
+            # U swaps j. Each + eigenvector is (|2k> + |2k+1>)/sqrt(2).
+            v = {(2*k+i,2*k+j): Q(1,2) for k in labels
+                 for i in (0,1) for j in (0,1)}
+            self.assertEqual(q(v), -len(labels))
+
     def test_nonadditive(self):
         self.assertEqual(cut([0])+cut([1]), -1)
         self.assertEqual(cut([0,1]), 1)
