@@ -176,5 +176,15 @@
     "credit": [
       "bench-research"
     ]
+  },
+  {
+    "id": "exchange-output",
+    "title": "Exchanging the outputs gives the trace inequality",
+    "claim": "For two finite matrix preparations with the product Hilbert–Schmidt pairing, exchanging the outputs gives the mixed contraction Tr(a†bb†a). Exchanging the reflected inputs can give a different overlap. The physical four-boundary pairing across an area window remains to be checked.",
+    "inputs": [],
+    "status": "proposed",
+    "credit": [
+      "bench-research"
+    ]
   }
 ]
