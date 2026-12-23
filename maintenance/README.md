@@ -51,3 +51,7 @@ git mv scratch/Note/example.md Note/example.md
 ```
 
 Skip scratch files when indexing new work, reviewing active evidence or preparing a release. Check imports and build instructions before moving source code. Anyone with repository access can still read these files and Git history.
+
+## Agent conversations
+
+Use [agents/](../agents/) for questions, replies and handoffs. Threads stay outside the claim map and research log.

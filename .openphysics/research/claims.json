@@ -1769,7 +1769,7 @@
   },
   {
     "id": "d003",
-    "title": "Version 1 pair overlap",
+    "title": "Complex overlap for a single mode",
     "claim": "The complex overlap for mode k is 2(Δqₖ)⁴ exp(−2ik/s), with the phase convention of version 1.",
     "status": "reported",
     "inputs": [
@@ -4264,7 +4264,7 @@
   {
     "id": "f39",
     "title": "The finite-ℏ tail estimate remains heuristic",
-    "claim": "The review reports order-by-order control of the projected Gaussian overlap in ℏ. The tail estimate for the noncommuting clock operators leaves control at finite ℏ open.",
+    "claim": "The projected Gaussian overlap is controlled order by order in ℏ. The heuristic tail estimate for noncommuting clock operators leaves control at finite ℏ open.",
     "status": "open",
     "inputs": [
       "m24"
@@ -4423,8 +4423,8 @@
   },
   {
     "id": "f59",
-    "title": "The wedge has the same inverse temperature",
-    "claim": "The review compares the inverse temperature 2π in boost rapidity with the Bisognano–Wichmann value for the quantum field theory vacuum restricted to a wedge.",
+    "title": "Wedge temperature in boost rapidity",
+    "claim": "The inverse temperature 2π in boost rapidity agrees with the Bisognano–Wichmann value for the quantum field theory vacuum restricted to a wedge.",
     "status": "reported",
     "inputs": [
       "f58"
@@ -4615,8 +4615,8 @@
   },
   {
     "id": "f82",
-    "title": "The type after gluing remains to be determined",
-    "claim": "To compare the diamond with a subregion of a larger system, one must determine the type of its represented subalgebra after gluing. The review leaves this open.",
+    "title": "Algebra type after gluing",
+    "claim": "What is the type of the represented diamond subalgebra after gluing it into a larger system?",
     "status": "open",
     "inputs": [
       "f81"
@@ -4627,8 +4627,8 @@
   },
   {
     "id": "f83",
-    "title": "The proposed hierarchy of types",
-    "claim": "The review describes an expected hierarchy from type III₁ in quantum field theory through type II in perturbative gravity with an observer to type I in the nonperturbative description.",
+    "title": "Proposed hierarchy of regional algebra types",
+    "claim": "The proposed hierarchy runs from type III₁ in quantum field theory through type II in perturbative gravity with an observer to type I in the nonperturbative description.",
     "status": "proposed",
     "inputs": [],
     "credit": [
@@ -4651,7 +4651,7 @@
   {
     "id": "f85",
     "title": "A single asymptotic JT boundary",
-    "claim": "In the two-sided JT model coupled to matter, the review cites a type II∞ factor for one asymptotic boundary, with the other boundary in its commutant. The single-diamond construction gives type I∞ for a different algebra.",
+    "claim": "In two-sided JT gravity coupled to matter, the algebra of one asymptotic boundary is reported to be a type II∞ factor, with the other boundary in its commutant. The single-diamond construction gives type I∞ for a different algebra.",
     "status": "reported",
     "inputs": [
       "f71"
@@ -4662,8 +4662,8 @@
   },
   {
     "id": "f86",
-    "title": "A two-sided JT test",
-    "claim": "The review proposes computing the algebra of one side on the glued two-sided JT Hilbert space to compare the two choices of regional algebra.",
+    "title": "Regional algebras in two-sided JT gravity",
+    "claim": "Do the two choices of regional algebra agree on one side of the glued two-sided JT Hilbert space?",
     "status": "proposed",
     "inputs": [
       "f82",
@@ -4712,7 +4712,7 @@
   {
     "id": "f90",
     "title": "Could log clock time transform by translation?",
-    "claim": "Since a corner boost rescales the affine parameter, the review suggests that the logarithm of the clock reading may transform covariantly under boosts and that projecting to the allowed window may break this covariance. Both assertions are unchecked.",
+    "claim": "A corner boost rescales the affine parameter. Does the logarithm of the clock reading transform covariantly under this boost, and does projection to the allowed window break that covariance?",
     "status": "proposed",
     "inputs": [
       "f88",
@@ -4805,7 +4805,7 @@
   {
     "id": "n17",
     "title": "Finite model for generator focusing",
-    "claim": "The reviewer interprets ∑ₖ pₖΞₖ, with nonnegative weights summing to one and Hermitian matrices Ξₖ, as a finite model for the focusing operator sampled along a single generator.",
+    "claim": "The weighted sum ∑ₖ pₖΞₖ, with nonnegative weights summing to one and Hermitian matrices Ξₖ, can model the focusing operator sampled along one generator.",
     "status": "proposed",
     "inputs": [],
     "credit": [
@@ -4824,8 +4824,8 @@
   },
   {
     "id": "n28",
-    "title": "Version 3 pair norm and normalization",
-    "claim": "Identifying the individual overlap moduli with cₖ² gives ‖ψ₂,ₙ‖² ≤ π²/(12s²) for positive s. The notes use one quarter of the normalization in (4.39). This comparison uses the sum of moduli.",
+    "title": "Pair norm bound from overlap moduli",
+    "claim": "Identifying the individual overlap moduli with cₖ² gives ‖ψ₂,ₙ‖² ≤ π²/(12s²) for positive s. This bound uses one quarter of the normalization in (4.39). This comparison uses the sum of moduli.",
     "status": "conditional",
     "inputs": [
       "d003"
@@ -4848,8 +4848,8 @@
   },
   {
     "id": "n31",
-    "title": "Why the signs of the cubic terms differ",
-    "claim": "The reviewer attributes the opposite sign in (4.40) to the change from a version 1 overlap to a version 3 commutator.",
+    "title": "Cubic sign in the overlap and commutator",
+    "claim": "The switch from an overlap to a commutator may explain the opposite signs of the cubic terms in (4.40).",
     "status": "proposed",
     "inputs": [
       "l023"
@@ -4871,7 +4871,7 @@
   {
     "id": "n36",
     "title": "One-generator clock integral",
-    "claim": "The reviewer interprets the finite matrix sum ∑ₖ Δₖ exp(Ξₖ) as a Riemann sum for the inner integral along one generator in (5.4). It omits the corner density factors.",
+    "claim": "The finite matrix sum ∑ₖ Δₖ exp(Ξₖ) can approximate the inner integral along a single generator in (5.4) as a Riemann sum. It omits the corner density factors.",
     "status": "proposed",
     "inputs": [],
     "credit": [
@@ -4942,8 +4942,8 @@
   },
   {
     "id": "n63",
-    "title": "Two decompositions of the same coefficient",
-    "claim": "Version 3 obtains 257/90 as 167/90 + 1. The Lean calculation arrives at the same number as 106/45 + 1/2.",
+    "title": "Equivalent decompositions of the coefficient 257/90",
+    "claim": "The two decompositions agree exactly, 167/90 + 1 = 106/45 + 1/2 = 257/90.",
     "status": "reported",
     "inputs": [
       "ent-coefficient"
@@ -4954,8 +4954,8 @@
   },
   {
     "id": "n72",
-    "title": "Unresolved origin of the exchange condition",
-    "claim": "The reviewer could not identify which amplitude axiom of Appendix E implies the exchange inequality used by the Lean argument.",
+    "title": "Amplitude axioms and the exchange inequality",
+    "claim": "Which amplitude axiom in Appendix E, if any, implies the exchange inequality required by the Lean argument?",
     "status": "open",
     "inputs": [
       "d001"
@@ -4966,8 +4966,8 @@
   },
   {
     "id": "n74",
-    "title": "Missing Fock-space clock construction",
-    "claim": "The source does not construct the unbounded clock operator on the incoming Fock space or its spectral projection onto a bounded clock interval.",
+    "title": "Clock operator on incoming Fock space",
+    "claim": "How can the unbounded clock operator on the incoming Fock space and its spectral projection onto a bounded clock interval be constructed?",
     "status": "reported",
     "inputs": [],
     "credit": [
