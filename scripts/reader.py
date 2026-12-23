@@ -151,7 +151,24 @@ def check(tree=None):
     print("Reader verified", lock["summary"])
 
 
+AUDIT_BASE = None
+
 def audit(folder):
+    if AUDIT_BASE:
+        # A documentation-only release can reuse the locked evidence for
+        # identical source, toolchain, dependency and checker inputs.
+        expected=json.loads(read(LOCK,AUDIT_BASE))["inputs"]
+        current=inventory()
+        def relevant(k):
+            return (k.endswith((".lean","lean-blocks.json")) or
+                    k in ("lean-toolchain","lake-manifest.json","scripts/audit_reader.py"))
+        subset={k:v for k,v in expected.items() if relevant(k)}
+        require(subset and subset=={k:v for k,v in current.items() if relevant(k)},
+                "Lean inputs changed. Run a fresh audit.")
+        for k in subset:
+            require(digest(read(k,AUDIT_BASE))==subset[k], "Stale audit base: "+k)
+        print("Reusing unchanged Lean evidence from",AUDIT_BASE,folder.name)
+        return
     subprocess.run([sys.executable,"-B",str(ROOT/"scripts/audit_reader.py"),
                     str(folder),"--check"],cwd=ROOT,check=True)
 
@@ -218,7 +235,8 @@ def add_update(s, event, reviews):
         if "page" in c or "anchor" in c:
             anchor="page="+str(c["page"]) if "page" in c else c["anchor"]
             if "anchor" in c:
-                require("\n## "+anchor.upper()+"\n" in (folder/event["note"]).read_text(),"Missing note heading "+anchor)
+                headings = re.findall(r"^## (.+)$", (folder/event["note"]).read_text(), re.M)
+                require(any(h == anchor.upper() or re.sub(r"[^a-z0-9 -]", "", h.lower()).replace(" ", "-") == anchor for h in headings), "Missing note heading "+anchor)
             inputs=([block_ids.get(k,k) for k in graph[c["block"]]] if "block" in c else c["inputs"])
             s["records"].append(dict(common,kind="Notes",doc=prefix+event["note"],
                 inputs=inputs,status=c.get("status","reported"),file_label=name+"/"+event["note"],
@@ -257,7 +275,7 @@ def build():
         require(initial.get(path)==sha, "Historical source changed. Record a reviewed revision first: "+path)
     roots=tuple("docs/"+e["directory"]+"/" for e in manifest["updates"])
     for path in initial.keys()-frozen.keys():
-        require(path.startswith(roots) or path in {RELEASES,"scripts/reader.py","scripts/audit_reader.py","docs/reader/evidence.js"},
+        require(path.startswith(roots) or path in {RELEASES,".openphysics/research/README.md","scripts/reader.py","scripts/audit_reader.py","docs/reader/evidence.js"},
                 "Register a reader update for "+path)
     audit(ROOT/"docs/diamond")
     with tempfile.TemporaryDirectory() as td:
@@ -265,6 +283,7 @@ def build():
         page.write_bytes(read(PAGE,V5))
         s=project(page)
     install(s,ROOT/"docs/diamond",CLOCK,"2026-12-21T04:18:28Z")
+    s["aliases"]["bench-research"]="Theory Bench research agents"
     s["plans"]["All"].update(manifest["plan"])
     reviews=[]
     for event in manifest["updates"]:
@@ -339,9 +358,14 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action",choices=["check","build"])
     parser.add_argument("--tree")
+    parser.add_argument("--reuse-audits-from")
     args=parser.parse_args()
     if args.action=="build":
         require(not args.tree,"Build from a checkout")
+        if args.reuse_audits_from:
+            AUDIT_BASE=args.reuse_audits_from
+            require(re.fullmatch("[a-f0-9]{40}",AUDIT_BASE), "Supply a full audit base")
+            git("merge-base","--is-ancestor",AUDIT_BASE,"HEAD")
         build()
     else:
         check(args.tree)

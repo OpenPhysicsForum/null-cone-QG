@@ -1,5 +1,6 @@
 {
   "inputs": {
+    ".openphysics/research/README.md": "cb9ccc1f10361b7fea8943ab4c510f32bc3b35136dbb5fdcac2011dbaade8e75",
     "AxiomCheck.lean": "2ad5f19cc52f97ce15434c605c6a367ac80707054e68d0e64629de018ca2745d",
     "Challenge.lean": "b03f362ffc00ed38fa250f5a9520470d9443ba704ca36377753d48da9735efd9",
     "Chandrasekaran2026.lean": "f13c8b2a25a4fe656d206461a2bf6d683e7705e91abc83f8223465d419d19c2a",
@@ -63,6 +64,9 @@
     "docs/diamond/factor-graph.tex": "05d21925ed5a390bc0286343da85a5498a49930470f8396767569249115fc9b9",
     "docs/diamond/lean-blocks.json": "2bb67688344a4e29d600094e34b3e6553b2afb3b06682e96fc6301b95b8a9f84",
     "docs/diamond/window-graph.tex": "3a41e8bf7f278a95e60c8a795a7ab519c142563b10e5031b0ae1a07808260378",
+    "docs/exchange/blocks.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/exchange/boundary-exchange.md": "4f7d384b6feaf7a67bfd6b4b3c78ed843d29056924a83f52bf480ca37da8b145",
+    "docs/exchange/cards.json": "0f37c8fceec4ee96fa8614b0865db3e992afe03db48571bb3a96b1c179eecf5f",
     "docs/factor-algebras-review.tex": "1b8f489d610e1a1acf2c92a4701517fcb532d67207083a3dc958a81b45c29f8a",
     "docs/lean-formalizability-notes.tex": "01aa1e3774a57cb0e36798ec7b577a5893f37d937269bb42c19834f88cf694c4",
     "docs/lean-index.md": "c6939b2e468651a6ad0b3717c0f609fff0c5681cc5ceb5de3b0b4e77d9623849",
@@ -78,7 +82,7 @@
     "docs/one-mode/lean-blocks.json": "52004d46cabcddbd87400b2264c90fd2cf71a5ac15f118ec7ba1f215d2c61cb3",
     "docs/one-mode/potential-graph.tex": "e211d24b6ba52f5783ac65ddd93a5867c011f588b1deb28d2bd43bc5543edbf2",
     "docs/reader/evidence.js": "75aadc12a914070f4c45e4352c8990809def6b080314d7e831bd883cb3f3e341",
-    "docs/reader/releases.json": "912cb1b92a8abea44af93e9b6a27c50829597b6bacfe80585e935a4f9bf85d10",
+    "docs/reader/releases.json": "d52cde74d050140f0e5821d26f19a3005968b15d606831993c95069e4a75c2ec",
     "docs/upstream/Cycles.lean": "9edebe46955ec1e7cf58231606eb71c3fe7ac70f0e8b1c9d96382ee2a74a334c",
     "docs/upstream/GNS.lean": "b34060ffaf19f19bd3fc53bf28276b19c030be6b0b6c69a861c7c2d6e9b87ab6",
     "docs/upstream/Gluing.lean": "c7e23a4f9ae8623d4a3ed868d8c8d4b1bda5ae4291c5fe198c3c56e5267e9fe7",
@@ -89,18 +93,18 @@
     "lake-manifest.json": "c58490678dbbcde103f1ad8abefac4cba0047f1ccd516ea0d06d3690a5b5b818",
     "lean-toolchain": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
     "scripts/audit_reader.py": "72e76c5962b2c38526da806cd4ea1e8103be346fe4e1224b59778ead62f1fbf6",
-    "scripts/reader.py": "26e9f886beeb725265e5376185fa22edb3bbb71414edc9f5dde98eee8c6348a6"
+    "scripts/reader.py": "d84fa506a880df487c607cda55146963f2d0aa8391b709cc4c7a45ceaef211f0"
   },
-  "page": "d27058a8685ac52e32f64cf6eb82a69892f785464c3c9f4e3eeb2b623c64c8c6",
+  "page": "4fcd9e50023e787d88ec60031b6633394ba22960dcac522aeef8a6c4810b00b6",
   "summary": {
-    "step": "121",
-    "chips": 506,
-    "links": 836,
+    "step": "exchange",
+    "chips": 509,
+    "links": 837,
     "statuses": {
       "conditional": 97,
       "reported": 197,
       "solved": 182,
-      "proposed": 14,
+      "proposed": 17,
       "open": 16
     },
     "main": [

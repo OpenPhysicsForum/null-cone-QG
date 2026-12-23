@@ -1,0 +1,28 @@
+{
+  "exchange-diagonal": {
+    "code": "C801",
+    "title": "Testing boundary exchange with one positive insertion",
+    "claim": "For a finite positive functional on a unital C*-algebra, the diagonal fourth-moment inequality on all positive elements implies exchange for every pair of insertions.",
+    "inputs": [],
+    "status": "proposed",
+    "anchor": "a-single-insertion-suffices"
+  },
+  "exchange-count": {
+    "code": "C802",
+    "title": "The cyclic state count can grow quadratically",
+    "claim": "If the empty boundary has weight m and exchange holds, the sum of simple block sizes is at most floor(m). The cyclic state space can have dimension floor(m) squared. A spectator multiplicity is unconstrained.",
+    "inputs": [
+      "exchange-diagonal"
+    ],
+    "status": "proposed",
+    "anchor": "which-dimension"
+  },
+  "exchange-pairing": {
+    "code": "C803",
+    "title": "Single-boundary positivity misses a sewing condition",
+    "claim": "The normalized trace on two states is positive on reflected single insertions but gives negative squared norm to the difference of the two four-boundary preparations under the proposed sewing rule.",
+    "inputs": [],
+    "status": "proposed",
+    "anchor": "the-missing-sewing-test"
+  }
+}
