@@ -108,5 +108,17 @@
     "credit": [
       "bench-research"
     ]
+  },
+  {
+    "id": "absolute-exchange",
+    "title": "The threshold for absolute exchange error depends on the empty cylinder",
+    "claim": "On full matrix algebras of fixed positive mass m, the flat density minimizes the worst absolute difference between the mixed contraction and the product of norms. The sharp tolerance for arbitrarily large dimensions is m(1−m) below one half, 1/4 up to one, m²/4 up to four thirds and m(m−1) above that.",
+    "inputs": [
+      "exchange-defect"
+    ],
+    "status": "proposed",
+    "credit": [
+      "bench-research"
+    ]
   }
 ]
