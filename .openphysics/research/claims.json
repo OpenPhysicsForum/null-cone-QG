@@ -120,5 +120,25 @@
     "credit": [
       "bench-research"
     ]
+  },
+  {
+    "id": "area-resolution",
+    "title": "Fine purity tests force discrete area weights",
+    "claim": "For a nonzero finite positive area measure on a compact window, a two-copy ratio at most one along arbitrarily narrow Gaussian widths at each support point forces a finite set of atoms with masses at least one. The converse holds, but integer masses do not follow.",
+    "inputs": [],
+    "status": "proposed",
+    "credit": [
+      "bench-research"
+    ]
+  },
+  {
+    "id": "area-resolution-floor",
+    "title": "Broad area tests can miss a continuous spectrum",
+    "claim": "With variance proportional to the center and the proportionality bounded away from zero, a fixed atom can mask a continuous interval in every two-copy purity test, even as the center approaches zero.",
+    "inputs": [],
+    "status": "proposed",
+    "credit": [
+      "bench-research"
+    ]
   }
 ]

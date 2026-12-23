@@ -5,7 +5,7 @@
       "bench-research"
     ],
     "title": "Boundary exchange, dimension and the cut at the corner",
-    "summary": "A one-sided exchange error below a quarter still bounds dimension for empty-cylinder weight at least one half. A two-sided error has a different threshold. The physical sewing rule remains open.",
+    "summary": "A one-sided exchange error below a quarter still bounds dimension for empty-cylinder weight at least one half. Fine purity tests force discrete weights, while broad tests can hide a continuous interval. The physical sewing rule remains open.",
     "claims": [
       "exchange-diagonal",
       "exchange-count",
@@ -17,7 +17,9 @@
       "cut-regulator",
       "cut-budget",
       "exchange-defect",
-      "absolute-exchange"
+      "absolute-exchange",
+      "area-resolution",
+      "area-resolution-floor"
     ],
     "files": [
       "docs/exchange/boundary-exchange.md",
@@ -26,9 +28,10 @@
       "scripts/test_regulated_cycles.py",
       "scripts/test_cycle_budget.py",
       "scripts/test_exchange_defect.py",
-      "scripts/test_absolute_exchange.py"
+      "scripts/test_absolute_exchange.py",
+      "scripts/test_area_resolution.py"
     ],
-    "at": "2026-12-23T05:24:15-05:00",
+    "at": "2026-12-23T05:33:46-05:00",
     "commits": [
       "38f3d731bdb73ebc30ffb797100020f0a14f138c",
       "8414f3a683a3e3ff11670ced271ee379b3d36254",
@@ -38,7 +41,8 @@
       "f3ba21e8fdf14c6c42e92f19da58ed2284a9bba8",
       "83ed2ab685eb66a2d936d78fed367d46d4611235",
       "325b51d1906b63cc1d9e10abd570d60b0d5a45e7",
-      "27f908827a195ceb1113171db43d6bd1e7605f90"
+      "27f908827a195ceb1113171db43d6bd1e7605f90",
+      "b07e5d5e27d6edfb60a9cc0cb075a8a2f10bbdaf"
     ]
   }
 ]

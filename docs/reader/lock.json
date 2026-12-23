@@ -65,8 +65,8 @@
     "docs/diamond/lean-blocks.json": "2bb67688344a4e29d600094e34b3e6553b2afb3b06682e96fc6301b95b8a9f84",
     "docs/diamond/window-graph.tex": "3a41e8bf7f278a95e60c8a795a7ab519c142563b10e5031b0ae1a07808260378",
     "docs/exchange/blocks.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "docs/exchange/boundary-exchange.md": "a7397682d1116360644a57e5c39007d381cb6ab1b06a66c3a594f536f4748eeb",
-    "docs/exchange/cards.json": "1105b830afbde58fa23413965bb007140871ad1411523f02a30c6c4f94299cd2",
+    "docs/exchange/boundary-exchange.md": "735729ea1bc7e37e952bf791d4310a929ae2d01bb1be49296a5efbdcd43a64b0",
+    "docs/exchange/cards.json": "c0b02a5016fe9d8933a2825a379b00bb5e2694caff7b4a0be975189aeb1f1319",
     "docs/factor-algebras-review.tex": "1b8f489d610e1a1acf2c92a4701517fcb532d67207083a3dc958a81b45c29f8a",
     "docs/lean-formalizability-notes.tex": "01aa1e3774a57cb0e36798ec7b577a5893f37d937269bb42c19834f88cf694c4",
     "docs/lean-index.md": "c6939b2e468651a6ad0b3717c0f609fff0c5681cc5ceb5de3b0b4e77d9623849",
@@ -82,7 +82,7 @@
     "docs/one-mode/lean-blocks.json": "52004d46cabcddbd87400b2264c90fd2cf71a5ac15f118ec7ba1f215d2c61cb3",
     "docs/one-mode/potential-graph.tex": "e211d24b6ba52f5783ac65ddd93a5867c011f588b1deb28d2bd43bc5543edbf2",
     "docs/reader/evidence.js": "75aadc12a914070f4c45e4352c8990809def6b080314d7e831bd883cb3f3e341",
-    "docs/reader/releases.json": "b662e8578776c07b761132287a4d01b58fa8b4dfa61e61568c46897809cfc1ed",
+    "docs/reader/releases.json": "0a7dc63d16336be8b3c5c8cf116e158a3f3d7495bd6c23a6fc402c7ee3ce8ff2",
     "docs/upstream/Cycles.lean": "9edebe46955ec1e7cf58231606eb71c3fe7ac70f0e8b1c9d96382ee2a74a334c",
     "docs/upstream/GNS.lean": "b34060ffaf19f19bd3fc53bf28276b19c030be6b0b6c69a861c7c2d6e9b87ab6",
     "docs/upstream/Gluing.lean": "c7e23a4f9ae8623d4a3ed868d8c8d4b1bda5ae4291c5fe198c3c56e5267e9fe7",
@@ -95,16 +95,16 @@
     "scripts/audit_reader.py": "72e76c5962b2c38526da806cd4ea1e8103be346fe4e1224b59778ead62f1fbf6",
     "scripts/reader.py": "d84fa506a880df487c607cda55146963f2d0aa8391b709cc4c7a45ceaef211f0"
   },
-  "page": "412d03ad8622fba7c620faf2afefba05d8916ec37f32c70d074e8a9f8311b92b",
+  "page": "f040119d8c665fe232e776eb40c9dc2d07369bb35eda7bb54b264cc76cbad3f5",
   "summary": {
     "step": "exchange",
-    "chips": 517,
+    "chips": 519,
     "links": 842,
     "statuses": {
       "conditional": 97,
       "reported": 197,
       "solved": 182,
-      "proposed": 25,
+      "proposed": 27,
       "open": 16
     },
     "main": [

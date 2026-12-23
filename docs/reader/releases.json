@@ -143,7 +143,7 @@
       "id": "exchange-diagonal",
       "label": "Boundary exchange",
       "bookmark": "exchange",
-      "at": "2026-12-23T05:24:15-05:00",
+      "at": "2026-12-23T05:33:46-05:00",
       "author": "Theory Bench research agents",
       "credit": "bench-research",
       "section": "sec-5",
@@ -152,11 +152,11 @@
       "rows": {
         "Notes": [
           "Boundary exchange, dimension and the cut at the corner",
-          "A one-sided exchange error below a quarter still bounds dimension for empty-cylinder weight at least one half. A two-sided error has a different threshold. The physical sewing rule remains open."
+          "A one-sided exchange error below a quarter still bounds dimension for empty-cylinder weight at least one half. Fine purity tests force discrete weights, while broad tests can hide a continuous interval. The physical sewing rule remains open."
         ]
       },
       "reviewed": {
-        "boundary-exchange.md": "a7397682d1116360644a57e5c39007d381cb6ab1b06a66c3a594f536f4748eeb",
+        "boundary-exchange.md": "735729ea1bc7e37e952bf791d4310a929ae2d01bb1be49296a5efbdcd43a64b0",
         "blocks.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
       }
     }
