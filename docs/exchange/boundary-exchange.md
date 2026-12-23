@@ -42,12 +42,79 @@ Indeed $x\mapsto xξ$ is injective on $M$ by the positive definite block densiti
 
 For the full algebra $B(\mathcal H)$ and $m>0$ there is a direct check. In infinite dimension choose arbitrarily many isometries $v_i$ with orthogonal ranges $p_i$. Exchange with $a=v_i,b=p_i$ gives $m≤mτ(p_i)$, impossible after summing. In finite dimension any unit rank-one projection $p$ is the range of a partial isometry from a rank-one projection of positive weight. The same cancellation gives $τ(p)≥1$. Hence $\dim\mathcal H≤N$. This removes the separate rank-one faithfulness hypothesis used in [ExchangeTrace.lean](../../Chandrasekaran2026/CausalDiamond/FiniteDimension/ExchangeTrace.lean) at the level of an informal proof.
 
-## What the diamond argument uses
+## Which limit closes the diamond?
 
-[Chandrasekaran, v5, §§4.8 and 5.4](https://arxiv.org/abs/2611.34924v5) uses a different test. Suppose the diamond Hilbert space were infinite dimensional. Group an orthonormal basis into cycles so that at most one vector per cycle lies outside a narrow area interval. The paper constructs an insertion $X$ with positive uncut amplitude. Equation (5.54) gives a nonpositive amplitude for every nonempty finite union of complete cycles.
+Boundary exchange and the finite-dimension argument are separate questions. The two-state test above addresses only the first. In [Chandrasekaran v5](https://arxiv.org/abs/2611.34924v5), the two sides of Figure 32 describe the same experiment. On the left a bounded insertion has a positive amplitude. On the right every finite sum over complete cycles has a nonpositive amplitude. If these sums recover the experiment, an infinite-dimensional diamond is impossible.
 
-Why can the terms be grouped this way? If the two sides of the cut prepare finite-norm vectors $u,v$ in the same space, then
+The word **every** matters. We can weaken the numerical estimate on the states and still get a contradiction. But knowing the answer along a single sequence of cutoffs can give the wrong sign.
+
+## The two sums
+
+Write $C=C_b$, $W=C^\dagger C$. For a finite set $F$ of basis labels put
+
 $$
-\sum_i |\langle u,e_i\rangle\langle e_i,v\rangle| \leq \|u\|\,\|v\|.
+v_F=\sum_{i\in F} C e_i\otimes\bar e_i,\qquad
+w_F=\|v_F\|^2=\sum_{i\in F}\langle e_i,W e_i\rangle,\qquad
+q_X(F)=\langle v_F,Xv_F\rangle .
 $$
-By (4.57)–(4.58), summing over all the cycles must recover the uncut amplitude. A limit of nonpositive numbers cannot be positive. The physical inputs to check are the applicability of that gluing law with $X$ inserted and the uniform sign estimate over finite unions. This step does not require the four-boundary exchange inequality. The two-state example above tests C452 separately and gives no counterexample to the v5 argument.
+
+These are the unnormalized quantities in (5.47), (5.54) and (D.22). For self-adjoint $X$ and disjoint sets $F,G$,
+
+$$
+q_X(F\cup G)-q_X(F)-q_X(G)=2\operatorname{Re}\langle v_F,Xv_G\rangle.
+$$
+
+A single sum of the form $\langle u,P_F v\rangle$ in (4.57) is additive. The paired sum can have interference. Two cuts **can** handle interference. For fixed finite-norm end vectors and bounded $B$, the estimate behind (4.59) gives
+
+$$
+|\langle u,(B-QBP)v\rangle|
+\le \|u\|\big(\|(1-Q)Bv\|+\|B\|\|(1-P)v\|\big).
+$$
+
+Thus the two projections can approach the identity independently. The issue is identifying those fixed vectors and maps for the physical closure. Simply taking $v_F$ as an end vector fails when $w_F$ grows without bound.
+
+## A trace criterion
+
+Let the area variable $s$ be bounded and self-adjoint. Let $C$ be bounded, $O$ bounded and self-adjoint, and $U$ the boost on the conjugate factor with phase $\eta s/(2\pi)$. Fix $t>0$ and put $X=U^\dagger O U-O-tI$. In (5.53) one takes $t=\delta_\eta/2$.
+
+**Claim.** If $W$ has finite trace, $q_X(F)$ converges to a finite, basis-independent limit as all finite subsets are included. Conversely, if $W$ has infinite trace, there is a basis in which, beyond *any* prescribed finite set, $q_X$ is unbounded below. It suffices to require an eventual lower bound for the full directed sum in each basis to force finite trace.
+
+For the forward direction, $C$ is Hilbert–Schmidt. Its vectorization is independent of basis with the conjugate pairing, and the squared norm of the omitted tail is the omitted weight. Boundedness of $X$ gives the limit.
+
+For the converse, partition the spectrum into finitely many intervals of radius at most $h$, with $K h<t$ and $K=|\eta|\|O\|/\pi$. Take a basis adapted to the spectral subspaces. Some interval carries infinite diagonal weight. For any finite set $G$ in that interval the boost, after removing the central phase, moves $v_G$ by at most $|\eta|h\|v_G\|/(2\pi)$. Hence
+
+$$
+q_X(G)\le -(t-Kh)w_G .
+$$
+
+Fix any finite seed $F$. Add disjoint finite sets $G$ from this interval with arbitrarily large weight. The cross term costs at most $2\|X\|\sqrt{w_F w_G}$, so
+
+$$
+q_X(F\cup G)\le q_X(F)+2\|X\|\sqrt{w_F w_G}-(t-Kh)w_G\longrightarrow-\infty .
+$$
+
+This needs neither a common eigenbasis of $s$ and $W$ nor a positive lower bound on $W$. The latter enters when turning finite trace into finite **dimension**. With $W\ge aI$, $a=e^{-s_*}m_{b,D}>0$ from (5.46c), one gets $\dim H_D\le\operatorname{Tr}(W)/a$. Without the floor, weights $2^{-j}$ for $j\ge1$ give finite trace in infinite dimension.
+
+## How much error can the cycle argument tolerate?
+
+For the cycles in (D.25), at most one weight per cycle lies outside the chosen interval, with weight at most one. The other $r-1$ weights are at least $a$. The outside fraction is therefore at most $f=1/(1+a(r-1))$. In an interval of radius $h\le s_*$, equation (5.48) gives the margin
+
+$$
+b=t-K\sqrt{h^2+(s_*^2-h^2)f}.
+$$
+
+Choose $h$ small and then $r$ large so $b>0$. Every finite union of cycles of rank $n$ satisfies $q_X\le -b w_F\le-abn$. A fixed positive uncut value $Z$ would require an absolute discrepancy of at least $Z+abn$. Even an error $o(n)$ along these unions gives a contradiction. This last estimate concerns **unnormalized** amplitudes with all physical parameters held fixed.
+
+## A cutoff that hides the problem
+
+Pair the basis labels as $(0,1),(2,3),\ldots$. Take $C=I$ and a boost acting by $+1,-1$ on each conjugate pair. These phases come from a bounded two-valued area operator. Write $S$ for the swap in a pair. Use the product observable
+
+$$
+O=\left(\bigoplus_j -\tfrac{\gamma_j}{2}S\right)\otimes
+\left(\bigoplus_j S\right),\qquad
+\gamma_0=1,\quad\gamma_{j>0}=\tfrac12,\quad t=\tfrac12 .
+$$
+
+The boost flips the sign of $O$. Each complete pair contributes $2\gamma_j-1$ to $q_X$ and each singleton contributes $-1/2$. The first $n$ complete pairs give **1**. Add the even label from each of the next $n$ pairs and the answer becomes **$1-n/2$**. Both families are nested and exhaust the same basis. The [exact arithmetic test](../../scripts/test_sewing_limits.py) checks the contractions directly.
+
+This example separates cutoff prescriptions. It does not realize the gravitational preparation or disprove the paper. The physical question is whether the geometry with the specified insertion enforces convergence for the cycle sums of Figure 32, or the stronger unrestricted gluing used in the trace criterion. A proof that identity closure already has finite weight would also settle the dimension bound directly. Invoking (5.55) for that purpose would assume the conclusion.
