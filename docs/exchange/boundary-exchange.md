@@ -215,3 +215,33 @@ In infinite dimension choose $N$ isometries onto mutually orthogonal subspaces. 
 **What the physics would have to supply.** If both squared norms differ from $P=τ(a^*a)τ(b^*b)$ by at most $δ$ and the real mixed overlap differs from $Q=τ(a^*bb^*a)$ by at most $δ$, positivity gives $Q-δ\le P+δ$. The dimension estimate then applies with $ε=2δ$ if the errors are uniform over contractions and the preparations share one positive inner product. Checking a few insertions cannot establish this uniform statement.
 
 [Exact finite tests](../../scripts/test_exchange_defect.py)
+
+## An error in the inequality or an error in the equality?
+
+Exchange asks for $Q\le P$. Requiring $|Q-P|\le ε$ is a different physical assumption. For example, with the ordinary trace on two states and $a=b=I$ we get $P=4$ and $Q=2$. The inequality holds, but the difference has magnitude two. Accuracy of the three entries in the proposed Gram matrix would bound the violation of the inequality. It would not force the two preparations to be almost identical.
+
+For finite matrices keep the preceding notation. The opposite signed maximum over contractions is
+$$
+\sup(P-Q)=\max_{0\le r\le n}
+\left[U_r U_{n-r}+(U_r-1)_+ L_r\right].
+$$
+
+To see this, fix $a$ and again take $b$ to be a partial isometry. Its initial space can maximize $τ(e)$ independently of its final space, so take $τ(e)=U_r$. The expression to maximize is $τ(a^*(U_r I-f)a)$. If $U_r\le1$, discard the nonpositive part on the range of $f$ and send the highest-weight $n-r$ directions isometrically into its complement, killing the rest. If $U_r>1$, write the operator as $(U_r-1)I+(I-f)$. The upper bound $(U_r-1)m+U_{n-r}$ is attained by extending the same isometry to a unitary.
+
+At fixed $m$ both signed maxima are minimized by the flat spectrum. For the second one use that $p u+(p-1)_+(m-u)$ is increasing in $p,u$ on $0\le p,u\le m$, with $p=U_r$ and $u=U_{n-r}$. In the flat case put $z=mr/n$. The two expressions to maximize over that grid are $z(1-z)$ and $z(m-z)+(z-1)_+z$. The grids become dense in $[0,m]$. Their continuous maxima give the threshold
+
+$$
+E(m)=
+\begin{cases}
+m(1-m),&0<m<1/2,\\
+1/4,&1/2\le m\le1,\\
+m^2/4,&1<m\le4/3,\\
+m(m-1),&m>4/3.
+\end{cases}
+$$
+
+For the second expression the branch below $z=1$ is a parabola with vertex at $m/2$. Above one the maximum is at $z=m$. Comparing these two values gives the break at $4/3$. The first expression controls the threshold up to $m=1$.
+
+Consequently, arbitrarily large **finite** matrix dimensions are compatible with the absolute bound exactly when $ε\ge E(m)$. At equality the flat spectrum works in every dimension. Below the threshold, a nearest grid point loses at most $m^2/(4n^2)$ at an interior maximum, and the endpoints are exact. This yields $n\le m/(2\sqrt{E(m)-ε})$ whenever the bound is feasible. This statement concerns the matrix model. It does not supply a gravitational sewing rule.
+
+[Exact tests for both signs](../../scripts/test_absolute_exchange.py)
