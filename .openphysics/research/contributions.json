@@ -4,20 +4,28 @@
     "authors": [
       "bench-research"
     ],
-    "title": "Which states does boundary exchange count?",
-    "summary": "Testing one positive insertion suffices for exchange on a unital C*-algebra. A two-state model isolates the extra sewing condition. Its validity in the physical diamond remains open.",
+    "title": "Which limits recover the diamond amplitude?",
+    "summary": "Two exhaustive cutoffs can give opposite signs. A uniform lower bound on centered sums forces finite trace. The physical gluing argument still needs the correct cutoff prescription.",
     "claims": [
       "exchange-diagonal",
       "exchange-count",
-      "exchange-pairing"
+      "exchange-pairing",
+      "cut-interference",
+      "cut-trace",
+      "cut-error",
+      "cut-pairs"
     ],
     "files": [
       "docs/exchange/boundary-exchange.md",
-      "scripts/test_boundary_exchange.py"
+      "scripts/test_boundary_exchange.py",
+      "scripts/test_sewing_limits.py"
     ],
-    "at": "2026-12-23T03:44:17-05:00",
+    "at": "2026-12-23T04:22:48-05:00",
     "commits": [
-      "38f3d731bdb73ebc30ffb797100020f0a14f138c"
+      "38f3d731bdb73ebc30ffb797100020f0a14f138c",
+      "8414f3a683a3e3ff11670ced271ee379b3d36254",
+      "82bb4cc2f013593ffb39337a2ecb825be743b137",
+      "04c996d9a1604857b02b5dd95143cedffd461a67"
     ]
   }
 ]

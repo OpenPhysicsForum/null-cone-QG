@@ -30,5 +30,49 @@
     "credit": [
       "bench-research"
     ]
+  },
+  {
+    "id": "cut-interference",
+    "title": "Interference between the two copies of the cut",
+    "claim": "The paired cut amplitude contains cross terms between disjoint basis sets. Representing it by a single additive basis sum requires their real parts to vanish.",
+    "inputs": [],
+    "status": "proposed",
+    "credit": [
+      "bench-research"
+    ]
+  },
+  {
+    "id": "cut-trace",
+    "title": "A lower bound on centered cut amplitudes forces finite trace",
+    "claim": "For bounded area, bounded preparation and a bounded self-adjoint observable, finite trace of the preparation weight is equivalent to an eventual lower bound on the centered boost difference summed over all finite subsets in every paired basis, at fixed positive subtraction.",
+    "inputs": [
+      "cut-interference"
+    ],
+    "status": "proposed",
+    "credit": [
+      "bench-research"
+    ]
+  },
+  {
+    "id": "cut-error",
+    "title": "Sublinear gluing errors preserve the sign contradiction",
+    "claim": "With a uniform positive weight floor and a strict boost margin, the unnormalized amplitude on any finite union of complete cycles is negative by at least a fixed positive constant times its rank. Sublinear errors cannot restore a fixed positive uncut value.",
+    "inputs": [],
+    "status": "proposed",
+    "credit": [
+      "bench-research"
+    ]
+  },
+  {
+    "id": "cut-pairs",
+    "title": "Two exhaustive cutoffs give incompatible limits",
+    "claim": "For a bounded product observable with a two-phase boost and unit weights, one increasing sequence of finite projections gives a constant positive centered amplitude while another tends to minus infinity.",
+    "inputs": [
+      "cut-interference"
+    ],
+    "status": "proposed",
+    "credit": [
+      "bench-research"
+    ]
   }
 ]
