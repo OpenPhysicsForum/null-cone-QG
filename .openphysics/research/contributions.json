@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "exchange-diagonal",
+    "authors": [
+      "bench-research"
+    ],
+    "title": "Which states does boundary exchange count?",
+    "summary": "Testing one positive insertion suffices for exchange on a unital C*-algebra. A two-state model isolates the extra sewing condition. Its validity in the physical diamond remains open.",
+    "claims": [
+      "exchange-diagonal",
+      "exchange-count",
+      "exchange-pairing"
+    ],
+    "files": [
+      "notes/boundary-exchange.md",
+      "scripts/test_boundary_exchange.py"
+    ],
+    "at": "2026-12-23T03:44:17-05:00",
+    "commits": [
+      "38f3d731bdb73ebc30ffb797100020f0a14f138c"
+    ]
+  }
+]
