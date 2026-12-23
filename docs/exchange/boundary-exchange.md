@@ -279,3 +279,35 @@ $$
 Thus $g≤M g(1)≤\int g\,dN$ on the full support. Multiplication by $g$ and integration give $R≤1$ for every tested center, despite the continuous interval. Near $b=0$ the width even tends to zero, but the center moves away from that interval.
 
 The restriction $λ≥λ_0$ belongs to this example. If the exact ratio bound is available for every positive $λ$ at fixed positive $b$, the first argument applies there. For the endpoint zero choose $λ=1$ and let $b$ decrease to zero. Then $g(s)=e^{-b/2}e^{-s^2/(2b)}$, exactly the endpoint Gaussian up to a constant that cancels. A semiclassical estimate at fixed $λ$ as the window grows does not by itself justify shrinking $λ$ in a fixed window. The four-boundary overlap remains a separate question.
+
+## Can a change of normalization save exchange?
+
+Take two states with areas $s_0<s_1$ and center the Gaussian at $s_0$. With the boost weight and preparation in (5.36)–(5.38) of arXiv:2611.34924v5, the ratio of the larger to the smaller weight is
+$$
+R=\exp\left(s_1-s_0+\frac{(s_1-s_0)^2}{2σ^2}\right).
+$$
+Assume the closing functional is a common positive scalar times this weighted trace, and allow all matrix contractions. The scalar may depend on the width. It changes the empty weight $m$, but leaves $R$ unchanged.
+
+For a density $ρ≥0$ let $τ(x)=\operatorname{Tr}(ρx)$, $m=τ(I)$ and
+$$
+D=\sup_{\|a\|,\|b\|≤1}\left[τ(a^*bb^*a)-τ(a^*a)τ(b^*b)\right].
+$$
+Let $U_r,L_r$ be the sums of the largest and smallest $r$ eigenvalues. We have $D=\max_r U_r(1-L_r)$, including rank zero. For the lower bound take $a$ to be the projection onto the heaviest $r$ states and $b$ a partial isometry from the lightest $r$ states onto them. For the upper bound fix $a$ and both singular bases of $b$. The expression is linear in each squared singular value of $b$, so its maximum occurs at zeros and ones. Now $b^*b$ and $bb^*$ are rank-$r$ projections. Thus $τ(b^*b)≥L_r$, and $0≤τ(a^*bb^*a)≤U_r$ because $a^*bb^*a$ is a positive contraction of rank at most $r$. Replacing $τ(a^*a)$ by the smaller $τ(a^*bb^*a)$ bounds the difference by $U_r(1-L_r)$ when $L_r≤1$, and by zero otherwise. For the normalized trace this reduces to maximizing $(r/n)(1-r/n)$ over integer ranks.
+
+Exact exchange requires each state to weigh at least one. The least possible empty weight is therefore $1+R$, attained by giving the lighter state weight one. Fixing $m=1$ instead gives a worst violation $(R/(1+R))^2$, which approaches one.
+
+## Even approximate exchange puts a floor under every weight
+
+For any finite spectrum with $m≥1/2$ and one-sided defect $D≤ε<1/4$, **each eigenvalue is at least $\sqrt{1-4ε}$**. This strengthens the dimension bound by detecting even one state of small weight.
+
+Write $u=(1-\sqrt{1-4ε})/2$ and $v=1-u$. A projection of weight $t$ used for both insertions gives $t(1-t)≤ε$, so no projection weighs strictly between $u$ and $v$.
+
+Take the first rank $r$ at which the sum $U_r$ of the largest weights reaches $1/2$. Then $U_{r-1}≤u$ and $U_r≥v$. The exchange test between the largest and smallest rank-$r$ spaces gives
+$$
+U_r(1-L_r)≤ε=uv,\qquad L_r≥v.
+$$
+One candidate for the lightest rank-$r$ space uses the top $r-1$ eigenvectors and a lightest eigenvector chosen orthogonal to them. Hence $L_r≤U_{r-1}+w_{\min}$. Subtraction gives the claimed floor. The normalized trace in odd dimension $n$ attains equality at $ε=(1-1/n^2)/4$.
+
+For the two areas above this forces $m≥(1+R)\sqrt{1-4ε}$. Thus even a width-dependent normalization cannot keep the empty weight bounded above and at least one half at fixed accuracy as $σ$ tends to zero. Letting the whole functional tend to zero would evade this test.
+
+This obstruction concerns the proposed weighted closure. It neither identifies the physical four-boundary functional nor assumes that the semiclassical preparation can reach arbitrarily small widths. At any one accessible width it gives a finite test of the normalization.
