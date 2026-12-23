@@ -21,3 +21,5 @@ After saving, set each decision in the private packet and run `python3 maintenan
 ## Titles and descriptions
 
 Write the title and description for a physicist scanning the log. Name the object and the result or open question in a short, distinctive title. In one or two sentences state what changed and the condition, evidence or unresolved step that matters. Keep signs, numbers, scope and uncertainty exact. Distinguish a check, proposal or reference from a proof. Keep researcher names, chip codes, version tags, links and commit boilerplate out of both fields. Use summary for the log description and claim for a self-contained chip statement. Never invent a result to fill a field.
+
+For this public project always substitute the packet's source_id for any Slack permalink in published files. Keep the link in the private review packet only.

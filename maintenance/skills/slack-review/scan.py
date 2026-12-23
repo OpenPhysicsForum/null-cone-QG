@@ -1,5 +1,5 @@
 """Collect authorized Slack messages for local review, then record completed coverage."""
-import argparse, datetime as dt, json, os, re, tempfile, urllib.parse, urllib.request
+import hashlib, argparse, datetime as dt, json, os, re, tempfile, urllib.parse, urllib.request
 from pathlib import Path
 
 UTC=dt.timezone.utc
@@ -29,6 +29,7 @@ def collect(page,channel,start,end):
             messages[key]=dict(ts=key,author=m.get('user'),text=m.get('text',''),
                 files=[f.get('name') for f in m.get('files',[])],thread=m.get('thread_ts'),
                 permalink='https://openphysics.slack.com/archives/'+channel+'/p'+key.replace('.',''),
+                source_id='slack-'+hashlib.sha256((channel+':'+key).encode()).hexdigest()[:24],
                 decision=None)
     # Older roots and replies can be edited after the previous check.
     for root in pages('history',latest=str(end)):
@@ -79,7 +80,8 @@ def main():
         require(decision in ['physics','reference','both','skip','file','duplicate'],'Unreviewed message '+m['ts'])
         if decision in ['physics','reference','both','duplicate']:
             link='https://openphysics.slack.com/archives/'+channel+'/p'+m['ts'].replace('.','')
-            require(link in notes,'Missing source in slack.md: '+m['ts'])
+            source='slack-'+hashlib.sha256((channel+':'+m['ts']).encode()).hexdigest()[:24]
+            require(source in notes and link not in notes,'Check public source ID in slack.md: '+m['ts'])
     lock=state_path.with_suffix('.lock')
     with lock.open('x'):
         try:
