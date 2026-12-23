@@ -5,7 +5,7 @@
       "bench-research"
     ],
     "title": "Boundary exchange, dimension and the cut at the corner",
-    "summary": "For empty weight at least one half, approximate exchange bounds each state weight from below. Narrow area windows then drive up the normalization cost. Fine purity tests force discrete weights. The physical sewing rule remains open.",
+    "summary": "For empty weight at least one half, approximate exchange bounds each state weight from below. Narrow area windows then drive up the normalization cost. Four noisy traces can detect a larger violation than two. The physical sewing rule remains open.",
     "claims": [
       "exchange-diagonal",
       "exchange-count",
@@ -21,7 +21,8 @@
       "area-resolution",
       "area-resolution-floor",
       "exchange-weight-floor",
-      "exchange-weight-cost"
+      "exchange-weight-cost",
+      "exchange-moments"
     ],
     "files": [
       "docs/exchange/boundary-exchange.md",
@@ -32,9 +33,10 @@
       "scripts/test_exchange_defect.py",
       "scripts/test_absolute_exchange.py",
       "scripts/test_area_resolution.py",
-      "scripts/test_weight_floor.py"
+      "scripts/test_weight_floor.py",
+      "scripts/test_moment_certificate.py"
     ],
-    "at": "2026-12-23T05:41:53-05:00",
+    "at": "2026-12-23T05:49:03-05:00",
     "commits": [
       "38f3d731bdb73ebc30ffb797100020f0a14f138c",
       "8414f3a683a3e3ff11670ced271ee379b3d36254",
@@ -46,7 +48,8 @@
       "325b51d1906b63cc1d9e10abd570d60b0d5a45e7",
       "27f908827a195ceb1113171db43d6bd1e7605f90",
       "b07e5d5e27d6edfb60a9cc0cb075a8a2f10bbdaf",
-      "86d296b079c4b083eb9a87f4d702e381b6cbcf2a"
+      "86d296b079c4b083eb9a87f4d702e381b6cbcf2a",
+      "919b8bb5b7a45cd7cf6f717ca2ebcd404479156e"
     ]
   }
 ]

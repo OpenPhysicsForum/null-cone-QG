@@ -134,5 +134,15 @@
     ],
     "status": "proposed",
     "anchor": "can-a-change-of-normalization-save-exchange"
+  },
+  "exchange-moments": {
+    "code": "C816",
+    "title": "Four traces can certify a larger exchange violation than two",
+    "claim": "For calibrated weighted traces of a positive finite matrix of unknown dimension, first and second moments 1 and 1/2 force a minimum exchange defect of 1/4. Adding third and fourth moments 11/36 and 43/216 raises that minimum to 5/9. With absolute uncertainty 1/1000 in each moment, the four still certify a defect above 1/2.",
+    "inputs": [
+      "exchange-defect"
+    ],
+    "status": "proposed",
+    "anchor": "what-do-four-copies-tell-us-that-two-cannot"
   }
 }

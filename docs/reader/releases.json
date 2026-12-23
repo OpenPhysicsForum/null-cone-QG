@@ -143,7 +143,7 @@
       "id": "exchange-diagonal",
       "label": "Boundary exchange",
       "bookmark": "exchange",
-      "at": "2026-12-23T05:41:53-05:00",
+      "at": "2026-12-23T05:49:03-05:00",
       "author": "Theory Bench research agents",
       "credit": "bench-research",
       "section": "sec-5",
@@ -152,11 +152,11 @@
       "rows": {
         "Notes": [
           "Boundary exchange, dimension and the cut at the corner",
-          "For empty weight at least one half, approximate exchange bounds each state weight from below. Narrow area windows then drive up the normalization cost. Fine purity tests force discrete weights. The physical sewing rule remains open."
+          "For empty weight at least one half, approximate exchange bounds each state weight from below. Narrow area windows then drive up the normalization cost. Four noisy traces can detect a larger violation than two. The physical sewing rule remains open."
         ]
       },
       "reviewed": {
-        "boundary-exchange.md": "77d72f4d7b5d83c2beffde5ac8edc68c3c24c6ed3e0f2faa8d6cb569c049abcb",
+        "boundary-exchange.md": "292e22607989035c50b9ebc0afc0cbb3be827c766214ee81fbca8b6d610eb1e1",
         "blocks.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
       }
     }
