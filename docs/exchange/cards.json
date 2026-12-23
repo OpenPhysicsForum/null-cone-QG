@@ -152,5 +152,13 @@
     "inputs": [],
     "status": "proposed",
     "anchor": "which-two-boundaries-do-we-exchange"
+  },
+  "exchange-a-phase-sensitive-test-of-area-coherence": {
+    "title": "A Phase Sensitive Test of Area Coherence",
+    "claim": "If two distinct area eigenstates survive the same clock cutoff and the stated full source algebra is available on both boundaries, a two-boundary interference observable distinguishes the coherent cap preparation from its area-dephased counterpart. Its boost dependence measures their area gap.",
+    "inputs": [],
+    "status": "proposed",
+    "code": "C818",
+    "anchor": "a-phase-sensitive-test-of-area-coherence"
   }
 }

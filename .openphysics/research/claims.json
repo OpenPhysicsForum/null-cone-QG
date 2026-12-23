@@ -186,5 +186,15 @@
     "credit": [
       "bench-research"
     ]
+  },
+  {
+    "title": "A Phase Sensitive Test of Area Coherence",
+    "claim": "If two distinct area eigenstates survive the same clock cutoff and the stated full source algebra is available on both boundaries, a two-boundary interference observable distinguishes the coherent cap preparation from its area-dephased counterpart. Its boost dependence measures their area gap.",
+    "inputs": [],
+    "status": "proposed",
+    "id": "exchange-a-phase-sensitive-test-of-area-coherence",
+    "credit": [
+      "bench-research"
+    ]
   }
 ]
