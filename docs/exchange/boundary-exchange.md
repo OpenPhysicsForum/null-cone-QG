@@ -40,10 +40,14 @@ $$
 
 Indeed $x\mapsto xξ$ is injective on $M$ by the positive definite block densities and has dense, hence full, range. A single $N$ by $N$ matrix algebra with ordinary trace attains both bounds. Acting instead as $a\otimes I_K$ leaves every amplitude unchanged for an arbitrary spectator $K$. Exchange cannot bound that extra multiplicity.
 
-For the full algebra $B(\mathcal H)$ and $m>0$ there is a direct check. In infinite dimension choose arbitrarily many isometries $v_i$ with orthogonal ranges $p_i$. Exchange with $a=v_i,b=p_i$ gives $m≤mτ(p_i)$, impossible after summing. In finite dimension any unit rank-one projection $p$ is the range of a partial isometry from a rank-one projection of positive weight. The same cancellation gives $τ(p)≥1$. Hence $\dim\mathcal H≤N$. This removes the separate rank-one faithfulness hypothesis used in [ExchangeTrace.lean](../Chandrasekaran2026/CausalDiamond/FiniteDimension/ExchangeTrace.lean) at the level of an informal proof.
+For the full algebra $B(\mathcal H)$ and $m>0$ there is a direct check. In infinite dimension choose arbitrarily many isometries $v_i$ with orthogonal ranges $p_i$. Exchange with $a=v_i,b=p_i$ gives $m≤mτ(p_i)$, impossible after summing. In finite dimension any unit rank-one projection $p$ is the range of a partial isometry from a rank-one projection of positive weight. The same cancellation gives $τ(p)≥1$. Hence $\dim\mathcal H≤N$. This removes the separate rank-one faithfulness hypothesis used in [ExchangeTrace.lean](../../Chandrasekaran2026/CausalDiamond/FiniteDimension/ExchangeTrace.lean) at the level of an informal proof.
 
-## What remains for the diamond
+## What the diamond argument uses
 
-[Chandrasekaran, Appendix E, (E.12)](https://arxiv.org/abs/2611.34924v1) counts sectors with integer trace weights. For a positive cylinder $C≥cP_R$ with $c>0$, one has $τ(P_R)≤τ(C)/c$. The bound counts the rank across blocks when each minimal projection weighs at least one. An infinite total trace requires restricting the argument to a finite corner where the sewing test applies.
+[Chandrasekaran, v5, §§4.8 and 5.4](https://arxiv.org/abs/2611.34924v5) uses a different test. Suppose the diamond Hilbert space were infinite dimensional. Group an orthonormal basis into cycles so that at most one vector per cycle lies outside a narrow area interval. The paper constructs an insertion $X$ with positive uncut amplitude. Equation (5.54) gives a nonpositive amplitude for every nonempty finite union of complete cycles.
 
-The decisive physical question is whether the two identical positive insertions admit both sewings with the stated norm and overlap **on the observable algebra of that corner**, and whether the proposed physical states carry additional multiplicities. The abstract theorem supplies neither identification. This leaves C452 open.
+Why can the terms be grouped this way? If the two sides of the cut prepare finite-norm vectors $u,v$ in the same space, then
+$$
+\sum_i |\langle u,e_i\rangle\langle e_i,v\rangle| \leq \|u\|\,\|v\|.
+$$
+By (4.57)–(4.58), summing over all the cycles must recover the uncut amplitude. A limit of nonpositive numbers cannot be positive. The physical inputs to check are the applicability of that gluing law with $X$ inserted and the uniform sign estimate over finite unions. This step does not require the four-boundary exchange inequality. The two-state example above tests C452 separately and gives no counterexample to the v5 argument.
