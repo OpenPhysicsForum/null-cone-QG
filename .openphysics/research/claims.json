@@ -44,7 +44,7 @@
   {
     "id": "cut-trace",
     "title": "A lower bound on centered cut amplitudes forces finite trace",
-    "claim": "For bounded area, bounded preparation and a bounded self-adjoint observable, finite trace of the preparation weight is equivalent to an eventual lower bound on the centered boost difference summed over all finite subsets in every paired basis, at fixed positive subtraction.",
+    "claim": "For bounded preparation and a bounded self-adjoint observable, a uniform lower bound on centered boost sums over all finite extensions of one seed in a sufficiently fine phase-adapted basis gives an explicit finite trace bound. A bound in an arbitrary fixed basis can fail to do so.",
     "inputs": [
       "cut-interference"
     ],
