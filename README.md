@@ -89,3 +89,9 @@ Apache 2.0; see [LICENSE](LICENSE) and the source-file notices.
 ## Project maintenance
 
 [Maintenance tasks](maintenance/README.md) · [Set aside or restore scratch files](maintenance/README.md#scratch-files)
+
+## Research log
+
+Each project stores its [research records](.openphysics/research/) in the same place. The [contribution log](.openphysics/research/contributions.json) links each entry to its Git edits and [claims](.openphysics/research/claims.json). The [Slack record](.openphysics/research/slack.md) preserves provenance. A physics claim from Slack belongs in a linked research note. Its contribution keeps the Slack flag.
+
+Keep outside references in [external/](external/) and retired work in [scratch/](scratch/). Both folders stay outside the current claim view. See [maintenance](maintenance/) for the review workflow.
