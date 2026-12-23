@@ -7,6 +7,7 @@ Ask your agent to **show the maintenance queue**. Choose one task and authorize 
 | Task | When to run | Output |
 |---|---|---|
 | [slack-review](skills/slack-review/SKILL.md) | New discussion or replies | Physics and references in slack.md, with UTC coverage in [slack.json](slack.json) |
+| [file-replacements](skills/file-replacements/SKILL.md) | A revision arrives or a file moves to scratch | Reviewed version links and independent scratch dates |
 | [shared-files](skills/shared-files/SKILL.md) | New uploads | Approved research files linked to their contributions |
 | [log-audit](skills/log-audit/SKILL.md) | After log changes | Missing evidence, attribution and broken references |
 | [claim-review](skills/claim-review/SKILL.md) | After a correction or new result | Claims and dependencies that need another look |

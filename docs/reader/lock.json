@@ -92,11 +92,12 @@
     "external/README.md": "e46f6c397a3e46dc9030bf27f9ed05933afc6321f4c4e8ad0e80ea3f1d364c34",
     "lake-manifest.json": "c58490678dbbcde103f1ad8abefac4cba0047f1ccd516ea0d06d3690a5b5b818",
     "lean-toolchain": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
-    "maintenance/README.md": "d7e5eb82156d3393a08c44b9b0343334fbf1677060c6e88360965747c08ebaa9",
+    "maintenance/README.md": "6ada3506b3d5ba8a33955682f498821fbf4468c430b2146d4bb1a941a10e27f2",
     "maintenance/skills/claim-review/SKILL.md": "6f03eb1460f6e5a8e63803174e755f7c21d7b3bdacfef50bcb50353b26e3709d",
+    "maintenance/skills/file-replacements/SKILL.md": "3ee11980bb43d43e4f7827dc728dfb05dea390f2b7e04a494f752e06a4f48d82",
     "maintenance/skills/log-audit/SKILL.md": "6b9c792736f61ac4b13081c7e29bc4cdf681e79b9700b653043824e5b50699b6",
     "maintenance/skills/openphysics-commit/SKILL.md": "ebb178c50a6a0b7cea3119da89021726d56e01754a631cd8426a887470b7b3be",
-    "maintenance/skills/shared-files/SKILL.md": "04170a7cd0a74e5fb52bd780f615f4c088ff93633aef93e024a9345bda8316c1",
+    "maintenance/skills/shared-files/SKILL.md": "0bfb6316efc58e394c3df35e7d456f255788c342b220983feaba5a0bb286c3b0",
     "maintenance/skills/slack-review/SKILL.md": "e2d8069c313e5061cfd014dea5dc35113885ec665c42e0ac4fd904a87ae4ae23",
     "scratch/README.md": "edb0ba34b52447df614dac822074030062fb896c7712ecc998763111bcce26da",
     "scratch/docs/references/null-cone-v1.md": "a2ec69efe12651e1d4c86cce0ba7399025e464b397baa5c71238d36a6c33aaa3",
@@ -104,7 +105,7 @@
     "scratch/docs/references/null-cone-v3.md": "47c2e1f159946f57baba8f02e15edaf3eeda4c8fe36a4c63829814a89d20c98b",
     "scratch/docs/references/null-cone-v4.md": "6161f458e8f436199c25398bf0513152f808d5be378d0a70f2e041a2fbf9415a",
     "scripts/audit_reader.py": "72e76c5962b2c38526da806cd4ea1e8103be346fe4e1224b59778ead62f1fbf6",
-    "scripts/reader.py": "c90fd033cb7161ed4c71c8d9ad91927f92e5eff1c3fa4de7420a93e88a743794"
+    "scripts/reader.py": "c3f0a149c365b64a60beab5dbf80b21be039bd1edf1d1f559a398e2d7b9b0032"
   },
   "page": "d27058a8685ac52e32f64cf6eb82a69892f785464c3c9f4e3eeb2b623c64c8c6",
   "summary": {

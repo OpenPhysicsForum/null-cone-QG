@@ -263,7 +263,7 @@ def build():
         "docs/references/null-cone-v5.md",
         *(f"scratch/docs/references/null-cone-v{i}.md" for i in range(1, 5)),
         *(f"maintenance/skills/{skill}/SKILL.md" for skill in
-          ("claim-review", "log-audit", "openphysics-commit", "shared-files", "slack-review")),
+          ("file-replacements", "claim-review", "log-audit", "openphysics-commit", "shared-files", "slack-review")),
     }
     for path in initial.keys()-frozen.keys()-records:
         require(path.startswith(roots) or path in {RELEASES,"scripts/reader.py","scripts/audit_reader.py","docs/reader/evidence.js"},

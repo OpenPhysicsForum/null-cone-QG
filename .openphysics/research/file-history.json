@@ -5,7 +5,10 @@
     "scratchAt": "2026-11-30T13:36:58Z",
     "contribution": "v2-1",
     "replacedBy": "v2.pdf",
-    "inferred": true
+    "inferred": true,
+    "documentId": "arXiv:2611.34924",
+    "version": 1,
+    "replacedByVersion": 2
   },
   {
     "path": "v2.pdf",
@@ -13,7 +16,10 @@
     "scratchAt": "2026-12-03T16:42:58Z",
     "contribution": "v3-1",
     "replacedBy": "v3.pdf",
-    "inferred": true
+    "inferred": true,
+    "documentId": "arXiv:2611.34924",
+    "version": 2,
+    "replacedByVersion": 3
   },
   {
     "path": "v3.pdf",
@@ -21,7 +27,10 @@
     "scratchAt": "2026-12-09T03:28:57Z",
     "contribution": "v4-1",
     "replacedBy": "v4.pdf",
-    "inferred": true
+    "inferred": true,
+    "documentId": "arXiv:2611.34924",
+    "version": 3,
+    "replacedByVersion": 4
   },
   {
     "path": "v4.pdf",
@@ -29,6 +38,9 @@
     "scratchAt": "2026-12-14T18:17:07Z",
     "contribution": "v5-1",
     "replacedBy": "v5.pdf",
-    "inferred": true
+    "inferred": true,
+    "documentId": "arXiv:2611.34924",
+    "version": 4,
+    "replacedByVersion": 5
   }
 ]
