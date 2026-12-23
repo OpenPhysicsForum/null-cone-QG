@@ -1356,8 +1356,8 @@
   },
   {
     "id": "l151",
-    "title": "typeI corner of isPure",
-    "claim": "theorem typeI_corner_of_isPure (ω : (ofCStarAlgebra A).State) (hω : ω.IsPure) (K : Submodule ℂ ω.extend.GNS) [CompleteSpace K] [Nontrivial K] [FiniteDimensional ℂ K] : (∀ y : K →L[ℂ] K, ∃ x ∈ ω.extend.gnsAlgebra, compress K x = y) ∧ IsTypeIFactor (⊤ : VonNeumannAlgebra K) ∧ IsSpatialTypeI (⊤ : VonNeumannAlgebra K) (Module.finrank ℂ K)",
+    "title": "Finite-dimensional corner of a pure state",
+    "claim": "For a pure state on a unital C*-algebra and a nonzero finite-dimensional subspace K of its GNS space, compression of the generated von Neumann algebra gives all of B(K), a spatial type I factor of size dim K.",
     "status": "conditional",
     "inputs": [
       "d012",
@@ -1375,8 +1375,8 @@
   },
   {
     "id": "l001",
-    "title": "isTraceClass closedCut iff finiteDimensional",
-    "claim": "lemma isTraceClass_closedCut_iff_finiteDimensional (C : H →L[ℂ] H) {c : ℝ} (hc : 0 < c) (hC : algebraMap ℝ (H →L[ℂ] H) c ≤ star C * C) : IsTraceClass (star C * C) ↔ FiniteDimensional ℂ H",
+    "title": "Trace class criterion for a closed cut",
+    "claim": "If a bounded operator C on H satisfies C†C ≥ cI with c > 0, then C†C is trace class exactly when H is finite dimensional.",
     "status": "checked",
     "inputs": [
       "l108"
@@ -1387,8 +1387,8 @@
   },
   {
     "id": "l002",
-    "title": "finrank le re trace closedCut div",
-    "claim": "lemma finrank_le_re_trace_closedCut_div (C : H →L[ℂ] H) {c : ℝ} (hc : 0 < c) (hC : algebraMap ℝ (H →L[ℂ] H) c ≤ star C * C) (h : IsTraceClass (star C * C)) : (Module.finrank ℂ H : ℝ) ≤ (trace (star C * C) h).re / c",
+    "title": "Dimension bound from the closed cut trace",
+    "claim": "If C†C is trace class and C†C ≥ cI for c > 0, then dim H ≤ Re Tr(C†C)/c.",
     "status": "checked",
     "inputs": [
       "l109"
@@ -1412,8 +1412,8 @@
   },
   {
     "id": "l004",
-    "title": "finrank le card admitted",
-    "claim": "lemma finrank_le_card_admitted {ι : Type*} (b : HilbertBasis (ι →₀ ℕ) ℂ H) {ν : ι → ℝ} {Qstar : ℝ} (hν : ∀ i, 0 < ν i) (hcheap : Set.Finite {i | ν i ≤ Qstar}) (Hs : Submodule ℂ H) [FiniteDimensional ℂ Hs] (hD : ∀ x ∈ Hs, Summable (fun n => Finsupp.weight ν n * ‖inner ℂ (b n) x‖ ^ 2) ∧ ∑' n, Finsupp.weight ν n * ‖inner ℂ (b n) x‖ ^ 2 ≤ Qstar * ‖x‖ ^ 2) : Module.finrank ℂ Hs ≤ (OccupationNumbers.finite_admitted hν hcheap).toFinset.card",
+    "title": "Counting the allowed occupations",
+    "claim": "Suppose νᵢ > 0 and only finitely many νᵢ ≤ Q★. Write wₙ = ∑ᵢ νᵢnᵢ. If ∑ₙ wₙ|⟨bₙ,x⟩|² converges and is at most Q★‖x‖² throughout a finite-dimensional subspace, its dimension is at most the number of occupations with wₙ ≤ Q★.",
     "status": "checked",
     "inputs": [
       "l080",
@@ -1425,8 +1425,8 @@
   },
   {
     "id": "l005",
-    "title": "one le of exchange",
-    "claim": "lemma one_le_of_exchange {τ : 𝓟[ℂ, E →L[ℂ] E]} (hτ : IsExchange τ) {e : E} (he : ‖e‖ = 1) (hne : τ (rankOne ℂ e e) ≠ 0) : 1 ≤ τ (rankOne ℂ e e)",
+    "title": "Minimum nonzero weight of a rank-one projection",
+    "claim": "If a positive functional τ satisfies the exchange inequality and P projects onto a unit vector, then τ(P) ≠ 0 implies τ(P) ≥ 1.",
     "status": "checked",
     "inputs": [
       "d001"
@@ -1437,8 +1437,8 @@
   },
   {
     "id": "l006",
-    "title": "sum rankOne le",
-    "claim": "lemma sum_rankOne_le {ι : Type*} (τ : 𝓟[ℂ, E →L[ℂ] E]) (s : Finset ι) {e : ι → E} (he : Orthonormal ℂ e) : ∑ i ∈ s, τ (rankOne ℂ (e i) (e i)) ≤ τ 1",
+    "title": "Weight bound for rank-one projections",
+    "claim": "For any positive functional τ on bounded operators and finite orthonormal family {eᵢ}, the weights of the projections onto the eᵢ sum to at most τ(I).",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -1447,8 +1447,8 @@
   },
   {
     "id": "l007",
-    "title": "card le of exchange",
-    "claim": "lemma card_le_of_exchange {τ : 𝓟[ℂ, E →L[ℂ] E]} (hτ : IsExchange τ) (hfaith : ∀ e : E, ‖e‖ = 1 → τ (rankOne ℂ e e) ≠ 0) {ι : Type*} (s : Finset ι) {e : ι → E} (he : Orthonormal ℂ e) : (s.card : ℝ) ≤ (τ 1).re",
+    "title": "Size of an orthonormal family under exchange",
+    "claim": "If a positive functional τ satisfies exchange and is nonzero on every rank-one projection, any finite orthonormal family has at most Re τ(I) members.",
     "status": "checked",
     "inputs": [
       "d001",
@@ -1483,8 +1483,8 @@
   },
   {
     "id": "l009",
-    "title": "sum sq div sq sum le",
-    "claim": "lemma sum_sq_div_sq_sum_le {N : ℕ} (hN : 1 ≤ N) (lam : Fin N → ℝ) {c : ℝ} (hc : 0 < c) (hlo : ∀ i, c ≤ lam i) (hhi : ∀ i, lam i ≤ 1) : (∑ i, lam i ^ 2) / (∑ i, lam i) ^ 2 ≤ 1 / (c * N)",
+    "title": "Bound on normalized squared weights",
+    "claim": "For N ≥ 1 real weights satisfying 0 < c ≤ λᵢ ≤ 1, the ratio (∑ᵢ λᵢ²)/(∑ᵢ λᵢ)² is at most 1/(cN).",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -1504,8 +1504,8 @@
   },
   {
     "id": "l011",
-    "title": "natCast le of purity le",
-    "claim": "lemma natCast_le_of_purity_le {N : ℕ} {c r p : ℝ} (hc : 0 < c) (hr : 0 < r) (hp : p ≤ 1 / (c * N)) (hrp : r ≤ p) : (N : ℝ) ≤ 1 / (c * r)",
+    "title": "Inverting a purity bound",
+    "claim": "For c > 0 and positive integer N, if 0 < r ≤ p ≤ 1/(cN), then N ≤ 1/(cr).",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -1527,8 +1527,8 @@
   },
   {
     "id": "l013",
-    "title": "not exists uniform purity bound",
-    "claim": "lemma not_exists_uniform_purity_bound {N : ℕ → ℕ} (hN : ∀ M : ℕ, ∃ k, M < N k) {p : ℕ → ℝ} {c : ℝ} (hc : 0 < c) (hp : ∀ k, p k ≤ 1 / (c * N k)) : ¬ ∃ r > 0, ∀ k, r ≤ p k",
+    "title": "Unbounded dimensions preclude a uniform purity floor",
+    "claim": "If the dimensions Nₖ are unbounded and pₖ ≤ 1/(cNₖ) for every k with fixed c > 0, no positive r satisfies pₖ ≥ r for every k.",
     "status": "checked",
     "inputs": [
       "l011"
@@ -1539,8 +1539,8 @@
   },
   {
     "id": "l014",
-    "title": "pairOverlap succ",
-    "claim": "lemma pairOverlap_succ {s : ℝ} (hs : 0 < s) (k : ℕ) : pairOverlap s (k + 1) = Complex.exp (↑(-(2 / s)) * Complex.I) ^ (k + 1) / ((k + 1 : ℕ) : ℂ) ^ 2 / (2 * s ^ 2)",
+    "title": "Phase and weight of a graviton pair mode",
+    "claim": "For s > 0 and integer n ≥ 1, the pair overlap in mode n is [exp(−2i/s)]ⁿ/(2s²n²).",
     "status": "checked",
     "inputs": [
       "d002",
@@ -1552,8 +1552,8 @@
   },
   {
     "id": "l015",
-    "title": "norm phase",
-    "claim": "lemma norm_phase (s : ℝ) : ‖Complex.exp (↑(-(2 / s)) * Complex.I)‖ = 1",
+    "title": "Modulus of the pair phase",
+    "claim": "The phase exp(−2i/s) has unit modulus for real s, with the convention that division by zero gives zero.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -1562,8 +1562,8 @@
   },
   {
     "id": "l016",
-    "title": "summable norm pairOverlap",
-    "claim": "lemma summable_norm_pairOverlap {s : ℝ} (hs : 0 < s) : Summable fun k : ℕ => ‖pairOverlap s (k + 1)‖",
+    "title": "Absolute convergence of the pair amplitude",
+    "claim": "For every s > 0, the sum of the absolute values of the pair overlaps over modes n ≥ 1 converges.",
     "status": "checked",
     "inputs": [
       "d003",
@@ -1577,8 +1577,8 @@
   },
   {
     "id": "l017",
-    "title": "hasSum pairOverlap dilog",
-    "claim": "lemma hasSum_pairOverlap_dilog {s : ℝ} (hs : 0 < s) : HasSum (fun k : ℕ => pairOverlap s (k + 1)) (Complex.dilog (Complex.exp (↑(-(2 / s)) * Complex.I)) / (2 * s ^ 2))",
+    "title": "Pair amplitude in terms of the dilogarithm",
+    "claim": "For s > 0, the sum of the pair overlaps over modes n ≥ 1 converges to Li₂(exp(−2i/s))/(2s²).",
     "status": "checked",
     "inputs": [
       "d003",
@@ -1593,8 +1593,8 @@
   },
   {
     "id": "l018",
-    "title": "pairOverlap at inv pi",
-    "claim": "lemma pairOverlap_at_inv_pi : ∑' k : ℕ, pairOverlap (1 / π) (k + 1) = π ^ 4 / 12",
+    "title": "Pair amplitude at s = 1/π",
+    "claim": "At s = 1/π, the sum of the pair overlaps over all positive modes equals π⁴/12.",
     "status": "checked",
     "inputs": [
       "d003",
@@ -1608,8 +1608,8 @@
   },
   {
     "id": "l019",
-    "title": "norm pairOverlap succ",
-    "claim": "lemma norm_pairOverlap_succ {s : ℝ} (hs : 0 < s) (k : ℕ) : ‖pairOverlap s (k + 1)‖ = 1 / (2 * s ^ 2) * (1 / ((k + 1 : ℕ) : ℝ) ^ 2)",
+    "title": "Magnitude of a single pair overlap",
+    "claim": "For s > 0 and integer n ≥ 1, the magnitude of the pair overlap is 1/(2s²n²).",
     "status": "checked",
     "inputs": [
       "d003",
@@ -1635,8 +1635,8 @@
   },
   {
     "id": "l021",
-    "title": "iteratedDeriv sq mul cexp zero",
-    "claim": "lemma iteratedDeriv_sq_mul_cexp_zero (a : ℂ) (m : ℕ) : iteratedDeriv (m + 2) (fun g : ℂ => g ^ 2 * Complex.exp (a * g)) 0 = ((m : ℂ) + 2) * ((m : ℂ) + 1) * a ^ m",
+    "title": "Derivatives of a quadratic times an exponential",
+    "claim": "For complex a and integer m ≥ 0, the derivative of order m+2 of g² exp(ag) at g = 0 is (m+2)(m+1)aᵐ.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -1645,8 +1645,8 @@
   },
   {
     "id": "l022",
-    "title": "taylorCoeff truncatedPair",
-    "claim": "lemma taylorCoeff_truncatedPair (N m : ℕ) : iteratedDeriv (m + 2) (truncatedPair N) 0 / (m + 2).factorial = (-2 * Complex.I) ^ m / (2 * m.factorial) * ∑ n ∈ Finset.Icc 1 N, (n : ℂ) ^ m / (n : ℂ) ^ 2",
+    "title": "Taylor coefficients at finite mode cutoff",
+    "claim": "For integers N,m ≥ 0, the Taylor coefficient of order m+2 at g = 0 in the pair amplitude truncated at N is (−2i)ᵐ/(2m!) times the sum of nᵐ/n² from n = 1 through N.",
     "status": "checked",
     "inputs": [
       "d004",
@@ -1669,8 +1669,8 @@
   },
   {
     "id": "l024",
-    "title": "norm cubicCoeff truncatedPair",
-    "claim": "lemma norm_cubicCoeff_truncatedPair (N : ℕ) : ‖iteratedDeriv 3 (truncatedPair N) 0 / 6‖ = (harmonic N : ℝ)",
+    "title": "Magnitude of the cubic term",
+    "claim": "At cutoff N, the absolute value of the cubic coefficient in the pair amplitude equals the harmonic sum ∑ₙ₌₁ᴺ 1/n.",
     "status": "checked",
     "inputs": [
       "d004",
@@ -1682,8 +1682,8 @@
   },
   {
     "id": "l025",
-    "title": "cubicCoeff truncatedPair le log",
-    "claim": "lemma cubicCoeff_truncatedPair_le_log (N : ℕ) : ‖iteratedDeriv 3 (truncatedPair N) 0 / 6‖ ≤ 1 + Real.log N",
+    "title": "Logarithmic upper bound on the cubic coefficient",
+    "claim": "For cutoff N ≥ 1, the magnitude of the cubic coefficient is at most 1 + log N. At N = 0 the coefficient vanishes.",
     "status": "checked",
     "inputs": [
       "d004",
@@ -1695,8 +1695,8 @@
   },
   {
     "id": "l026",
-    "title": "log le cubicCoeff truncatedPair",
-    "claim": "lemma log_le_cubicCoeff_truncatedPair (N : ℕ) : Real.log (N + 1) ≤ ‖iteratedDeriv 3 (truncatedPair N) 0 / 6‖",
+    "title": "Logarithmic lower bound on the cubic coefficient",
+    "claim": "For every cutoff N ≥ 0, the magnitude of the cubic coefficient in the pair amplitude is at least log(N+1).",
     "status": "checked",
     "inputs": [
       "d004",
@@ -1708,8 +1708,8 @@
   },
   {
     "id": "l027",
-    "title": "tendsto norm cubicCoeff truncatedPair",
-    "claim": "lemma tendsto_norm_cubicCoeff_truncatedPair : Tendsto (fun N : ℕ => ‖iteratedDeriv 3 (truncatedPair N) 0 / 6‖) atTop atTop",
+    "title": "Divergence of the cubic coefficient",
+    "claim": "The magnitude of the cubic coefficient in the truncated pair amplitude tends to infinity as the mode cutoff N tends to infinity.",
     "status": "checked",
     "inputs": [
       "d004",
@@ -1721,8 +1721,8 @@
   },
   {
     "id": "l028",
-    "title": "quarticCoeff truncatedPair",
-    "claim": "lemma quarticCoeff_truncatedPair (N : ℕ) : iteratedDeriv 4 (truncatedPair N) 0 / 24 = -(N : ℂ)",
+    "title": "Quartic term in the truncated amplitude",
+    "claim": "At mode cutoff N, the coefficient of g⁴ in the pair amplitude is −N.",
     "status": "checked",
     "inputs": [
       "d004",
@@ -1734,8 +1734,8 @@
   },
   {
     "id": "l029",
-    "title": "tendsto norm taylorCoeff truncatedPair",
-    "claim": "lemma tendsto_norm_taylorCoeff_truncatedPair (m : ℕ) (hm : 1 ≤ m) : Tendsto (fun N : ℕ => ‖iteratedDeriv (m + 2) (truncatedPair N) 0 / (m + 2).factorial‖) atTop atTop",
+    "title": "Divergence at every order above quadratic",
+    "claim": "For each fixed integer m ≥ 1, the magnitude of the Taylor coefficient of order m+2 at g = 0 in the truncated pair amplitude tends to infinity as N → ∞.",
     "status": "checked",
     "inputs": [
       "d004",
@@ -1748,8 +1748,8 @@
   },
   {
     "id": "l030",
-    "title": "exists mode phase far from one",
-    "claim": "lemma exists_mode_phase_far_from_one {g : ℝ} (hg : 0 < g) (hg' : g ≤ π / 6) : ∃ n : ℕ, 1 ≤ ‖Complex.exp (-2 * Complex.I * n * g) - 1‖",
+    "title": "A mode whose phase stays far from unity",
+    "claim": "For each real g with 0 < g ≤ π/6, some integer n ≥ 0 satisfies |exp(−2ing) − 1| ≥ 1.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -1782,8 +1782,8 @@
   },
   {
     "id": "d004",
-    "title": "truncatedPair",
-    "claim": "def truncatedPair (N : ℕ) (g : ℂ) : ℂ :=\n  g ^ 2 / 2 * ∑ n ∈ Finset.Icc 1 N, Complex.exp (-2 * Complex.I * n * g) / (n : ℂ) ^ 2",
+    "title": "Pair amplitude with a finite mode cutoff",
+    "claim": "For complex g and integer N ≥ 0, the truncated pair amplitude is (g²/2) ∑ₙ₌₁ᴺ exp(−2ing)/n².",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -1792,8 +1792,8 @@
   },
   {
     "id": "l031",
-    "title": "regulated radial bound",
-    "claim": "lemma regulated_radial_bound {ι : Type*} [Fintype ι] (Ξ : ι → Matrix n n ℂ) (hΞ : ∀ k, (Ξ k).IsHermitian) {ψ : n → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) (p Δ : ι → ℝ) (hp : ∀ k, 0 ≤ p k) (hp1 : ∑ k, p k = 1) (hΔ : ∀ k, 0 < Δ k) : ∑ k, p k * (star ψ ⬝ᵥ (Ξ k *ᵥ ψ)).re ≤ log (∑ k, Δ k * (star ψ ⬝ᵥ (cfc Real.exp (Ξ k) *ᵥ ψ)).re) + ∑ k, p k * log (p k / Δ k)",
+    "title": "Regulated bound on radial expectations",
+    "claim": "For a finite family of Hermitian matrices Ξₖ, a unit state ψ, probabilities pₖ and positive widths Δₖ, ∑ₖ pₖ⟨Ξₖ⟩ ≤ log(∑ₖ Δₖ⟨exp Ξₖ⟩) + ∑ₖ pₖ log(pₖ/Δₖ), with expectations in ψ.",
     "status": "checked",
     "inputs": [
       "l056",
@@ -1819,8 +1819,8 @@
   },
   {
     "id": "d005",
-    "title": "clockIntegral",
-    "claim": "def clockIntegral {ι : Type*} [Fintype ι] (Ξ : ι → Matrix n n ℂ) (Δ : ι → ℝ) :\n    Matrix n n ℂ :=\n  ∑ k, (Δ k : ℂ) • cfc Real.exp (Ξ k)",
+    "title": "Discrete clock integral",
+    "claim": "For finitely many matrices Ξₖ and real widths Δₖ, the clock integral is the weighted sum ∑ₖ Δₖ exp(Ξₖ), with the exponential taken by continuous functional calculus.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -1829,8 +1829,8 @@
   },
   {
     "id": "d006",
-    "title": "radialCost",
-    "claim": "def radialCost {ι : Type*} [Fintype ι] (Ξ : ι → Matrix n n ℂ) (p : ι → ℝ) : Matrix n n ℂ :=\n  ∑ k, (p k : ℂ) • Ξ k",
+    "title": "Discrete radial cost",
+    "claim": "For a finite family of matrices Ξₖ and real weights pₖ, the radial cost operator is ∑ₖ pₖΞₖ.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -1850,8 +1850,8 @@
   },
   {
     "id": "l034",
-    "title": "areaVar nonneg",
-    "claim": "lemma areaVar_nonneg {lam t : ι → ℝ} (ht : ∀ i, 0 ≤ t i) (F : Finset ι) (s₀ : ℝ) : 0 ≤ areaVar lam t F s₀",
+    "title": "Sign of the weighted area variance",
+    "claim": "For nonnegative weights, the weighted mean square displacement of the areas from any reference s₀ is nonnegative on every finite cutoff.",
     "status": "checked",
     "inputs": [
       "d007"
@@ -1862,8 +1862,8 @@
   },
   {
     "id": "l035",
-    "title": "areaVar empty",
-    "claim": "lemma areaVar_empty (lam t : ι → ℝ) (s₀ : ℝ) : areaVar lam t ∅ s₀ = 0",
+    "title": "Area variance of the empty cutoff",
+    "claim": "With the zero-denominator convention, the weighted area variance of the empty cutoff is zero for every reference area.",
     "status": "checked",
     "inputs": [
       "d007"
@@ -1874,8 +1874,8 @@
   },
   {
     "id": "l036",
-    "title": "exists accumulation",
-    "claim": "lemma exists_accumulation [Infinite ι] {lam : ι → ℝ} {S : ℝ} (hlam : ∀ i, lam i ∈ Set.Icc 0 S) : ∃ s₀ ∈ Set.Icc 0 S, ∀ ε > 0, {i | |lam i - s₀| < ε}.Infinite",
+    "title": "Accumulation in a bounded area window",
+    "claim": "For an infinite family of areas λᵢ in [0,S], there exists s₀ in [0,S] such that for each ε > 0, infinitely many indices satisfy |λᵢ−s₀| < ε.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -1910,8 +1910,8 @@
   },
   {
     "id": "l039",
-    "title": "exists biased exhaustion of accumulation",
-    "claim": "lemma exists_biased_exhaustion_of_accumulation {lam t : ι → ℝ} {S c s₀ : ℝ} (hc : 0 < c) (hlam : ∀ i, lam i ∈ Set.Icc 0 S) (ht : ∀ i, t i ∈ Set.Icc c 1) (hs₀ : s₀ ∈ Set.Icc 0 S) (hacc : ∀ ε > 0, {i | |lam i - s₀| < ε}.Infinite) {e : ℕ → ι} (he : Function.Surjective e) : ∃ F : ℕ → Finset ι, Monotone F ∧ (∀ i, ∃ n, i ∈ F n) ∧ Tendsto (fun n => areaVar lam t (F n) s₀) atTop (𝓝 0)",
+    "title": "Concentrating an exhaustion near a chosen area",
+    "claim": "Suppose the indices can be enumerated, λᵢ,s₀ ∈ [0,S] and 0 < c ≤ tᵢ ≤ 1. If every neighbourhood of s₀ contains the areas of infinitely many indices, nested finite sets can exhaust all indices while the weighted variance about s₀ tends to zero.",
     "status": "checked",
     "inputs": [
       "d007",
@@ -1925,8 +1925,8 @@
   },
   {
     "id": "l040",
-    "title": "exists biased exhaustion",
-    "claim": "lemma exists_biased_exhaustion [Countable ι] [Infinite ι] {lam t : ι → ℝ} {S c : ℝ} (hc : 0 < c) (hlam : ∀ i, lam i ∈ Set.Icc 0 S) (ht : ∀ i, t i ∈ Set.Icc c 1) : ∃ s₀ ∈ Set.Icc 0 S, ∃ F : ℕ → Finset ι, Monotone F ∧ (∀ i, ∃ n, i ∈ F n) ∧ Tendsto (fun n => areaVar lam t (F n) s₀) atTop (𝓝 0)",
+    "title": "An exhaustion with vanishing area variance",
+    "claim": "For countably infinitely many indices with λᵢ ∈ [0,S] and 0 < c ≤ tᵢ ≤ 1, there exist an area s₀ ∈ [0,S] and a nested sequence of finite sets covering all indices along which the weighted variance about s₀ tends to zero.",
     "status": "checked",
     "inputs": [
       "d007",
@@ -1939,8 +1939,8 @@
   },
   {
     "id": "l041",
-    "title": "exists exhaustion tendsto zero",
-    "claim": "lemma exists_exhaustion_tendsto_zero [Countable ι] [Infinite ι] {lam t : ι → ℝ} {S c K : ℝ} (hc : 0 < c) (hlam : ∀ i, lam i ∈ Set.Icc 0 S) (ht : ∀ i, t i ∈ Set.Icc c 1) {D : Finset ι → ℝ} (hD : ∀ F s₀, |D F| ≤ K * √(areaVar lam t F s₀)) : ∃ F : ℕ → Finset ι, Monotone F ∧ (∀ i, ∃ n, i ∈ F n) ∧ Tendsto (fun n => D (F n)) atTop (𝓝 0)",
+    "title": "An exhaustion with vanishing response",
+    "claim": "For countably infinitely many indices with λᵢ ∈ [0,S] and 0 < c ≤ tᵢ ≤ 1, suppose |D(F)| ≤ K√V(F,s₀) for every finite cutoff and reference area, where V is the weighted area variance. Then D tends to zero along some nested finite exhaustion.",
     "status": "checked",
     "inputs": [
       "d007",
@@ -1963,8 +1963,8 @@
   },
   {
     "id": "l043",
-    "title": "exists mem twoAreaCutoff biased",
-    "claim": "lemma exists_mem_twoAreaCutoff_biased (x : ℕ × Bool) : ∃ N₀, ∀ N ≥ N₀, x ∈ twoAreaCutoff (N ^ 2) N",
+    "title": "Coverage by the quadratic two-area cutoff",
+    "claim": "Every fixed mode in either area sector belongs to the cutoff retaining N² modes of the first sector and N of the second for all sufficiently large N.",
     "status": "checked",
     "inputs": [
       "d009"
@@ -1975,8 +1975,8 @@
   },
   {
     "id": "l044",
-    "title": "twoAreaResponse balanced",
-    "claim": "lemma twoAreaResponse_balanced {ta tb : ℝ} (hta : 0 < ta) (htb : 0 < tb) (κ : ℝ) {N : ℕ} (hN : N ≠ 0) : twoAreaResponse ta tb κ N N = 2 * √(ta * tb) * κ / (ta + tb)",
+    "title": "Response for equal sector sizes",
+    "claim": "For positive weights tₐ and tᵦ and any real κ, retaining N ≥ 1 modes in each area sector gives the response 2κ√(tₐtᵦ)/(tₐ+tᵦ).",
     "status": "checked",
     "inputs": [
       "d010"
@@ -1987,8 +1987,8 @@
   },
   {
     "id": "l045",
-    "title": "tendsto twoAreaResponse biased",
-    "claim": "lemma tendsto_twoAreaResponse_biased {ta tb : ℝ} (hta : 0 < ta) (htb : 0 ≤ tb) (κ : ℝ) : Tendsto (fun N : ℕ => twoAreaResponse ta tb κ (N ^ 2) N) atTop (𝓝 0)",
+    "title": "Response for unequal growth of the sectors",
+    "claim": "For tₐ > 0, tᵦ ≥ 0 and any real κ, the two-area response with N² modes in the first sector and N in the second tends to zero as N → ∞.",
     "status": "checked",
     "inputs": [
       "d010"
@@ -2010,8 +2010,8 @@
   },
   {
     "id": "d008",
-    "title": "twoAreaLam",
-    "claim": "def twoAreaLam (a b : ℝ) : ℕ × Bool → ℝ := fun x => if x.2 then b else a",
+    "title": "Spectrum with two area sectors",
+    "claim": "Each nonnegative mode index occurs twice, once in the sector with area a and once in the sector with area b.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -2020,8 +2020,8 @@
   },
   {
     "id": "d009",
-    "title": "twoAreaCutoff",
-    "claim": "def twoAreaCutoff (Na Nb : ℕ) : Finset (ℕ × Bool) :=\n  Finset.range Na ×ˢ {false} ∪ Finset.range Nb ×ˢ {true}",
+    "title": "Independent cutoffs for the two area sectors",
+    "claim": "The cutoff retains the modes with indices 0 ≤ n < Nₐ in the first sector and 0 ≤ n < Nᵦ in the second.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -2030,8 +2030,8 @@
   },
   {
     "id": "d010",
-    "title": "twoAreaResponse",
-    "claim": "def twoAreaResponse (ta tb κ : ℝ) (Na Nb : ℕ) : ℝ :=\n  2 * Nb * √(ta * tb) * κ / (Na * ta + Nb * tb)",
+    "title": "Normalized response for two areas",
+    "claim": "The response is 2Nᵦ√(tₐtᵦ)κ divided by Nₐtₐ + Nᵦtᵦ.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -2070,8 +2070,8 @@
   },
   {
     "id": "l046",
-    "title": "exists commutant of le",
-    "claim": "theorem exists_commutant_of_le (f φ : A →ₚ[ℂ] ℂ) (hφ : ∀ a : A, 0 ≤ a → φ a ≤ f a) : ∃ T ∈ f.gnsCommutant, 0 ≤ T ∧ T ≤ 1 ∧ ∀ a, φ a = ⟪f.gnsCyclicVector, T (f.gnsStarAlgHom a f.gnsCyclicVector)⟫_ℂ",
+    "title": "Representing a dominated functional",
+    "claim": "If positive functionals φ and f satisfy φ(a) ≤ f(a) for every positive a, there is a commutant operator 0 ≤ T ≤ I such that φ(a) = ⟨Ω_f,Tπ_f(a)Ω_f⟩ for all a.",
     "status": "conditional",
     "inputs": [
       "d011",
@@ -2083,8 +2083,8 @@
   },
   {
     "id": "l047",
-    "title": "gnsStarAlgHom cyclicVector",
-    "claim": "theorem gnsStarAlgHom_cyclicVector (f : A →ₚ[ℂ] ℂ) (a : A) : f.gnsStarAlgHom a f.gnsCyclicVector = ((f.toPreGNS a : f.PreGNS) : f.GNS)",
+    "title": "Action on the cyclic vector",
+    "claim": "For every algebra element a, π_f(a)Ω_f is the vector represented by a in the GNS completion.",
     "status": "conditional",
     "inputs": [
       "d011"
@@ -2095,8 +2095,8 @@
   },
   {
     "id": "l048",
-    "title": "dense range gnsStarAlgHom cyclicVector",
-    "claim": "theorem dense_range_gnsStarAlgHom_cyclicVector (f : A →ₚ[ℂ] ℂ) : Dense (Set.range fun a : A => f.gnsStarAlgHom a f.gnsCyclicVector)",
+    "title": "Density of the cyclic orbit",
+    "claim": "The vectors π_f(a)Ω_f are dense in the GNS Hilbert space as a ranges over the algebra.",
     "status": "conditional",
     "inputs": [
       "d011"
@@ -2107,8 +2107,8 @@
   },
   {
     "id": "l049",
-    "title": "inner gnsCyclicVector",
-    "claim": "theorem inner_gnsCyclicVector (f : A →ₚ[ℂ] ℂ) (a : A) : ⟪f.gnsCyclicVector, f.gnsStarAlgHom a f.gnsCyclicVector⟫_ℂ = f a",
+    "title": "Recovering the functional from its cyclic vector",
+    "claim": "For every a, the expectation ⟨Ω_f,π_f(a)Ω_f⟩ equals f(a).",
     "status": "conditional",
     "inputs": [
       "d011"
@@ -2119,8 +2119,8 @@
   },
   {
     "id": "l050",
-    "title": "norm sq gnsCyclicVector",
-    "claim": "theorem norm_sq_gnsCyclicVector (f : A →ₚ[ℂ] ℂ) : ‖f.gnsCyclicVector‖ ^ 2 = (f 1).re",
+    "title": "Norm of the cyclic vector",
+    "claim": "The squared norm of Ω_f is Re f(1).",
     "status": "conditional",
     "inputs": [
       "d011"
@@ -2131,8 +2131,8 @@
   },
   {
     "id": "l051",
-    "title": "nontrivial GNS",
-    "claim": "theorem nontrivial_GNS (f : A →ₚ[ℂ] ℂ) (h : f 1 ≠ 0) : Nontrivial f.GNS",
+    "title": "When the GNS space is nonzero",
+    "claim": "If f(1) ≠ 0, the GNS Hilbert space of f contains a nonzero vector.",
     "status": "conditional",
     "inputs": [],
     "credit": [
@@ -2141,8 +2141,8 @@
   },
   {
     "id": "l052",
-    "title": "summable norm dilog term",
-    "claim": "lemma summable_norm_dilog_term {z : ℂ} (hz : ‖z‖ ≤ 1) : Summable fun k : ℕ => ‖z ^ (k + 1) / ((k + 1 : ℕ) : ℂ) ^ 2‖",
+    "title": "Absolute convergence of the dilogarithm series",
+    "claim": "For every complex z with ∣z∣ ≤ 1, the series ∑ₙ ∣zⁿ/n²∣ converges, starting at n = 1.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2151,8 +2151,8 @@
   },
   {
     "id": "l053",
-    "title": "hasSum dilog",
-    "claim": "lemma hasSum_dilog {z : ℂ} (hz : ‖z‖ ≤ 1) : HasSum (fun k : ℕ => z ^ (k + 1) / ((k + 1 : ℕ) : ℂ) ^ 2) (dilog z)",
+    "title": "Dilogarithm on the closed unit disk",
+    "claim": "For ∣z∣ ≤ 1, the series ∑ₙ zⁿ/n² from n = 1 converges to Li₂(z).",
     "status": "checked",
     "inputs": [
       "d014",
@@ -2164,8 +2164,8 @@
   },
   {
     "id": "l054",
-    "title": "hasSum one div succ sq",
-    "claim": "lemma _root_.Real.hasSum_one_div_succ_sq : HasSum (fun k : ℕ => 1 / ((k + 1 : ℕ) : ℝ) ^ 2) (π ^ 2 / 6)",
+    "title": "Sum of the reciprocal squares",
+    "claim": "The real series ∑ₙ 1/n² over positive integers converges to π²/6.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2174,8 +2174,8 @@
   },
   {
     "id": "l055",
-    "title": "dilog one",
-    "claim": "lemma dilog_one : dilog 1 = (π ^ 2 / 6 : ℝ)",
+    "title": "Dilogarithm at unity",
+    "claim": "Li₂(1) = π²/6.",
     "status": "checked",
     "inputs": [
       "d014",
@@ -2187,8 +2187,8 @@
   },
   {
     "id": "d014",
-    "title": "dilog",
-    "claim": "def dilog (z : ℂ) : ℂ := ∑' k : ℕ, z ^ (k + 1) / ((k + 1 : ℕ) : ℂ) ^ 2",
+    "title": "Power series for the dilogarithm",
+    "claim": "The series defining Li₂(z) sums the terms zⁿ/n² over positive integers n wherever it converges.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -2208,8 +2208,8 @@
   },
   {
     "id": "l057",
-    "title": "re dotProduct sum smul mulVec",
-    "claim": "lemma re_dotProduct_sum_smul_mulVec {ι : Type*} [Fintype ι] (A : ι → Matrix n n ℂ) (c : ι → ℝ) (ψ : n → ℂ) : (star ψ ⬝ᵥ ((∑ k, (c k : ℂ) • A k) *ᵥ ψ)).re = ∑ k, c k * (star ψ ⬝ᵥ (A k *ᵥ ψ)).re",
+    "title": "Real part of a matrix expectation",
+    "claim": "For a finite family of complex matrices Aₖ and real coefficients cₖ, Re ⟨ψ,(∑ₖ cₖAₖ)ψ⟩ = ∑ₖ cₖ Re ⟨ψ,Aₖψ⟩ for every ψ.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2218,8 +2218,8 @@
   },
   {
     "id": "l058",
-    "title": "dotProduct cfc mulVec",
-    "claim": "lemma dotProduct_cfc_mulVec {X : Matrix n n ℂ} (hX : X.IsHermitian) (f : ℝ → ℝ) (ψ : n → ℂ) : star ψ ⬝ᵥ (hX.cfc f *ᵥ ψ) = ((∑ i, ‖hX.eigenCoeff ψ i‖ ^ 2 * f (hX.eigenvalues i) : ℝ) : ℂ)",
+    "title": "Expectation in the eigenbasis",
+    "claim": "For a Hermitian matrix X with eigenvalues λᵢ and any real function f on ℝ, ⟨ψ,f(X)ψ⟩ = ∑ᵢ ∣cᵢ∣² f(λᵢ), where cᵢ are the eigenbasis coefficients of ψ.",
     "status": "checked",
     "inputs": [
       "d015"
@@ -2230,8 +2230,8 @@
   },
   {
     "id": "l059",
-    "title": "sum norm eigenCoeff sq",
-    "claim": "lemma sum_norm_eigenCoeff_sq {X : Matrix n n ℂ} (hX : X.IsHermitian) {ψ : n → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) : ∑ i, ‖hX.eigenCoeff ψ i‖ ^ 2 = 1",
+    "title": "Normalization of spectral weights",
+    "claim": "For a unit vector ψ in an orthonormal eigenbasis of a Hermitian matrix, the coefficients satisfy ∑ᵢ ∣cᵢ∣² = 1.",
     "status": "checked",
     "inputs": [
       "d015",
@@ -2243,8 +2243,8 @@
   },
   {
     "id": "l060",
-    "title": "re trace mul self eq sum sq",
-    "claim": "lemma re_trace_mul_self_eq_sum_sq {X : Matrix n n ℂ} (hX : X.IsHermitian) : (trace (X * X)).re = ∑ i, hX.eigenvalues i ^ 2",
+    "title": "Trace of the square of a Hermitian matrix",
+    "claim": "For Hermitian X with eigenvalues λᵢ, Re tr(X²) = ∑ᵢ λᵢ².",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2264,8 +2264,8 @@
   },
   {
     "id": "l062",
-    "title": "exp inner le inner cfc exp",
-    "claim": "lemma exp_inner_le_inner_cfc_exp {X : Matrix n n ℂ} (hX : X.IsHermitian) {ψ : n → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) : Real.exp (star ψ ⬝ᵥ (X *ᵥ ψ)).re ≤ (star ψ ⬝ᵥ (_root_.cfc Real.exp X *ᵥ ψ)).re",
+    "title": "Exponential of an expectation",
+    "claim": "For Hermitian X and a unit vector ψ, exp(⟨ψ,Xψ⟩) ≤ ⟨ψ,exp(X)ψ⟩.",
     "status": "checked",
     "inputs": [
       "l061"
@@ -2276,8 +2276,8 @@
   },
   {
     "id": "l063",
-    "title": "inner le log inner cfc exp",
-    "claim": "lemma inner_le_log_inner_cfc_exp {X : Matrix n n ℂ} (hX : X.IsHermitian) {ψ : n → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) : (star ψ ⬝ᵥ (X *ᵥ ψ)).re ≤ Real.log (star ψ ⬝ᵥ (_root_.cfc Real.exp X *ᵥ ψ)).re",
+    "title": "Logarithmic bound on an expectation",
+    "claim": "For Hermitian X and a unit vector ψ, ⟨ψ,Xψ⟩ ≤ log ⟨ψ,exp(X)ψ⟩.",
     "status": "checked",
     "inputs": [
       "l062"
@@ -2288,8 +2288,8 @@
   },
   {
     "id": "d015",
-    "title": "eigenCoeff",
-    "claim": "def eigenCoeff {X : Matrix n n ℂ} (hX : X.IsHermitian) (ψ : n → ℂ) : n → ℂ :=\n  star (hX.eigenvectorUnitary : Matrix n n ℂ) *ᵥ ψ",
+    "title": "Coordinates in a Hermitian eigenbasis",
+    "claim": "If the columns of U form the chosen orthonormal eigenbasis of X, the coefficient vector of ψ in that basis is U†ψ.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -2298,8 +2298,8 @@
   },
   {
     "id": "l064",
-    "title": "mem rangeSubspace",
-    "claim": "lemma mem_rangeSubspace (f : ι → ι) (i : ι) : b (f i) ∈ rangeSubspace b f",
+    "title": "Membership of the selected basis vectors",
+    "claim": "For any index map f, each b(f(i)) belongs to the subspace orthogonal to all basis vectors outside the range of f.",
     "status": "checked",
     "inputs": [
       "d016"
@@ -2310,8 +2310,8 @@
   },
   {
     "id": "l065",
-    "title": "rangeIsometry mem",
-    "claim": "lemma rangeIsometry_mem (f : ι → ι) (hf : Function.Injective f) (x : E) : rangeIsometry b f hf x ∈ rangeSubspace b f",
+    "title": "Image of a basis isometry",
+    "claim": "For an injective index map f and any vector x, the isometry sending bᵢ to b(f(i)) maps x into the closed span of the selected basis vectors.",
     "status": "checked",
     "inputs": [
       "d016",
@@ -2324,8 +2324,8 @@
   },
   {
     "id": "l066",
-    "title": "inner rangeIsometry",
-    "claim": "lemma inner_rangeIsometry (f : ι → ι) (hf : Function.Injective f) (x y : E) : inner ℂ (rangeIsometry b f hf x) (rangeIsometry b f hf y) = inner ℂ x y",
+    "title": "Preservation of inner products",
+    "claim": "For any injective index map f, the associated basis isometry satisfies ⟨S_f x,S_f y⟩ = ⟨x,y⟩ for all x and y.",
     "status": "checked",
     "inputs": [
       "d016",
@@ -2338,8 +2338,8 @@
   },
   {
     "id": "l067",
-    "title": "inner eq zero of disjoint",
-    "claim": "lemma inner_eq_zero_of_disjoint {f g : ι → ι} (hfg : Disjoint (Set.range f) (Set.range g)) {x y : E} (hx : x ∈ rangeSubspace b f) (hy : y ∈ rangeSubspace b g) : inner ℂ x y = 0",
+    "title": "Orthogonality of disjoint basis selections",
+    "claim": "If f and g have disjoint ranges, every vector in the closed span selected by f is orthogonal to every vector in the closed span selected by g.",
     "status": "checked",
     "inputs": [
       "d016"
@@ -2350,8 +2350,8 @@
   },
   {
     "id": "l068",
-    "title": "star rangeIsometry mul self",
-    "claim": "lemma star_rangeIsometry_mul_self (f : ι → ι) (hf : Function.Injective f) : star (rangeIsometry b f hf) * rangeIsometry b f hf = 1",
+    "title": "Adjoint of a basis isometry",
+    "claim": "The operator S_f induced by an injective index map f satisfies S_f† S_f = I.",
     "status": "checked",
     "inputs": [
       "d019",
@@ -2363,8 +2363,8 @@
   },
   {
     "id": "l069",
-    "title": "star rangeIsometry mul eq zero",
-    "claim": "lemma star_rangeIsometry_mul_eq_zero {f g : ι → ι} (hf : Function.Injective f) (hg : Function.Injective g) (hfg : Disjoint (Set.range f) (Set.range g)) : star (rangeIsometry b f hf) * rangeIsometry b g hg = 0",
+    "title": "Mixed adjoint product for disjoint ranges",
+    "claim": "If f and g are injective and have disjoint ranges, then S_f† S_g = 0.",
     "status": "checked",
     "inputs": [
       "d019",
@@ -2388,8 +2388,8 @@
   },
   {
     "id": "l071",
-    "title": "finiteDimensional of finite",
-    "claim": "lemma finiteDimensional_of_finite [Finite ι] : FiniteDimensional ℂ E",
+    "title": "Finite Hilbert basis",
+    "claim": "A complex Hilbert space with a finite orthonormal basis is finite dimensional.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2398,8 +2398,8 @@
   },
   {
     "id": "d016",
-    "title": "rangeSubspace",
-    "claim": "def rangeSubspace (f : ι → ι) : Submodule ℂ E :=\n  (Submodule.span ℂ (b '' (Set.range f)ᶜ))ᗮ",
+    "title": "Subspace selected by an index map",
+    "claim": "The subspace selected by f is the orthogonal complement of the span of all basis vectors bⱼ with j outside the range of f.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -2408,8 +2408,8 @@
   },
   {
     "id": "d017",
-    "title": "Complete space on the range subspace",
-    "claim": "instance (f : ι → ι) : CompleteSpace (rangeSubspace b f) := by\n  unfold rangeSubspace\n  infer_instance",
+    "title": "Completeness of the selected subspace",
+    "claim": "For any index map f, the subspace orthogonal to the omitted basis vectors is complete in the Hilbert space norm.",
     "status": "reported",
     "inputs": [
       "d016"
@@ -2420,8 +2420,8 @@
   },
   {
     "id": "d018",
-    "title": "rangeBasis",
-    "claim": "def rangeBasis (f : ι → ι) (hf : Function.Injective f) :\n    HilbertBasis ι ℂ (rangeSubspace b f) :=\n  HilbertBasis.mkOfOrthogonalEqBot (v := fun i => ⟨b (f i), mem_rangeSubspace b f i⟩)\n    (by\n      refine ⟨fun i => by simp [b.orthonormal.1], fun i j hij => ?_⟩\n      simpa [Submodule.coe_inner] using b.orthonormal.2 (hf.ne hij))\n    (by\n      rw [Submodule.eq_bot_iff]\n      intro z hz\n      have hzK := z.2\n      have hb : ∀ j, inner ℂ (b j) (z : E) = 0 := by\n        intro j\n        by_cases hj : j ∈ Set.range f\n        · obtain ⟨i, rfl⟩ := hj\n          have := Submodule.inner_right_of_mem_orthogonal\n            (Submodule.subset_span (Set.mem_range_self i)) hz\n          simpa [Submodule.coe_inner] using this\n        · exact Submodule.inner_right_of_mem_orthogonal\n            (Submodule.subset_span (Set.mem_image_of_mem b hj)) hzK\n      have : b.repr (z : E) = 0 := by\n        ext j\n        rw [b.repr_apply_apply, hb j]\n        rfl\n      ext\n      simpa using this)",
+    "title": "Basis of the selected subspace",
+    "claim": "For injective f, the vectors b(f(i)) form an orthonormal basis of the subspace selected by f.",
     "status": "reported",
     "inputs": [
       "d016",
@@ -2434,8 +2434,8 @@
   },
   {
     "id": "d019",
-    "title": "rangeIsometry",
-    "claim": "def rangeIsometry (f : ι → ι) (hf : Function.Injective f) : E →L[ℂ] E :=\n  ((rangeSubspace b f).subtypeₗᵢ.comp\n    (b.repr.trans (rangeBasis b f hf).repr.symm).toLinearIsometry).toContinuousLinearMap",
+    "title": "Isometry induced by an injection",
+    "claim": "An injective index map f defines a linear isometry S_f by sending each bᵢ to b(f(i)) and preserving its coefficient.",
     "status": "reported",
     "inputs": [
       "d016",
@@ -2447,8 +2447,8 @@
   },
   {
     "id": "l073",
-    "title": "norm inner mul inner eq",
-    "claim": "lemma norm_inner_mul_inner_eq (b : HilbertBasis ι ℂ E) (x y : E) : (fun i => ‖inner ℂ x (b i) * inner ℂ (b i) y‖) = fun i => ‖b.repr x i‖ * ‖b.repr y i‖",
+    "title": "Magnitude of a basis contribution",
+    "claim": "For a Hilbert basis b and vectors x,y with coordinates xᵢ,yᵢ, each term satisfies ∣⟨x,bᵢ⟩⟨bᵢ,y⟩∣ = ∣xᵢ∣ ∣yᵢ∣.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2457,8 +2457,8 @@
   },
   {
     "id": "l074",
-    "title": "summable norm inner mul inner",
-    "claim": "lemma summable_norm_inner_mul_inner (b : HilbertBasis ι ℂ E) (x y : E) : Summable fun i => ‖inner ℂ x (b i) * inner ℂ (b i) y‖",
+    "title": "Absolute convergence of the inner product expansion",
+    "claim": "For any Hilbert basis b and vectors x,y, the sum ∑ᵢ ∣⟨x,bᵢ⟩⟨bᵢ,y⟩∣ converges.",
     "status": "checked",
     "inputs": [
       "l073"
@@ -2469,8 +2469,8 @@
   },
   {
     "id": "l075",
-    "title": "tsum norm inner mul inner le",
-    "claim": "lemma tsum_norm_inner_mul_inner_le (b : HilbertBasis ι ℂ E) (x y : E) : ∑' i, ‖inner ℂ x (b i) * inner ℂ (b i) y‖ ≤ ‖x‖ * ‖y‖",
+    "title": "Bound on the absolute sum of basis contributions",
+    "claim": "For any Hilbert basis b and vectors x,y, ∑ᵢ ∣⟨x,bᵢ⟩⟨bᵢ,y⟩∣ ≤ ‖x‖ ‖y‖.",
     "status": "checked",
     "inputs": [
       "l073"
@@ -2481,8 +2481,8 @@
   },
   {
     "id": "l078",
-    "title": "exists mem orthogonal of finrank lt",
-    "claim": "lemma exists_mem_orthogonal_of_finrank_lt (b : HilbertBasis ι ℂ E) (S : Finset ι) (V : Submodule ℂ E) [FiniteDimensional ℂ V] (h : S.card < Module.finrank ℂ V) : ∃ x ∈ V, x ≠ 0 ∧ ∀ i ∈ S, inner ℂ (b i) x = 0",
+    "title": "A vector orthogonal to selected modes",
+    "claim": "If a finite set S of basis indices has fewer elements than the dimension of a finite-dimensional subspace V, some nonzero x in V satisfies ⟨bᵢ,x⟩ = 0 for all i in S.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2491,8 +2491,8 @@
   },
   {
     "id": "l079",
-    "title": "hasSum norm inner sq",
-    "claim": "lemma hasSum_norm_inner_sq (b : HilbertBasis ι ℂ E) (x : E) : HasSum (fun i => ‖inner ℂ (b i) x‖ ^ 2) (‖x‖ ^ 2)",
+    "title": "Parseval’s identity",
+    "claim": "For any Hilbert basis b and vector x, the sum ∑ᵢ ∣⟨bᵢ,x⟩∣² converges to ‖x‖².",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2501,8 +2501,8 @@
   },
   {
     "id": "l080",
-    "title": "finrank le card cheap",
-    "claim": "lemma finrank_le_card_cheap (b : HilbertBasis ι ℂ E) {cost : ι → ℝ} {B : ℝ} (hcheap : Set.Finite {i | cost i ≤ B}) (V : Submodule ℂ E) [FiniteDimensional ℂ V] (hV : ∀ x ∈ V, Summable (fun i => cost i * ‖inner ℂ (b i) x‖ ^ 2) ∧ ∑' i, cost i * ‖inner ℂ (b i) x‖ ^ 2 ≤ B * ‖x‖ ^ 2) : Module.finrank ℂ V ≤ hcheap.toFinset.card",
+    "title": "Dimension bound from the number of low-cost modes",
+    "claim": "Suppose only finitely many costs cᵢ satisfy cᵢ ≤ B. If ∑ᵢ cᵢ∣⟨bᵢ,x⟩∣² converges and is at most B‖x‖² for every x in a finite-dimensional subspace V, then dim V is at most the number of such modes.",
     "status": "checked",
     "inputs": [
       "l078",
@@ -2514,8 +2514,8 @@
   },
   {
     "id": "l081",
-    "title": "finiteDimensional of cost bound",
-    "claim": "lemma finiteDimensional_of_cost_bound (b : HilbertBasis ι ℂ E) {cost : ι → ℝ} {B : ℝ} (hcheap : Set.Finite {i | cost i ≤ B}) (V : Submodule ℂ E) (hV : ∀ x ∈ V, Summable (fun i => cost i * ‖inner ℂ (b i) x‖ ^ 2) ∧ ∑' i, cost i * ‖inner ℂ (b i) x‖ ^ 2 ≤ B * ‖x‖ ^ 2) : FiniteDimensional ℂ V",
+    "title": "Finite dimension from a uniform cost bound",
+    "claim": "If only finitely many cᵢ satisfy cᵢ ≤ B and ∑ᵢ cᵢ∣⟨bᵢ,x⟩∣² converges to at most B‖x‖² for every x in a subspace V, then V is finite dimensional.",
     "status": "checked",
     "inputs": [
       "l080"
@@ -2526,8 +2526,8 @@
   },
   {
     "id": "l082",
-    "title": "mul le weight",
-    "claim": "lemma mul_le_weight {ν : ι → ℝ} (hν : ∀ i, 0 < ν i) (n : ι →₀ ℕ) {i : ι} (hi : i ∈ n.support) : (n i : ℝ) * ν i ≤ Finsupp.weight ν n",
+    "title": "Contribution of one occupied mode",
+    "claim": "For positive mode costs νᵢ and finitely supported occupation numbers n, every occupied mode satisfies nᵢνᵢ ≤ ∑ⱼ nⱼνⱼ.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2536,8 +2536,8 @@
   },
   {
     "id": "l083",
-    "title": "support subset cheap",
-    "claim": "lemma support_subset_cheap {ν : ι → ℝ} {Q : ℝ} {n : ι →₀ ℕ} (hν : ∀ i, 0 < ν i) (hn : Finsupp.weight ν n ≤ Q) : ∀ i ∈ n.support, ν i ≤ Q",
+    "title": "Allowed modes under a cost cutoff",
+    "claim": "For positive costs νᵢ, a finitely supported occupation configuration with ∑ᵢ nᵢνᵢ ≤ Q can occupy only modes with νᵢ ≤ Q.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2546,8 +2546,8 @@
   },
   {
     "id": "l084",
-    "title": "finite admitted",
-    "claim": "lemma finite_admitted {ν : ι → ℝ} {Q : ℝ} (hν : ∀ i, 0 < ν i) (hcheap : Set.Finite {i | ν i ≤ Q}) : Set.Finite {n : ι →₀ ℕ | Finsupp.weight ν n ≤ Q}",
+    "title": "Finitely many occupation configurations",
+    "claim": "If all νᵢ are positive and only finitely many satisfy νᵢ ≤ Q, only finitely many occupation configurations have total cost at most Q.",
     "status": "checked",
     "inputs": [
       "l082",
@@ -2559,8 +2559,8 @@
   },
   {
     "id": "l085",
-    "title": "card le of forall cost le",
-    "claim": "lemma card_le_of_forall_cost_le [Fintype ι] {ν : ι → ℝ} {Q : ℝ} (hν : ∀ i, 0 < ν i) {β : ℝ} (hβ : 0 < β) (S : Finset (ι → ℕ)) (hS : ∀ n ∈ S, ∑ i, (n i : ℝ) * ν i ≤ Q) : (S.card : ℝ) ≤ Real.exp (β * Q) * ∏ i, (1 - Real.exp (-β * ν i))⁻¹",
+    "title": "Counting a collection of occupation configurations",
+    "claim": "For finitely many modes with νᵢ > 0, any finite set S of configurations satisfying ∑ᵢ nᵢνᵢ ≤ Q has size at most exp(βQ) ∏ᵢ [1 − exp(−βνᵢ)]⁻¹ for every β > 0.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2569,8 +2569,8 @@
   },
   {
     "id": "l086",
-    "title": "card admitted le",
-    "claim": "lemma card_admitted_le [Fintype ι] {ν : ι → ℝ} {Q : ℝ} (hν : ∀ i, 0 < ν i) {β : ℝ} (hβ : 0 < β) : ((finite_admitted hν (Set.toFinite {i | ν i ≤ Q})).toFinset.card : ℝ) ≤ Real.exp (β * Q) * ∏ i, (1 - Real.exp (-β * ν i))⁻¹",
+    "title": "Partition function bound on the full count",
+    "claim": "For finitely many modes of positive cost and any β > 0, the number N(Q) of configurations costing at most Q satisfies N(Q) ≤ exp(βQ) ∏ᵢ [1 − exp(−βνᵢ)]⁻¹.",
     "status": "checked",
     "inputs": [
       "l084",
@@ -2604,8 +2604,8 @@
   },
   {
     "id": "l089",
-    "title": "kmsTrace apply",
-    "claim": "lemma kmsTrace_apply (φ : 𝓢[ℂ, E →L[ℂ] E]) (W X : E →L[ℂ] E) : kmsTrace φ W X = φ (CFC.sqrt (Ring.inverse W) * X * CFC.sqrt (Ring.inverse W))",
+    "title": "Evaluating the KMS functional",
+    "claim": "For a state φ, set R equal to the functional calculus square root of the ring inverse of W, taking that inverse to be zero if W is noninvertible. Then τ(X) = φ(RXR).",
     "status": "checked",
     "inputs": [
       "d020"
@@ -2616,8 +2616,8 @@
   },
   {
     "id": "l090",
-    "title": "sqrt inverse mul self",
-    "claim": "lemma sqrt_inverse_mul_self {W : E →L[ℂ] E} (hW : IsUnit W) (hW0 : 0 ≤ W) : CFC.sqrt (Ring.inverse W) * CFC.sqrt (Ring.inverse W) = Ring.inverse W",
+    "title": "Square of the inverse square root",
+    "claim": "For positive invertible W, the functional calculus gives W^(−1/2) W^(−1/2) = W⁻¹.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2626,8 +2626,8 @@
   },
   {
     "id": "l091",
-    "title": "commute sqrt inverse",
-    "claim": "lemma commute_sqrt_inverse {W : E →L[ℂ] E} (hW : IsUnit W) : Commute (CFC.sqrt (Ring.inverse W)) W",
+    "title": "Commutation with the inverse square root",
+    "claim": "For invertible W, the square root assigned to W⁻¹ by the functional calculus commutes with W.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2636,8 +2636,8 @@
   },
   {
     "id": "l092",
-    "title": "sqrt inverse mul mul sqrt inverse",
-    "claim": "lemma sqrt_inverse_mul_mul_sqrt_inverse {W : E →L[ℂ] E} (hW : IsUnit W) (hW0 : 0 ≤ W) : CFC.sqrt (Ring.inverse W) * W * CFC.sqrt (Ring.inverse W) = 1",
+    "title": "Normalizing a positive operator",
+    "claim": "For positive invertible W, W^(−1/2) W W^(−1/2) = I.",
     "status": "checked",
     "inputs": [
       "l090",
@@ -2649,8 +2649,8 @@
   },
   {
     "id": "l093",
-    "title": "kmsTrace eq mul inverse",
-    "claim": "lemma kmsTrace_eq_mul_inverse {φ : 𝓢[ℂ, E →L[ℂ] E]} {W : E →L[ℂ] E} (hW : IsUnit W) (hW0 : 0 ≤ W) (hkms : ∀ X Y, φ (X * Y) = φ (Y * (W * X * Ring.inverse W))) (X : E →L[ℂ] E) : kmsTrace φ W X = φ (X * Ring.inverse W)",
+    "title": "Removing the symmetric KMS factors",
+    "claim": "For positive invertible W, if φ(XY) = φ(YWXW⁻¹) for all X,Y, then τ(X) = φ(W^(−1/2) X W^(−1/2)) = φ(XW⁻¹) for every X.",
     "status": "checked",
     "inputs": [
       "d020",
@@ -2664,8 +2664,8 @@
   },
   {
     "id": "l094",
-    "title": "isTracial kmsTrace",
-    "claim": "lemma isTracial_kmsTrace {φ : 𝓢[ℂ, E →L[ℂ] E]} {W : E →L[ℂ] E} (hW : IsUnit W) (hW0 : 0 ≤ W) (hkms : ∀ X Y, φ (X * Y) = φ (Y * (W * X * Ring.inverse W))) : LinearMap.IsTracial (kmsTrace φ W).toLinearMap",
+    "title": "Trace from the KMS identity",
+    "claim": "For a state satisfying φ(XY) = φ(YWXW⁻¹) for all X,Y with positive invertible W, the functional τ(X) = φ(W^(−1/2) X W^(−1/2)) satisfies τ(XY) = τ(YX).",
     "status": "checked",
     "inputs": [
       "d020",
@@ -2677,8 +2677,8 @@
   },
   {
     "id": "l095",
-    "title": "one le kmsTrace one",
-    "claim": "lemma one_le_kmsTrace_one (φ : 𝓢[ℂ, E →L[ℂ] E]) {W : E →L[ℂ] E} (hW : IsUnit W) (hW0 : 0 ≤ W) (hW1 : W ≤ 1) : 1 ≤ kmsTrace φ W 1",
+    "title": "Lower bound at the identity",
+    "claim": "For any state φ and positive invertible W ≤ I, the associated functional satisfies τ(I) ≥ 1.",
     "status": "checked",
     "inputs": [
       "d020",
@@ -2691,8 +2691,8 @@
   },
   {
     "id": "l096",
-    "title": "sum le of orthogonal projections",
-    "claim": "lemma sum_le_of_orthogonal_projections (ψ : 𝓟[ℂ, E →L[ℂ] E]) {ι : Type*} (s : Finset ι) (P : ι → E →L[ℂ] E) (hselfAdj : ∀ i ∈ s, star (P i) = P i) (hidem : ∀ i ∈ s, P i * P i = P i) (horth : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → P i * P j = 0) : ∑ i ∈ s, ψ (P i) ≤ ψ 1",
+    "title": "Total weight of orthogonal projections",
+    "claim": "For a positive linear functional ψ and a finite family of mutually orthogonal self-adjoint projections Pᵢ, ∑ᵢ ψ(Pᵢ) ≤ ψ(I).",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2701,8 +2701,8 @@
   },
   {
     "id": "l097",
-    "title": "card mul le of rankOne",
-    "claim": "lemma card_mul_le_of_rankOne (ψ : 𝓟[ℂ, E →L[ℂ] E]) {ι : Type*} (s : Finset ι) {e : ι → E} (he : Orthonormal ℂ e) {p : ℂ} (hp : ∀ i ∈ s, ψ (rankOne ℂ (e i) (e i)) = p) : (s.card : ℂ) * p ≤ ψ 1",
+    "title": "Equal weights on rank-one projections",
+    "claim": "If a positive linear functional ψ assigns weight p to each rank-one projection onto a finite selection of N orthonormal vectors, then Np ≤ ψ(I).",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2711,8 +2711,8 @@
   },
   {
     "id": "l098",
-    "title": "not kms of two isometries",
-    "claim": "lemma not_kms_of_two_isometries {φ : 𝓢[ℂ, E →L[ℂ] E]} {W : E →L[ℂ] E} (hW : IsUnit W) (hW0 : 0 ≤ W) (hW1 : W ≤ 1) (hkms : ∀ X Y, φ (X * Y) = φ (Y * (W * X * Ring.inverse W))) (S₁ S₂ : E →L[ℂ] E) (h₁ : star S₁ * S₁ = 1) (h₂ : star S₂ * S₂ = 1) (h₁₂ : star S₁ * S₂ = 0) : False",
+    "title": "Orthogonal isometries obstruct a KMS state",
+    "claim": "If two isometries have orthogonal ranges and W is a positive invertible contraction, no state on the bounded operators satisfies φ(XY) = φ(YWXW⁻¹) for all X,Y.",
     "status": "checked",
     "inputs": [
       "d020",
@@ -2737,8 +2737,8 @@
   },
   {
     "id": "d020",
-    "title": "kmsTrace",
-    "claim": "def kmsTrace (φ : 𝓢[ℂ, E →L[ℂ] E]) (W : E →L[ℂ] E) : 𝓟[ℂ, E →L[ℂ] E] :=\n  φ.toPositiveLinearMap.comp (PositiveLinearMap.conjugateₚ ℂ (CFC.sqrt (Ring.inverse W)))",
+    "title": "Positive functional associated with a KMS weight",
+    "claim": "Conjugating by the functional calculus square root of the ring inverse of W and applying the state φ defines a positive linear functional τ. The ring inverse is taken to be zero for noninvertible W.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -2757,8 +2757,8 @@
   },
   {
     "id": "d021",
-    "title": "instance L42",
-    "claim": "instance (ω : (ofCStarAlgebra A).State) : Nontrivial ω.extend.GNS :=\n  ω.extend.nontrivial_GNS (by simp)",
+    "title": "Nonzero GNS space of a state",
+    "claim": "For any state ω, the GNS Hilbert space of its positive linear extension contains a nonzero vector.",
     "status": "conditional",
     "inputs": [
       "l051"
@@ -2769,8 +2769,8 @@
   },
   {
     "id": "l105",
-    "title": "le re inner of algebraMap le",
-    "claim": "lemma le_re_inner_of_algebraMap_le {T : H →L[ℂ] H} {c : ℝ} (hT : algebraMap ℝ (H →L[ℂ] H) c ≤ T) {w : Set H} (b : HilbertBasis w ℂ H) (i : w) : c ≤ (⟪b i, T (b i)⟫_ℂ).re",
+    "title": "Lower bound on diagonal matrix elements",
+    "claim": "If a bounded operator T on a complex Hilbert space satisfies T ≥ cI for real c, then Re⟨e,Te⟩ ≥ c for every vector e of any orthonormal basis.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2779,8 +2779,8 @@
   },
   {
     "id": "l106",
-    "title": "nonneg of algebraMap le",
-    "claim": "lemma nonneg_of_algebraMap_le {T : H →L[ℂ] H} {c : ℝ} (hc : 0 ≤ c) (hT : algebraMap ℝ (H →L[ℂ] H) c ≤ T) : 0 ≤ T",
+    "title": "Positivity from a scalar lower bound",
+    "claim": "If T ≥ cI and c ≥ 0, then T is positive.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2789,8 +2789,8 @@
   },
   {
     "id": "l107",
-    "title": "finiteDimensional of isTraceClass of le",
-    "claim": "lemma finiteDimensional_of_isTraceClass_of_le {T : H →L[ℂ] H} {c : ℝ} (hc : 0 < c) (hT : algebraMap ℝ (H →L[ℂ] H) c ≤ T) (h : IsTraceClass T) : FiniteDimensional ℂ H",
+    "title": "A positive lower bound forces finite dimension for trace-class operators",
+    "claim": "If T is trace class and T ≥ cI for some c > 0, then the complex Hilbert space H is finite dimensional.",
     "status": "checked",
     "inputs": [
       "l105",
@@ -2802,8 +2802,8 @@
   },
   {
     "id": "l108",
-    "title": "isTraceClass iff finiteDimensional of le",
-    "claim": "lemma isTraceClass_iff_finiteDimensional_of_le {T : H →L[ℂ] H} {c : ℝ} (hc : 0 < c) (hT : algebraMap ℝ (H →L[ℂ] H) c ≤ T) : IsTraceClass T ↔ FiniteDimensional ℂ H",
+    "title": "Trace class and finite dimension",
+    "claim": "For a bounded operator T ≥ cI with c > 0, T is trace class if and only if H is finite dimensional.",
     "status": "checked",
     "inputs": [
       "l107"
@@ -2825,8 +2825,8 @@
   },
   {
     "id": "l110",
-    "title": "coe centralizer starSubalgebra",
-    "claim": "theorem coe_centralizer_starSubalgebra (S : StarSubalgebra ℂ (H →L[ℂ] H)) : ((StarSubalgebra.centralizer ℂ (S : Set (H →L[ℂ] H)) : StarSubalgebra ℂ (H →L[ℂ] H)) : Set (H →L[ℂ] H)) = Set.centralizer (S : Set (H →L[ℂ] H))",
+    "title": "Operators in the commutant",
+    "claim": "For a complex *-subalgebra S of bounded operators, the commutant consists of exactly those bounded operators that commute with every element of S.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2835,8 +2835,8 @@
   },
   {
     "id": "l111",
-    "title": "coe bicommutant",
-    "claim": "theorem coe_bicommutant (S : StarSubalgebra ℂ (H →L[ℂ] H)) : (bicommutant S : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer (S : Set (H →L[ℂ] H)))",
+    "title": "Operators in the bicommutant",
+    "claim": "For a *-subalgebra S, the underlying set of S″ consists of all bounded operators commuting with every operator in S′.",
     "status": "checked",
     "inputs": [
       "d022",
@@ -2848,8 +2848,8 @@
   },
   {
     "id": "l112",
-    "title": "centralizer centralizer bicommutant",
-    "claim": "theorem centralizer_centralizer_bicommutant (S : StarSubalgebra ℂ (H →L[ℂ] H)) : Set.centralizer (Set.centralizer (bicommutant S : Set (H →L[ℂ] H))) = bicommutant S",
+    "title": "Taking the bicommutant twice",
+    "claim": "For every *-subalgebra S of bounded operators, (S″)″ = S″.",
     "status": "checked",
     "inputs": [
       "d022",
@@ -2861,8 +2861,8 @@
   },
   {
     "id": "l113",
-    "title": "centralizer centralizer top",
-    "claim": "theorem centralizer_centralizer_top : Set.centralizer (Set.centralizer ((⊤ : StarSubalgebra ℂ (H →L[ℂ] H)) : Set (H →L[ℂ] H))) = ((⊤ : StarSubalgebra ℂ (H →L[ℂ] H)) : Set (H →L[ℂ] H))",
+    "title": "The full algebra equals its bicommutant",
+    "claim": "The double commutant of all bounded operators on H is B(H) itself.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -2871,8 +2871,8 @@
   },
   {
     "id": "d022",
-    "title": "bicommutant",
-    "claim": "noncomputable def bicommutant (S : StarSubalgebra ℂ (H →L[ℂ] H)) :\n    StarSubalgebra ℂ (H →L[ℂ] H) :=\n  StarSubalgebra.centralizer ℂ\n    (StarSubalgebra.centralizer ℂ (S : Set (H →L[ℂ] H)) : Set (H →L[ℂ] H))",
+    "title": "Bicommutant of an operator algebra",
+    "claim": "For a complex *-subalgebra S of B(H), define S″ as the commutant of S′, with its inherited *-algebra structure.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -2881,8 +2881,8 @@
   },
   {
     "id": "d023",
-    "title": "generate",
-    "claim": "noncomputable def generate (S : StarSubalgebra ℂ (H →L[ℂ] H)) : VonNeumannAlgebra H where\n  toStarSubalgebra := bicommutant S\n  centralizer_centralizer' := centralizer_centralizer_bicommutant S",
+    "title": "Von Neumann algebra generated by S",
+    "claim": "The von Neumann algebra generated by a *-subalgebra S of B(H) is its bicommutant S″.",
     "status": "reported",
     "inputs": [
       "d022",
@@ -2894,8 +2894,8 @@
   },
   {
     "id": "d024",
-    "title": "instance L70",
-    "claim": "noncomputable instance : OrderTop (VonNeumannAlgebra H) where\n  top := ⟨⊤, centralizer_centralizer_top⟩\n  le_top _ _ _ := trivial",
+    "title": "Largest von Neumann algebra on H",
+    "claim": "Under inclusion, the largest von Neumann algebra acting on H is B(H).",
     "status": "reported",
     "inputs": [
       "l113"
@@ -2906,8 +2906,8 @@
   },
   {
     "id": "d025",
-    "title": "IsFactor",
-    "claim": "def IsFactor (M : VonNeumannAlgebra H) : Prop :=\n  ∀ z ∈ M, z ∈ M.commutant → ∃ c : ℂ, z = c • 1",
+    "title": "Factors and their centres",
+    "claim": "A von Neumann algebra M is a factor if every element of M that commutes with all of M is a complex multiple of the identity.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -2916,8 +2916,8 @@
   },
   {
     "id": "d026",
-    "title": "IsMinimalProjection",
-    "claim": "def IsMinimalProjection (M : VonNeumannAlgebra H) (p : H →L[ℂ] H) : Prop :=\n  IsStarProjection p ∧ p ∈ M ∧ p ≠ 0 ∧\n    ∀ q ∈ M, IsStarProjection q → q * p = q → q = 0 ∨ q = p",
+    "title": "Minimal projections",
+    "claim": "A nonzero orthogonal projection p in M is minimal if every orthogonal projection q in M satisfying qp = q is either 0 or p.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -2926,8 +2926,8 @@
   },
   {
     "id": "d027",
-    "title": "Definition of a type I factor by a minimal projection",
-    "claim": "def IsTypeIFactor (M : VonNeumannAlgebra H) : Prop :=\n  IsFactor M ∧ ∃ p, IsMinimalProjection M p",
+    "title": "Type I factors",
+    "claim": "A von Neumann algebra is a type I factor if it is a factor and contains a minimal projection.",
     "status": "reported",
     "inputs": [
       "d025",
@@ -2939,8 +2939,8 @@
   },
   {
     "id": "d028",
-    "title": "IsSpatialTypeI",
-    "claim": "def IsSpatialTypeI (M : VonNeumannAlgebra H) (n : ℕ) : Prop :=\n  M = ⊤ ∧ FiniteDimensional ℂ H ∧ Module.finrank ℂ H = n",
+    "title": "Spatial type I in dimension n",
+    "claim": "Here spatial type I of size n means that M = B(H) and H is finite dimensional with complex dimension n.",
     "status": "reported",
     "inputs": [
       "d024"
@@ -2951,8 +2951,8 @@
   },
   {
     "id": "d029",
-    "title": "compress",
-    "claim": "noncomputable def compress (K : Submodule ℂ H) [K.HasOrthogonalProjection]\n    (x : H →L[ℂ] H) : K →L[ℂ] K :=\n  K.orthogonalProjectionOnto ∘L x ∘L K.subtypeL",
+    "title": "Compression to a subspace",
+    "claim": "For a subspace K with orthogonal projection P onto K, the compression of x to K sends v in K to P(xv).",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -2971,8 +2971,8 @@
   },
   {
     "id": "l115",
-    "title": "top isFactor",
-    "claim": "theorem top_isFactor : IsFactor (⊤ : VonNeumannAlgebra H)",
+    "title": "The full operator algebra is a factor",
+    "claim": "Every element of B(H) that commutes with all bounded operators on H is a scalar multiple of the identity.",
     "status": "conditional",
     "inputs": [
       "d024",
@@ -2984,8 +2984,8 @@
   },
   {
     "id": "l116",
-    "title": "top isTypeIFactor",
-    "claim": "theorem top_isTypeIFactor [Nontrivial H] : IsTypeIFactor (⊤ : VonNeumannAlgebra H)",
+    "title": "Type I structure of the full algebra",
+    "claim": "For any nonzero complex Hilbert space H, B(H) is a type I factor.",
     "status": "conditional",
     "inputs": [
       "d024",
@@ -2997,8 +2997,8 @@
   },
   {
     "id": "l117",
-    "title": "Spatial type I implies a type I factor in nonzero dimension",
-    "claim": "theorem IsSpatialTypeI.isTypeIFactor {M : VonNeumannAlgebra H} {n : ℕ} (h : IsSpatialTypeI M n) (hn : n ≠ 0) : IsTypeIFactor M",
+    "title": "Positive spatial dimension gives a type I factor",
+    "claim": "If M is spatial type I of size n and n ≠ 0, then M is a type I factor.",
     "status": "conditional",
     "inputs": [
       "d027",
@@ -3010,8 +3010,8 @@
   },
   {
     "id": "l118",
-    "title": "isSpatialTypeI top",
-    "claim": "theorem isSpatialTypeI_top [FiniteDimensional ℂ H] : IsSpatialTypeI (⊤ : VonNeumannAlgebra H) (Module.finrank ℂ H)",
+    "title": "Spatial type of a finite matrix algebra",
+    "claim": "If H is finite dimensional, B(H) is spatial type I of size dim H.",
     "status": "checked",
     "inputs": [
       "d024",
@@ -3023,8 +3023,8 @@
   },
   {
     "id": "l119",
-    "title": "le generate",
-    "claim": "theorem le_generate (S : StarSubalgebra ℂ (H →L[ℂ] H)) : (S : Set (H →L[ℂ] H)) ⊆ generate S",
+    "title": "The generated algebra contains its generators",
+    "claim": "Every operator in a *-subalgebra S belongs to the von Neumann algebra generated by S.",
     "status": "checked",
     "inputs": [
       "d023",
@@ -3036,8 +3036,8 @@
   },
   {
     "id": "l120",
-    "title": "mem top",
-    "claim": "theorem mem_top (x : H →L[ℂ] H) : x ∈ (⊤ : VonNeumannAlgebra H)",
+    "title": "Membership in the largest algebra",
+    "claim": "Every bounded linear operator on H belongs to the largest von Neumann algebra on H.",
     "status": "checked",
     "inputs": [
       "d024"
@@ -3048,8 +3048,8 @@
   },
   {
     "id": "l121",
-    "title": "generate eq top of centralizer",
-    "claim": "theorem generate_eq_top_of_centralizer (S : StarSubalgebra ℂ (H →L[ℂ] H)) (hS : ∀ T ∈ StarSubalgebra.centralizer ℂ (S : Set (H →L[ℂ] H)), ∃ c : ℂ, T = c • 1) : generate S = ⊤",
+    "title": "Generation of the full algebra from a scalar commutant",
+    "claim": "If every bounded operator commuting with a *-subalgebra S is a scalar multiple of the identity, then S generates B(H) as a von Neumann algebra.",
     "status": "conditional",
     "inputs": [
       "d023",
@@ -3061,8 +3061,8 @@
   },
   {
     "id": "l122",
-    "title": "clockReading zero",
-    "claim": "lemma clockReading_zero (L ε : ℝ) : clockReading L ε 0 = 0",
+    "title": "Clock reading at zero width",
+    "claim": "The causal diamond clock reads zero at width w = 0 for all L and ε.",
     "status": "checked",
     "inputs": [
       "d030"
@@ -3073,8 +3073,8 @@
   },
   {
     "id": "l123",
-    "title": "clockReading eq",
-    "claim": "lemma clockReading_eq (L ε w : ℝ) : clockReading L ε w = L * unitClockReading ε (w / (2 * L))",
+    "title": "Scaling the clock by the AdS radius",
+    "claim": "The clock reading at width w is L fε(w/(2L)), where fε is the dimensionless clock reading.",
     "status": "checked",
     "inputs": [
       "d030",
@@ -3086,8 +3086,8 @@
   },
   {
     "id": "l124",
-    "title": "hasDerivAt unitClockReading",
-    "claim": "lemma hasDerivAt_unitClockReading (ε x : ℝ) : HasDerivAt (unitClockReading ε) ((cosh x * cosh (ε * x) - ε * (sinh x * sinh (ε * x)) - ε) / cosh (ε * x) ^ 2) x",
+    "title": "Derivative of the dimensionless clock",
+    "claim": "For real ε and x, fε′(x) = [cosh x cosh(εx)−ε sinh x sinh(εx)−ε]/cosh²(εx).",
     "status": "checked",
     "inputs": [
       "d031"
@@ -3098,8 +3098,8 @@
   },
   {
     "id": "l125",
-    "title": "unitClockReading deriv num pos",
-    "claim": "lemma unitClockReading_deriv_num_pos {ε x : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hx : 0 < x) : 0 < cosh x * cosh (ε * x) - ε * (sinh x * sinh (ε * x)) - ε",
+    "title": "Sign of the clock derivative numerator",
+    "claim": "For 0 < ε < 1 and x > 0, cosh x cosh(εx)−ε sinh x sinh(εx)−ε > 0.",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -3108,8 +3108,8 @@
   },
   {
     "id": "l126",
-    "title": "unitClockReading strictMonoOn",
-    "claim": "lemma unitClockReading_strictMonoOn {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) : StrictMonoOn (unitClockReading ε) (Set.Ici 0)",
+    "title": "The clock increases with dimensionless width",
+    "claim": "If 0 < ε < 1, the dimensionless clock reading is strictly increasing on [0,∞).",
     "status": "checked",
     "inputs": [
       "d031",
@@ -3122,8 +3122,8 @@
   },
   {
     "id": "l128",
-    "title": "norm phaseState",
-    "claim": "lemma norm_phaseState (h : ℝ → ℂ) (n : ℤ) (u : ℝ) : ‖phaseState h n u‖ = ‖h u‖",
+    "title": "Phase modulation preserves the amplitude",
+    "claim": "For any complex profile h, integer n and real u, the phase state satisfies |ψₙ(u)| = |h(u)|.",
     "status": "checked",
     "inputs": [
       "d032",
@@ -3135,8 +3135,8 @@
   },
   {
     "id": "l129",
-    "title": "conj phaseState mul",
-    "claim": "lemma conj_phaseState_mul (h : ℝ → ℂ) (m n : ℤ) (u : ℝ) : (starRingEnd ℂ) (phaseState h m u) * phaseState h n u = ↑(‖h u‖ ^ 2) * Complex.exp (↑(2 * π * (n - m) * cumulativeProbability h u) * Complex.I)",
+    "title": "Pointwise overlap of two phase states",
+    "claim": "For integers m and n, ψₘ(u)*ψₙ(u) = |h(u)|² exp[2πi(n−m)F(u)], where F is the cumulative probability and the star denotes complex conjugation.",
     "status": "checked",
     "inputs": [
       "d032",
@@ -3148,8 +3148,8 @@
   },
   {
     "id": "l130",
-    "title": "hasDerivAt cumulativeProbability",
-    "claim": "lemma hasDerivAt_cumulativeProbability {h : ℝ → ℂ} (hh : Continuous h) (u : ℝ) : HasDerivAt (cumulativeProbability h) (‖h u‖ ^ 2) u",
+    "title": "Derivative of cumulative probability",
+    "claim": "For a continuous complex profile h, the cumulative probability F satisfies F′(u) = |h(u)|² at every real u.",
     "status": "checked",
     "inputs": [
       "d032"
@@ -3195,8 +3195,8 @@
   },
   {
     "id": "d031",
-    "title": "unitClockReading",
-    "claim": "def unitClockReading (ε x : ℝ) : ℝ := (sinh x - sinh (ε * x)) / cosh (ε * x)",
+    "title": "Dimensionless clock reading",
+    "claim": "In units of the AdS radius, the clock function is fε(x) = [sinh x−sinh(εx)]/cosh(εx).",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -3205,8 +3205,8 @@
   },
   {
     "id": "d032",
-    "title": "cumulativeProbability",
-    "claim": "def cumulativeProbability (h : ℝ → ℂ) (u : ℝ) : ℝ := ∫ v in (0 : ℝ)..u, ‖h v‖ ^ 2",
+    "title": "Cumulative probability from the origin",
+    "claim": "For a complex profile h, F(u) is the integral of |h(v)|² from v = 0 to v = u.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -3226,8 +3226,8 @@
   },
   {
     "id": "l133",
-    "title": "norm fullEvolution sub projectedEvolution le",
-    "claim": "lemma norm_fullEvolution_sub_projectedEvolution_le {U P : ℕ → E →L[ℂ] E} (hU : ∀ j x, ‖U j x‖ ≤ ‖x‖) (hP : ∀ j x, ‖P j x‖ ≤ ‖x‖) (ψ : E) (m : ℕ) : ‖fullEvolution U ψ m - projectedEvolution U P ψ m‖ ≤ ∑ j ∈ Finset.range m, ‖fullEvolution U ψ j - P j (fullEvolution U ψ j)‖",
+    "title": "Accumulated error for contractive evolution",
+    "claim": "If every Uⱼ and Pⱼ is a contraction, the full and projected states ψₘ and χₘ from the same initial state satisfy ‖ψₘ−χₘ‖ ≤ ∑(0 ≤ j < m) ‖ψⱼ−Pⱼψⱼ‖.",
     "status": "checked",
     "inputs": [
       "d034",
@@ -3250,8 +3250,8 @@
   },
   {
     "id": "l135",
-    "title": "tendsto projected evolution inner",
-    "claim": "lemma tendsto_projected_evolution_inner [CompleteSpace E] {U : ℕ → E →L[ℂ] E} {P : ℕ → ℕ → E →L[ℂ] E} (hU : ∀ j, U j ∈ unitary (E →L[ℂ] E)) (hP : ∀ n j, IsStarProjection (P n j)) (hconv : ∀ j x, Tendsto (fun n => P n j x) atTop (𝓝 x)) (φ ψ : E) (m : ℕ) : Tendsto (fun n => inner ℂ φ (projectedEvolution U (P n) ψ m)) atTop (𝓝 (inner ℂ φ (fullEvolution U ψ m)))",
+    "title": "Convergence of projected transition amplitudes",
+    "claim": "Suppose each Uⱼ is unitary and the orthogonal projections Pₙ,ⱼ converge strongly to the identity for each j. For any fixed number of steps and any initial and final states, the projected transition amplitude converges to the full amplitude as n → ∞.",
     "status": "checked",
     "inputs": [
       "d034",
@@ -3265,8 +3265,8 @@
   },
   {
     "id": "d034",
-    "title": "fullEvolution",
-    "claim": "def fullEvolution (U : ℕ → E →L[ℂ] E) (ψ : E) : ℕ → E\n  | 0 => ψ\n  | j + 1 => U j (fullEvolution U ψ j)",
+    "title": "Evolution without intermediate projections",
+    "claim": "Starting with ψ₀ = ψ, the full state evolves by ψⱼ₊₁ = Uⱼψⱼ.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -3275,8 +3275,8 @@
   },
   {
     "id": "d035",
-    "title": "projectedEvolution",
-    "claim": "def projectedEvolution (U P : ℕ → E →L[ℂ] E) (ψ : E) : ℕ → E\n  | 0 => ψ\n  | j + 1 => U j (P j (projectedEvolution U P ψ j))",
+    "title": "Evolution with intermediate projections",
+    "claim": "Starting with χ₀ = ψ, apply Pⱼ before Uⱼ at each step, giving χⱼ₊₁ = UⱼPⱼχⱼ.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -3298,8 +3298,8 @@
   },
   {
     "id": "l137",
-    "title": "qOfExponent div",
-    "claim": "lemma qOfExponent_div {p : ℝ} (hp : 0 ≤ p) : qOfExponent p / (1 - qOfExponent p) = 2 * p",
+    "title": "Recovering the exponent from q",
+    "claim": "For p ≥ 0 and q = 2p/(2p+1), the ratio q/(1−q) equals 2p.",
     "status": "checked",
     "inputs": [
       "d038"
@@ -3310,8 +3310,8 @@
   },
   {
     "id": "l138",
-    "title": "fixedMassCoefficient qOfExponent",
-    "claim": "lemma fixedMassCoefficient_qOfExponent {κ : ℝ} (hκ : 0 ≤ κ) : qOfExponent (κ + 1 / 2) / (2 * (1 - qOfExponent (κ + 1 / 2))) - 1 / 2 = κ",
+    "title": "Recovering the fixed-mass coefficient",
+    "claim": "If κ ≥ 0 and q is evaluated at p = κ+1/2, then q/[2(1−q)]−1/2 = κ.",
     "status": "checked",
     "inputs": [
       "d038",
@@ -3336,8 +3336,8 @@
   },
   {
     "id": "l143",
-    "title": "areaMoment eq",
-    "claim": "lemma areaMoment_eq {p r : ℝ} (hp : 0 < p) (hr : 0 < r + p) : areaMoment p r = p / (r + p)",
+    "title": "Moments of the normalized area",
+    "claim": "For p > 0 and r+p > 0, the rth moment of the area fraction a with density p a^(p−1) on [0,1] is p/(r+p).",
     "status": "checked",
     "inputs": [
       "d040"
@@ -3362,8 +3362,8 @@
   },
   {
     "id": "l145",
-    "title": "areaMoment one at exponent",
-    "claim": "lemma areaMoment_one_at_exponent : areaMoment (clockExponent + 1 / 2) 1 = 257 / 347",
+    "title": "Mean area at the shifted clock exponent",
+    "claim": "At p = 106/45+1/2, the mean normalized area is 257/347.",
     "status": "checked",
     "inputs": [
       "d037",
@@ -3377,8 +3377,8 @@
   },
   {
     "id": "l146",
-    "title": "fixedMassCoefficientOf half",
-    "claim": "lemma fixedMassCoefficientOf_half (κ : ℝ) : fixedMassCoefficientOf κ (1 / 2) = qOfExponent (κ + 1 / 2) / (2 * (1 - qOfExponent (κ + 1 / 2))) - 1 / 2",
+    "title": "Fixed-mass correction at half-power scaling",
+    "claim": "For μ = 1/2 and any κ, the fixed-mass coefficient is q/[2(1−q)]−1/2 with q evaluated at κ+1/2.",
     "status": "checked",
     "inputs": [
       "d038",
@@ -3390,8 +3390,8 @@
   },
   {
     "id": "l147",
-    "title": "fixedMassCoefficientOf eq",
-    "claim": "lemma fixedMassCoefficientOf_eq {κ μ : ℝ} (h : 0 ≤ κ + 1 - μ) : fixedMassCoefficientOf κ μ = κ + 1 / 2 - μ",
+    "title": "Dependence on the window exponent",
+    "claim": "If κ+1−μ ≥ 0, the fixed-mass coefficient equals κ+1/2−μ.",
     "status": "checked",
     "inputs": [
       "d038",
@@ -3403,8 +3403,8 @@
   },
   {
     "id": "l148",
-    "title": "fixedMassCoefficientOf eq iff",
-    "claim": "lemma fixedMassCoefficientOf_eq_iff {κ μ : ℝ} (h : 0 ≤ κ + 1 - μ) : fixedMassCoefficientOf κ μ = κ ↔ μ = 1 / 2",
+    "title": "When the fixed-mass coefficient equals κ",
+    "claim": "Provided κ+1−μ ≥ 0, the fixed-mass coefficient equals κ if and only if μ = 1/2.",
     "status": "checked",
     "inputs": [
       "d041",
@@ -3416,8 +3416,8 @@
   },
   {
     "id": "l149",
-    "title": "integral window",
-    "claim": "lemma integral_window (c : ℝ) {σ : ℝ} (hσ : 0 < σ) : ∫ s, exp (-(s - c) ^ 2 / (2 * σ ^ 2)) = sqrt (2 * π * σ ^ 2)",
+    "title": "Integral of a Gaussian window",
+    "claim": "For any centre c and σ > 0, the integral of exp[−(s−c)²/(2σ²)] over the real line is √(2πσ²).",
     "status": "checked",
     "inputs": [],
     "credit": [
@@ -3426,8 +3426,8 @@
   },
   {
     "id": "l150",
-    "title": "integral window areaScaling",
-    "claim": "lemma integral_window_areaScaling (c : ℝ) {s_b μ : ℝ} (hs : 0 < s_b) : ∫ s, exp (-(s - c) ^ 2 / (2 * (2 * s_b ^ (2 * μ)))) = sqrt (4 * π) * s_b ^ μ",
+    "title": "Gaussian window with area-dependent width",
+    "claim": "For sᵦ > 0 and real c,μ, the integral of exp[−(s−c)²/(4sᵦ^(2μ))] over the real line is √(4π) sᵦ^μ.",
     "status": "checked",
     "inputs": [
       "l149"
@@ -3449,8 +3449,8 @@
   },
   {
     "id": "d037",
-    "title": "clockExponent",
-    "claim": "def clockExponent : ℝ := heatKernelCoefficient / (4 * π) ^ 2 * (8 * π * (8 * π)) * (1 / 2)",
+    "title": "Clock exponent from the heat kernel",
+    "claim": "The curvature contribution to the clock exponent is (53/45)(8π)²/[2(4π)²].",
     "status": "reported",
     "inputs": [
       "d036"
@@ -3472,8 +3472,8 @@
   },
   {
     "id": "d039",
-    "title": "senLocalCoefficient",
-    "claim": "def senLocalCoefficient : ℝ := 424 / 90",
+    "title": "Local logarithmic coefficient",
+    "claim": "The local coefficient used in the Schwarzschild entropy comparison is 424/90.",
     "status": "reported",
     "inputs": [],
     "credit": [
@@ -3493,8 +3493,8 @@
   },
   {
     "id": "d041",
-    "title": "fixedMassCoefficientOf",
-    "claim": "def fixedMassCoefficientOf (κ μ : ℝ) : ℝ :=\n  qOfExponent (κ + 1 - μ) / (2 * (1 - qOfExponent (κ + 1 - μ))) - 1 / 2",
+    "title": "Fixed-mass logarithmic coefficient",
+    "claim": "For curvature parameter κ and window exponent μ, evaluate q at p = κ+1−μ. The fixed-mass coefficient is q/[2(1−q)]−1/2.",
     "status": "reported",
     "inputs": [
       "d038"

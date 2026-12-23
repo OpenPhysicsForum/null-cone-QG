@@ -35,6 +35,29 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+"""Apply reviewed English readings after loading the original audited evidence."""
+import hashlib,json
+def display(page,folder):
+    ids=json.loads((folder/'claim-ids.json').read_text())
+    prose=json.loads((folder/'readings.json').read_text())
+    start=page.index('const D=')+len('const D=')
+    data,end=json.JSONDecoder().raw_decode(page,start)
+    assert set(data['records'])<=ids.keys() and len(set(ids.values()))==len(ids)
+    edits=[]
+    for key,rows in data['records'].items():
+        for i,row in enumerate(rows):
+            digest=hashlib.sha256(row['claim'].encode()).hexdigest()
+            if digest in prose:
+                edits.append([key,i,*prose[digest]])
+    dump=lambda x: json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+    code="""
+for(const [key,label] of Object.entries(%s)){D.ids[key]=label;D.codes[label]=key}
+for(const [alias,key] of Object.entries(D.fold||{}))if(D.ids[key])D.ids[alias]=D.ids[key];
+for(const [key,i,title,claim] of %s)Object.assign(D.records[key][i],{title,claim});
+"""%(dump(ids),dump(edits))
+    pos=page.index('\n',end)+1
+    return page[:pos]+code+page[pos:]
+
 def relevant(name):
     if name.startswith("agents/") and name.endswith(".md"):
         return False
@@ -352,7 +375,7 @@ def build():
  },true)
 }
 """+entry)
-    out=page.encode()
+    out=display(page,ROOT/"docs/reader").encode()
     require(initial==inventory(),"Reader inputs changed while building")
     lock=dict(inputs=initial,page=digest(out),summary=summary(data))
     for path,blob in ((PAGE,out),(LOCK,(json.dumps(lock,indent=2,ensure_ascii=False)+"\n").encode())):
