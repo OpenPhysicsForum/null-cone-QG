@@ -140,5 +140,29 @@
     "credit": [
       "bench-research"
     ]
+  },
+  {
+    "id": "exchange-weight-floor",
+    "title": "Approximate exchange bounds the weight of every state",
+    "claim": "For a positive matrix density of mass at least one half, uniform one-sided exchange error at most ε below one quarter forces every eigenvalue to be at least √(1−4ε). Normalized traces in odd dimensions attain equality.",
+    "inputs": [
+      "exchange-defect"
+    ],
+    "status": "proposed",
+    "credit": [
+      "bench-research"
+    ]
+  },
+  {
+    "id": "exchange-weight-cost",
+    "title": "A narrow area preparation makes exchange expensive",
+    "claim": "For two distinct areas in the weighted-trace model, center the Gaussian on the lower one. Under a fixed one-sided error below one quarter and empty weight at least one half, every scalar normalization satisfying exchange forces the empty weight to diverge as the width vanishes.",
+    "inputs": [
+      "exchange-weight-floor"
+    ],
+    "status": "proposed",
+    "credit": [
+      "bench-research"
+    ]
   }
 ]
