@@ -79,8 +79,10 @@
     "docs/one-mode/count-graph.tex": "3477802ba67feb319d9d42e2d4ba47ba7fe4fb853c7d4b3523a91341147029f4",
     "docs/one-mode/lean-blocks.json": "52004d46cabcddbd87400b2264c90fd2cf71a5ac15f118ec7ba1f215d2c61cb3",
     "docs/one-mode/potential-graph.tex": "e211d24b6ba52f5783ac65ddd93a5867c011f588b1deb28d2bd43bc5543edbf2",
+    "docs/reader/bundles.json": "ec55be4592ea8ddd39f3f35c088a30d62ecd3ed340085e5ee79107f57d56c02d",
     "docs/reader/claim-ids.json": "91cf225298ce66ed4c2bd4e6efd14c7d6c8ffde850f2a4ea070e524de06a987e",
     "docs/reader/evidence.js": "75aadc12a914070f4c45e4352c8990809def6b080314d7e831bd883cb3f3e341",
+    "docs/reader/group.js": "4c37e505bee1eea421030eb121d107059e2dffaf099ea896f44a8e143383b2df",
     "docs/reader/readings.json": "54eb2a658f06bb5f924c0433a6609608cc682579b586d2013e89642b7ec2b8d1",
     "docs/reader/releases.json": "912cb1b92a8abea44af93e9b6a27c50829597b6bacfe80585e935a4f9bf85d10",
     "docs/references/null-cone-v5.md": "dab6c9fccdc12b7004a2f3b13461982b14af7d49ffee7126eead2044e952d544",
@@ -107,9 +109,9 @@
     "scratch/docs/references/null-cone-v3.md": "47c2e1f159946f57baba8f02e15edaf3eeda4c8fe36a4c63829814a89d20c98b",
     "scratch/docs/references/null-cone-v4.md": "6161f458e8f436199c25398bf0513152f808d5be378d0a70f2e041a2fbf9415a",
     "scripts/audit_reader.py": "72e76c5962b2c38526da806cd4ea1e8103be346fe4e1224b59778ead62f1fbf6",
-    "scripts/reader.py": "542492ab72990656bde4c91321ac3fa2a92b642086b1d7b17893a42d434b244a"
+    "scripts/reader.py": "15c3f7e5eee9791d5a19e0174587ac02c38fa59b4d3a0ffa930045dfb9bf94f5"
   },
-  "page": "bfb9f62ae0855d0ce2591ee3ffd79263d3a39432a3dcb1f49dab01dee36fc811",
+  "page": "9171d26a09d6c0124743766cdf8ad27dd99b53e02825243d38e2fb7b75a6a213",
   "summary": {
     "step": "121",
     "chips": 506,

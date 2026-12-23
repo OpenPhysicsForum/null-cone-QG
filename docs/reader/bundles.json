@@ -1,0 +1,110 @@
+[
+  {
+    "keys": [
+      "d003",
+      "d002"
+    ],
+    "title": "The mode variance sets the pair overlap",
+    "claim": "A graviton mode of index n at scale s has variance Vₙ = 1/(2sn). The corresponding pair overlap is 2Vₙ² exp(−2in/s)."
+  },
+  {
+    "keys": [
+      "d010",
+      "d008",
+      "d009"
+    ],
+    "title": "The response depends on the populations of both area sectors",
+    "claim": "Each mode index occurs once at area a and once at area b. Keeping the first Nₐ and Nᵦ modes respectively gives a normalized response of 2κNᵦ√(tₐtᵦ)/(Nₐtₐ + Nᵦtᵦ)."
+  },
+  {
+    "keys": [
+      "l048",
+      "l047"
+    ],
+    "title": "The identity generates a dense set of GNS states",
+    "claim": "Acting on the cyclic vector Ω with π(a) gives the vector represented by a. As a ranges over the algebra, these vectors are dense in the GNS Hilbert space."
+  },
+  {
+    "keys": [
+      "l051",
+      "l050"
+    ],
+    "title": "A nonzero weight on the identity gives a nonzero GNS space",
+    "claim": "For a positive functional f the squared norm of the cyclic vector is Re f(1). If f(1) is nonzero, the cyclic vector is nonzero as well."
+  },
+  {
+    "keys": [
+      "l053",
+      "l052"
+    ],
+    "title": "The dilogarithm series converges even on the unit circle",
+    "claim": "For |z| ≤ 1 the sum of zⁿ/n² over positive integers converges absolutely to Li₂(z)."
+  },
+  {
+    "keys": [
+      "l055",
+      "l054"
+    ],
+    "title": "The dilogarithm at unity equals π²/6",
+    "claim": "At z = 1 the dilogarithm series reduces to the sum of reciprocal squares, giving Li₂(1) = π²/6."
+  },
+  {
+    "keys": [
+      "l068",
+      "l065",
+      "l066"
+    ],
+    "title": "An injection of basis labels preserves inner products",
+    "claim": "If f is injective, the map S sending each basis vector bᵢ to b(f(i)) takes values in the closed span of the selected vectors and preserves every inner product. Equivalently, S†S = I."
+  },
+  {
+    "keys": [
+      "l069",
+      "l067"
+    ],
+    "title": "Disjoint basis selections give orthogonal ranges",
+    "claim": "When two injections f and g select disjoint sets of basis vectors, their closed spans are orthogonal. The induced isometries therefore satisfy S_f†S_g = 0."
+  },
+  {
+    "keys": [
+      "l092",
+      "l090",
+      "l091"
+    ],
+    "title": "The inverse square root removes a positive operator weight",
+    "claim": "For a positive invertible operator W, its inverse square root commutes with W and squares to W⁻¹. Thus W⁻¹ᐟ² W W⁻¹ᐟ² = I."
+  },
+  {
+    "keys": [
+      "d027",
+      "d025",
+      "d026"
+    ],
+    "title": "A type I factor has scalar centre and a minimal projection",
+    "claim": "A von Neumann algebra is a type I factor if its centre consists of scalar multiples of the identity and it contains a nonzero projection p with no projections strictly between 0 and p."
+  },
+  {
+    "keys": [
+      "d035",
+      "d034"
+    ],
+    "title": "Intermediate projections act before each evolution step",
+    "claim": "Starting from the same state, the full evolution takes ψⱼ to Uⱼψⱼ. The projected evolution first restricts χⱼ to the selected subspace and then evolves it, giving χⱼ₊₁ = UⱼPⱼχⱼ."
+  },
+  {
+    "keys": [
+      "l148",
+      "l147"
+    ],
+    "title": "Only a square-root window recovers the fixed-mass coefficient κ",
+    "claim": "For κ + 1 − μ ≥ 0, the fixed-mass logarithmic coefficient is κ + 1/2 − μ. It equals κ precisely when the window exponent μ is 1/2."
+  },
+  {
+    "keys": [
+      "l150",
+      "l149"
+    ],
+    "title": "A Gaussian window contributes one power of its width",
+    "claim": "A Gaussian of unit height and standard deviation σ > 0 integrates to √(2π)σ independently of its centre. For σ = √2 sᵦ^μ with sᵦ > 0, the integral is √(4π) sᵦ^μ."
+  }
+]

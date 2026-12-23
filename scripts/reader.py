@@ -55,6 +55,8 @@ for(const [key,label] of Object.entries(%s)){D.ids[key]=label;D.codes[label]=key
 for(const [alias,key] of Object.entries(D.fold||{}))if(D.ids[key])D.ids[alias]=D.ids[key];
 for(const [key,i,title,claim] of %s)Object.assign(D.records[key][i],{title,claim});
 """%(dump(ids),dump(edits))
+    bundles=json.loads((folder/'bundles.json').read_text())
+    code+="\nconst bundles="+dump(bundles)+";\n"+(folder/'group.js').read_text()
     pos=page.index('\n',end)+1
     return page[:pos]+code+page[pos:]
 
@@ -65,7 +67,7 @@ def relevant(name):
         return False
     return (name.endswith((".tex", ".lean", ".pdf", ".md", ".sty")) or
             name in ("lean-toolchain", "lake-manifest.json", "scripts/reader.py",
-                     "scripts/audit_reader.py", "docs/reader/evidence.js") or
+                     "scripts/audit_reader.py", "docs/reader/group.js", "docs/reader/evidence.js") or
             name.startswith("docs/") and name.endswith((".json", ".txt", ".py")))
 
 
