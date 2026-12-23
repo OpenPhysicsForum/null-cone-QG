@@ -113,14 +113,18 @@ def check(tree=None):
     require(lock["page"]==digest(page), "Reader HTML differs from its release")
     data=extract(page)
     manifest=json.loads(read(RELEASES,tree))
+    by_id={c["id"]:c["credit"] for c in json.loads(read(".openphysics/research/claims.json",tree))}
+    by_event={r["id"]:r["authors"] for r in json.loads(read(".openphysics/research/contributions.json",tree))}
     credits={event["id"]:event["credit"] for event in manifest["updates"]}
     credits["clock-window"]="local:sabrina-pasterski"
     for state in data["states"]:
         if state["key"] in credits:
             credit=credits[state["key"]]
-            require(all(row["author"]==data["aliases"][credit] for row in state["rows"]),
+            authors=by_event.get(state["key"],[credit])
+            byline=", ".join(data["aliases"][a] for a in authors)
+            require(all(row["author"]==byline for row in state["rows"]),
                     "Incorrect contribution byline for "+state["key"])
-            require(all(row["credit"]==[credit] for rows in data["records"].values()
+            require(all(row["credit"]==by_id.get(key,[credit]) for key,rows in data["records"].items()
                         for row in rows if row["step"]==state["index"]),
                     "Incorrect claim credit for "+state["key"])
     # Check the recorded statuses against the actual proof evidence in this tree.
@@ -214,6 +218,7 @@ def add_update(s, event, reviews):
             kind=kind,title=title,summary=summary_text,url=URL+prefix+first,
             files=[dict(path=prefix+f,added=len((folder/f).read_text().splitlines()),removed=0,
                         url=URL+prefix+f) for f in sources]))
+    by_id={c["id"]:c["credit"] for c in load(ROOT/".openphysics/research/claims.json")}
     for key,c in cards.items():
         existing=key in s["labels"]
         require(s["labels"].setdefault(key,c["code"])==c["code"], "Changed label "+key)
@@ -230,7 +235,7 @@ def add_update(s, event, reviews):
             require("axioms" in formal[c["decl"]], "A definition cannot discharge "+key)
             reviews.append((event["id"],key,"reported","solved",decision["scope"]))
         common=dict(id=key,title=c["title"],claim=c["claim"],step=event["id"],
-                    section=previous[-1]["section"] if previous else event["section"],credit=[event["credit"]])
+                    section=previous[-1]["section"] if previous else event["section"],credit=by_id.get(key,[event["credit"]]))
         require("page" in c or "anchor" in c or "decl" in c, "Missing source for "+key)
         if "page" in c or "anchor" in c:
             anchor="page="+str(c["page"]) if "page" in c else c["anchor"]
@@ -283,7 +288,7 @@ def build():
         page.write_bytes(read(PAGE,V5))
         s=project(page)
     install(s,ROOT/"docs/diamond",CLOCK,"2026-12-21T04:18:28Z")
-    s["aliases"]["bench-research"]="Theory Bench research agents"
+    s["aliases"].update(load(ROOT/".openphysics/research/authors.json"))
     s["plans"]["All"].update(manifest["plan"])
     reviews=[]
     for event in manifest["updates"]:
