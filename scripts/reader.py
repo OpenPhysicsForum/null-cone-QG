@@ -260,7 +260,8 @@ def build():
     records = {
         ".openphysics/research/README.md", ".openphysics/research/slack.md",
         "maintenance/README.md", "scratch/README.md", "external/README.md",
-        *(f"docs/references/null-cone-v{i}.md" for i in range(1, 6)),
+        "docs/references/null-cone-v5.md",
+        *(f"scratch/docs/references/null-cone-v{i}.md" for i in range(1, 5)),
         *(f"maintenance/skills/{skill}/SKILL.md" for skill in
           ("claim-review", "log-audit", "openphysics-commit", "shared-files", "slack-review")),
     }

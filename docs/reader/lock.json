@@ -1,6 +1,6 @@
 {
   "inputs": {
-    ".openphysics/research/README.md": "2fbc3751d04d310df7f31891c068290a68d3ac5e0235a62b0c06134640318bf9",
+    ".openphysics/research/README.md": "27ecb184ff5b99b235198accb584a49ca2f7c2ebcf1c966101346ae1d3270b8c",
     ".openphysics/research/slack.md": "43f418fb1bb42bd08fb192dfed06b37f841cad273aad629aabe9d920131fe17c",
     "AxiomCheck.lean": "2ad5f19cc52f97ce15434c605c6a367ac80707054e68d0e64629de018ca2745d",
     "Challenge.lean": "b03f362ffc00ed38fa250f5a9520470d9443ba704ca36377753d48da9735efd9",
@@ -81,10 +81,6 @@
     "docs/one-mode/potential-graph.tex": "e211d24b6ba52f5783ac65ddd93a5867c011f588b1deb28d2bd43bc5543edbf2",
     "docs/reader/evidence.js": "75aadc12a914070f4c45e4352c8990809def6b080314d7e831bd883cb3f3e341",
     "docs/reader/releases.json": "912cb1b92a8abea44af93e9b6a27c50829597b6bacfe80585e935a4f9bf85d10",
-    "docs/references/null-cone-v1.md": "a2ec69efe12651e1d4c86cce0ba7399025e464b397baa5c71238d36a6c33aaa3",
-    "docs/references/null-cone-v2.md": "f7fb0d71a75fac89022e71a3cd89c8142909e033fc8ccbe898a5219177c559d1",
-    "docs/references/null-cone-v3.md": "47c2e1f159946f57baba8f02e15edaf3eeda4c8fe36a4c63829814a89d20c98b",
-    "docs/references/null-cone-v4.md": "6161f458e8f436199c25398bf0513152f808d5be378d0a70f2e041a2fbf9415a",
     "docs/references/null-cone-v5.md": "dab6c9fccdc12b7004a2f3b13461982b14af7d49ffee7126eead2044e952d544",
     "docs/upstream/Cycles.lean": "9edebe46955ec1e7cf58231606eb71c3fe7ac70f0e8b1c9d96382ee2a74a334c",
     "docs/upstream/GNS.lean": "b34060ffaf19f19bd3fc53bf28276b19c030be6b0b6c69a861c7c2d6e9b87ab6",
@@ -103,8 +99,12 @@
     "maintenance/skills/shared-files/SKILL.md": "04170a7cd0a74e5fb52bd780f615f4c088ff93633aef93e024a9345bda8316c1",
     "maintenance/skills/slack-review/SKILL.md": "e2d8069c313e5061cfd014dea5dc35113885ec665c42e0ac4fd904a87ae4ae23",
     "scratch/README.md": "edb0ba34b52447df614dac822074030062fb896c7712ecc998763111bcce26da",
+    "scratch/docs/references/null-cone-v1.md": "a2ec69efe12651e1d4c86cce0ba7399025e464b397baa5c71238d36a6c33aaa3",
+    "scratch/docs/references/null-cone-v2.md": "f7fb0d71a75fac89022e71a3cd89c8142909e033fc8ccbe898a5219177c559d1",
+    "scratch/docs/references/null-cone-v3.md": "47c2e1f159946f57baba8f02e15edaf3eeda4c8fe36a4c63829814a89d20c98b",
+    "scratch/docs/references/null-cone-v4.md": "6161f458e8f436199c25398bf0513152f808d5be378d0a70f2e041a2fbf9415a",
     "scripts/audit_reader.py": "72e76c5962b2c38526da806cd4ea1e8103be346fe4e1224b59778ead62f1fbf6",
-    "scripts/reader.py": "f96e0c54babe8d370fa2d023cb9cd13f0fdaa15b97cb2a00dd3d8b244ba818e0"
+    "scripts/reader.py": "c90fd033cb7161ed4c71c8d9ad91927f92e5eff1c3fa4de7420a93e88a743794"
   },
   "page": "d27058a8685ac52e32f64cf6eb82a69892f785464c3c9f4e3eeb2b623c64c8c6",
   "summary": {

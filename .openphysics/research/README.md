@@ -19,3 +19,7 @@ This directory is part of Git history. Keep private discussions out of public re
 Use one [Slack log](slack.md) for the project. Any contributor with access can update it using their own Slack and GitHub accounts. Check the original permalink before writing. Update an existing entry for an edited message and retain the original timestamp.
 
 Use a heading with the UTC date and physics topic, then the author, original message link and full UTC timestamp. Record the approved physics, including open questions. Link the source in contributions.json. Keep attachment-only posts out of the message log. Classify shared work by content as Notes, Paper or Lean. Use Slack for results in the message itself.
+
+## File history
+
+Record a retirement in `.openphysics/research/file-history.json`. Each entry has the original project-relative `path`, a timezone-aware `scratchAt`, and the stable `contribution` ID that documents the decision. Add `replacedBy` for a successor and `recordPath` when a citation file represents the indexed source. Mark reconstructed dates with `inferred: true`. Use the time the file left active use, independently of the research time or Git commit. A file remains visible before that instant. Keep its Git history, chips and citations. Move its repository copy to `scratch/` under the original relative path. A claim with another active source remains visible.
