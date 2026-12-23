@@ -183,3 +183,35 @@ For the commuting-cutoff model above, $n$ complete cycles have $q_F=-30|F|$. Her
 The finite tests also suffice globally for a **scalar** representation. Suppose every finite family admits error at most $\epsilon$ with the same $B$. In the compact product $[-B,B]^J$ impose the error inequalities and $\sum_{j\in F}|c_j|\le B$ for every finite $F$. Any finite collection involves only finitely many cycles, so these closed constraints have a common solution by compactness. The square-root construction then gives fixed finite-norm endpoints for all finite subunions. The test does not identify those endpoints with physical states of the cobordisms or justify replacing a paired cut by a single composition.
 
 [Exact finite certificates](../../scripts/test_cycle_budget.py)
+
+## How much sewing error can a dimension bound tolerate?
+
+Let $τ$ be a finite positive functional on **all** bounded operators of a nonzero complex Hilbert space. Write $m=τ(I)>0$. For contractions $a,b$ define the worst violation of exchange by
+
+$$
+D(τ)=\sup_{a,b}\bigl[τ(a^*bb^*a)-τ(a^*a)τ(b^*b)\bigr].
+$$
+
+The scale of $τ$ matters. If $m\ge 1/2$ and $D(τ)\le ε<1/4$, then
+
+$$
+\dim H\le \left\lfloor\frac{m}{\sqrt{1-4ε}}\right\rfloor .
+$$
+
+Thus a uniform absolute error below a quarter still bounds dimension in this normalization. At a quarter the normalized matrix trace allows arbitrarily large dimension. The argument does not show that a gravitational preparation achieves such uniform accuracy.
+
+**Exact finite test.** In dimension $n$, write $τ(x)=\operatorname{Tr}(ρx)$. Let $U_r$ and $L_r$ sum the largest and smallest $r$ eigenvalues of $ρ$, with both sums zero for $r=0$. Then
+
+$$
+D(τ)=\max_{0\le r\le n} U_r(1-L_r).
+$$
+
+Fix $a$ and the two singular bases of $b$. The defect is linear in the squared singular values of $b$, individually ranging from zero to one. A maximum therefore occurs for a partial isometry with initial and final projections $e,f$ of equal rank $r$. Write $x=τ(a^*fa)$. We have $x\le τ(a^*a)$ and $x\le U_r$, since $a^*fa$ is a positive contraction of rank at most $r$. Also $τ(e)\ge L_r$. The defect is at most $x(1-L_r)$. When $L_r>1$ it cannot beat zero. Otherwise the bound is attained by taking $b$ to be the projection onto the bottom $r$ eigenvectors and $a$ an isometry from the top $r$ onto that subspace, zero on its complement.
+
+**Dimension.** At fixed mass, $U_r\ge mr/n\ge L_r$. The scalar density $ρ=(m/n)I$ minimizes the defect, with value $\max_r (mr/n)(1-mr/n)$. For $m\ge 1/2$, take $r$ nearest to $n/(2m)$. The distance from $mr/n$ to $1/2$ is at most $m/(2n)$, giving the bound above. For $0<m<1/2$, the maximum for a scalar density occurs at $r=n$ and equals $m(1-m)$ in **every** dimension. The same lower bound follows by setting $a=b=I$.
+
+In infinite dimension choose $N$ isometries onto mutually orthogonal subspaces. At least one range projection $p$ has $τ(p)\le m/N$. Taking its isometry as $a$ and $b=p$ gives a defect at least $m(1-m/N)$. Since the positive term is at most $m$, the supremum is exactly $m$. This step needs no assumption of normality.
+
+**What the physics would have to supply.** If both squared norms differ from $P=τ(a^*a)τ(b^*b)$ by at most $δ$ and the real mixed overlap differs from $Q=τ(a^*bb^*a)$ by at most $δ$, positivity gives $Q-δ\le P+δ$. The dimension estimate then applies with $ε=2δ$ if the errors are uniform over contractions and the preparations share one positive inner product. Checking a few insertions cannot establish this uniform statement.
+
+[Exact finite tests](../../scripts/test_exchange_defect.py)
