@@ -138,3 +138,25 @@ $$
 The boost flips the sign of $O$. Each complete pair contributes $2\gamma_j-1$ to $q_X$ and each singleton contributes $-1/2$. The first $n$ complete pairs give **1**. Add the even label from each of the next $n$ pairs and the answer becomes **$1-n/2$**. Both families are nested and exhaust the same basis. The [exact arithmetic test](../../scripts/test_sewing_limits.py) checks the contractions directly.
 
 This example separates cutoff prescriptions. It does not realize the gravitational preparation or disprove the paper. The physical question is whether the geometry with the specified insertion enforces convergence for the cycle sums of Figure 32, or the stronger unrestricted gluing used in the trace criterion. A proof that identity closure already has finite weight would also settle the dimension bound directly. Invoking (5.55) for that purpose would assume the conclusion.
+
+## Commuting cutoffs can reverse the sign
+
+Does using the same cutoff on both copies of the cut settle the sign in the argument around (5.48) of v5? Even a cutoff that commutes with the boost can select the wrong proportions of states.
+
+Take infinitely many cycles of 64 orthonormal states each. On each cycle the generator $s$ has eigenvalue $\pi$ on state 0 and zero elsewhere. At $\eta=2\pi$ the boost $U=e^{is}$ flips the sign of state 0. Let $S$ interchange states 0 and 1 and annihilate the other 62. With identity preparation $C=I$ and $O=-S\otimes\bar S/2$, conjugation on the second copy reverses the sign of $O$. The centered observable is
+
+$$
+X=\Delta_\eta O-\tfrac12 I=S\otimes\bar S-\tfrac12 I.
+$$
+
+For the unnormalized paired vector $\sum_a |a\rangle\otimes|\bar a\rangle$ over retained labels, the swap contributes 2 per intact pair. Each label costs $1/2$. A full cycle gives $2-32=-30$, while the pair alone gives $2-1=1$. The rms generator about zero on a full cycle is $\pi/8<1/2$.
+
+Use the same projection $R_m$ on both output copies. Keep the first $m$ cycles in full and only the pairs in cycles $m+1$ through $31m+1$. These finite-rank projections increase strongly to the identity and commute with the boost. With a further cutoff at cycle $J$, the sum is
+
+$$
+q_{m,J}=-30\min(m,J)+\min(\max(J-m,0),30m+1).
+$$
+
+Removing the projection first gives $-30J$. Exhausting the cycles first gives **exactly +1** for every $m$. The incomplete cycles supply just enough extra pairs to reverse the sign. Dividing by the retained dimension gives $1/(124m+2)$, which tends to zero.
+
+This bounded model isolates a missing control on how the regulator weights sectors. Whether the physical gluing prescription enforces that control remains open. See the [exact tests](../../scripts/test_regulated_cycles.py).
