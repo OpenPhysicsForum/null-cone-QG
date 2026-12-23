@@ -143,7 +143,7 @@
       "id": "exchange-diagonal",
       "label": "Boundary exchange",
       "bookmark": "exchange",
-      "at": "2026-12-23T04:34:04-05:00",
+      "at": "2026-12-23T04:49:46-05:00",
       "author": "Theory Bench research agents",
       "credit": "bench-research",
       "section": "sec-5",
@@ -156,7 +156,7 @@
         ]
       },
       "reviewed": {
-        "boundary-exchange.md": "cd1373e1027efd37f529f0c00574421652ea6adb34270dceb2864721bbda5e23",
+        "boundary-exchange.md": "7f00366af593f933623039d2a2ffb4c3e67daacaaf8f8ee5aa3a93a66f5c1cb4",
         "blocks.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
       }
     }

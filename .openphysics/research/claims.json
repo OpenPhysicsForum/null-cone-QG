@@ -74,5 +74,17 @@
     "credit": [
       "bench-research"
     ]
+  },
+  {
+    "id": "cut-regulator",
+    "title": "Commuting cutoffs can reverse the gluing sign",
+    "claim": "In a bounded two-phase model, identical nested projections commuting with the boost give a paired sum of +1 at every cutoff although each complete cycle contributes −30.",
+    "inputs": [
+      "cut-pairs"
+    ],
+    "status": "proposed",
+    "credit": [
+      "bench-research"
+    ]
   }
 ]
