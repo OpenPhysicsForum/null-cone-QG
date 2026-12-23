@@ -160,3 +160,26 @@ $$
 Removing the projection first gives $-30J$. Exhausting the cycles first gives **exactly +1** for every $m$. The incomplete cycles supply just enough extra pairs to reverse the sign. Dividing by the retained dimension gives $1/(124m+2)$, which tends to zero.
 
 This bounded model isolates a missing control on how the regulator weights sectors. Whether the physical gluing prescription enforces that control remains open. See the [exact tests](../../scripts/test_regulated_cycles.py).
+
+## How accurately can fixed endpoints reproduce the cut?
+
+Take a finite family of complete cycles. Let $P_j$ project onto cycle $j$ and $P_F=\sum_{j\in F}P_j$. Write $q_F$ for the real, unnormalized amplitude on a subunion $F$. Suppose the endpoints in a single application of (4.57) have $\|u\|\|v\|\le B$. How small can the largest error be over **all** subunions?
+
+Each cycle gets one number $c_j=\operatorname{Re}\langle u,P_jv\rangle$. Orthogonality and Cauchy–Schwarz give $\sum_j|c_j|\le B$. Conversely, choose a unit vector in each nonempty cycle and give the two endpoints coefficients $\sqrt{|c_j|}$ and $\operatorname{sgn}(c_j)\sqrt{|c_j|}$. This realizes every such list, with real amplitudes. Taking a real part cannot increase the error against a real target.
+
+Let $A_{Fj}=1_{j\in F}$. The exact least uniform error is
+
+$$
+E_B=\min_{\|c\|_1\le B}\|q-Ac\|_\infty
+=\max_{\|y\|_1\le1}\bigl(y\cdot q-B\|A^Ty\|_\infty\bigr).
+$$
+
+Indeed the maximum of $y\cdot(q-Ac)$ over the unit ball gives the largest absolute error. Both balls are compact and convex in finite dimensions and the pairing is bilinear, so minimax interchanges the two optimizations. Minimizing over $c$ gives the stated penalty. A single choice of $y$ therefore tests every possible pair of endpoints at once.
+
+For two cycles let the singleton amplitudes be $-1,-1$ and the joint amplitude $-4$. These are the values of $-|z_1+z_2|^2$ on indicator vectors. The joint value alone forces error at least $4-B$. Weighting the singletons by $1/3$ each and the union by $-1/3$ cancels every additive prediction and forces error at least $2/3$. Taking both coefficients equal to $-\min(B/2,5/3)$ attains the larger bound. Even arbitrarily large endpoints cannot remove interference.
+
+For the commuting-cutoff model above, $n$ complete cycles have $q_F=-30|F|$. Here $E_B=\max(30n-B,0)$ by the full union and equal coefficients. More generally a strict margin $q_F\le-bw_F$ gives $E_B\ge bw_F-B$ for each $F$. If the weights grow without bound, no fixed finite budget permits a bounded absolute error.
+
+The finite tests also suffice globally for a **scalar** representation. Suppose every finite family admits error at most $\epsilon$ with the same $B$. In the compact product $[-B,B]^J$ impose the error inequalities and $\sum_{j\in F}|c_j|\le B$ for every finite $F$. Any finite collection involves only finitely many cycles, so these closed constraints have a common solution by compactness. The square-root construction then gives fixed finite-norm endpoints for all finite subunions. The test does not identify those endpoints with physical states of the cobordisms or justify replacing a paired cut by a single composition.
+
+[Exact finite certificates](../../scripts/test_cycle_budget.py)
