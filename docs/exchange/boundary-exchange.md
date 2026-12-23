@@ -335,3 +335,20 @@ $$
 With just the first two intervals, $A$ is still possible. The four-interval bound is a certificate, without a claim of optimality.
 
 The numbers here are a constructed test. Applying it to (5.88) in arXiv:2611.34924v5 requires a common normalization, controlled errors for all four traces, and the identification of the exchange functional with the weighted closure. The cyclic traces alone do not supply that last identification.
+
+## Which two boundaries do we exchange?
+
+Take two copies of a finite matrix block. Write the preparation on one copy as a matrix $a$ with the output on the left and the reflected input on the right. For the other copy use $b$. Exchanging the outputs gives
+$$
+ S_{ij;kl}=a_{ij}b_{kl},\qquad X_{ij;kl}=a_{kj}b_{il}.
+$$
+With the product Hilbert–Schmidt pairing, summing over the four indices gives
+$$
+ \|S\|^2=\|X\|^2=\mathrm{Tr}(a^\dagger a)\mathrm{Tr}(b^\dagger b),
+ \qquad \langle S,X\rangle=\mathrm{Tr}(a^\dagger b b^\dagger a).
+$$
+The exchange inequality follows from $\|S-X\|^2\geq 0$. We can tell which legs were exchanged with just two states. For $a=E_{11}$ and $b=E_{12}$ the outputs agree, so the overlap is one. Swapping the reflected inputs gives zero.
+
+The normalization matters even for one state. A rank-one projection $p$ has trace one. A fixed-area cap with $C_A^\dagger C_A=w_A I$ gives it weight $w_A$. Using this weighted functional in the exchange inequality with $a=b=p$ would require $w_A\leq w_A^2$, which fails for $0<w_A<1$. Preparing two copies with that cap gives two factors of $w_A$ in the mixed overlap as well as in the squared norm.
+
+The two-boundary construction in [§5.7, equations (5.118)–(5.121)](https://arxiv.org/abs/2611.34924v5) motivates the choice of pairing. To apply the calculation across an area window we still need to check which area-changing matrix units can be prepared and whether the regulated four-boundary gluing gives these same contractions for them.
