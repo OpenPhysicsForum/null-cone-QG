@@ -256,7 +256,15 @@ def build():
     for path,sha in frozen.items():
         require(initial.get(path)==sha, "Historical source changed. Record a reviewed revision first: "+path)
     roots=tuple("docs/"+e["directory"]+"/" for e in manifest["updates"])
-    for path in initial.keys()-frozen.keys():
+    # Keep project records hashed in the lock without creating new proof releases.
+    records = {
+        ".openphysics/research/README.md", ".openphysics/research/slack.md",
+        "maintenance/README.md", "scratch/README.md",
+        *(f"docs/references/null-cone-v{i}.md" for i in range(1, 6)),
+        *(f"maintenance/skills/{skill}/SKILL.md" for skill in
+          ("claim-review", "log-audit", "openphysics-commit", "shared-files", "slack-review")),
+    }
+    for path in initial.keys()-frozen.keys()-records:
         require(path.startswith(roots) or path in {RELEASES,"scripts/reader.py","scripts/audit_reader.py","docs/reader/evidence.js"},
                 "Register a reader update for "+path)
     audit(ROOT/"docs/diamond")
