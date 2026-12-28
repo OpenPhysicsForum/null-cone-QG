@@ -1,0 +1,513 @@
+{
+  "c001": {
+    "code": "C001",
+    "claim": "The construction is restricted to smooth globally hyperbolic vacuum spacetimes with invertible tetrads and capped null boundaries whose generators do not intersect between the cap and corner.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=16",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 16
+  },
+  "c002": {
+    "code": "C002",
+    "claim": "For an invertible oriented tetrad in the gravitational simplicity sector, varying the first-order action sets torsion to zero and gives Ricci curvature R_ab = Lambda g_ab.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=14",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 14
+  },
+  "c003": {
+    "code": "C003",
+    "claim": "In a fixed AdS2 causal diamond of JT gravity, the normalized affine clock determines its proper width, while scalar null flux lowers the corner dilaton without changing that clock reading.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=7",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 7
+  },
+  "c004": {
+    "code": "C004",
+    "claim": "At fixed scalar data and corner dilatons in the AdS2 JT diamond, a homogeneous dilaton mode allows the momentum conjugate to the positive clock reading to range over the real line.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=9",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 9
+  },
+  "c005": {
+    "code": "C005",
+    "claim": "Smooth vacuum characteristic data on a regular incoming null cone, together with compatible spacelike cap and joint data, determine the geometry in their domain of dependence up to gauge.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=16",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 16
+  },
+  "c006": {
+    "code": "C006",
+    "claim": "On an expanding vacuum null generator with fixed initial area and positive expansion, the nonnegative integrated shear increases the normalized affine interval required to reach a specified final area element.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=17",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 17
+  },
+  "c007": {
+    "code": "C007",
+    "claim": "After solving the null constraints, the symplectic form includes conformal-metric radiation, corner area and boost, and angular embedding terms; variations of area and frame couple to the radiation.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=20",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 20
+  },
+  "c008": {
+    "code": "C008",
+    "claim": "For the regular null corner, area density divided by 8 pi G is conjugate to boundary-frame rapidity, and the generator of a uniform boost is total area divided by 8 pi G.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=21",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 21
+  },
+  "c009": {
+    "code": "C009",
+    "claim": "With initial area and its first derivative fixed, the linearized null focusing equation determines the area variation from the conformal-metric variation through its Green function.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=75",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 75
+  },
+  "c010": {
+    "code": "C010",
+    "claim": "At fixed area element, the reduced bracket of conformal-metric data at distinct points of one generator contains a parallel-transport sign kernel; cut and corner conditions fix the additional boundary kernel.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=75",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 75
+  },
+  "c011": {
+    "code": "C011",
+    "claim": "On a regular expanding cone at fixed total area, the auxiliary-triangle radiative pairs and local logarithmic-area and angular corner coordinates become independent canonical pairs after a radiation-dependent shift of corner momenta.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=78",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 78
+  },
+  "c012": {
+    "code": "C012",
+    "claim": "Given the conformal metric on an incoming null cone and compatible transverse expansion, shear and normal-connection data at its corner, the null curvature constraints propagate the transverse data along the generators.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=23",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 23
+  },
+  "c013": {
+    "code": "C013",
+    "claim": "On the constraint surface the Hamiltonian is a boundary charge depending on the intervening radiation; for moving canonical embeddings it includes the subtraction of the symplectic potential on the embedding velocity and the time derivative of its boundary generating function.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=22",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 22
+  },
+  "c014": {
+    "code": "C014",
+    "claim": "Smearing shear at affine locations reached by geodesics from a specified corner frame, with parallel-transported polarization, defines an observable invariant under simultaneous diffeomorphisms of the fields and dressing.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=24",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 24
+  },
+  "c015": {
+    "code": "C015",
+    "claim": "When adjacent regions match the induced metric and normal derivatives under their angular and Lorentz identifications, common boost and angular charges cancel; the relative boost remains conjugate to the matched area density.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=25",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 25
+  },
+  "c016": {
+    "code": "C016",
+    "claim": "For a smooth globally hyperbolic vacuum solution, regular capped diamonds can cover caustics of another congruence; matching tetrads and connections throughout overlaps and identifying equivalent covers reconstructs the same reduced spacetime.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=19",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 19
+  },
+  "c017": {
+    "code": "C017",
+    "claim": "For glued regions with matching fields, frames and compatible displacements, oppositely oriented internal cap, null and joint contributions cancel, leaving the outer boundary charge and an additive reduced action.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=82",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 82
+  },
+  "c018": {
+    "code": "C018",
+    "claim": "Unitary source deformations of the reduced gravitational action, satisfying field-shift invariance and causal factorization with boundary phases, define a C*-algebra after quotienting the universal seminorm kernel and completing.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=27",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 27
+  },
+  "c019": {
+    "code": "C019",
+    "claim": "For admissible deformations on the same reduced phase space, the relative S matrix identifies the source algebras of I and I+V; transporting the state and boundary phases preserves the GNS inner product.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=27",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 27
+  },
+  "c020": {
+    "code": "C020",
+    "claim": "With midpoint quantization of the reduced Hamiltonian, source derivatives insert Weyl-ordered observables; nonlinear source dependence also contributes contact terms through higher Hamiltonian derivatives.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=84",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 84
+  },
+  "c021": {
+    "code": "C021",
+    "claim": "At fixed positive corner area, completing finite excitations of normalized Gaussian states for the countable canonical pairs gives the bosonic Fock space over l2, including radiative and independent corner modes.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=30",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 30
+  },
+  "c022": {
+    "code": "C022",
+    "claim": "At fixed corner area, boundary sources approximate rank-one operators strongly on the Gaussian Fock space KA; the incoming von Neumann algebra is B(KA), and its Gaussian vector state is pure.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=30",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 30
+  },
+  "c023": {
+    "code": "C023",
+    "claim": "Choose a pure extension of the fixed-area Gaussian state whose reflected source overlaps reproduce those obtained from the same incoming wavefunction and full reduced action, to the preparation's area resolution.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=35",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 35
+  },
+  "c024": {
+    "code": "C024",
+    "claim": "Given the chosen pure extension, the GNS representation is irreducible and generates B(H); the full Hilbert space contains KA and is infinite dimensional before restricting gravitational clock readings.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=35",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 35
+  },
+  "c025": {
+    "code": "C025",
+    "claim": "For a real admissible Hamiltonian deformation on the same reduced phase space, the corresponding source unitary preserves GNS null states and norms and extends to invertible unitary evolution between caps.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=35",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 35
+  },
+  "c026": {
+    "code": "C026",
+    "claim": "When area divided by 8 pi GN generates the relative corner boost, an insertion of definite boost frequency k shifts an area eigenvalue by 8 pi GN hbar k; Fourier smearing of boosts selects spectral intervals in norm.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=35",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 35
+  },
+  "c027": {
+    "code": "C027",
+    "claim": "For fixed finite-norm external states, matching oppositely oriented caps gives composition of unitary amplitudes; the absolute sum over any orthonormal intermediate basis is bounded by the product of the external norms.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=42",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 42
+  },
+  "c028": {
+    "code": "C028",
+    "claim": "Assuming the positive ordered clock form on incoming null data has dense domain, its average affine reading ū defines an operator commuting with corner area A. The spectral projector P = 1_[0,ℓ](ū) selects the diamond subspace P Hω without mixing area sectors.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=43",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 43
+  },
+  "c029": {
+    "code": "C029",
+    "claim": "For a fixed-area Gaussian Ω centered on a smooth spherical cone of radius b ≫ ℓP, let Ψ_L be the cutoff-removed resolvent L/(L+ū) applied to Ω. If Ψ_L → Ω in norm, then ‖(1−P)Ω‖ ≤ ‖Ω−Ψ_L‖ + √(L/ℓ)/2 gives a nonzero projection for some finite ℓ. Extending the perturbative overlap estimate to finite ℏ uses a heuristic tail estimate. With the assumed irreducible full representation, projecting after the final insertion gives dense preparations in P Hω.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=46",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 46
+  },
+  "c030": {
+    "code": "C030",
+    "claim": "For a cap at fractional radius 0 < ε < 1, positive focusing and Cauchy–Schwarz on the corner imply ū ≥ (1−ε)√(A/4π). Hence the area on P Hω lies in [0,4πℓ²/(1−ε)²] when the clock is restricted to [0,ℓ].",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=49",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 49
+  },
+  "c031": {
+    "code": "C031",
+    "claim": "Assume unitary cap evolution U and continuation of the relative boost generated by A/(8πG_N) to rapidity iπ. With s=A/(4G_Nℏ), the reflected preparation C = U exp(−s/2) P then satisfies C†C = P exp(−s) P. Each allowed state of a given area has the same weight.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=49",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 49
+  },
+  "c032": {
+    "code": "C032",
+    "claim": "For two reflected shear smearings at ±d on a smooth, nearly flat corner, a relative boost η changes the vacuum two-point function by a fractional reduction tanh²(η/2) at leading order. With ℓP ≪ Δu ≪ d ≪ B ≪ b and the assumed regular vacuum subtraction, a bounded sine-product observable has nonzero vacuum response δ. The squared error of its uncut response is O(d/B + dB/b²).",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=94",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 94
+  },
+  "c033": {
+    "code": "C033",
+    "claim": "If the allowed diamond space were infinite dimensional, a finite partition of its bounded area range would contain a narrow band of full Hilbert dimension. Group a basis into length-r cycles with at most one vector outside that band per cycle. Positive upper and lower bounds on the filtered weights suppress the outside fraction, so every finite union of cycles has arbitrarily small bounded-observable boost response for sufficiently narrow bands and large r.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=93",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 93
+  },
+  "c034": {
+    "code": "C034",
+    "claim": "Assuming unnormalized cut amplitudes converge to the smooth uncut amplitude along the complete net of basis cycles, subtract half the positive vacuum response from the boost observable. The uncut amplitude is positive while every partial amplitude in the infinite-dimensional construction is nonpositive. The proposed contradiction implies dim(P Hω) < ∞ for bounded clock readings.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=53",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 53
+  },
+  "c035": {
+    "code": "C035",
+    "claim": "A self-adjoint area operator preserving a finite-dimensional diamond space has finitely many eigenvalues, each of finite multiplicity. In a preparation with nonzero boost response, at least one radiative insertion must connect different area eigenspaces, since area-diagonal matrix elements would cancel the boost phases.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=54",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 54
+  },
+  "c036": {
+    "code": "C036",
+    "claim": "Assume a lower-bounded boundary Hamiltonian H at a reflecting AdS boundary and convergence over finite subsets of a joint cut with a disjoint diamond. A centered area-band indicator of probability strictly between zero and one forces Tr exp[−β(H−E₀)] < ∞ for β > 0. Any bounded energy interval therefore has finite rank.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=55",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 55
+  },
+  "c037": {
+    "code": "C037",
+    "claim": "With fixed smooth spherical cap and corner metric, negligible curvature corrections, Λ=0 and nonpositive outgoing expansion at the corner, the Hawking mass satisfies 0 ≤ E_H(cap) ≤ E_H(S) ≤ b/(2G_N) in the quadratic treatment. The scaled mass increase is Q. For the prescribed vacuum-subtracted mass, ⟨Q−⟨Q⟩₀⟩ ≤ Q* = 2G_N E_H(S)/b ≤ 1.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=47",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 47
+  },
+  "c038": {
+    "code": "C038",
+    "claim": "At fixed cap fraction ε, the symplectic singular-value estimates for the quadratic radiation cost Q bound angular momentum by j ≤ sν/(2π) and radial index by N ≤ (1−ε)sν/π² for spacing ≤ ν. Counting both polarizations gives at most 2(1−ε)(sν)³/(3π⁴) oscillators, with s=A/(4G_Nℏ).",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=96",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 96
+  },
+  "c039": {
+    "code": "C039",
+    "claim": "For orthonormal radiative states at fixed corner metric obeying the prescribed vacuum-subtracted Hawking-mass bound in the quadratic theory, relative entropy against a canonical state gives log d ≤ [2πb E_H(S)/ℏ]^(3/4) ≤ [A/(4G_Nℏ)]^(3/4). This constrains the mean excitation and does not require each state to be an occupation eigenstate.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=48",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 48
+  },
+  "c040": {
+    "code": "C040",
+    "claim": "At one loop let ρ_s denote the normalized radiative state at fixed s with the prescribed Hawking mass. Cyclic gluing gives Z₂/Z₁² ≥ [∫₀^{s*} exp(s+S(ρ_s)) ds]⁻¹. The bounded area interval and quadratic radiation entropy bound make this positive, bounding the reflected trace as the wavelength cutoff is removed.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=99",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 99
+  },
+  "c041": {
+    "code": "C041",
+    "claim": "For a marginally trapped corner the normalized weight exp(−s)/Z gives S = ⟨s⟩ + log Z with s=A/(4G_Nℏ). In the large equilibrium Schwarzschild limit at fixed ℓ/r_h, assuming the mean clock fraction tends to q < 1 and the mean focusing delay is o(r_h), the logarithmic correction is [q/(2(1−q))] log⟨s⟩ + o(log⟨s⟩).",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=58",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 58
+  },
+  "c042": {
+    "code": "C042",
+    "claim": "At one loop about the Schwarzschild family, matching fixes one common area in the cyclic trace. Removing that zero mode from the determinant gives log W_ℓ(s) = (167/90) log s + O(1) for the weighted density per unit area. Integrating over a band of width proportional to the upper area gives c_D = 257/90 and q = 257/302.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=62",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 62
+  },
+  "c043": {
+    "code": "C043",
+    "claim": "With a nondegenerate quadratic action for the three angular momentum components, ⟨J²⟩/ℏ² = O(s) and the Kerr area shift costs O(1) in entropy. Dividing by the area-band width and using ds_M/dM ∝ √s_M then gives S(M)=s_M+(106/45) log s_M+O(1) for s_M = 4πG_N M²/ℏ at fixed large mass with spins summed.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=64",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 64
+  },
+  "c044": {
+    "code": "C044",
+    "claim": "If the allowed boundary space has dimension d, the Gram matrix obtained by gluing fillings to reflected fillings has rank at most d. More than d fillings admit a null linear combination. With complete independent boundary preparations and the stated norm gluing rule, a connected two-boundary filling agrees with a superposition of products modulo null states.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=64",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 64
+  },
+  "c045": {
+    "code": "C045",
+    "claim": "To compare overlapping diamonds, locate a common event by a boundary geodesic and parallel transport the measuring frame. Matching the tetrad and spin connection then gives the same metric at that event in both reconstructions.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=66",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 66
+  },
+  "c046": {
+    "code": "C046",
+    "claim": "Hold the initial canonical data fixed as ℏ tends to zero. For as long as the incoming coherent state stays localized, smeared variances are O(ℏ) and smooth observables follow the reduced Hamiltonian trajectory at leading order. The first commutator correction in the specified quantization is O(ℏ²).",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=66",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 66
+  },
+  "c047": {
+    "code": "C047",
+    "claim": "For localized coherent data, invariance of the amplitude under arbitrary interior field shifts makes the leading classical trajectory stationary. On the simplicity and torsion constraints its metric solves G_ab + Λg_ab = 0. Matching the solutions makes the classical input-to-output maps compose across glued boundaries.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=66",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 66
+  },
+  "c048": {
+    "code": "C048",
+    "claim": "Vary the vacuum solution with respect to the incoming data at a fixed spacetime point. The linearized torsion condition fixes the connection variation in terms of the tetrad variation. With linearized simplicity, the curvature equation gives δR_ab = Λ δg_ab. The reduced symplectic form normalizes the modes.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=67",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 67
+  },
+  "c049": {
+    "code": "C049",
+    "claim": "When a metric is pulled back by a field-dependent map X, the second variation at fixed reference point includes both first variations transported by the other displacement, the variation of the displacement field itself and the iterated Lie derivative of the background, in addition to the bulk second variation.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=67",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 67
+  },
+  "c050": {
+    "code": "C050",
+    "claim": "For Gaussian initial data with symmetrized covariance Σ = O(ℏ) and fixed smearings, the connected symmetrized metric two-point function is δᵢg Σⁱʲ δⱼg′ + O(ℏ²). The mean shifts by ½Σⁱʲ δᵢδⱼg + O(ℏ²). Both derivatives include the changing boundary frame. The Wightman function also includes iℏ/2 times the canonical Poisson tensor between first derivatives.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=67",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 67
+  },
+  "c051": {
+    "code": "C051",
+    "claim": "Write E[g] = G[g] + Λg and E⁽²⁾ for the coefficient of the quadratic metric perturbation. Differentiating a family of classical solutions twice and averaging with the incoming Gaussian covariance gives E[⟨g⟩] + ⟨E⁽²⁾[h,h]⟩ = O(ℏ²). The contraction uses the symmetrized metric correlator, with derivatives taken at separated points and smearing held fixed.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=67",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 67
+  },
+  "c052": {
+    "code": "C052",
+    "claim": "On a vacuum background with a linearized solution h, the second-order Bianchi identity conserves the quadratic source. For fixed initial and boundary data the mean shift is the homogeneous response minus the reduced retarded Green operator acting on that source, up to O(ℏ²). Only past graviton and edge fluctuations enter the retarded integral.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=68",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 68
+  },
+  "c053": {
+    "code": "C053",
+    "claim": "On the forward and backward time contour, the initial density operator, the final inner product and the surface variations determine the inverse Hessian’s boundary conditions. On a vacuum saddle only the linearized Einstein operator contributes in the bulk. At nonzero source the reduced Hessian also retains source variations and the constraint Hessians weighted by their multipliers.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=90",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 90
+  },
+  "c054": {
+    "code": "C054",
+    "claim": "On a smooth nondegenerate constrained patch, gauge fixing and the second-class determinant give the canonical Liouville measure including the corner pairs. Coordinate Jacobians cancel in μ(det K)⁻¹ᐟ². Eliminating a fluctuation block with invertible Hessian gives the Schur complement and its inverse square-root determinant factor.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=91",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 91
+  },
+  "c055": {
+    "code": "C055",
+    "claim": "For matching states, boundary conditions and reduced measures, null cone quantization and constrained general relativity yield the same generating functional through one loop. The normalized saddle action receives (iℏ/2) Tr log K − iℏ log μ, with its zero-source value subtracted. Stationarity of the resulting effective action reproduces the order-ℏ semiclassical equation.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=91",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 91
+  },
+  "c056": {
+    "code": "C056",
+    "claim": "For smooth matched profiles on two expanding cones cut at positive area fraction epsilon, an auxiliary hyperbolic-plane field on a triangle maps the profiles to canonical Q,P data on the third side, with smooth inverse and preserved corner matching.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=77",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 77
+  },
+  "c057": {
+    "code": "C057",
+    "claim": "For local bulk diffeomorphisms connected to the identity whose foliations coincide near sources and external boundaries, the reduced evolution phase cancels the cap-and-joint phase, giving identical outgoing wavefunctions.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=28",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 28
+  },
+  "c058": {
+    "code": "C058",
+    "claim": "For the specified centered Gaussian widths and smooth radiative packets of finite one-particle norm at fixed positive GN and hbar, the squared norm of the near-corner source-cutoff difference is bounded by C0(C1/N)^N uniformly in angular resolution.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=32",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 32
+  },
+  "c059": {
+    "code": "C059",
+    "claim": "For the constructed fixed-area radiative sources, expanding the overlap first in GN produces a two-loop coefficient growing as N squared, although retaining focusing at finite GN gives a finite continuum overlap.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=33",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 33
+  },
+  "c060": {
+    "code": "C060",
+    "claim": "For the fixed incoming Gaussian preparation with finite area variance, focusing bounds the first inward-null-displacement derivative of the area variance uniformly in the number of incoming modes at fixed GN and hbar.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=37",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 37
+  },
+  "c061": {
+    "code": "C061",
+    "claim": "For fixed transverse momentum and smooth smearings in the Gaussian preparation, the connected angular constraint contribution from affine modes between N and 2N is O(1/N), uniformly in their frequency difference, and is summable over dyadic shells.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=105",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 105
+  },
+  "c062": {
+    "code": "C062",
+    "claim": "Convergence of the full interacting reflected overlap at fixed sources, strengths, boost, GN and hbar is proposed by extending the short-wavelength local expansion to the remaining vertices; the displayed virtual-pair bound alone does not establish it.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=105",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 105
+  },
+  "c063": {
+    "code": "C063",
+    "claim": "Specifying the full state for the quadratic reference action fixes its transported extension. It remains open whether matching and gluing determine the full state from the fixed-area incoming state alone. Fourier analysis of a relative boost would resolve discrepancies by intermediate area.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=68",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 68
+  },
+  "c064": {
+    "code": "C064",
+    "claim": "After the focusing cap is removed, the closed clock form gives a self-adjoint operator on the closure of its domain. To identify this closure with the entire incoming Fock space at fixed G_N and ℏ, it would suffice to prove vanishing overlap loss on every occupation state or on coherent states for arbitrary finite sets of modes. Density on the full space remains open.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=69",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 69
+  },
+  "c065": {
+    "code": "C065",
+    "claim": "If unitaries on the cuts conjugate the full propagators for every source coupled to the same dressed observable, they cancel on intermediate cuts and all correlation functions coincide. Do diffeomorphism invariance and gluing force this relation despite the ordering ambiguity under nonlinear canonical changes?",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=69",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 69
+  },
+  "c066": {
+    "code": "C066",
+    "claim": "Averaging over a uniform boost imposes equal left and right areas and reproduces the inner product obtained by matching them before quantization. The bulk constraints have metric-dependent brackets. Whether gluing enforces them on the original fields and yields the same physical inner product remains open.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=70",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 70
+  },
+  "c067": {
+    "code": "C067",
+    "claim": "For a nonzero normalized state formed by matching two source-free preparations at area A, the specified focusing-operator ordering bounds the expected flux on either expanding null cone by sqrt(A/(4 pi))/GN uniformly in mode cutoff.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=40",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 40
+  },
+  "c068": {
+    "code": "C068",
+    "claim": "For glued Gaussian area wavefunctions, a mode-uniform positive lower bound on the probability of some finite area interval after a small center shift suffices to bound the original state's mean area and expected energy flux; this lower bound is assumed.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=40",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 40
+  },
+  "c069": {
+    "code": "C069",
+    "claim": "If the clock is self-adjoint on the full infinite-dimensional fixed-area Fock space and every bounded clock window has finite rank, the increasing window projections converge strongly to the identity. Their eigenvectors form a complete basis and the clock spectrum is discrete and unbounded above.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=69",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 69
+  },
+  "c070": {
+    "code": "C070",
+    "claim": "For four orthogonal packets with equal energy and helicity, take the two incoming directions along ±z and outgoing directions along ±x. If a quarter turn exchanges the two pair states and preserves the remaining state, boundary data and quantization, then the finite-time transition is half the difference of the symmetric and antisymmetric return amplitudes.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=70",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 70
+  },
+  "c071": {
+    "code": "C071",
+    "claim": "Fourier expansion in the canonical pairs of four selected graviton packets represents each time step by their displacement operators times operators on the remaining modes. The displacement product law gives a phase-weighted convolution under gluing. Normal ordering thus reduces the selected 2 → 2 matrix element to an integral over four complex variables with the other modes still dynamical.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=70",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 70
+  },
+  "c072": {
+    "code": "C072",
+    "claim": "The finite-time right-angle graviton amplitude is expressed as a packet integral. At finite G_N and ℏ it remains unevaluated because the shear changes the lapse, the null constraints must be solved across the integral and the other intermediate modes still enter. Finiteness of a separate focused overlap does not establish a finite scattering amplitude.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=70",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 70
+  },
+  "c073": {
+    "code": "C073",
+    "claim": "A uniform large-area bound on the vacuum-subtracted quadratic cost at fixed ε and ℓ/b would suffice to retain the area^(3/4) entropy bound beyond quadratic order. Uniform control for general quantum states at all orders remains open.",
+    "source": "https://arxiv.org/pdf/2611.34924v5#page=96",
+    "file": "docs/references/primary/chandrasekaran-2611.34924v5/Chandrasekaran-2611.34924v5.pdf",
+    "page": 96
+  }
+}

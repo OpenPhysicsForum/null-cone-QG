@@ -1,0 +1,446 @@
+[
+  {
+    "src": "ab2d4e8c65f1ef360-p1-246-1",
+    "dst": "ab2d4e8c65f1ef360-p1-608-1",
+    "reason": "Differentiating the affine length law r=R+uA under a local displacement gives δR=Af.",
+    "locator": "TeX §2 L1195 → §3 L3147"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-562-1",
+    "dst": "ab2d4e8c65f1ef360-p1-620-1",
+    "reason": "The sign of the slope product on the round reference disk sets the admissible interval of lengths.",
+    "locator": "TeX §2 L2952 → §3 L3196"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-476-1",
+    "dst": "ab2d4e8c65f1ef360-p1-632-1",
+    "reason": "The disk symplectic splitting supplies the length momentum used to separate total length from profile variations.",
+    "locator": "TeX §2 L2522 → §3 L3262"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-461-1",
+    "dst": "ab2d4e8c65f1ef360-p1-767-1",
+    "reason": "Integrating the local boost charge cR gives the generator cL in the boosted overlap.",
+    "locator": "TeX §2 L2459 → §3 L3850"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-592-1",
+    "dst": "ab2d4e8c65f1ef360-p1-900-1",
+    "reason": "Substitution of the matched length and rapidity transforms the clock one-form by an exact variation at the seam.",
+    "locator": "TeX §2 L3094 → §3 L4408"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-298-1",
+    "dst": "ab2d4e8c65f1ef360-p1-944-1",
+    "reason": "Both means average the normalized local reading (1−ε)R obtained from the two inner cuts.",
+    "locator": "TeX §2 L1563 → §4 L4551"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-623-1",
+    "dst": "ab2d4e8c65f1ef360-p1-944-1",
+    "reason": "Substituting R=Lρ into the proper-length average supplies the squared profile integral.",
+    "locator": "TeX §3 L3216 → §4 L4551"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-676-1",
+    "dst": "ab2d4e8c65f1ef360-p1-956-1",
+    "reason": "The regular representation makes length and profile multiplication operators on wavefunctions valued in the shape space.",
+    "locator": "TeX §3 L3452 → §4 L4599"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-636-1",
+    "dst": "ab2d4e8c65f1ef360-p1-956-1",
+    "reason": "The monotone length coordinate L(x) enters the clock multiplication operator.",
+    "locator": "TeX §3 L3278 → §4 L4599"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-623-1",
+    "dst": "ab2d4e8c65f1ef360-p1-966-1",
+    "reason": "The exponentially decaying bounds on the Fourier coefficients give a uniform bound on the normalized profile.",
+    "locator": "TeX §3 L3216 → §4 L4639"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-461-1",
+    "dst": "ab2d4e8c65f1ef360-p1-989-1",
+    "reason": "Normal-frame boost charges depend only on local length, so they commute with the clock projector in the length representation.",
+    "locator": "TeX §2 L2459 → §4 L4769"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-795-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1022-1",
+    "reason": "The sharp representation allows a vector supported at one circumference, leaving the probability integral over the profile alone.",
+    "locator": "TeX §3 L3980 → §4 L4926"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-623-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1031-1",
+    "reason": "The fixed-length small-excess probability uses the exponential decay of the profile amplitudes.",
+    "locator": "TeX §3 L3216 → §4 L4960"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-673-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1049-1",
+    "reason": "The orthonormal product basis supplies arbitrarily many independent choices of shape at unchanged clock probability.",
+    "locator": "TeX §3 L3438 → §4 L5032"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-831-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1055-1",
+    "reason": "Irreducibility makes every nonzero starting state cyclic before the final projection.",
+    "locator": "TeX §3 L4109 → §4 L5048"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-467-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1084-1",
+    "reason": "The invariant J packages the normal connection in the frame adapted to fractional length.",
+    "locator": "TeX §2 L2482 → §4 L5147"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-235-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1085-1",
+    "reason": "The affine transverse constraint gives the equation for the transformed expansion after changing to fractional length.",
+    "locator": "TeX §2 L1121 → §4 L5161"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-670-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1111-1",
+    "reason": "Normalized monomials on one allowed shape disk furnish the orthogonal states at a common accepted length profile.",
+    "locator": "TeX §3 L3415 → §4 L5269"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-673-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1111-1",
+    "reason": "The product shape space supplies a common unit vector on the remaining disks.",
+    "locator": "TeX §3 L3438 → §4 L5269"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-687-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1121-1",
+    "reason": "Projection onto holomorphic shapes converts the positive transverse cost to a Toeplitz operator acting independently of the clock coordinates.",
+    "locator": "TeX §3 L3496 → §4 L5319"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-333-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1160-1",
+    "reason": "Differentiating the extrapolated endpoint with the ambient frame equations gives Q′=−JP.",
+    "locator": "TeX §2 L1731 → §4 L5441"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-527-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1174-1",
+    "reason": "On the flat branch J=0 sets the momentum conjugate to the angular variable to zero.",
+    "locator": "TeX §2 L2790 → §4 L5501"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-640-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1174-1",
+    "reason": "Setting all shape momenta to zero at a regular vertex annihilates the canonical shape two-form.",
+    "locator": "TeX §3 L3303 → §4 L5501"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-676-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1237-1",
+    "reason": "The regular representation gives the continuous length coordinate and the shape multiplicity of the restricted spectrum.",
+    "locator": "TeX §3 L3452 → §4 L5756"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-767-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1245-1",
+    "reason": "Bounding the change of the regular boost phase across a short length interval gives the packet estimate.",
+    "locator": "TeX §3 L3850 → §4 L5786"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-767-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1249-1",
+    "reason": "Continuing the boost phase to imaginary rapidity gives the exponential half-weight.",
+    "locator": "TeX §3 L3850 → §4 L5803"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-795-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1290-1",
+    "reason": "Orthogonal vectors at two sharp circumferences supply the two sets of modes in the interference probe.",
+    "locator": "TeX §3 L3980 → §4 L6007"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-976-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1667-1",
+    "reason": "The accepted projector enforces the circumference ceiling in the disk conclusion.",
+    "locator": "TeX §4 L4691 → §5 L7536"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-1111-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1667-1",
+    "reason": "The orthogonal shape sequence supplies the infinite multiplicity at every nonzero accepted projection.",
+    "locator": "TeX §4 L5269 → §5 L7536"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-1123-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1668-1",
+    "reason": "The additional positive transverse budget leaves an infinite-rank joint projector.",
+    "locator": "TeX §4 L5324 → §5 L7539"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-1249-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1671-1",
+    "reason": "A pair of analytically continued half-turns supplies the exponential length weight.",
+    "locator": "TeX §4 L5803 → §5 L7549"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-1410-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1671-1",
+    "reason": "The nonzero lower bound on each orthogonal shape contribution forces the regular disk trace to diverge.",
+    "locator": "TeX §4 L6446 → §5 L7549"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-535-1",
+    "dst": "ab2d4e8c65f1ef360-p1-1730-1",
+    "reason": "The chiral decomposition separates the projective sectors used to construct shape Darboux coordinates.",
+    "locator": "TeX §2 L2826 → App. A L7703"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-623-1",
+    "dst": "ab2d4e8c65f1ef360-p1-2026-1",
+    "reason": "The normalized Fourier profile and its independent amplitudes determine the low-order clock fluctuations.",
+    "locator": "TeX §3 L3216 → App. E L8245"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-944-1",
+    "dst": "ab2d4e8c65f1ef360-p1-2026-1",
+    "reason": "The moment expansion starts from the relation between the weighted and angular clock means.",
+    "locator": "TeX §4 L4551 → App. E L8245"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-670-1",
+    "dst": "ab2d4e8c65f1ef360-p1-2052-1",
+    "reason": "The first two normalized disk monomials fix the matrix element for the length-shifting pulse.",
+    "locator": "TeX §3 L3415 → App. E L8277"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-989-1",
+    "dst": "ab2d4e8c65f1ef360-p1-2056-1",
+    "reason": "Boost commutation removes both off-diagonal clock-projection terms in the overlap error.",
+    "locator": "TeX §4 L4769 → App. E L8295"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-774-1",
+    "dst": "ab2d4e8c65f1ef360-p1-2062-1",
+    "reason": "The continued uncut phase depends on the difference of endpoint lengths in each transition.",
+    "locator": "TeX §3 L3878 → App. E L8314"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-1252-1",
+    "dst": "ab2d4e8c65f1ef360-p1-2073-1",
+    "reason": "The normalized packet response uses the Gaussian-filtered reflected weight on both shifted lengths.",
+    "locator": "TeX §4 L5817 → App. E L8324"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-1265-1",
+    "dst": "ab2d4e8c65f1ef360-p1-2081-1",
+    "reason": "A positive lower weight makes newly added packets dominate the finite initial segment in the exhaustion argument.",
+    "locator": "TeX §4 L5898 → App. E L8339"
+  },
+  {
+    "src": "ab2d4e8c65f1ef360-p1-1111-1",
+    "dst": "ab2d4e8c65f1ef360-p1-2087-1",
+    "reason": "The resolved trace suppresses successive monomials in the infinite orthogonal family at a common clock law.",
+    "locator": "TeX §4 L5269 → App. E L8341"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-128-1",
+    "dst": "ab12a00a499ee650a-p1-406-1",
+    "reason": "Varying the reconstructed affine derivative at fixed areal coordinate gives the change between affine and areal variations.",
+    "locator": "TeX §2 L395 → §3 L2473"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-104-1",
+    "dst": "ab12a00a499ee650a-p1-436-1",
+    "reason": "Rescaling the affine Raychaudhuri constraint introduces the nonaffinity term in the area equation.",
+    "locator": "TeX §2 L231 → §3 L2680"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-131-1",
+    "dst": "ab12a00a499ee650a-p1-547-1",
+    "reason": "Inserting the linear scalar profile in the affine clock integral gives an even function of its momentum.",
+    "locator": "TeX §2 L420 → §3 L3443"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-131-1",
+    "dst": "ab12a00a499ee650a-p1-626-1",
+    "reason": "The vacuum clock is obtained by removing scalar gradients from the normalized affine interval.",
+    "locator": "TeX §2 L420 → §4 L3928"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-154-1",
+    "dst": "ab12a00a499ee650a-p1-626-1",
+    "reason": "The R raised to n−1 weighting and Hölder estimate restrict to the unit sphere with n=m in the vacuum calculation.",
+    "locator": "TeX §2 L579 → §4 L3928"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-154-1",
+    "dst": "ab12a00a499ee650a-p1-646-1",
+    "reason": "The same Hölder estimate is applied in the joint spectral representation of commuting radius operators.",
+    "locator": "TeX §2 L579 → §4 L4100"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-465-1",
+    "dst": "ab12a00a499ee650a-p1-657-1",
+    "reason": "The uniform corner boost charge determines the rapidity phase and its imaginary continuation in the trace.",
+    "locator": "TeX §3 L2854 → §4 L4161"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-586-1",
+    "dst": "ab12a00a499ee650a-p1-700-1",
+    "reason": "A weight-one dressed shear on the right transforms by affine dilation while the left insertion stays fixed.",
+    "locator": "TeX §3 L3694 → §4 L4417"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-467-1",
+    "dst": "ab12a00a499ee650a-p1-1029-1",
+    "reason": "Linearizing the tangential corner charge against a rotational Killing vector gives the angular momentum fluctuation.",
+    "locator": "TeX §3 L2872 → §4 L7033"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-181-1",
+    "dst": "ab12a00a499ee650a-p1-1029-1",
+    "reason": "The linearized normal-connection transport law and the Killing equation imply that the charge is constant along the cone.",
+    "locator": "TeX §2 L765 → §4 L7033"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-189-1",
+    "dst": "ab12a00a499ee650a-p1-1098-1",
+    "reason": "In vacuum the integrated cross-focusing equation loses its angular divergence term on closed affine cuts.",
+    "locator": "TeX §2 L831 → §5 L7487"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-863-1",
+    "dst": "ab12a00a499ee650a-p1-1133-1",
+    "reason": "The measure-matching hypothesis identifies which logarithmic contributions a continuum construction must control.",
+    "locator": "TeX §4 L5695 → §5 L7505"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-436-1",
+    "dst": "ab12a00a499ee650a-p1-1218-1",
+    "reason": "Substituting the areal density into the nonaffine constraint determines the nonaffinity on the finite segment.",
+    "locator": "TeX §3 L2680 → App. B L7880"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-381-1",
+    "dst": "ab12a00a499ee650a-p1-1222-1",
+    "reason": "Changing the affine bulk potential to a finite interval of areal coordinates generates endpoint contributions.",
+    "locator": "TeX §3 L2282 → App. B L7949"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-406-1",
+    "dst": "ab12a00a499ee650a-p1-1222-1",
+    "reason": "The conversion of fixed-affine variations into fixed-areal ones produces the endpoint displacement term.",
+    "locator": "TeX §3 L2473 → App. B L7949"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-465-1",
+    "dst": "ab12a00a499ee650a-p1-1281-1",
+    "reason": "The corner boost charge fixes the coefficient conjugate to the relative rapidity after matching.",
+    "locator": "TeX §3 L2854 → App. C L8522"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-467-1",
+    "dst": "ab12a00a499ee650a-p1-1281-1",
+    "reason": "The tangential charge fixes the normal-connection term paired with the angular identification.",
+    "locator": "TeX §3 L2872 → App. C L8522"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-697-1",
+    "dst": "ab12a00a499ee650a-p1-1292-1",
+    "reason": "The free shear covariance fixes both the vacuum subtraction and the current normalization in the positive-energy identity.",
+    "locator": "TeX §4 L4383 → App. D L8577"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-707-1",
+    "dst": "ab12a00a499ee650a-p1-1304-1",
+    "reason": "A nonzero Gaussian response is needed to infer a finite shear cost from suppression of the observable.",
+    "locator": "TeX §4 L4479 → App. D L8600"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-626-1",
+    "dst": "ab12a00a499ee650a-p1-1308-1",
+    "reason": "Integrating the vacuum clock at fixed angular weighting gives a bound on the exponential focusing budget.",
+    "locator": "TeX §4 L3928 → App. D L8602"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-411-1",
+    "dst": "ab12a00a499ee650a-p1-1314-1",
+    "reason": "The fixed-area gravitational part of the reduced potential supplies the integral around a localized loop in profile space.",
+    "locator": "TeX §3 L2515 → App. D L8624"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-189-1",
+    "dst": "ab12a00a499ee650a-p1-1320-1",
+    "reason": "The vacuum cross-focusing constraint is rewritten in the nonaffine areal frame of the auxiliary cone.",
+    "locator": "TeX §2 L831 → App. D L8632"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-181-1",
+    "dst": "ab12a00a499ee650a-p1-1326-1",
+    "reason": "Linearizing normal-connection transport around the shear-free round cone fixes the response to a single tensor harmonic.",
+    "locator": "TeX §2 L765 → App. D L8641"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-420-1",
+    "dst": "ab12a00a499ee650a-p1-1357-1",
+    "reason": "The radiative symplectic form at fixed area provides the pairing whose singular values are bounded by the quadratic cost.",
+    "locator": "TeX §3 L2596 → App. D L8698"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-792-1",
+    "dst": "ab12a00a499ee650a-p1-1370-1",
+    "reason": "The common corner action fixes the coefficient of the unconstrained area Hessian.",
+    "locator": "TeX §4 L5093 → App. E L8725"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-817-1",
+    "dst": "ab12a00a499ee650a-p1-1370-1",
+    "reason": "The stationary multiplier has the opposite coefficient, cancelling even the mixed embedding variation.",
+    "locator": "TeX §4 L5292 → App. E L8725"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-881-1",
+    "dst": "ab12a00a499ee650a-p1-1374-1",
+    "reason": "The Fourier representation of the single area constraint supplies the off-diagonal multiplier blocks in the determinant.",
+    "locator": "TeX §4 L5857 → App. E L8732"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-831-1",
+    "dst": "ab12a00a499ee650a-p1-1388-1",
+    "reason": "The off-shell graviton and ghost endomorphisms determine the traces on the Ricci-flat background.",
+    "locator": "TeX §4 L5403 → App. E L8751"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-849-1",
+    "dst": "ab12a00a499ee650a-p1-1391-1",
+    "reason": "Varying the sectional curvature of the normal plane converts the smooth invariant to the local four-dimensional replica term.",
+    "locator": "TeX §4 L5554 → App. E L8757"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-831-1",
+    "dst": "ab12a00a499ee650a-p1-1400-1",
+    "reason": "The tensor endomorphism must be kept off shell when evaluating the first deficit variation in six dimensions.",
+    "locator": "TeX §4 L5403 → App. E L8771"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-849-1",
+    "dst": "ab12a00a499ee650a-p1-1418-1",
+    "reason": "The conical insertion formula fixes the conversion from the summed normal variation to the six-dimensional coefficient.",
+    "locator": "TeX §4 L5554 → App. E L8819"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-1058-1",
+    "dst": "ab12a00a499ee650a-p1-1454-1",
+    "reason": "The classical mass Jacobian and the spin sum set the baseline to which the logarithmic area shift is added.",
+    "locator": "TeX §4 L7237 → App. F L8877"
+  },
+  {
+    "src": "ab12a00a499ee650a-p1-673-1",
+    "dst": "ab12a00a499ee650a-p1-1112-1",
+    "reason": "The positive lower weight in the trace inequality converts infinite rank into a divergent squared norm.",
+    "locator": "TeX §4 to §5 L7501"
+  }
+]

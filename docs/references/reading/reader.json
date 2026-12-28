@@ -1,0 +1,291 @@
+{
+  "at": "2026-12-28T11:17:00Z",
+  "source": "https://arxiv.org/html/2611.34924v5",
+  "authors": {
+    "local:dmitry-s-ageev": "Dmitry S. Ageev",
+    "local:a-m-silva": "A. M. Silva",
+    "local:christopher-j-mogni": "Christopher J. Mogni",
+    "local:hang-ming-zhang": "Hang-Ming Zhang",
+    "local:lei-hua-liu": "Lei-Hua Liu"
+  },
+  "papers": {
+    "silva": {
+      "name": "Silva",
+      "title": "Renormalizing the gravitational clock of a causal diamond in linearized gravity",
+      "arxiv": "2611.36695v1",
+      "at": "2026-11-26T22:28:53Z",
+      "topic": "Clock renormalization",
+      "desc": "For free gravitons, Silva replaces the single-cone clock by a time average of the normal-ordered quadratic clock. The area bound changes with the sampling function.",
+      "cites": [
+        "S1.p1.1",
+        "S1.p1.2",
+        "S5.SS1.p6.1",
+        "S5.SS2.p2.2",
+        "S7.p3.1"
+      ],
+      "bib": "bib.bib2",
+      "chips": 81,
+      "units": 305,
+      "file": "docs/references/follow-ups/silva-2611.36695v1/Silva-2611.36695v1.pdf",
+      "html": "https://arxiv.org/html/2611.36695v1",
+      "url": "https://arxiv.org/abs/2611.36695v1",
+      "byline": "A. M. Silva",
+      "group": "Silva · Clock renormalization",
+      "tex": "docs/references/follow-ups/silva-2611.36695v1/main.tex"
+    },
+    "mogni": {
+      "name": "Mogni",
+      "title": "Comment on \"An algebraic quantization of gravity from the null cone\"",
+      "arxiv": "2611.40520v1",
+      "at": "2026-11-30T06:01:54Z",
+      "topic": "Continuum critique",
+      "desc": "Mogni asks whether the projected space is nonempty and whether the convergence required for gluing already assumes finite rank.",
+      "cites": [
+        "S1.p2.1",
+        "S1.p3.1",
+        "S1.p6.1",
+        "S1.p7.1",
+        "S2.p3.1",
+        "S2.p4.1",
+        "S2.p5.3",
+        "S2.p6.1",
+        "S3.Thmtheorem1.p1.1",
+        "S3.SS1.p1.1",
+        "S3.SS1.p4.1",
+        "S4.p1.1",
+        "S4.p2.1",
+        "S4.p6.1",
+        "S5.p1.1",
+        "S5.p3.1",
+        "S5.Thmtheorem1.p1.1",
+        "S5.p7.1",
+        "S5.p9.1",
+        "S5.Thmtheorem2.p1.1",
+        "S5.p12.1",
+        "S5.p13.1",
+        "S7.p1.1",
+        "S7.p2.1",
+        "S7.p3.1",
+        "A1.SS1.p1.1",
+        "A1.SS1.p2.1",
+        "A1.SS1.p3.2",
+        "A1.SS1.p3.3",
+        "A1.SS2.p3.1",
+        "A1.SS3.p5.1",
+        "A2.p2.1",
+        "A3.SS1.p1.1",
+        "A3.SS1.p1.2",
+        "A3.SS1.p2.1",
+        "A3.SS1.p2.2",
+        "A3.SS1.p3.2",
+        "A3.SS2.p3.1"
+      ],
+      "bib": "bib.bib1",
+      "chips": 34,
+      "units": 436,
+      "file": "docs/references/follow-ups/mogni-2611.40520v1/Mogni-2611.40520v1.pdf",
+      "html": "https://arxiv.org/html/2611.40520v1",
+      "url": "https://arxiv.org/abs/2611.40520v1",
+      "byline": "Christopher J. Mogni",
+      "group": "Mogni · Continuum critique",
+      "tex": "docs/references/follow-ups/mogni-2611.40520v1/main.tex"
+    },
+    "ageevhd": {
+      "name": "Ageev · higher D",
+      "title": "On the Null-Cone Description of Gravity with Matter in Higher Dimensions",
+      "arxiv": "2612.15375v1",
+      "at": "2026-12-09T17:50:19Z",
+      "topic": "Gravity with matter",
+      "desc": "In a scalar reduction, a bounded interval of momenta admits infinitely many states for a noncompact target. Compactifying the target changes the count.",
+      "cites": [
+        "abstract1.1",
+        "S1.p2.1",
+        "S1.p3.1",
+        "S1.p13.1",
+        "S2.p1.1",
+        "S3.p18.1",
+        "S4.p2.1",
+        "S4.SS1.p26.1",
+        "S4.SS1.p47.1",
+        "S4.SS2.p61.2",
+        "S4.SS4.p32.1",
+        "S5.p1.1",
+        "S6.p2.1",
+        "A1.p4.1",
+        "A1.p16.1",
+        "A2.SS1.p1.6",
+        "A2.SS3.p1.1",
+        "A2.SS3.p3.4",
+        "A2.SS3.p4.1",
+        "A3.p1.1",
+        "A3.SS3.p4.2"
+      ],
+      "bib": "bib.bib6",
+      "chips": 366,
+      "units": 1455,
+      "file": "docs/references/follow-ups/ageev-matter-2612.15375v1/Ageev-Matter-2612.15375v1.pdf",
+      "html": "https://arxiv.org/html/2612.15375v1",
+      "url": "https://arxiv.org/abs/2612.15375v1",
+      "byline": "Dmitry S. Ageev",
+      "group": "Ageev · Gravity with matter",
+      "tex": "docs/references/follow-ups/ageev-matter-2612.15375v1/main.tex"
+    },
+    "zhangliu": {
+      "name": "Zhang & Liu",
+      "title": "Probing Black Hole Area Quantization with Horizon Shear Correlations and Krylov Dynamics",
+      "arxiv": "2612.07567v2",
+      "at": "2026-12-14T00:34:02Z",
+      "topic": "Horizon shear",
+      "desc": "Zhang and Liu use the boost dependence of the two-sided shear correlation to test equally spaced area spectra.",
+      "cites": [
+        "S1.p2.1",
+        "S2.SS1.p1.2",
+        "S2.SS2.p1.1",
+        "S2.SS3.p1.1",
+        "S3.SS2.p1.3",
+        "S4.SS2.p1.4",
+        "A1.SS2.p3.2",
+        "A2.SS3.p1.2",
+        "A4.SS1.p1.6",
+        "A5.SS2.p2.1",
+        "A5.SS2.p2.2"
+      ],
+      "bib": "bib.bib17",
+      "chips": 83,
+      "units": 754,
+      "file": "docs/references/follow-ups/zhang-liu-2612.07567v2/Zhang-Liu-2612.07567v2.pdf",
+      "html": "https://arxiv.org/html/2612.07567v2",
+      "url": "https://arxiv.org/abs/2612.07567v2",
+      "byline": "Hang-Ming Zhang, Lei-Hua Liu",
+      "group": "Zhang & Liu · Horizon shear",
+      "tex": "docs/references/follow-ups/zhang-liu-2612.07567v2/main.tex"
+    },
+    "ageev3d": {
+      "name": "Ageev · 3D",
+      "title": "Null Cone Quantization and the Counting of States in Three-Dimensional Gravity",
+      "arxiv": "2612.37643v1",
+      "at": "2026-12-22T18:18:55Z",
+      "topic": "Three-dimensional gravity",
+      "desc": "In the regular disk sector, varying a shape mode leaves the clock distribution fixed. Each nonzero clock projection then contains infinitely many orthogonal states.",
+      "cites": [
+        "S1.p2.1",
+        "S1.p3.1",
+        "S2.p4.1",
+        "S3.SS2.SSS0.Px1.p1.1",
+        "S4.SS1.SSS0.Px1.p2.3",
+        "S4.SS3.p2.1",
+        "S4.SS4.p1.1",
+        "S4.SS4.SSS0.Px4.p1.1",
+        "S4.SS5.p1.1",
+        "S4.SS5.SSS0.Px9.p2.3",
+        "S4.SS6.p1.1",
+        "S4.SS7.p1.1",
+        "S4.SS7.SSS0.Px5.p2.1",
+        "S5.p1.1",
+        "A5.SS1.p1.1"
+      ],
+      "bib": "bib.bib2",
+      "chips": 316,
+      "units": 2117,
+      "file": "docs/references/follow-ups/ageev-3d-2612.37643v1/Ageev-3D-2612.37643v1.pdf",
+      "html": "https://arxiv.org/html/2612.37643v1",
+      "url": "https://arxiv.org/abs/2612.37643v1",
+      "byline": "Dmitry S. Ageev",
+      "group": "Ageev · Three-dimensional gravity",
+      "tex": "docs/references/follow-ups/ageev-3d-2612.37643v1/main.tex"
+    }
+  },
+  "context": [
+    {
+      "name": "Lozano",
+      "title": "Information leakage and boundary entropy in a perturbed quantum code",
+      "arxiv": "2607.10663v2",
+      "at": "2026-11-28T00:19:06Z",
+      "topic": "Comparison",
+      "desc": "The discussion compares the boost response of two shear probes with what a quantum code would have to reproduce.",
+      "cites": [
+        "S7.p4.1"
+      ],
+      "bib": "bib.bib20",
+      "chips": 0,
+      "units": 0,
+      "file": "docs/references/follow-ups/lozano-2607.10663v2/Lozano-2607.10663v2.pdf"
+    },
+    {
+      "name": "Dong",
+      "title": "Infrared-Finite Positivity Bounds in 4D Gravity",
+      "arxiv": "2610.19149v2",
+      "at": "2026-11-30T23:23:16Z",
+      "topic": "Context",
+      "desc": "Null cone gravity appears among approaches whose amplitudes one could test against positivity bounds.",
+      "cites": [
+        "S7.p2.1"
+      ],
+      "bib": "bib.bib140",
+      "chips": 0,
+      "units": 0,
+      "file": "docs/references/follow-ups/dong-2610.19149v2/Dong-2610.19149v2.pdf"
+    },
+    {
+      "name": "Ageeva & Stepanov",
+      "title": "Cosmological spectroscopy: from KdV invariants to universal bounds on graviton production",
+      "arxiv": "2612.00124v3",
+      "at": "2026-12-23T15:51:31Z",
+      "topic": "Context",
+      "desc": "The authors mention an application of AI to theoretical physics.",
+      "cites": [
+        "S1.SS0.SSS0.Px1.p1.1"
+      ],
+      "bib": "bib.bib1",
+      "chips": 0,
+      "units": 0,
+      "file": "docs/references/follow-ups/ageeva-stepanov-2612.00124v3/Ageeva-Stepanov-2612.00124v3.pdf"
+    }
+  ],
+  "positions": {
+    "all": {
+      "paper-silva": [
+        0,
+        92
+      ],
+      "paper-mogni": [
+        1064,
+        0
+      ],
+      "paper-zhangliu": [
+        352,
+        215
+      ],
+      "paper-ageevhd": [
+        0,
+        405
+      ],
+      "paper-ageev3d": [
+        0,
+        515
+      ]
+    },
+    "paper": {
+      "paper-silva": [
+        -110,
+        75
+      ],
+      "paper-mogni": [
+        335,
+        180
+      ],
+      "paper-zhangliu": [
+        146,
+        410
+      ],
+      "paper-ageevhd": [
+        1374,
+        305
+      ],
+      "paper-ageev3d": [
+        1374,
+        421
+      ]
+    }
+  }
+}

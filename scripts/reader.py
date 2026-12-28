@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = "docs/claim-circuit.html"
 LOCK = "docs/reader/lock.json"
 RELEASES = "docs/reader/releases.json"
+REFERENCES = "docs/references/"
+RESTORE = "scripts/restore_references.py"
 BASE = "cfc349a6378f629a36ea54de3f8cdc4455dc83be"
 V5 = "25685955444f28fe67afebee03ca7f2b8fb35302"
 CLOCK = "69c2b299a7e374c2273aa352edd4b164737db5f9"
@@ -36,6 +38,8 @@ def digest(data):
 
 
 def relevant(name):
+    if name.startswith(REFERENCES) or name == RESTORE:
+        return True
     if name in (PAGE, LOCK, "README.md", "comparator.md", "docs/reader/README.md"):
         return False
     return (name.endswith((".tex", ".lean", ".pdf", ".md", ".sty")) or
@@ -57,6 +61,25 @@ def read(name, tree=None):
 
 def inventory(tree=None):
     return {s:digest(read(s, tree)) for s in sorted(files(tree))}
+
+
+def reference_records(actual, tree=None):
+    """Bind the published reading to its inventory without fetching optional papers."""
+    name = REFERENCES + "manifest.json"
+    require(name in actual and RESTORE in actual, "Missing reference inventory or restore script")
+    manifest = json.loads(read(name, tree))
+    hashes = manifest["sha256"]
+    optional = set(manifest["optional"])
+    require(manifest["version"] == 1 and optional <= hashes.keys(), "Invalid reference inventory")
+    require(all(p.startswith(("cited/", "primary/", "follow-ups/")) and
+                p.endswith((".pdf", ".tex", ".tar.gz")) and ".." not in p.split("/")
+                for p in optional), "Only source files may be optional")
+    published = {REFERENCES + p: h for p, h in hashes.items() if p not in optional}
+    found = {p: h for p, h in actual.items()
+             if p.startswith(REFERENCES) and p not in (name, REFERENCES + ".gitignore")}
+    different = sorted(p for p in found.keys() | published.keys() if found.get(p) != published.get(p))
+    require(not different, "Reference manifest differs from Git.\n" + "\n".join(different))
+    return set(found) | {name, REFERENCES + ".gitignore", RESTORE}
 
 
 def extract(page):
@@ -109,6 +132,7 @@ def check(tree=None):
     actual=inventory(tree)
     stale=sorted(k for k in actual.keys()|lock["inputs"].keys() if actual.get(k)!=lock["inputs"].get(k))
     require(not stale, "Reader inputs changed. Review the cards and run scripts/reader.py build.\n"+"\n".join(stale))
+    reference_records(actual, tree)
     page=read(PAGE,tree)
     require(lock["page"]==digest(page), "Reader HTML differs from its release")
     data=extract(page)
@@ -279,7 +303,7 @@ def build():
     for path,sha in frozen.items():
         require(initial.get(path)==sha, "Historical source changed. Record a reviewed revision first: "+path)
     roots=tuple("docs/"+e["directory"]+"/" for e in manifest["updates"])
-    for path in initial.keys()-frozen.keys():
+    for path in initial.keys()-frozen.keys()-reference_records(initial):
         require(path.startswith(roots) or path in {RELEASES,".openphysics/research/README.md","scripts/reader.py","scripts/audit_reader.py","docs/reader/evidence.js"},
                 "Register a reader update for "+path)
     audit(ROOT/"docs/diamond")

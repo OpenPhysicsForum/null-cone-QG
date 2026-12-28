@@ -4,6 +4,8 @@ Lean formalizations accompanying Venkatesa Chandrasekaran’s *An algebraic quan
 
 Imported from [Sabrina Pasterski’s original gist](https://gist.github.com/SabrinaPasterski/a8ec631003ee162f1c3abc2854af1662). See the individual files for hypotheses and scope.
 
+[Papers, cited passages and claim records](docs/references/README.md) · [Null Cone QG in Theory Bench](https://openphysicsforum.com/bench/#project=8848c126357c9b20d7af1bf9535957f4&view=claims)
+
 ## What does a clock bound count?
 
 [Four-page proof note](docs/diamond/clock.pdf) · [Proof blocks and Lean](docs/diamond/README.md) · [Five-block argument](https://openphysicsforum.com/papers/null-cone-d90573a8e6a92b22f35e.html?layout=circuit&target=window-rank&only=route#/117/window-rank)

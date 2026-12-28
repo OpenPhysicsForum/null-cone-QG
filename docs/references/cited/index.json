@@ -1,0 +1,5055 @@
+[
+  {
+    "ref": 1,
+    "label": "80",
+    "bib": "bib.bib73",
+    "text": "[1] H. Adami, D. Grumiller, S. Sadeghian, M. M. Sheikh-Jabbari, and C. Zwikel (2020) T-Witts from the horizon. JHEP 04, pp. 128.",
+    "sections": [
+      "3.3"
+    ],
+    "anchors": [
+      "S3.SS3.p1.1"
+    ],
+    "role": "background",
+    "contribution": "surface symmetries at black hole horizons",
+    "name": "Adami et al. (2020)",
+    "arxiv": "2002.08346",
+    "texKey": "Adami:2020amw",
+    "texLines": [
+      722
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1781429",
+    "dois": [
+      "10.1007/JHEP04(2020)128"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 2,
+    "label": "82",
+    "bib": "bib.bib75",
+    "text": "[2] H. Adami, M. M. Sheikh-Jabbari, V. Taghiloo, and H. Yavartanoo (2022) Null surface thermodynamics. Phys. Rev. D 105 (6), pp. 066004.",
+    "sections": [
+      "3.3"
+    ],
+    "anchors": [
+      "S3.SS3.p1.1"
+    ],
+    "role": "background",
+    "contribution": "surface charges on general null boundaries",
+    "name": "Adami et al. (2022)",
+    "arxiv": "2110.04224",
+    "texKey": "Adami:2021kvx",
+    "texLines": [
+      722
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1940540",
+    "dois": [
+      "10.1103/PhysRevD.105.066004"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 3,
+    "label": "145",
+    "bib": "bib.bib22",
+    "text": "[3] C. Akers and P. Rath (2019) Holographic Renyi entropy from quantum error correction. JHEP 05, pp. 052.",
+    "sections": [
+      "5.5"
+    ],
+    "anchors": [
+      "S5.SS5.p1.1"
+    ],
+    "role": "compares",
+    "contribution": "flat entanglement spectrum at fixed area, as analogy for equal weights",
+    "name": "Akers & Rath (2019)",
+    "arxiv": "1811.05171",
+    "texKey": "AkersRath181105171",
+    "texLines": [
+      2659
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1703408",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 4,
+    "label": "166",
+    "bib": "bib.bib139",
+    "text": "[4] S. Alexandrov and S. Speziale (2015) First order gravity on the light front. Phys. Rev. D 91, pp. 064043.",
+    "sections": [
+      "A.3"
+    ],
+    "anchors": [
+      "A1.SS3.p4.1"
+    ],
+    "role": "uses",
+    "contribution": "momenta conjugate to the conformal metric at fixed area element",
+    "name": "Alexandrov & Speziale (2015)",
+    "arxiv": "1412.6057",
+    "texKey": "AlexandrovSpeziale2015",
+    "texLines": [
+      3809
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1334935",
+    "dois": [
+      "10.1103/PhysRevD.91.064043"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R004-1412.6057v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1412.6057",
+    "version": "1412.6057v2",
+    "claims": [
+      "C010"
+    ]
+  },
+  {
+    "ref": 5,
+    "label": "10",
+    "bib": "bib.bib4",
+    "text": "[5] A. Almheiri, X. Dong, and D. Harlow (2015) Bulk locality and quantum error correction in AdS/CFT. JHEP 04, pp. 163.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p4.1"
+    ],
+    "role": "contrast",
+    "contribution": "quantum error correction",
+    "name": "Almheiri et al. (2015)",
+    "arxiv": "1411.7041",
+    "texKey": "AlmheiriDongHarlow14117041",
+    "texLines": [
+      93
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1330275",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 6,
+    "label": "37",
+    "bib": "bib.bib27",
+    "text": "[6] R. Andrade e Silva and T. Jacobson (2023) Causal diamonds in (2+1)-dimensional quantum gravity. Phys. Rev. D 107, pp. 024033.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p8.1"
+    ],
+    "role": "background",
+    "contribution": "causal diamonds in 3D gravity",
+    "name": "Andrade e Silva & Jacobson (2023)",
+    "arxiv": "2203.10084",
+    "texKey": "AndradeESilvaJacobson2023",
+    "texLines": [
+      101
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2054726",
+    "dois": [
+      "10.1103/PhysRevD.107.024033"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 7,
+    "label": "119",
+    "bib": "bib.bib95",
+    "text": "[7] R. Arnowitt, S. Deser, and C. W. Misner (1960) Finite Self-Energy of Classical Point Particles. Phys. Rev. Lett. 4, pp. 375–377.",
+    "sections": [
+      "4.4"
+    ],
+    "anchors": [
+      "footnote17"
+    ],
+    "role": "background",
+    "contribution": "finite point-particle mass at fixed Newton coupling",
+    "name": "Arnowitt et al. (1960)",
+    "arxiv": null,
+    "texKey": "Arnowitt:1960zz",
+    "texLines": [
+      1371
+    ],
+    "inspire": "https://inspirehep.net/api/literature/46954",
+    "dois": [
+      "10.1103/PhysRevLett.4.375"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 8,
+    "label": "120",
+    "bib": "bib.bib94",
+    "text": "[8] R. L. Arnowitt, S. Deser, and C. W. Misner (1960) Gravitational-electromagnetic coupling and the classical self-energy problem. Phys. Rev. 120, pp. 313–320.",
+    "sections": [
+      "4.4"
+    ],
+    "anchors": [
+      "footnote17"
+    ],
+    "role": "background",
+    "contribution": "finite classical self-energy of a charged shell",
+    "name": "Arnowitt et al. (1960)",
+    "arxiv": null,
+    "texKey": "Arnowitt:1960zza",
+    "texLines": [
+      1371
+    ],
+    "inspire": "https://inspirehep.net/api/literature/45299",
+    "dois": [
+      "10.1103/PhysRev.120.313"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 9,
+    "label": "115",
+    "bib": "bib.bib97",
+    "text": "[9] A. Ashtekar (1981) Asymptotic Quantization of the Gravitational Field. Phys. Rev. Lett. 46, pp. 573–576.",
+    "sections": [
+      "4.3"
+    ],
+    "anchors": [
+      "footnote16"
+    ],
+    "role": "compares",
+    "contribution": "Fock space from Bondi news (footnote)",
+    "name": "Ashtekar (1981)",
+    "arxiv": null,
+    "texKey": "Ashtekar:1981sf",
+    "texLines": [
+      1177
+    ],
+    "inspire": "https://inspirehep.net/api/literature/167139",
+    "dois": [
+      "10.1103/PhysRevLett.46.573"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 10,
+    "label": "6",
+    "bib": "bib.bib127",
+    "text": "[10] A. Ashtekar, J. Lewandowski, D. Marolf, J. Mourao, and T. Thiemann (1995) Quantization of diffeomorphism invariant theories of connections with local degrees of freedom. J. Math. Phys. 36, pp. 6456–6493.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p3.1"
+    ],
+    "role": "contrast",
+    "contribution": "group averaging over spatial diffeomorphisms",
+    "name": "Ashtekar et al. (1995)",
+    "arxiv": "gr-qc/9504018",
+    "texKey": "AshtekarEtAl1995",
+    "texLines": [
+      91
+    ],
+    "inspire": "https://inspirehep.net/api/literature/394223",
+    "dois": [
+      "10.1063/1.531252"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 11,
+    "label": "4",
+    "bib": "bib.bib125",
+    "text": "[11] A. Ashtekar (1986) New Variables for Classical and Quantum Gravity. Phys. Rev. Lett. 57, pp. 2244.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p3.1"
+    ],
+    "role": "contrast",
+    "contribution": "loop quantum gravity variables",
+    "name": "Ashtekar (1986)",
+    "arxiv": null,
+    "texKey": "Ashtekar1986",
+    "texLines": [
+      91
+    ],
+    "inspire": "https://inspirehep.net/api/literature/238290",
+    "dois": [
+      "10.1103/PhysRevLett.57.2244"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 12,
+    "label": "54",
+    "bib": "bib.bib163",
+    "text": "[12] D. Bak, C. Kim, and S. Yi (2023) Quantization of Jackiw-Teitelboim gravity with a massless scalar. JHEP 05, pp. 045.",
+    "sections": [
+      "2.1"
+    ],
+    "anchors": [
+      "S2.SS1.p6.1",
+      "S2.SS1.p9.2"
+    ],
+    "role": "uses",
+    "contribution": "JT with a scalar: null constraint and its solutions",
+    "name": "Bak et al. (2023)",
+    "arxiv": "2303.05057",
+    "texKey": "BakKimYi2023",
+    "texLines": [
+      257,
+      287
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2640060",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R012-2303.05057v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2303.05057",
+    "version": "2303.05057v2",
+    "claims": [
+      "C003",
+      "C004"
+    ]
+  },
+  {
+    "ref": 13,
+    "label": "132",
+    "bib": "bib.bib93",
+    "text": "[13] T. Banks and W. Fischler (2023) Holographic space-time, Newton’s law, and the dynamics of horizons. Adv. Theor. Math. Phys. 27 (1), pp. 65–86.",
+    "sections": [
+      "5"
+    ],
+    "anchors": [
+      "footnote22"
+    ],
+    "role": "background",
+    "contribution": "covariant entropy bound suggests finite dimension (footnote)",
+    "name": "Banks & Fischler (2023)",
+    "arxiv": "2003.03637",
+    "texKey": "Banks:2020zcr",
+    "texLines": [
+      2066
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1784490",
+    "dois": [
+      "10.4310/ATMP.2023.v27.n1.a3"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 14,
+    "label": "133",
+    "bib": "bib.bib85",
+    "text": "[14] N. Bao, S. M. Carroll, and A. Singh (2017) The Hilbert Space of Quantum Gravity Is Locally Finite-Dimensional. Int. J. Mod. Phys. D 26 (12), pp. 1743013.",
+    "sections": [
+      "5"
+    ],
+    "anchors": [
+      "footnote22"
+    ],
+    "role": "background",
+    "contribution": "covariant entropy bound suggests finite dimension (footnote)",
+    "name": "Bao et al. (2017)",
+    "arxiv": "1704.00066",
+    "texKey": "Bao:2017rnv",
+    "texLines": [
+      2066
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1589259",
+    "dois": [
+      "10.1142/S0218271817430131"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 15,
+    "label": "5",
+    "bib": "bib.bib126",
+    "text": "[15] J. F. Barbero (1995) Real Ashtekar Variables for Lorentzian Signature Space-times. Phys. Rev. D 51, pp. 5507–5510.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p3.1"
+    ],
+    "role": "contrast",
+    "contribution": "loop quantum gravity variables",
+    "name": "Barbero (1995)",
+    "arxiv": "gr-qc/9410014",
+    "texKey": "Barbero1995",
+    "texLines": [
+      91
+    ],
+    "inspire": "https://inspirehep.net/api/literature/378125",
+    "dois": [
+      "10.1103/PhysRevD.51.5507"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 16,
+    "label": "150",
+    "bib": "bib.bib164",
+    "text": "[16] F. Bastianelli, R. Bonezzi, and M. Melis (2022) Gauge-invariant coefficients in perturbative quantum gravity. Eur. Phys. J. C 82, pp. 1139.",
+    "sections": [
+      "5.6",
+      "D.4"
+    ],
+    "anchors": [
+      "S5.SS6.p10.1",
+      "A4.SS4.p4.1",
+      "A4.SS4.p6.2"
+    ],
+    "role": "uses",
+    "contribution": "heat-kernel coefficient on Schwarzschild",
+    "name": "Bastianelli et al. (2022)",
+    "arxiv": "2206.13287",
+    "texKey": "BastianelliBonezziMelis2022",
+    "texLines": [
+      2919,
+      5109,
+      5157
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2101887",
+    "dois": [
+      "10.1140/epjc/s10052-022-11119-w"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R016-2206.13287v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2206.13287",
+    "version": "2206.13287v1",
+    "claims": [
+      "C042"
+    ]
+  },
+  {
+    "ref": 17,
+    "label": "169",
+    "bib": "bib.bib167",
+    "text": "[17] J. Behrndt, S. Hassi, H. de Snoo, and R. Wietsma (2010) Monotone convergence theorems for semi-bounded operators and forms with applications. Proc. Roy. Soc. Edinburgh Sect. A 140 (5), pp. 927–951.",
+    "sections": [
+      "C.2"
+    ],
+    "anchors": [
+      "A3.SS2.p4.3"
+    ],
+    "role": "uses",
+    "contribution": "monotone convergence theorem for the clock's truncation limit",
+    "name": "Behrndt et al. (2010)",
+    "arxiv": null,
+    "texKey": "BehrndtHassiDeSnooWietsma2010",
+    "texLines": [
+      4301
+    ],
+    "inspire": null,
+    "dois": [
+      "10.1017/S030821050900078X"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R017-Behrndt-et-al---2010.pdf",
+    "retrievedFrom": "https://www.numerik.math.tugraz.at/~behrndt/BehrndtHassiSnooWietsma09.pdf",
+    "version": null,
+    "claims": [
+      "C064"
+    ]
+  },
+  {
+    "ref": 18,
+    "label": "146",
+    "bib": "bib.bib24",
+    "text": "[18] J. D. Bekenstein (1973) Black holes and entropy. Phys. Rev. D 7, pp. 2333–2346.",
+    "sections": [
+      "5.5"
+    ],
+    "anchors": [
+      "S5.SS5.p3.1"
+    ],
+    "role": "background",
+    "contribution": "Bekenstein-Hawking term",
+    "name": "Bekenstein (1973)",
+    "arxiv": null,
+    "texKey": "Bekenstein1973",
+    "texLines": [
+      2674
+    ],
+    "inspire": "https://inspirehep.net/api/literature/80985",
+    "dois": [
+      "10.1103/PhysRevD.7.2333"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 19,
+    "label": "77",
+    "bib": "bib.bib84",
+    "text": "[19] M. Benini, S. Bruinsma, and A. Schenkel (2019) Linear Yang–Mills Theory as a Homotopy AQFT. Commun. Math. Phys. 378 (1), pp. 185–218.",
+    "sections": [
+      "3.2"
+    ],
+    "anchors": [
+      "S3.SS2.p13.2"
+    ],
+    "role": "background",
+    "contribution": "global observables in linearized Yang–Mills theory",
+    "name": "Benini et al. (2019)",
+    "arxiv": "1906.00999",
+    "texKey": "Benini:2019hoc",
+    "texLines": [
+      717
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1738311",
+    "dois": [
+      "10.1007/s00220-019-03640-z"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 20,
+    "label": "75",
+    "bib": "bib.bib64",
+    "text": "[20] M. Benini, A. Schenkel, and U. Schreiber (2018) The Stack of Yang–Mills Fields on Lorentzian Manifolds. Commun. Math. Phys. 359 (2), pp. 765–820.",
+    "sections": [
+      "3.2"
+    ],
+    "anchors": [
+      "S3.SS2.p13.2"
+    ],
+    "role": "background",
+    "contribution": "analogous gluing of Yang-Mills fields",
+    "name": "Benini et al. (2018)",
+    "arxiv": "1704.01378",
+    "texKey": "Benini:2017zjv",
+    "texLines": [
+      717
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1589865",
+    "dois": [
+      "10.1007/s00220-018-3120-1"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 21,
+    "label": "76",
+    "bib": "bib.bib83",
+    "text": "[21] M. Benini, A. Schenkel, and R. J. Szabo (2015) Homotopy colimits and global observables in Abelian gauge theory. Lett. Math. Phys. 105 (9), pp. 1193–1222.",
+    "sections": [
+      "3.2"
+    ],
+    "anchors": [
+      "S3.SS2.p13.2"
+    ],
+    "role": "background",
+    "contribution": "global observables in Abelian gauge theory",
+    "name": "Benini et al. (2015)",
+    "arxiv": "1503.08839",
+    "texKey": "Benini:2015hta",
+    "texLines": [
+      717
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1357233",
+    "dois": [
+      "10.1007/s11005-015-0765-y"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 22,
+    "label": "48",
+    "bib": "bib.bib149",
+    "text": "[22] N. T. Bishop (2005) Linearized solutions of the Einstein equations within a Bondi-Sachs framework, and implications for boundary conditions in numerical simulations. Class. Quant. Grav. 22, pp. 2393–2406.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "footnote3"
+    ],
+    "role": "background",
+    "contribution": "shear compared with Bondi news",
+    "name": "Bishop (2005)",
+    "arxiv": "gr-qc/0412006",
+    "texKey": "Bishop2005Bondi",
+    "texLines": [
+      105
+    ],
+    "inspire": "https://inspirehep.net/api/literature/665865",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 23,
+    "label": "131",
+    "bib": "bib.bib168",
+    "text": "[23] R. Bousso (1999) A Covariant Entropy Conjecture. JHEP 07, pp. 004.",
+    "sections": [
+      "5"
+    ],
+    "anchors": [
+      "footnote22"
+    ],
+    "role": "background",
+    "contribution": "covariant entropy bound suggests finite dimension (footnote)",
+    "name": "Bousso (1999)",
+    "arxiv": "hep-th/9905177",
+    "texKey": "Bousso1999CovariantEntropy",
+    "texLines": [
+      2066
+    ],
+    "inspire": "https://inspirehep.net/api/literature/500525",
+    "dois": [
+      "10.1088/1126-6708/1999/07/004"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 24,
+    "label": "1",
+    "bib": "bib.bib28",
+    "text": "[24] R. Brunetti, K. Fredenhagen, and K. Rejzner (2016) Quantum gravity from the point of view of locally covariant quantum field theory. Commun. Math. Phys. 345, pp. 741–779.",
+    "sections": [
+      "1",
+      "C.2"
+    ],
+    "anchors": [
+      "S1.p1.1",
+      "A3.SS2.p2.4"
+    ],
+    "role": "background",
+    "contribution": "background-independent perturbative quantum gravity",
+    "name": "Brunetti et al. (2016)",
+    "arxiv": "1306.1058",
+    "texKey": "BrunettiFredenhagenRejzner2016",
+    "texLines": [
+      87,
+      4272
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1237092",
+    "dois": [
+      "10.1007/s00220-016-2676-x"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 25,
+    "label": "124",
+    "bib": "bib.bib92",
+    "text": "[25] M. W. Bub, T. He, P. Mitra, Y. Zhang, and K. M. Zurek (2025) Quantum Mechanics of a Spherically Symmetric Causal Diamond in Minkowski Spacetime. Phys. Rev. Lett. 134 (12), pp. 121501.",
+    "sections": [
+      "4.6"
+    ],
+    "anchors": [
+      "S4.SS6.p1.1"
+    ],
+    "role": "compares",
+    "contribution": "quantized spherically symmetric diamond in Minkowski",
+    "name": "Bub et al. (2025)",
+    "arxiv": "2408.11094",
+    "texKey": "Bub:2024nan",
+    "texLines": [
+      1620
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2820266",
+    "dois": [
+      "10.1103/PhysRevLett.134.121501"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 26,
+    "label": "106",
+    "bib": "bib.bib105",
+    "text": "[26] D. Buchholz and K. Fredenhagen (2020) A C*-algebraic approach to interacting quantum field theories. Commun. Math. Phys. 377, pp. 947–969.",
+    "sections": [
+      "4",
+      "4.1",
+      "C.1"
+    ],
+    "anchors": [
+      "S4.p1.1",
+      "S4.SS1.p3.1",
+      "S4.SS1.p5.2",
+      "A3.SS1.p2.1"
+    ],
+    "role": "uses",
+    "contribution": "dynamical C*-algebra relations for deformations of the action (his eq. 4.2)",
+    "name": "Buchholz & Fredenhagen (2020)",
+    "arxiv": "1902.06062",
+    "texKey": "BuchholzFredenhagen190206062",
+    "texLines": [
+      1028,
+      1056,
+      1081,
+      4227
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1720577",
+    "dois": [
+      "10.1007/s00220-020-03700-9"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R026-1902.06062v3.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1902.06062",
+    "version": "1902.06062v3",
+    "claims": [
+      "C018",
+      "C019"
+    ]
+  },
+  {
+    "ref": 27,
+    "label": "108",
+    "bib": "bib.bib79",
+    "text": "[27] D. Buchholz and K. Fredenhagen (2021) Dynamical C*-algebras and kinetic perturbations. Annales Henri Poincare 22 (3), pp. 1001–1033.",
+    "sections": [
+      "4.1"
+    ],
+    "anchors": [
+      "S4.SS1.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "dynamical algebra relations for kinetic perturbations",
+    "name": "Buchholz & Fredenhagen (2021)",
+    "arxiv": "2008.02034",
+    "texKey": "Buchholz:2020pmh",
+    "texLines": [
+      1056
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1810202",
+    "dois": [
+      "10.1007/s00023-020-01002-3"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R027-2008.02034v4.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2008.02034",
+    "version": "2008.02034v4",
+    "claims": [
+      "C018"
+    ]
+  },
+  {
+    "ref": 28,
+    "label": "159",
+    "bib": "bib.bib115",
+    "text": "[28] E. Calzetta and B. L. Hu (1987) Closed-time-path functional formalism in curved spacetime: Application to cosmological back-reaction problems. Phys. Rev. D 35, pp. 495–509.",
+    "sections": [
+      "6.2",
+      "D.1"
+    ],
+    "anchors": [
+      "S6.SS2.p6.1",
+      "A4.SS1.p7.1"
+    ],
+    "role": "uses",
+    "contribution": "closed-time-path (Schwinger-Keldysh) effective action",
+    "name": "Calzetta & Hu (1987)",
+    "arxiv": null,
+    "texKey": "CalzettaHu1987",
+    "texLines": [
+      3439,
+      4643
+    ],
+    "inspire": "https://inspirehep.net/api/literature/231323",
+    "dois": [
+      "10.1103/PhysRevD.35.495"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C053",
+      "C055"
+    ]
+  },
+  {
+    "ref": 29,
+    "label": "165",
+    "bib": "bib.bib50",
+    "text": "[29] G. Canepa, A. S. Cattaneo, F. Fila-Robattino, and T. Leupp (2026) Corner Quantization of 4D $BF$ Theory.",
+    "sections": [
+      "A.2"
+    ],
+    "anchors": [
+      "footnote34"
+    ],
+    "role": "background",
+    "contribution": "quantized corner algebra of 4D BF theory (footnote)",
+    "name": "Canepa et al. (2026)",
+    "arxiv": "2605.30006",
+    "texKey": "Canepa:2026jfi",
+    "texLines": [
+      3636
+    ],
+    "inspire": "https://inspirehep.net/api/literature/3162457",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 30,
+    "label": "59",
+    "bib": "bib.bib46",
+    "text": "[30] G. Canepa, A. S. Cattaneo, and M. Schiavina (2021) Boundary structure of general relativity in tetrad variables. Adv. Theor. Math. Phys. 25 (2), pp. 327–377.",
+    "sections": [
+      "3.1"
+    ],
+    "anchors": [
+      "footnote6"
+    ],
+    "role": "background",
+    "contribution": "tetrad reduced phase space on non-null boundaries (footnote)",
+    "name": "Canepa et al. (2021)",
+    "arxiv": "2001.11004",
+    "texKey": "Canepa:2020ujx",
+    "texLines": [
+      508
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1777756",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 31,
+    "label": "57",
+    "bib": "bib.bib47",
+    "text": "[31] G. Canepa, A. S. Cattaneo, and M. Tecchiolli (2021) Gravitational Constraints on a Lightlike Boundary. Annales Henri Poincare 22 (9), pp. 3149–3198.",
+    "sections": [
+      "3.1"
+    ],
+    "anchors": [
+      "S3.SS1.p3.4"
+    ],
+    "role": "uses",
+    "contribution": "first/second class split of constraints on a null boundary isolates radiative modes",
+    "name": "Canepa et al. (2021)",
+    "arxiv": "2010.14871",
+    "texKey": "Canepa:2020hol",
+    "texLines": [
+      483
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1826607",
+    "dois": [],
+    "scope": "candidate",
+    "file": "docs/references/cited/R031-2010.14871v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2010.14871",
+    "version": "2010.14871v2",
+    "claims": [
+      "C007"
+    ]
+  },
+  {
+    "ref": 32,
+    "label": "163",
+    "bib": "bib.bib48",
+    "text": "[32] G. Canepa and A. S. Cattaneo (2024) Corner Structure of Four-Dimensional General Relativity in the Coframe Formalism. Annales Henri Poincare 25 (5), pp. 2585–2639.",
+    "sections": [
+      "A.2"
+    ],
+    "anchors": [
+      "footnote34"
+    ],
+    "role": "background",
+    "contribution": "corner brackets from the constraint algebra (footnote)",
+    "name": "Canepa & Cattaneo (2024)",
+    "arxiv": "2202.08684",
+    "texKey": "Canepa:2022uii",
+    "texLines": [
+      3636
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2034301",
+    "dois": [
+      "10.1007/s00023-023-01360-8"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 33,
+    "label": "90",
+    "bib": "bib.bib136",
+    "text": "[33] S. Carlip and C. Teitelboim (1995) The Off-Shell Black Hole. Class. Quant. Grav. 12, pp. 1699–1704.",
+    "sections": [
+      "3.3",
+      "A.2",
+      "D.3"
+    ],
+    "anchors": [
+      "S3.SS3.p5.3",
+      "A1.SS2.p3.5",
+      "A4.SS3.p14.2"
+    ],
+    "role": "uses",
+    "contribution": "corner area is conjugate to the boost angle",
+    "name": "Carlip & Teitelboim (1995)",
+    "arxiv": "gr-qc/9312002",
+    "texKey": "CarlipTeitelboim1995",
+    "texLines": [
+      791,
+      3677,
+      5050
+    ],
+    "inspire": "https://inspirehep.net/api/literature/360713",
+    "dois": [
+      "10.1088/0264-9381/12/7/011"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R033-gr-qc-9312002v3.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/gr-qc/9312002",
+    "version": "gr-qc/9312002v3",
+    "claims": [
+      "C008",
+      "C040"
+    ]
+  },
+  {
+    "ref": 34,
+    "label": "104",
+    "bib": "bib.bib143",
+    "text": "[34] S. Carrozza, S. Eccles, and P. A. Höhn (2024) Edge modes as dynamical frames: charges from post-selection in generally covariant theories. SciPost Phys. 17, pp. 048.",
+    "sections": [
+      "3.5"
+    ],
+    "anchors": [
+      "S3.SS5.p4.1"
+    ],
+    "role": "uses",
+    "contribution": "edge modes as dynamical frames specifying event and frame of a measurement",
+    "name": "Carrozza et al. (2024)",
+    "arxiv": "2205.00913",
+    "texKey": "CarrozzaEcclesHoehn2024",
+    "texLines": [
+      939
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2075553",
+    "dois": [
+      "10.21468/SciPostPhys.17.2.048"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R034-2205.00913v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2205.00913",
+    "version": "2205.00913v2",
+    "claims": [
+      "C014"
+    ]
+  },
+  {
+    "ref": 35,
+    "label": "164",
+    "bib": "bib.bib49",
+    "text": "[35] A. S. Cattaneo, F. Fila-Robattino, and M. Tecchiolli (2026) The reduced Dirac structure of General Relativity on manifolds with corners.",
+    "sections": [
+      "A.2"
+    ],
+    "anchors": [
+      "footnote34"
+    ],
+    "role": "background",
+    "contribution": "corner brackets from the constraint algebra (footnote)",
+    "name": "Cattaneo et al. (2026)",
+    "arxiv": "2607.28262",
+    "texKey": "Cattaneo:2026jvj",
+    "texLines": [
+      3636
+    ],
+    "inspire": "https://inspirehep.net/api/literature/3185316",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 36,
+    "label": "41",
+    "bib": "bib.bib51",
+    "text": "[36] A. S. Cattaneo, L. Menger, and M. Schiavina (2024) Gravity with torsion as deformed BF theory. Class. Quant. Grav. 41 (15), pp. 155001.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "footnote2"
+    ],
+    "role": "background",
+    "contribution": "BF deformations with torsion (footnote)",
+    "name": "Cattaneo et al. (2024)",
+    "arxiv": "2310.01877",
+    "texKey": "Cattaneo:2023cnt",
+    "texLines": [
+      103
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2705482",
+    "dois": [
+      "10.1088/1361-6382/ad5135"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 37,
+    "label": "70",
+    "bib": "bib.bib159",
+    "text": "[37] A. S. Cattaneo, P. Mnev, and N. Reshetikhin (2014) Classical BV Theories on Manifolds with Boundary. Commun. Math. Phys. 332, pp. 535–603.",
+    "sections": [
+      "3.2"
+    ],
+    "anchors": [
+      "S3.SS2.p10.1"
+    ],
+    "role": "uses",
+    "contribution": "gluing solution spaces of subregions (BV-BFV)",
+    "name": "Cattaneo et al. (2014)",
+    "arxiv": "1201.0290",
+    "texKey": "CattaneoMnevReshetikhin2014",
+    "texLines": [
+      682
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1083405",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R037-1201.0290v3.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1201.0290",
+    "version": "1201.0290v3",
+    "claims": [
+      "C017"
+    ]
+  },
+  {
+    "ref": 38,
+    "label": "130",
+    "bib": "bib.bib81",
+    "text": "[38] A. S. Cattaneo, P. Mnev, and N. Reshetikhin (2016) Perturbative BV theories with Segal-like gluing.",
+    "sections": [
+      "4.8"
+    ],
+    "anchors": [
+      "footnote21"
+    ],
+    "role": "background",
+    "contribution": "pairing boundary states glues perturbative gauge theories",
+    "name": "Cattaneo et al. (2016)",
+    "arxiv": "1602.00741",
+    "texKey": "Cattaneo:2016hqk",
+    "texLines": [
+      1936
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1419091",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 39,
+    "label": "129",
+    "bib": "bib.bib80",
+    "text": "[39] A. S. Cattaneo, P. Mnev, and N. Reshetikhin (2018) Perturbative quantum gauge theories on manifolds with boundary. Commun. Math. Phys. 357 (2), pp. 631–730.",
+    "sections": [
+      "4.8"
+    ],
+    "anchors": [
+      "footnote21"
+    ],
+    "role": "background",
+    "contribution": "pairing boundary states glues perturbative gauge theories",
+    "name": "Cattaneo et al. (2018)",
+    "arxiv": "1507.01221",
+    "texKey": "Cattaneo:2015vsa",
+    "texLines": [
+      1936
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1381557",
+    "dois": [
+      "10.1007/s00220-017-3031-6"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 40,
+    "label": "170",
+    "bib": "bib.bib52",
+    "text": "[40] A. S. Cattaneo, P. Mnev, and K. Wernli (2022) Constrained systems, generalized Hamilton-Jacobi actions, and quantization. J. Geom. Mech. 14 (2), pp. 179–272.",
+    "sections": [
+      "D.1"
+    ],
+    "anchors": [
+      "A4.SS1.p1.1"
+    ],
+    "role": "uses",
+    "contribution": "Hamilton-Jacobi action for constrained systems",
+    "name": "Cattaneo et al. (2022)",
+    "arxiv": "2012.13270",
+    "texKey": "Cattaneo:2020cwj",
+    "texLines": [
+      4547
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1838217",
+    "dois": [
+      "10.3934/jgm.2022010"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R040-2012.13270v3.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2012.13270",
+    "version": "2012.13270v3",
+    "claims": [
+      "C053"
+    ]
+  },
+  {
+    "ref": 41,
+    "label": "71",
+    "bib": "bib.bib42",
+    "text": "[41] A. S. Cattaneo and P. Mnev (2023) A note on gluing via fiber products in the (classical) BV-BFV formalism. J. Geom. Phys. 192, pp. 104956.",
+    "sections": [
+      "3.2"
+    ],
+    "anchors": [
+      "S3.SS2.p10.1"
+    ],
+    "role": "uses",
+    "contribution": "gluing as a fibre product",
+    "name": "Cattaneo & Mnev (2023)",
+    "arxiv": "2208.11211",
+    "texKey": "CattaneoMnev2023FiberProducts",
+    "texLines": [
+      682
+    ],
+    "inspire": null,
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R041-2208.11211v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2208.11211",
+    "version": "2208.11211v1",
+    "claims": [
+      "C017"
+    ]
+  },
+  {
+    "ref": 42,
+    "label": "60",
+    "bib": "bib.bib43",
+    "text": "[42] A. S. Cattaneo and M. Schiavina (2016) BV-BFV approach to General Relativity, Einstein-Hilbert action. J. Math. Phys. 57 (2), pp. 023515.",
+    "sections": [
+      "3.1"
+    ],
+    "anchors": [
+      "footnote6"
+    ],
+    "role": "background",
+    "contribution": "BV-BFV for metric gravity (footnote)",
+    "name": "Cattaneo & Schiavina (2016)",
+    "arxiv": "1509.05762",
+    "texKey": "Cattaneo:2015xca",
+    "texLines": [
+      508
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1393987",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 43,
+    "label": "61",
+    "bib": "bib.bib44",
+    "text": "[43] A. S. Cattaneo and M. Schiavina (2019) BV-BFV approach to General Relativity: Palatini–Cartan–Holst action. Adv. Theor. Math. Phys. 23 (8), pp. 2025–2059.",
+    "sections": [
+      "3.1"
+    ],
+    "anchors": [
+      "footnote6"
+    ],
+    "role": "background",
+    "contribution": "BV-BFV for tetrad gravity (footnote)",
+    "name": "Cattaneo & Schiavina (2019)",
+    "arxiv": "1707.06328",
+    "texKey": "Cattaneo:2017kkv",
+    "texLines": [
+      508
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1610845",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 44,
+    "label": "58",
+    "bib": "bib.bib45",
+    "text": "[44] A. S. Cattaneo and M. Schiavina (2019) The reduced phase space of Palatini-Cartan-Holst theory. Annales Henri Poincare 20 (2), pp. 445–480.",
+    "sections": [
+      "3.1"
+    ],
+    "anchors": [
+      "footnote6"
+    ],
+    "role": "background",
+    "contribution": "tetrad reduced phase space on non-null boundaries (footnote)",
+    "name": "Cattaneo & Schiavina (2019)",
+    "arxiv": "1707.05351",
+    "texKey": "Cattaneo:2017hus",
+    "texLines": [
+      508
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1610440",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 45,
+    "label": "34",
+    "bib": "bib.bib10",
+    "text": "[45] V. Chandrasekaran and É. É. Flanagan (2023) Horizon phase spaces in general relativity.",
+    "sections": [
+      "1",
+      "3",
+      "3.2",
+      "3.3",
+      "3.6",
+      "A.1"
+    ],
+    "anchors": [
+      "S1.p7.1",
+      "S3.p4.1",
+      "S3.SS2.p6.2",
+      "S3.SS2.p11.1",
+      "S3.SS3.p4.4",
+      "S3.SS6.p4.3",
+      "A1.SS1.p3.7"
+    ],
+    "role": "uses",
+    "contribution": "null symplectic potential, edge modes, boost conjugate to corner area (cited in 7 places)",
+    "name": "Chandrasekaran & Flanagan (2023)",
+    "arxiv": "2309.03871",
+    "texKey": "CF",
+    "texLines": [
+      99,
+      418,
+      648,
+      691,
+      769,
+      1005,
+      3632
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2694458",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R045-2309.03871v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2309.03871",
+    "version": "2309.03871v2",
+    "claims": [
+      "C006",
+      "C007",
+      "C015"
+    ]
+  },
+  {
+    "ref": 46,
+    "label": "29",
+    "bib": "bib.bib14",
+    "text": "[46] V. Chandrasekaran and É. É. Flanagan (2026) Subregion algebras in classical and quantum gravity.",
+    "sections": [
+      "1",
+      "3.6",
+      "5.5",
+      "6.2"
+    ],
+    "anchors": [
+      "S1.p6.1",
+      "S3.SS6.p5.3",
+      "S5.SS5.p3.1",
+      "S6.SS2.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "algebra of dressed fields and surface charges on a horizon; boost weight in the trace",
+    "name": "Chandrasekaran & Flanagan (2026)",
+    "arxiv": "2601.07915",
+    "texKey": "Subregion260107915",
+    "texLines": [
+      97,
+      1019,
+      2674,
+      3373
+    ],
+    "inspire": "https://inspirehep.net/api/literature/3103964",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R046-2601.07915v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2601.07915",
+    "version": "2601.07915v1",
+    "claims": [
+      "C015",
+      "C031",
+      "C049"
+    ]
+  },
+  {
+    "ref": 47,
+    "label": "24",
+    "bib": "bib.bib13",
+    "text": "[47] V. Chandrasekaran, R. Longo, G. Penington, and E. Witten (2023) An algebra of observables for de Sitter space. JHEP 02, pp. 082.",
+    "sections": [
+      "1",
+      "5.5"
+    ],
+    "anchors": [
+      "S1.p6.1",
+      "S5.SS5.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "observer Hamiltonian inside a subregion algebra; boost weight gives the Bekenstein-Hawking term",
+    "name": "Chandrasekaran et al. (2023)",
+    "arxiv": "2206.10780",
+    "texKey": "CLPW220610780",
+    "texLines": [
+      97,
+      2674
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2099463",
+    "dois": [],
+    "scope": "candidate",
+    "file": "docs/references/cited/R047-2206.10780v5.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2206.10780",
+    "version": "2206.10780v5",
+    "claims": [
+      "C031"
+    ]
+  },
+  {
+    "ref": 48,
+    "label": "23",
+    "bib": "bib.bib12",
+    "text": "[48] V. Chandrasekaran, G. Penington, and E. Witten (2023) Large N algebras and generalized entropy. JHEP 04, pp. 009.",
+    "sections": [
+      "1",
+      "5.5"
+    ],
+    "anchors": [
+      "S1.p6.1",
+      "S5.SS5.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "boundary Hamiltonian and boost weighting for black hole exteriors",
+    "name": "Chandrasekaran et al. (2023)",
+    "arxiv": "2209.10454",
+    "texKey": "CPW220910454",
+    "texLines": [
+      97,
+      2674
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2154670",
+    "dois": [],
+    "scope": "candidate",
+    "file": "docs/references/cited/R048-2209.10454v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2209.10454",
+    "version": "2209.10454v1",
+    "claims": [
+      "C031"
+    ]
+  },
+  {
+    "ref": 49,
+    "label": "81",
+    "bib": "bib.bib130",
+    "text": "[49] V. Chandrasekaran, É. É. Flanagan, and K. Prabhu (2018) Symmetries and charges of general relativity at null boundaries. JHEP 11, pp. 125.",
+    "sections": [
+      "3.3"
+    ],
+    "anchors": [
+      "S3.SS3.p1.1"
+    ],
+    "role": "background",
+    "contribution": "surface symmetry charges on general null boundaries",
+    "name": "Chandrasekaran et al. (2018)",
+    "arxiv": "1807.11499",
+    "texKey": "ChandrasekaranFlanaganPrabhu2018",
+    "texLines": [
+      722
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1684492",
+    "dois": [
+      "10.1007/JHEP11(2018)125"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 50,
+    "label": "83",
+    "bib": "bib.bib36",
+    "text": "[50] V. Chandrasekaran and K. Prabhu (2019) Symmetries, charges and conservation laws at causal diamonds in general relativity. JHEP 10, pp. 229.",
+    "sections": [
+      "3.3"
+    ],
+    "anchors": [
+      "S3.SS3.p1.1"
+    ],
+    "role": "background",
+    "contribution": "surface symmetry charges at a causal diamond",
+    "name": "Chandrasekaran & Prabhu (2019)",
+    "arxiv": "1908.00017",
+    "texKey": "Chandrasekaran:2019ewn",
+    "texLines": [
+      722
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1747556",
+    "dois": [
+      "10.1007/JHEP10(2019)229"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 51,
+    "label": "110",
+    "bib": "bib.bib74",
+    "text": "[51] V. Chandrasekaran and A. J. Speranza (2021) Anomalies in gravitational charge algebras of null boundaries and black hole entropy. JHEP 01, pp. 137.",
+    "sections": [
+      "4.2"
+    ],
+    "anchors": [
+      "footnote14"
+    ],
+    "role": "background",
+    "contribution": "rescaling the null normal extends the charge algebra (footnote)",
+    "name": "Chandrasekaran & Speranza (2021)",
+    "arxiv": "2009.10739",
+    "texKey": "Chandrasekaran:2020wwn",
+    "texLines": [
+      1113
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1818671",
+    "dois": [
+      "10.1007/JHEP01(2021)137"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 52,
+    "label": "30",
+    "bib": "bib.bib15",
+    "text": "[52] Y. Choquet-Bruhat, P. T. Chruściel, and J. M. Martín-García (2011) The Cauchy problem on a characteristic cone for the Einstein equations in arbitrary dimensions. Ann. Henri Poincaré 12, pp. 419.",
+    "sections": [
+      "1",
+      "2",
+      "3",
+      "3.2",
+      "3.5"
+    ],
+    "anchors": [
+      "S1.p7.1",
+      "S2.p3.1",
+      "S3.p3.1",
+      "S3.SS2.p3.3",
+      "S3.SS2.p9.1",
+      "S3.SS2.p12.1",
+      "S3.SS5.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "free data on a null cone determines the solution once the null constraints are solved",
+    "name": "Choquet-Bruhat et al. (2011)",
+    "arxiv": "1006.4467",
+    "texKey": "ChoquetBruhat10064467",
+    "texLines": [
+      99,
+      133,
+      416,
+      602,
+      680,
+      693,
+      937
+    ],
+    "inspire": "https://inspirehep.net/api/literature/859255",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R052-1006.4467v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1006.4467",
+    "version": "1006.4467v1",
+    "claims": [
+      "C005",
+      "C016"
+    ]
+  },
+  {
+    "ref": 53,
+    "label": "72",
+    "bib": "bib.bib109",
+    "text": "[53] Y. Choquet-Bruhat and R. Geroch (1969) Global aspects of the Cauchy problem in general relativity. Commun. Math. Phys. 14, pp. 329–335.",
+    "sections": [
+      "3.2"
+    ],
+    "anchors": [
+      "S3.SS2.p12.1"
+    ],
+    "role": "uses",
+    "contribution": "agreement of data fixes the metric in the domain of dependence",
+    "name": "Choquet-Bruhat & Geroch (1969)",
+    "arxiv": null,
+    "texKey": "ChoquetBruhatGeroch1969",
+    "texLines": [
+      693
+    ],
+    "inspire": "https://inspirehep.net/api/literature/59617",
+    "dois": [],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C016"
+    ]
+  },
+  {
+    "ref": 54,
+    "label": "149",
+    "bib": "bib.bib98",
+    "text": "[54] S. M. Christensen and M. J. Duff (1980) Quantizing Gravity with a Cosmological Constant. Nucl. Phys. B 170, pp. 480–506.",
+    "sections": [
+      "5.6"
+    ],
+    "anchors": [
+      "S5.SS6.p10.1"
+    ],
+    "role": "uses",
+    "contribution": "heat-kernel coefficient on Schwarzschild",
+    "name": "Christensen & Duff (1980)",
+    "arxiv": null,
+    "texKey": "Christensen:1979iy",
+    "texLines": [
+      2919
+    ],
+    "inspire": "https://inspirehep.net/api/literature/142745",
+    "dois": [
+      "10.1016/0550-3213(80)90423-X"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C042"
+    ]
+  },
+  {
+    "ref": 55,
+    "label": "152",
+    "bib": "bib.bib173",
+    "text": "[55] D. Christodoulou (1970) Reversible and Irreversible Transformations in Black-Hole Physics. Phys. Rev. Lett. 25, pp. 1596–1597.",
+    "sections": [
+      "5.6"
+    ],
+    "anchors": [
+      "S5.SS6.p18.1"
+    ],
+    "role": "uses",
+    "contribution": "Christodoulou mass formula for area versus spin",
+    "name": "Christodoulou (1970)",
+    "arxiv": null,
+    "texKey": "Christodoulou1970",
+    "texLines": [
+      3118
+    ],
+    "inspire": "https://inspirehep.net/api/literature/62827",
+    "dois": [
+      "10.1103/PhysRevLett.25.1596"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C043"
+    ]
+  },
+  {
+    "ref": 56,
+    "label": "31",
+    "bib": "bib.bib16",
+    "text": "[56] P. T. Chruściel (2012) The existence theorem for the general relativistic Cauchy problem on the light-cone.",
+    "sections": [
+      "1",
+      "3.2",
+      "3.5"
+    ],
+    "anchors": [
+      "S1.p7.1",
+      "S3.SS2.p9.1",
+      "S3.SS5.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "existence of the solution from light-cone data",
+    "name": "Chruściel (2012)",
+    "arxiv": "1209.1971",
+    "texKey": "Chrusciel12091971",
+    "texLines": [
+      99,
+      680,
+      937
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1184931",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R056-1209.1971v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1209.1971",
+    "version": "1209.1971v1",
+    "claims": [
+      "C005"
+    ]
+  },
+  {
+    "ref": 57,
+    "label": "89",
+    "bib": "bib.bib26",
+    "text": "[57] L. Ciambelli, L. Freidel, and R. G. Leigh (2026) The Phase Space of Gravity on Null Hypersurfaces.",
+    "sections": [
+      "3.3"
+    ],
+    "anchors": [
+      "S3.SS3.p4.5"
+    ],
+    "role": "uses",
+    "contribution": "shear is conjugate to the conformal metric",
+    "name": "Ciambelli et al. (2026)",
+    "arxiv": "2608.14449",
+    "texKey": "CiambelliFreidelLeigh2026PhaseSpace",
+    "texLines": [
+      777
+    ],
+    "inspire": "https://inspirehep.net/api/literature/3191307",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R057-2608.14449v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2608.14449",
+    "version": "2608.14449v2",
+    "claims": [
+      "C007"
+    ]
+  },
+  {
+    "ref": 58,
+    "label": "69",
+    "bib": "bib.bib146",
+    "text": "[58] L. Ciambelli, L. Freidel, and R. G. Leigh (2024) Null Raychaudhuri: canonical structure and the dressing time. JHEP 01, pp. 166.",
+    "sections": [
+      "3.2",
+      "5.4",
+      "A.3"
+    ],
+    "anchors": [
+      "S3.SS2.p7.3",
+      "footnote28",
+      "A1.SS3.p2.2"
+    ],
+    "role": "uses",
+    "contribution": "dressing-time parameter along generators (matches his affine clock)",
+    "name": "Ciambelli et al. (2024)",
+    "arxiv": "2309.03932",
+    "texKey": "CiambelliFreidelLeigh2024DressingTime",
+    "texLines": [
+      666,
+      2383,
+      3778
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2695421",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R058-2309.03932v3.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2309.03932",
+    "version": "2309.03932v3",
+    "claims": [
+      "C010"
+    ]
+  },
+  {
+    "ref": 59,
+    "label": "111",
+    "bib": "bib.bib147",
+    "text": "[59] L. Ciambelli, L. Freidel, and R. G. Leigh (2024) Quantum null geometry and gravity. JHEP 12, pp. 028.",
+    "sections": [
+      "4.2",
+      "5.4",
+      "A.3",
+      "D.2"
+    ],
+    "anchors": [
+      "S4.SS2.p2.4",
+      "footnote28",
+      "A1.SS3.p2.2",
+      "A4.SS2.p2.7"
+    ],
+    "role": "compares",
+    "contribution": "quantizing Raychaudhuri first gives a Virasoro central charge; gravitons perturbative",
+    "name": "Ciambelli et al. (2024)",
+    "arxiv": "2407.11132",
+    "texKey": "CiambelliFreidelLeigh2024QuantumNull",
+    "texLines": [
+      1141,
+      2383,
+      3778,
+      4695
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2808245",
+    "dois": [
+      "10.1007/JHEP12(2024)028"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R059-2407.11132v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2407.11132",
+    "version": "2407.11132v2",
+    "claims": [
+      "C010",
+      "C032"
+    ]
+  },
+  {
+    "ref": 60,
+    "label": "125",
+    "bib": "bib.bib91",
+    "text": "[60] L. Ciambelli, T. He, and K. M. Zurek (2025) Quantum area fluctuations from gravitational phase space. JHEP 08, pp. 199.",
+    "sections": [
+      "4.6"
+    ],
+    "anchors": [
+      "S4.SS6.p1.1"
+    ],
+    "role": "compares",
+    "contribution": "lower bound on area variance",
+    "name": "Ciambelli et al. (2025)",
+    "arxiv": "2504.12282",
+    "texKey": "Ciambelli:2025flo",
+    "texLines": [
+      1620
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2912682",
+    "dois": [
+      "10.1007/JHEP08(2025)199"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 61,
+    "label": "67",
+    "bib": "bib.bib33",
+    "text": "[61] L. Ciambelli and P. Jai-akson (2026) Foundations of Carrollian geometry. Phys. Rept. 1188, pp. 1–51.",
+    "sections": [
+      "3.2"
+    ],
+    "anchors": [
+      "S3.SS2.p2.1"
+    ],
+    "role": "background",
+    "contribution": "Carrollian structure of a null surface",
+    "name": "Ciambelli & Jai-akson (2026)",
+    "arxiv": "2510.21651",
+    "texKey": "Ciambelli:2025unn",
+    "texLines": [
+      579
+    ],
+    "inspire": "https://inspirehep.net/api/literature/3073017",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 62,
+    "label": "126",
+    "bib": "bib.bib148",
+    "text": "[62] L. Ciambelli and M. S. Klinger (2026) Quantization of Gravity on Null Hypersurfaces.",
+    "sections": [
+      "4.8",
+      "5.4"
+    ],
+    "anchors": [
+      "S4.SS8.p2.1",
+      "footnote28"
+    ],
+    "role": "compares",
+    "contribution": "entangling product for null hypersurfaces; but quantizes about a classical background",
+    "name": "Ciambelli & Klinger (2026)",
+    "arxiv": "2607.07785",
+    "texKey": "CiambelliKlinger2026",
+    "texLines": [
+      1927,
+      2383
+    ],
+    "inspire": "https://inspirehep.net/api/literature/3178759",
+    "dois": [],
+    "scope": "candidate",
+    "file": "docs/references/cited/R062-2607.07785v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2607.07785",
+    "version": "2607.07785v1",
+    "claims": [
+      "C015"
+    ]
+  },
+  {
+    "ref": 63,
+    "label": "19",
+    "bib": "bib.bib59",
+    "text": "[63] L. Ciambelli, J. Kowalski-Glikman, and L. Varrin (2025) Quantum corner symmetry: Representations and gluing. Phys. Lett. B 866, pp. 139544.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "footnote1"
+    ],
+    "role": "background",
+    "contribution": "gluing corner-symmetry representations in 2D (footnote)",
+    "name": "Ciambelli et al. (2025)",
+    "arxiv": "2406.07101",
+    "texKey": "Ciambelli:2024qgi",
+    "texLines": [
+      95
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2796966",
+    "dois": [
+      "10.1016/j.physletb.2025.139544"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 64,
+    "label": "66",
+    "bib": "bib.bib70",
+    "text": "[64] L. Ciambelli, R. G. Leigh, C. Marteau, and P. M. Petropoulos (2019) Carroll Structures, Null Geometry and Conformal Isometries. Phys. Rev. D 100 (4), pp. 046010.",
+    "sections": [
+      "3.2"
+    ],
+    "anchors": [
+      "S3.SS2.p2.1"
+    ],
+    "role": "background",
+    "contribution": "Carrollian structure of a null surface",
+    "name": "Ciambelli et al. (2019)",
+    "arxiv": "1905.02221",
+    "texKey": "Ciambelli:2019lap",
+    "texLines": [
+      579
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1733703",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 65,
+    "label": "98",
+    "bib": "bib.bib69",
+    "text": "[65] L. Ciambelli, C. Marteau, A. C. Petkou, P. M. Petropoulos, and K. Siampos (2018) Flat holography and Carrollian fluids. JHEP 07, pp. 165.",
+    "sections": [
+      "3.5"
+    ],
+    "anchors": [
+      "S3.SS5.p2.2"
+    ],
+    "role": "background",
+    "contribution": "constraints as Carrollian conservation laws",
+    "name": "Ciambelli et al. (2018)",
+    "arxiv": "1802.06809",
+    "texKey": "Ciambelli:2018wre",
+    "texLines": [
+      919
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1656587",
+    "dois": [
+      "10.1007/JHEP07(2018)165"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 66,
+    "label": "99",
+    "bib": "bib.bib72",
+    "text": "[66] L. Ciambelli and C. Marteau (2019) Carrollian conservation laws and Ricci-flat gravity. Class. Quant. Grav. 36 (8), pp. 085004.",
+    "sections": [
+      "3.5"
+    ],
+    "anchors": [
+      "S3.SS5.p2.2"
+    ],
+    "role": "background",
+    "contribution": "constraints as Carrollian conservation laws",
+    "name": "Ciambelli & Marteau (2019)",
+    "arxiv": "1810.11037",
+    "texKey": "Ciambelli:2018ojf",
+    "texLines": [
+      919
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1700585",
+    "dois": [
+      "10.1088/1361-6382/ab0d37"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 67,
+    "label": "148",
+    "bib": "bib.bib108",
+    "text": "[67] S. Colin-Ellerin, X. Dong, D. Marolf, M. Rangamani, and Z. Wang (2021) Real-time gravitational replicas: Formalism and a variational principle. JHEP 05, pp. 117.",
+    "sections": [
+      "5.6"
+    ],
+    "anchors": [
+      "S5.SS6.p8.1"
+    ],
+    "role": "uses",
+    "contribution": "real-time replicas: continue only the relative boost",
+    "name": "Colin-Ellerin et al. (2021)",
+    "arxiv": "2012.00828",
+    "texKey": "ColinEllerinEtAl201200828",
+    "texLines": [
+      2900
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1834437",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R067-2012.00828v4.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2012.00828",
+    "version": "2012.00828v4",
+    "claims": [
+      "C042"
+    ]
+  },
+  {
+    "ref": 68,
+    "label": "38",
+    "bib": "bib.bib103",
+    "text": "[68] S. Collier, L. Eberhardt, and M. Zhang (2023) Solving 3d gravity with Virasoro TQFT. SciPost Phys. 15, pp. 151.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p8.1"
+    ],
+    "role": "background",
+    "contribution": "Virasoro TQFT",
+    "name": "Collier et al. (2023)",
+    "arxiv": "2304.13650",
+    "texKey": "CollierEberhardtZhang2023",
+    "texLines": [
+      101
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2654452",
+    "dois": [
+      "10.21468/SciPostPhys.15.4.151"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 69,
+    "label": "86",
+    "bib": "bib.bib106",
+    "text": "[69] E. De Paoli and S. Speziale (2018) A gauge-invariant symplectic potential for tetrad general relativity. JHEP 07, pp. 040.",
+    "sections": [
+      "3.3",
+      "3.4",
+      "A.1"
+    ],
+    "anchors": [
+      "S3.SS3.p3.3",
+      "S3.SS4.p2.2",
+      "A1.SS1.p2.4",
+      "A1.SS1.p3.2"
+    ],
+    "role": "uses",
+    "contribution": "gauge-invariant symplectic potential for tetrad gravity",
+    "name": "De Paoli & Speziale (2018)",
+    "arxiv": "1804.09685",
+    "texKey": "DePaoliSpeziale2018",
+    "texLines": [
+      746,
+      860,
+      3594,
+      3601
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1670056",
+    "dois": [
+      "10.1007/JHEP07(2018)040"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R069-1804.09685v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1804.09685",
+    "version": "1804.09685v2",
+    "claims": [
+      "C007",
+      "C013"
+    ]
+  },
+  {
+    "ref": 70,
+    "label": "51",
+    "bib": "bib.bib141",
+    "text": "[70] B. S. DeWitt (1967) Quantum Theory of Gravity. I. The Canonical Theory. Phys. Rev. 160, pp. 1113.",
+    "sections": [
+      "2"
+    ],
+    "anchors": [
+      "S2.p3.1"
+    ],
+    "role": "contrast",
+    "contribution": "Wheeler-DeWitt wavefunction needs a whole Cauchy slice",
+    "name": "DeWitt (1967)",
+    "arxiv": null,
+    "texKey": "DeWitt1967I",
+    "texLines": [
+      133
+    ],
+    "inspire": "https://inspirehep.net/api/literature/51344",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 71,
+    "label": "160",
+    "bib": "bib.bib142",
+    "text": "[71] B. S. DeWitt (1967) Quantum Theory of Gravity. II. The Manifestly Covariant Theory. Phys. Rev. 162, pp. 1195.",
+    "sections": [
+      "6.2",
+      "D.1"
+    ],
+    "anchors": [
+      "S6.SS2.p6.1",
+      "A4.SS1.p3.2"
+    ],
+    "role": "uses",
+    "contribution": "one-loop functional of constrained general relativity, matched",
+    "name": "DeWitt (1967)",
+    "arxiv": null,
+    "texKey": "DeWitt1967II",
+    "texLines": [
+      3439,
+      4597
+    ],
+    "inspire": "https://inspirehep.net/api/literature/51322",
+    "dois": [
+      "10.1103/PhysRev.162.1195"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C053",
+      "C055"
+    ]
+  },
+  {
+    "ref": 72,
+    "label": "144",
+    "bib": "bib.bib21",
+    "text": "[72] X. Dong, D. Harlow, and D. Marolf (2019) Flat entanglement spectra in fixed-area states of quantum gravity. JHEP 10, pp. 240.",
+    "sections": [
+      "5.5"
+    ],
+    "anchors": [
+      "S5.SS5.p1.1"
+    ],
+    "role": "compares",
+    "contribution": "flat entanglement spectrum at fixed area, as analogy for equal weights",
+    "name": "Dong et al. (2019)",
+    "arxiv": "1811.05382",
+    "texKey": "DongHarlowMarolf181105382",
+    "texLines": [
+      2659
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1703423",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 73,
+    "label": "79",
+    "bib": "bib.bib67",
+    "text": "[73] L. Donnay, G. Giribet, H. A. González, and M. Pino (2016) Extended Symmetries at the Black Hole Horizon. JHEP 09, pp. 100.",
+    "sections": [
+      "3.3"
+    ],
+    "anchors": [
+      "S3.SS3.p1.1"
+    ],
+    "role": "background",
+    "contribution": "surface symmetries at black hole horizons",
+    "name": "Donnay et al. (2016)",
+    "arxiv": "1607.05703",
+    "texKey": "Donnay:2016ejv",
+    "texLines": [
+      722
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1477021",
+    "dois": [
+      "10.1007/JHEP09(2016)100"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 74,
+    "label": "78",
+    "bib": "bib.bib66",
+    "text": "[74] L. Donnay, G. Giribet, H. A. Gonzalez, and M. Pino (2016) Supertranslations and Superrotations at the Black Hole Horizon. Phys. Rev. Lett. 116 (9), pp. 091101.",
+    "sections": [
+      "3.3"
+    ],
+    "anchors": [
+      "S3.SS3.p1.1"
+    ],
+    "role": "background",
+    "contribution": "surface symmetries at black hole horizons",
+    "name": "Donnay et al. (2016)",
+    "arxiv": "1511.08687",
+    "texKey": "Donnay:2015abr",
+    "texLines": [
+      722
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1406926",
+    "dois": [
+      "10.1103/PhysRevLett.116.091101"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 75,
+    "label": "97",
+    "bib": "bib.bib71",
+    "text": "[75] L. Donnay and C. Marteau (2019) Carrollian Physics at the Black Hole Horizon. Class. Quant. Grav. 36 (16), pp. 165002.",
+    "sections": [
+      "3.5"
+    ],
+    "anchors": [
+      "S3.SS5.p2.2"
+    ],
+    "role": "background",
+    "contribution": "Carrollian description of horizons",
+    "name": "Donnay & Marteau (2019)",
+    "arxiv": "1903.09654",
+    "texKey": "Donnay:2019jiz",
+    "texLines": [
+      919
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1726557",
+    "dois": [
+      "10.1088/1361-6382/ab2fd5"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 76,
+    "label": "13",
+    "bib": "bib.bib6",
+    "text": "[76] W. Donnelly and L. Freidel (2016) Local subsystems in gauge theory and gravity. JHEP 09, pp. 102.",
+    "sections": [
+      "1",
+      "2.1",
+      "3.2",
+      "3.3",
+      "3.6",
+      "4.8"
+    ],
+    "anchors": [
+      "S1.p5.1",
+      "S2.SS1.p2.2",
+      "S3.SS2.p11.1",
+      "S3.SS3.p5.3",
+      "S3.SS6.p5.3",
+      "S4.SS8.p2.1"
+    ],
+    "role": "uses",
+    "contribution": "edge modes and the entangling product used to glue subregions (cited in 6 places)",
+    "name": "Donnelly & Freidel (2016)",
+    "arxiv": "1601.04744",
+    "texKey": "DF",
+    "texLines": [
+      95,
+      156,
+      691,
+      791,
+      1019,
+      1927
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1415940",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R076-1601.04744v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1601.04744",
+    "version": "1601.04744v2",
+    "claims": [
+      "C007",
+      "C015"
+    ]
+  },
+  {
+    "ref": 77,
+    "label": "91",
+    "bib": "bib.bib54",
+    "text": "[77] W. Donnelly, L. Freidel, S. F. Moosavian, and A. J. Speranza (2021) Gravitational edge modes, coadjoint orbits, and hydrodynamics. JHEP 09, pp. 008.",
+    "sections": [
+      "3.3"
+    ],
+    "anchors": [
+      "S3.SS3.p6.3"
+    ],
+    "role": "background",
+    "contribution": "area as an invariant of corner-symmetry coadjoint orbits",
+    "name": "Donnelly et al. (2021)",
+    "arxiv": "2012.10367",
+    "texKey": "Donnelly:2020xgu",
+    "texLines": [
+      809
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1837480",
+    "dois": [
+      "10.1007/JHEP09(2021)008"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 78,
+    "label": "92",
+    "bib": "bib.bib55",
+    "text": "[78] W. Donnelly, L. Freidel, S. F. Moosavian, and A. J. Speranza (2027) Matrix Quantization of Gravitational Edge Modes. JHEP 05, pp. 163.",
+    "sections": [
+      "3.3"
+    ],
+    "anchors": [
+      "S3.SS3.p6.3"
+    ],
+    "role": "background",
+    "contribution": "area operator from a matrix approximation of the corner algebra",
+    "name": "Donnelly et al. (2027)",
+    "arxiv": "2212.09120",
+    "texKey": "Donnelly:2022kfs",
+    "texLines": [
+      809
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2615998",
+    "dois": [
+      "10.1007/JHEP05(2023)163"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 79,
+    "label": "52",
+    "bib": "bib.bib144",
+    "text": "[79] W. Donnelly and S. B. Giddings (2016) Diffeomorphism-invariant observables and their nonlocal algebra. Phys. Rev. D 93, pp. 024030.",
+    "sections": [
+      "2.1",
+      "3.5"
+    ],
+    "anchors": [
+      "S2.SS1.p2.2",
+      "S3.SS5.p4.1"
+    ],
+    "role": "uses",
+    "contribution": "dressed, diffeomorphism-invariant observables",
+    "name": "Donnelly & Giddings (2016)",
+    "arxiv": "1507.07921",
+    "texKey": "DonnellyGiddings2016",
+    "texLines": [
+      156,
+      939
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1385625",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R079-1507.07921v3.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1507.07921",
+    "version": "1507.07921v3",
+    "claims": [
+      "C014"
+    ]
+  },
+  {
+    "ref": 80,
+    "label": "139",
+    "bib": "bib.bib1",
+    "text": "[80] J. F. Donoghue (1994) General relativity as an effective field theory: the leading quantum corrections. Phys. Rev. D 50, pp. 3874.",
+    "sections": [
+      "5.3"
+    ],
+    "anchors": [
+      "footnote27"
+    ],
+    "role": "background",
+    "contribution": "limits of graviton effective field theory (footnote)",
+    "name": "Donoghue (1994)",
+    "arxiv": "gr-qc/9405057",
+    "texKey": "Donoghue9405057",
+    "texLines": [
+      2373
+    ],
+    "inspire": "https://inspirehep.net/api/literature/38129",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 81,
+    "label": "172",
+    "bib": "bib.bib171",
+    "text": "[81] A. J. Dougan and L. J. Mason (1991) Quasilocal mass constructions with positive energy. Phys. Rev. Lett. 67, pp. 2119–2122.",
+    "sections": [
+      "D.3"
+    ],
+    "anchors": [
+      "A4.SS3.p2.1"
+    ],
+    "role": "uses",
+    "contribution": "spinor method for positivity of quasilocal energy",
+    "name": "Dougan & Mason (1991)",
+    "arxiv": null,
+    "texKey": "DouganMason1991",
+    "texLines": [
+      4834
+    ],
+    "inspire": "https://inspirehep.net/api/literature/331861",
+    "dois": [
+      "10.1103/PhysRevLett.67.2119"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C037"
+    ]
+  },
+  {
+    "ref": 82,
+    "label": "109",
+    "bib": "bib.bib121",
+    "text": "[82] M. Dütsch and K. Fredenhagen (2001) Algebraic Quantum Field Theory, Perturbation Theory, and the Loop Expansion. Commun. Math. Phys. 219, pp. 5–30.",
+    "sections": [
+      "4.1",
+      "C.1",
+      "C.2"
+    ],
+    "anchors": [
+      "S4.SS1.p5.1",
+      "A3.SS1.p2.1",
+      "footnote35"
+    ],
+    "role": "uses",
+    "contribution": "relative S-matrix and interaction picture",
+    "name": "Dütsch & Fredenhagen (2001)",
+    "arxiv": "hep-th/0001129",
+    "texKey": "DutschFredenhagen2001",
+    "texLines": [
+      1077,
+      4227,
+      4252
+    ],
+    "inspire": "https://inspirehep.net/api/literature/523182",
+    "dois": [
+      "10.1007/PL00005563"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R082-hep-th-0001129v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/hep-th/0001129",
+    "version": "hep-th/0001129v1",
+    "claims": [
+      "C019",
+      "C020"
+    ]
+  },
+  {
+    "ref": 83,
+    "label": "65",
+    "bib": "bib.bib65",
+    "text": "[83] C. Duval, G. W. Gibbons, and P. A. Horvathy (2014) Conformal Carroll groups. J. Phys. A 47 (33), pp. 335204.",
+    "sections": [
+      "3.2"
+    ],
+    "anchors": [
+      "S3.SS2.p2.1"
+    ],
+    "role": "background",
+    "contribution": "Carrollian structure of a null surface",
+    "name": "Duval et al. (2014)",
+    "arxiv": "1403.4213",
+    "texKey": "Duval:2014lpa",
+    "texLines": [
+      579
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1286153",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 84,
+    "label": "43",
+    "bib": "bib.bib112",
+    "text": "[84] J. Engle, E. Livine, R. Pereira, and C. Rovelli (2008) LQG vertex with finite Immirzi parameter. Nucl. Phys. B 799, pp. 136–149.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p9.1"
+    ],
+    "role": "contrast",
+    "contribution": "spin foam simplicity constraints",
+    "name": "Engle et al. (2008)",
+    "arxiv": "0711.0146",
+    "texKey": "EngleLivinePereiraRovelli2008",
+    "texLines": [
+      103
+    ],
+    "inspire": "https://inspirehep.net/api/literature/767136",
+    "dois": [
+      "10.1016/j.nuclphysb.2008.02.018"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 85,
+    "label": "127",
+    "bib": "bib.bib41",
+    "text": "[85] C. J. Fewster, D. W. Janssen, and K. Rejzner (2025) Semi-local observables, edge modes and quantum reference frames in quantum electromagnetism: an algebraic approach.",
+    "sections": [
+      "4.8"
+    ],
+    "anchors": [
+      "footnote20"
+    ],
+    "role": "background",
+    "contribution": "edge modes as quantum reference frames in electromagnetism",
+    "name": "Fewster et al. (2025)",
+    "arxiv": "2508.20939",
+    "texKey": "Fewster:2025ijg",
+    "texLines": [
+      1927
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2964803",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 86,
+    "label": "168",
+    "bib": "bib.bib78",
+    "text": "[86] K. Fredenhagen and K. Rejzner (2013) Batalin-Vilkovisky formalism in perturbative algebraic quantum field theory. Commun. Math. Phys. 317, pp. 697–725.",
+    "sections": [
+      "C.2"
+    ],
+    "anchors": [
+      "A3.SS2.p2.4"
+    ],
+    "role": "background",
+    "contribution": "renormalized time-ordered products via BV",
+    "name": "Fredenhagen & Rejzner (2013)",
+    "arxiv": "1110.5232",
+    "texKey": "Fredenhagen:2011mq",
+    "texLines": [
+      4272
+    ],
+    "inspire": "https://inspirehep.net/api/literature/942836",
+    "dois": [
+      "10.1007/s00220-012-1601-1"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 87,
+    "label": "114",
+    "bib": "bib.bib25",
+    "text": "[87] L. Freidel and J. Kirklin (2026) Gravitational null rays: covariant quantization and the dressing time. JHEP 08, pp. 130.",
+    "sections": [
+      "4.2"
+    ],
+    "anchors": [
+      "S4.SS2.p2.4"
+    ],
+    "role": "compares",
+    "contribution": "covariant normal ordering",
+    "name": "Freidel & Kirklin (2026)",
+    "arxiv": "2604.02228",
+    "texKey": "FreidelKirklin2026",
+    "texLines": [
+      1141
+    ],
+    "inspire": "https://inspirehep.net/api/literature/3138897",
+    "dois": [
+      "10.1007/JHEP08(2026)130"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 88,
+    "label": "87",
+    "bib": "bib.bib31",
+    "text": "[88] L. Freidel, M. Geiller, and D. Pranzetti (2020) Edge modes of gravity. Part I. Corner potentials and charges. JHEP 11, pp. 026.",
+    "sections": [
+      "3.3"
+    ],
+    "anchors": [
+      "S3.SS3.p3.3"
+    ],
+    "role": "uses",
+    "contribution": "corner potentials in tetrad variables",
+    "name": "Freidel et al. (2020)",
+    "arxiv": "2006.12527",
+    "texKey": "Freidel:2020xyx",
+    "texLines": [
+      746
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1802539",
+    "dois": [
+      "10.1007/JHEP11(2020)026"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R088-2006.12527v3.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2006.12527",
+    "version": "2006.12527v3",
+    "claims": [
+      "C007"
+    ]
+  },
+  {
+    "ref": 89,
+    "label": "17",
+    "bib": "bib.bib114",
+    "text": "[89] L. Freidel, M. Geiller, and D. Pranzetti (2020) Edge modes of gravity. Part II. Corner metric and Lorentz charges. JHEP 11, pp. 027.",
+    "sections": [
+      "1",
+      "3.3"
+    ],
+    "anchors": [
+      "footnote1",
+      "S3.SS3.p3.3"
+    ],
+    "role": "uses",
+    "contribution": "corner metric and Lorentz charges",
+    "name": "Freidel et al. (2020)",
+    "arxiv": "2007.03563",
+    "texKey": "FreidelGeillerPranzetti2020",
+    "texLines": [
+      95,
+      746
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1805566",
+    "dois": [
+      "10.1007/JHEP11(2020)027"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R089-2007.03563v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2007.03563",
+    "version": "2007.03563v1",
+    "claims": [
+      "C007"
+    ]
+  },
+  {
+    "ref": 90,
+    "label": "42",
+    "bib": "bib.bib32",
+    "text": "[90] L. Freidel, M. Geiller, and D. Pranzetti (2021) Edge modes of gravity. Part III. Corner simplicity constraints. JHEP 01, pp. 100.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p9.1"
+    ],
+    "role": "uses",
+    "contribution": "simplicity constraint restricts corner fields",
+    "name": "Freidel et al. (2021)",
+    "arxiv": "2007.12635",
+    "texKey": "Freidel:2020ayo",
+    "texLines": [
+      103
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1808729",
+    "dois": [
+      "10.1007/JHEP01(2021)100"
+    ],
+    "scope": "candidate",
+    "file": "docs/references/cited/R090-2007.12635v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2007.12635",
+    "version": "2007.12635v2",
+    "claims": [
+      "C002"
+    ]
+  },
+  {
+    "ref": 91,
+    "label": "18",
+    "bib": "bib.bib56",
+    "text": "[91] L. Freidel, M. Geiller, and W. Wieland (2024) Corner Symmetry and Quantum Geometry. In Handbook of Quantum Gravity, C. Bambi, L. Modesto, and I. Shapiro (Eds.), pp. 1–36.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "footnote1"
+    ],
+    "role": "contrast",
+    "contribution": "corner-symmetry quantization proposals (footnote)",
+    "name": "Freidel et al. (2024)",
+    "arxiv": "2302.12799",
+    "texKey": "Freidel:2023bnj",
+    "texLines": [
+      95
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2636337",
+    "dois": [
+      "10.1007/978-981-19-3079-9_107-1"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 92,
+    "label": "101",
+    "bib": "bib.bib76",
+    "text": "[92] L. Freidel and P. Jai-akson (2023) Carrollian hydrodynamics from symmetries. Class. Quant. Grav. 40 (5), pp. 055009.",
+    "sections": [
+      "3.5"
+    ],
+    "anchors": [
+      "S3.SS5.p2.2"
+    ],
+    "role": "background",
+    "contribution": "constraints as Carrollian conservation laws",
+    "name": "Freidel & Jai-akson (2023)",
+    "arxiv": "2209.03328",
+    "texKey": "Freidel:2022bai",
+    "texLines": [
+      919
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2148212",
+    "dois": [
+      "10.1088/1361-6382/acb194"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 93,
+    "label": "102",
+    "bib": "bib.bib38",
+    "text": "[93] L. Freidel and P. Jai-akson (2024) Carrollian hydrodynamics and symplectic structure on stretched horizons. JHEP 05, pp. 135.",
+    "sections": [
+      "3.5"
+    ],
+    "anchors": [
+      "S3.SS5.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "transverse equations from the null limit of a stretched horizon",
+    "name": "Freidel & Jai-akson (2024)",
+    "arxiv": "2211.06415",
+    "texKey": "Freidel:2022vjq",
+    "texLines": [
+      937
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2181234",
+    "dois": [
+      "10.1007/JHEP05(2024)135"
+    ],
+    "scope": "candidate",
+    "file": "docs/references/cited/R093-2211.06415v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2211.06415",
+    "version": "2211.06415v1",
+    "claims": [
+      "C012"
+    ]
+  },
+  {
+    "ref": 94,
+    "label": "103",
+    "bib": "bib.bib37",
+    "text": "[94] L. Freidel and P. Jai-akson (2025) Geometry of Carrollian stretched horizons. Class. Quant. Grav. 42 (6), pp. 065010.",
+    "sections": [
+      "3.5"
+    ],
+    "anchors": [
+      "S3.SS5.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "transverse equations from the null limit of a stretched horizon",
+    "name": "Freidel & Jai-akson (2025)",
+    "arxiv": "2406.06709",
+    "texKey": "Freidel:2024emv",
+    "texLines": [
+      937
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2796956",
+    "dois": [
+      "10.1088/1361-6382/adaf6e"
+    ],
+    "scope": "candidate",
+    "file": "docs/references/cited/R094-2406.06709v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2406.06709",
+    "version": "2406.06709v2",
+    "claims": [
+      "C012"
+    ]
+  },
+  {
+    "ref": 95,
+    "label": "113",
+    "bib": "bib.bib40",
+    "text": "[95] L. Freidel and J. Kirklin (2026) Localization and anomalous reference frames in gravity. Phys. Rev. D 114 (4), pp. 046017.",
+    "sections": [
+      "4.2"
+    ],
+    "anchors": [
+      "S4.SS2.p2.4"
+    ],
+    "role": "compares",
+    "contribution": "dressing time as quantum reference frame",
+    "name": "Freidel & Kirklin (2026)",
+    "arxiv": "2510.26589",
+    "texKey": "Freidel:2025ous",
+    "texLines": [
+      1141
+    ],
+    "inspire": "https://inspirehep.net/api/literature/3075258",
+    "dois": [
+      "10.1103/9wk3-jfzn"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 96,
+    "label": "44",
+    "bib": "bib.bib113",
+    "text": "[96] L. Freidel and K. Krasnov (2008) A New Spin Foam Model for 4d Gravity. Class. Quant. Grav. 25, pp. 125018.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p9.1"
+    ],
+    "role": "contrast",
+    "contribution": "spin foam simplicity constraints",
+    "name": "Freidel & Krasnov (2008)",
+    "arxiv": "0708.1595",
+    "texKey": "FreidelKrasnov2008",
+    "texLines": [
+      103
+    ],
+    "inspire": "https://inspirehep.net/api/literature/758122",
+    "dois": [
+      "10.1088/0264-9381/25/12/125018"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 97,
+    "label": "93",
+    "bib": "bib.bib131",
+    "text": "[97] L. Freidel, R. Oliveri, D. Pranzetti, and S. Speziale (2021) Extended corner symmetry, charge bracket and Einstein’s equations. JHEP 09, pp. 083.",
+    "sections": [
+      "3.4"
+    ],
+    "anchors": [
+      "S3.SS4.p2.2"
+    ],
+    "role": "uses",
+    "contribution": "field-dependent displacement in the Hamiltonian variation",
+    "name": "Freidel et al. (2021)",
+    "arxiv": "2104.12881",
+    "texKey": "FreidelOliveriPranzettiSpeziale2021",
+    "texLines": [
+      860
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1860989",
+    "dois": [
+      "10.1007/JHEP09(2021)083"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R097-2104.12881v3.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2104.12881",
+    "version": "2104.12881v3",
+    "claims": [
+      "C013"
+    ]
+  },
+  {
+    "ref": 98,
+    "label": "16",
+    "bib": "bib.bib58",
+    "text": "[98] L. Freidel, A. Perez, and D. Pranzetti (2017) Loop gravity string. Phys. Rev. D 95 (10), pp. 106002.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "footnote1"
+    ],
+    "role": "contrast",
+    "contribution": "corner-symmetry quantization proposals (footnote)",
+    "name": "Freidel et al. (2017)",
+    "arxiv": "1611.03668",
+    "texKey": "Freidel:2016bxd",
+    "texLines": [
+      95
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1497500",
+    "dois": [
+      "10.1103/PhysRevD.95.106002"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 99,
+    "label": "15",
+    "bib": "bib.bib53",
+    "text": "[99] L. Freidel and A. Perez (2018) Quantum gravity at the corner. Universe 4 (10), pp. 107.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "footnote1"
+    ],
+    "role": "contrast",
+    "contribution": "corner-symmetry quantization proposals (footnote)",
+    "name": "Freidel & Perez (2018)",
+    "arxiv": "1507.02573",
+    "texKey": "Freidel:2015gpa",
+    "texLines": [
+      95
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1382140",
+    "dois": [
+      "10.3390/universe4100107"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 100,
+    "label": "84",
+    "bib": "bib.bib57",
+    "text": "[100] L. Freidel (2021) A canonical bracket for open gravitational system.",
+    "sections": [
+      "3.3"
+    ],
+    "anchors": [
+      "S3.SS3.p2.2"
+    ],
+    "role": "uses",
+    "contribution": "bracket of surface charges when radiation crosses the boundary",
+    "name": "Freidel (2021)",
+    "arxiv": "2111.14747",
+    "texKey": "Freidel:2021dxw",
+    "texLines": [
+      734
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1979015",
+    "dois": [],
+    "scope": "candidate",
+    "file": "docs/references/cited/R100-2111.14747v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2111.14747",
+    "version": "2111.14747v1",
+    "claims": [
+      "C007"
+    ]
+  },
+  {
+    "ref": 101,
+    "label": "74",
+    "bib": "bib.bib19",
+    "text": "[101] A. Fuchs and M. P. Reisenberger (2017) Integrable structures and the quantization of free null initial data for gravity.",
+    "sections": [
+      "3.2",
+      "4.4",
+      "A.4"
+    ],
+    "anchors": [
+      "footnote12",
+      "S4.SS4.p3.1",
+      "A1.SS4.p1.1"
+    ],
+    "role": "uses",
+    "contribution": "truncated null cones for covers; change of variables simplifying brackets; conformal metrics as the hyperbolic plane",
+    "name": "Fuchs & Reisenberger (2017)",
+    "arxiv": "1704.06992",
+    "texKey": "FuchsReisenberger170406992",
+    "texLines": [
+      709,
+      1223,
+      3871
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1594714",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R101-1704.06992v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1704.06992",
+    "version": "1704.06992v1",
+    "claims": [
+      "C011",
+      "C028"
+    ]
+  },
+  {
+    "ref": 102,
+    "label": "151",
+    "bib": "bib.bib165",
+    "text": "[102] D. V. Fursaev, A. Patrushev, and S. N. Solodukhin (2013) Distributional geometry of squashed cones. Phys. Rev. D 88, pp. 044054.",
+    "sections": [
+      "5.6",
+      "D.4"
+    ],
+    "anchors": [
+      "S5.SS6.p11.2",
+      "A4.SS4.p7.1"
+    ],
+    "role": "uses",
+    "contribution": "curvature of squashed cones in the replica calculation",
+    "name": "Fursaev et al. (2013)",
+    "arxiv": "1306.4000",
+    "texKey": "FursaevPatrushevSolodukhin2013",
+    "texLines": [
+      2921,
+      5171
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1238931",
+    "dois": [
+      "10.1103/PhysRevD.88.044054"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R102-1306.4000v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1306.4000",
+    "version": "1306.4000v2",
+    "claims": [
+      "C042"
+    ]
+  },
+  {
+    "ref": 103,
+    "label": "162",
+    "bib": "bib.bib101",
+    "text": "[103] D. Giulini and D. Marolf (1999) A uniqueness theorem for constraint quantization. Class. Quant. Grav. 16, pp. 2489–2505.",
+    "sections": [
+      "7.4"
+    ],
+    "anchors": [
+      "S7.SS4.p4.1"
+    ],
+    "role": "contrast",
+    "contribution": "its uniqueness theorem leaves his gluing question open",
+    "name": "Giulini & Marolf (1999)",
+    "arxiv": "gr-qc/9902045",
+    "texKey": "GiuliniMarolfUniqueness1999",
+    "texLines": [
+      3513
+    ],
+    "inspire": "https://inspirehep.net/api/literature/482868",
+    "dois": [
+      "10.1088/0264-9381/16/7/322"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 104,
+    "label": "161",
+    "bib": "bib.bib100",
+    "text": "[104] D. Giulini and D. Marolf (1999) On the generality of refined algebraic quantization. Class. Quant. Grav. 16, pp. 2479–2488.",
+    "sections": [
+      "7.4"
+    ],
+    "anchors": [
+      "S7.SS4.p2.1"
+    ],
+    "role": "contrast",
+    "contribution": "refined algebraic quantization: rigging map",
+    "name": "Giulini & Marolf (1999)",
+    "arxiv": "gr-qc/9812024",
+    "texKey": "GiuliniMarolfRAQ1999",
+    "texLines": [
+      3502
+    ],
+    "inspire": "https://inspirehep.net/api/literature/480585",
+    "dois": [
+      "10.1088/0264-9381/16/7/321"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 105,
+    "label": "2",
+    "bib": "bib.bib157",
+    "text": "[105] M. H. Goroff and A. Sagnotti (1986) The ultraviolet behavior of Einstein gravity. Nucl. Phys. B 266, pp. 709–736.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p2.1"
+    ],
+    "role": "contrast",
+    "contribution": "perturbative nonrenormalizability",
+    "name": "Goroff & Sagnotti (1986)",
+    "arxiv": null,
+    "texKey": "GoroffSagnotti1986",
+    "texLines": [
+      89
+    ],
+    "inspire": "https://inspirehep.net/api/literature/216624",
+    "dois": [
+      "10.1016/0550-3213(86)90193-8"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 106,
+    "label": "45",
+    "bib": "bib.bib118",
+    "text": "[106] R. Haag and D. Kastler (1964) An algebraic approach to quantum field theory. J. Math. Phys. 5, pp. 848–861.",
+    "sections": [
+      "1",
+      "4"
+    ],
+    "anchors": [
+      "S1.p10.1",
+      "S4.p1.1"
+    ],
+    "role": "uses",
+    "contribution": "specify observables and relations before choosing a state",
+    "name": "Haag & Kastler (1964)",
+    "arxiv": null,
+    "texKey": "HaagKastler1964",
+    "texLines": [
+      105,
+      1028
+    ],
+    "inspire": "https://inspirehep.net/api/literature/9124",
+    "dois": [
+      "10.1063/1.1704187"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C018"
+    ]
+  },
+  {
+    "ref": 107,
+    "label": "46",
+    "bib": "bib.bib119",
+    "text": "[107] R. Haag (1996) Local quantum physics: fields, particles, algebras. 2 edition, Springer, Berlin, Heidelberg.",
+    "sections": [
+      "1",
+      "4",
+      "4.5",
+      "C.1"
+    ],
+    "anchors": [
+      "S1.p10.1",
+      "S4.p1.1",
+      "S4.SS5.p10.1",
+      "A3.SS1.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "algebraic observables and the GNS inner product",
+    "name": "Haag (1996)",
+    "arxiv": null,
+    "texKey": "Haag1996",
+    "texLines": [
+      105,
+      1028,
+      1569,
+      4238
+    ],
+    "inspire": null,
+    "dois": [
+      "10.1007/978-3-642-61458-3",
+      "10.1007/BF01645389"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C018",
+      "C019",
+      "C024"
+    ]
+  },
+  {
+    "ref": 108,
+    "label": "11",
+    "bib": "bib.bib5",
+    "text": "[108] D. Harlow (2017) The Ryu-Takayanagi formula from quantum error correction. Commun. Math. Phys. 354, pp. 865–912.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p4.1"
+    ],
+    "role": "contrast",
+    "contribution": "quantum error correction",
+    "name": "Harlow (2017)",
+    "arxiv": "1607.03901",
+    "texKey": "Harlow160703901",
+    "texLines": [
+      93
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1475669",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 109,
+    "label": "36",
+    "bib": "bib.bib155",
+    "text": "[109] D. Harlow and D. Jafferis (2020) The Factorization Problem in Jackiw-Teitelboim Gravity. JHEP 02, pp. 177.",
+    "sections": [
+      "1",
+      "2.2",
+      "5.7"
+    ],
+    "anchors": [
+      "S1.p8.1",
+      "S2.SS2.p7.1",
+      "S5.SS7.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "JT Hilbert space and Hamiltonian; factorization problem",
+    "name": "Harlow & Jafferis (2020)",
+    "arxiv": "1804.01081",
+    "texKey": "HarlowJafferis2020",
+    "texLines": [
+      101,
+      367,
+      3159
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1665727",
+    "dois": [
+      "10.1007/JHEP02(2020)177"
+    ],
+    "scope": "candidate",
+    "file": "docs/references/cited/R109-1804.01081v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1804.01081",
+    "version": "1804.01081v2",
+    "claims": [
+      "C015",
+      "C044"
+    ]
+  },
+  {
+    "ref": 110,
+    "label": "56",
+    "bib": "bib.bib134",
+    "text": "[110] D. Harlow and J. Wu (2020) Covariant phase space with boundaries. JHEP 10, pp. 146.",
+    "sections": [
+      "3",
+      "3.4"
+    ],
+    "anchors": [
+      "S3.p4.1",
+      "S3.SS4.p1.1",
+      "S3.SS4.p1.4"
+    ],
+    "role": "uses",
+    "contribution": "covariant phase space with boundaries; surface charges make frame variables edge modes",
+    "name": "Harlow & Wu (2020)",
+    "arxiv": "1906.08616",
+    "texKey": "HarlowWu2020",
+    "texLines": [
+      418,
+      825,
+      847
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1740690",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R110-1906.08616v4.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1906.08616",
+    "version": "1906.08616v4",
+    "claims": [
+      "C007",
+      "C013"
+    ]
+  },
+  {
+    "ref": 111,
+    "label": "156",
+    "bib": "bib.bib135",
+    "text": "[111] J. B. Hartle and S. W. Hawking (1976) Path-integral derivation of black-hole radiance. Phys. Rev. D 13, pp. 2188–2203.",
+    "sections": [
+      "5.7"
+    ],
+    "anchors": [
+      "S5.SS7.p6.1"
+    ],
+    "role": "uses",
+    "contribution": "Hartle-Hawking amplitude",
+    "name": "Hartle & Hawking (1976)",
+    "arxiv": null,
+    "texKey": "HartleHawking1976",
+    "texLines": [
+      3190
+    ],
+    "inspire": "https://inspirehep.net/api/literature/114050",
+    "dois": [
+      "10.1103/PhysRevD.13.2188"
+    ],
+    "scope": "candidate",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C044"
+    ]
+  },
+  {
+    "ref": 112,
+    "label": "39",
+    "bib": "bib.bib104",
+    "text": "[112] T. Hartman (2025) Conformal Turaev-Viro Theory.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p8.1"
+    ],
+    "role": "background",
+    "contribution": "gluing tetrahedra",
+    "name": "Hartman (2025)",
+    "arxiv": "2507.11652",
+    "texKey": "Hartman2025CTV",
+    "texLines": [
+      101
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2947396",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 113,
+    "label": "137",
+    "bib": "bib.bib150",
+    "text": "[113] S. W. Hawking (1968) Gravitational Radiation in an Expanding Universe. J. Math. Phys. 9, pp. 598–604.",
+    "sections": [
+      "5.3"
+    ],
+    "anchors": [
+      "S5.SS3.p5.1"
+    ],
+    "role": "uses",
+    "contribution": "Hawking mass bounds the energy carried by radiation",
+    "name": "Hawking (1968)",
+    "arxiv": null,
+    "texKey": "Hawking1968Mass",
+    "texLines": [
+      2313
+    ],
+    "inspire": "https://inspirehep.net/api/literature/53985",
+    "dois": [
+      "10.1063/1.1664615"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C037"
+    ]
+  },
+  {
+    "ref": 114,
+    "label": "147",
+    "bib": "bib.bib23",
+    "text": "[114] S. W. Hawking (1975) Particle creation by black holes. Commun. Math. Phys. 43, pp. 199–220.",
+    "sections": [
+      "5.5"
+    ],
+    "anchors": [
+      "S5.SS5.p3.1"
+    ],
+    "role": "background",
+    "contribution": "Bekenstein-Hawking term",
+    "name": "Hawking (1975)",
+    "arxiv": null,
+    "texKey": "Hawking1975",
+    "texLines": [
+      2674
+    ],
+    "inspire": "https://inspirehep.net/api/literature/101338",
+    "dois": [
+      "10.1007/BF02345020"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 115,
+    "label": "95",
+    "bib": "bib.bib132",
+    "text": "[115] S. A. Hayward (1994) General Laws of Black-Hole Dynamics. Phys. Rev. D 49, pp. 6467–6474.",
+    "sections": [
+      "3.5",
+      "5.5",
+      "B.1",
+      "D.3"
+    ],
+    "anchors": [
+      "S3.SS5.p2.2",
+      "S5.SS5.p1.2",
+      "A2.SS1.p4.1",
+      "A4.SS3.p1.2"
+    ],
+    "role": "uses",
+    "contribution": "cross-focusing equation; trapping depends on the exterior",
+    "name": "Hayward (1994)",
+    "arxiv": "gr-qc/9303006",
+    "texKey": "Hayward1994Dynamics",
+    "texLines": [
+      919,
+      2665,
+      4013,
+      4826
+    ],
+    "inspire": "https://inspirehep.net/api/literature/358106",
+    "dois": [
+      "10.1103/PhysRevD.49.6467"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R115-gr-qc-9303006v3.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/gr-qc/9303006",
+    "version": "gr-qc/9303006v3",
+    "claims": [
+      "C012",
+      "C037"
+    ]
+  },
+  {
+    "ref": 116,
+    "label": "167",
+    "bib": "bib.bib122",
+    "text": "[116] S. Hollands and R. M. Wald (2001) Local Wick Polynomials and Time Ordered Products of Quantum Fields in Curved Spacetime. Commun. Math. Phys. 223, pp. 289–326.",
+    "sections": [
+      "C.2",
+      "D.2"
+    ],
+    "anchors": [
+      "A3.SS2.p2.4",
+      "A4.SS2.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "local subtraction of the vacuum singularity; contact terms",
+    "name": "Hollands & Wald (2001)",
+    "arxiv": "gr-qc/0103074",
+    "texKey": "HollandsWald2001",
+    "texLines": [
+      4272,
+      4710
+    ],
+    "inspire": "https://inspirehep.net/api/literature/554314",
+    "dois": [
+      "10.1007/s002200100540"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R116-gr-qc-0103074v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/gr-qc/0103074",
+    "version": "gr-qc/0103074v2",
+    "claims": [
+      "C020",
+      "C032"
+    ]
+  },
+  {
+    "ref": 117,
+    "label": "107",
+    "bib": "bib.bib123",
+    "text": "[117] S. Hollands and R. M. Wald (2005) Conservation of the stress tensor in perturbative interacting quantum field theory in curved spacetimes. Rev. Math. Phys. 17, pp. 227–312.",
+    "sections": [
+      "4.1",
+      "C.2"
+    ],
+    "anchors": [
+      "S4.SS1.p1.2",
+      "S4.SS1.p3.2",
+      "footnote35",
+      "A3.SS2.p2.4"
+    ],
+    "role": "uses",
+    "contribution": "Schwinger-Dyson equations and contact terms for time-ordered products",
+    "name": "Hollands & Wald (2005)",
+    "arxiv": "gr-qc/0404074",
+    "texKey": "HollandsWald2005",
+    "texLines": [
+      1046,
+      1066,
+      4252,
+      4272
+    ],
+    "inspire": "https://inspirehep.net/api/literature/648442",
+    "dois": [
+      "10.1142/S0129055X05002340"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R117-gr-qc-0404074v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/gr-qc/0404074",
+    "version": "gr-qc/0404074v2",
+    "claims": [
+      "C020"
+    ]
+  },
+  {
+    "ref": 118,
+    "label": "88",
+    "bib": "bib.bib129",
+    "text": "[118] F. Hopfmüller and L. Freidel (2017) Gravity Degrees of Freedom on a Null Surface. Phys. Rev. D 95, pp. 104006.",
+    "sections": [
+      "3.3"
+    ],
+    "anchors": [
+      "S3.SS3.p4.5"
+    ],
+    "role": "uses",
+    "contribution": "shear is conjugate to the conformal metric",
+    "name": "Hopfmüller & Freidel (2017)",
+    "arxiv": "1611.03096",
+    "texKey": "HopfmuellerFreidel2017",
+    "texLines": [
+      777
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1496959",
+    "dois": [
+      "10.1103/PhysRevD.95.104006"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R118-1611.03096v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1611.03096",
+    "version": "1611.03096v2",
+    "claims": [
+      "C007"
+    ]
+  },
+  {
+    "ref": 119,
+    "label": "94",
+    "bib": "bib.bib111",
+    "text": "[119] F. Hopfmüller and L. Freidel (2018) Null conservation laws for gravity. Phys. Rev. D 97 (12), pp. 124029.",
+    "sections": [
+      "3.5",
+      "A.3",
+      "D.3"
+    ],
+    "anchors": [
+      "S3.SS5.p2.2",
+      "A1.SS3.p1.1",
+      "A1.SS3.p1.2",
+      "A4.SS3.p1.2"
+    ],
+    "role": "uses",
+    "contribution": "Damour-Navier-Stokes and Raychaudhuri constraints; charge of reparametrizations",
+    "name": "Hopfmüller & Freidel (2018)",
+    "arxiv": "1802.06135",
+    "texKey": "HopfmuellerFreidel2018",
+    "texLines": [
+      919,
+      3767,
+      3776,
+      4826
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1656023",
+    "dois": [
+      "10.1103/PhysRevD.97.124029"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R119-1802.06135v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1802.06135",
+    "version": "1802.06135v1",
+    "claims": [
+      "C012",
+      "C037"
+    ]
+  },
+  {
+    "ref": 120,
+    "label": "53",
+    "bib": "bib.bib162",
+    "text": "[120] L. V. Iliesiu, S. S. Pufu, H. Verlinde, and Y. Wang (2019) An exact quantization of Jackiw-Teitelboim gravity. JHEP 11, pp. 091.",
+    "sections": [
+      "2.1"
+    ],
+    "anchors": [
+      "S2.SS1.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "first-order JT action",
+    "name": "Iliesiu et al. (2019)",
+    "arxiv": "1905.02726",
+    "texKey": "IliesiuPufuVerlindeWang2019",
+    "texLines": [
+      158
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1733867",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R120-1905.02726v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1905.02726",
+    "version": "1905.02726v1",
+    "claims": [
+      "C003"
+    ]
+  },
+  {
+    "ref": 121,
+    "label": "122",
+    "bib": "bib.bib99",
+    "text": "[121] C. J. Isham, A. Salam, and J. A. Strathdee (1971) Gauge-invariant infinity suppression in gravity-modified quantum electrodynamics. Phys. Lett. B 35, pp. 585–588.",
+    "sections": [
+      "4.4"
+    ],
+    "anchors": [
+      "footnote17"
+    ],
+    "role": "background",
+    "contribution": "early finite-coupling calculation of electromagnetic self-energies",
+    "name": "Isham et al. (1971)",
+    "arxiv": null,
+    "texKey": "Isham:1971es",
+    "texLines": [
+      1371
+    ],
+    "inspire": "https://inspirehep.net/api/literature/69186",
+    "dois": [
+      "10.1016/0370-2693(71)90294-2"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 122,
+    "label": "121",
+    "bib": "bib.bib96",
+    "text": "[122] C. J. Isham, A. Salam, and J. A. Strathdee (1971) Infinity Suppression in Gravity-Modified Quantum Electrodynamics. Phys. Rev. D 3, pp. 1805–1817.",
+    "sections": [
+      "4.4"
+    ],
+    "anchors": [
+      "footnote17"
+    ],
+    "role": "background",
+    "contribution": "electron and photon self-energies at second order in the charge",
+    "name": "Isham et al. (1971)",
+    "arxiv": null,
+    "texKey": "Isham:1970aw",
+    "texLines": [
+      1371
+    ],
+    "inspire": "https://inspirehep.net/api/literature/63039",
+    "dois": [
+      "10.1103/PhysRevD.3.1805"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 123,
+    "label": "21",
+    "bib": "bib.bib9",
+    "text": "[123] V. Iyer and R. M. Wald (1994) Some properties of Noether charge and a proposal for dynamical black hole entropy. Phys. Rev. D 50, pp. 846.",
+    "sections": [
+      "1",
+      "3.4"
+    ],
+    "anchors": [
+      "S1.p6.1",
+      "S3.SS4.p2.2"
+    ],
+    "role": "uses",
+    "contribution": "Noether charge; Hamiltonian as surface charge",
+    "name": "Iyer & Wald (1994)",
+    "arxiv": "gr-qc/9403028",
+    "texKey": "IW",
+    "texLines": [
+      97,
+      860
+    ],
+    "inspire": "https://inspirehep.net/api/literature/372182",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R123-gr-qc-9403028v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/gr-qc/9403028",
+    "version": "gr-qc/9403028v1",
+    "claims": [
+      "C013"
+    ]
+  },
+  {
+    "ref": 124,
+    "label": "135",
+    "bib": "bib.bib87",
+    "text": "[124] T. Jacobson and M. R. Visser (2023) Entropy of causal diamond ensembles. SciPost Phys. 15 (1), pp. 023.",
+    "sections": [
+      "5"
+    ],
+    "anchors": [
+      "footnote22"
+    ],
+    "role": "compares",
+    "contribution": "Euclidean entropy of causal diamonds (footnote)",
+    "name": "Jacobson & Visser (2023)",
+    "arxiv": "2212.10608",
+    "texKey": "Jacobson:2022gmo",
+    "texLines": [
+      2066
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2617005",
+    "dois": [
+      "10.21468/SciPostPhys.15.1.023"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 125,
+    "label": "134",
+    "bib": "bib.bib86",
+    "text": "[125] T. Jacobson and M. R. Visser (2023) Partition Function for a Volume of Space. Phys. Rev. Lett. 130 (22), pp. 221501.",
+    "sections": [
+      "5"
+    ],
+    "anchors": [
+      "footnote22"
+    ],
+    "role": "compares",
+    "contribution": "Euclidean count at fixed volume (footnote)",
+    "name": "Jacobson & Visser (2023)",
+    "arxiv": "2212.10607",
+    "texKey": "Jacobson:2022jir",
+    "texLines": [
+      2066
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2617009",
+    "dois": [
+      "10.1103/PhysRevLett.130.221501"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 126,
+    "label": "26",
+    "bib": "bib.bib154",
+    "text": "[126] K. Jensen, J. Sorce, and A. Speranza (2023) Generalized entropy for general subregions in quantum gravity. JHEP 12, pp. 020.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p6.1"
+    ],
+    "role": "background",
+    "contribution": "crossed product for black hole exteriors",
+    "name": "Jensen et al. (2023)",
+    "arxiv": "2306.01837",
+    "texKey": "JensenSorceSperanza2023",
+    "texLines": [
+      97
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2665765",
+    "dois": [
+      "10.1007/JHEP12(2023)020"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 127,
+    "label": "63",
+    "bib": "bib.bib107",
+    "text": "[127] I. Jubb, J. Samuel, R. D. Sorkin, and S. Surya (2016) Boundary and Corner Terms in the Action for General Relativity.",
+    "sections": [
+      "3.1",
+      "A.1"
+    ],
+    "anchors": [
+      "S3.SS1.p7.4",
+      "A1.SS1.p2.2"
+    ],
+    "role": "uses",
+    "contribution": "boundary and corner terms cancelling the connection variation",
+    "name": "Jubb et al. (2016)",
+    "arxiv": "1612.00149",
+    "texKey": "JubbSamuelSorkinSurya161200149",
+    "texLines": [
+      568,
+      3584
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1501233",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R127-1612.00149v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1612.00149",
+    "version": "1612.00149v2",
+    "claims": [
+      "C007"
+    ]
+  },
+  {
+    "ref": 128,
+    "label": "123",
+    "bib": "bib.bib161",
+    "text": "[128] R. V. Kadison and I. M. Singer (1959) Extensions of pure states. American Journal of Mathematics 81 (2), pp. 383–400.",
+    "sections": [
+      "4.5"
+    ],
+    "anchors": [
+      "S4.SS5.p10.1"
+    ],
+    "role": "uses",
+    "contribution": "extending a pure state from a subalgebra",
+    "name": "Kadison & Singer (1959)",
+    "arxiv": null,
+    "texKey": "KadisonSinger1959",
+    "texLines": [
+      1569
+    ],
+    "inspire": null,
+    "dois": [
+      "10.2307/2372748"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R128-Kadison---Singer--1959.pdf",
+    "retrievedFrom": "https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-kadison/1950s/1959_Extensions%20of%20Pure%20States.pdf",
+    "version": null,
+    "claims": [
+      "C023"
+    ]
+  },
+  {
+    "ref": 129,
+    "label": "136",
+    "bib": "bib.bib145",
+    "text": "[129] T. Kato (1995) Perturbation Theory for Linear Operators. 2 edition, Classics in Mathematics, Springer, Berlin, Heidelberg.",
+    "sections": [
+      "5.1"
+    ],
+    "anchors": [
+      "S5.SS1.p1.5"
+    ],
+    "role": "uses",
+    "contribution": "defining the clock operator by a closed quadratic form",
+    "name": "Kato (1995)",
+    "arxiv": null,
+    "texKey": "Kato1995",
+    "texLines": [
+      2103
+    ],
+    "inspire": null,
+    "dois": [
+      "10.1007/978-3-642-66282-9"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C028"
+    ]
+  },
+  {
+    "ref": 130,
+    "label": "153",
+    "bib": "bib.bib89",
+    "text": "[130] R. K. Kaul and P. Majumdar (2000) Logarithmic correction to the Bekenstein-Hawking entropy. Phys. Rev. Lett. 84, pp. 5255–5257.",
+    "sections": [
+      "5.6"
+    ],
+    "anchors": [
+      "footnote33"
+    ],
+    "role": "compares",
+    "contribution": "-3/2 logarithmic coefficient (footnote)",
+    "name": "Kaul & Majumdar (2000)",
+    "arxiv": "gr-qc/0002040",
+    "texKey": "Kaul:2000kf",
+    "texLines": [
+      3138
+    ],
+    "inspire": "https://inspirehep.net/api/literature/523827",
+    "dois": [
+      "10.1103/PhysRevLett.84.5255"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 131,
+    "label": "28",
+    "bib": "bib.bib116",
+    "text": "[131] M. S. Klinger, J. Kudler-Flam, and G. Satishchandran (2026) Generalized black hole entropy is von Neumann entropy. II. The complete symmetry group and edge modes. Phys. Rev. D 114, pp. 065010.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p6.1"
+    ],
+    "role": "background",
+    "contribution": "including angle-dependent boosts",
+    "name": "Klinger et al. (2026)",
+    "arxiv": "2601.07910",
+    "texKey": "KlingerKudlerFlamSatishchandran2026",
+    "texLines": [
+      97
+    ],
+    "inspire": "https://inspirehep.net/api/literature/3103972",
+    "dois": [
+      "10.1103/tb6y-lsfv"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 132,
+    "label": "112",
+    "bib": "bib.bib39",
+    "text": "[132] M. S. Klinger and R. G. Leigh (2025) The problem of time and its quantum resolution. Int. J. Mod. Phys. D 34 (16), pp. 2544022.",
+    "sections": [
+      "4.2"
+    ],
+    "anchors": [
+      "S4.SS2.p2.4"
+    ],
+    "role": "compares",
+    "contribution": "Virasoro central charge in null quantization",
+    "name": "Klinger & Leigh (2025)",
+    "arxiv": "2504.00152",
+    "texKey": "Klinger:2025hjp",
+    "texLines": [
+      1141
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2906749",
+    "dois": [
+      "10.1142/S0218271825440225"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 133,
+    "label": "27",
+    "bib": "bib.bib88",
+    "text": "[133] J. Kudler-Flam, S. Leutheusser, and G. Satishchandran (2025) Generalized black hole entropy is von Neumann entropy. Phys. Rev. D 111 (2), pp. 025013.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p6.1"
+    ],
+    "role": "background",
+    "contribution": "crossed product for black hole exteriors",
+    "name": "Kudler-Flam et al. (2025)",
+    "arxiv": "2309.15897",
+    "texKey": "Kudler-Flam:2023qfl",
+    "texLines": [
+      97
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2703969",
+    "dois": [
+      "10.1103/PhysRevD.111.025013"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 134,
+    "label": "64",
+    "bib": "bib.bib20",
+    "text": "[134] L. Lehner, R. C. Myers, E. Poisson, and R. D. Sorkin (2016) Gravitational action with null boundaries. Phys. Rev. D 94, pp. 084046.",
+    "sections": [
+      "3.1",
+      "A.1"
+    ],
+    "anchors": [
+      "S3.SS1.p7.4",
+      "A1.SS1.p2.2"
+    ],
+    "role": "uses",
+    "contribution": "null boundary action; only the inaffinity enters",
+    "name": "Lehner et al. (2016)",
+    "arxiv": "1609.00207",
+    "texKey": "Lehner",
+    "texLines": [
+      568,
+      3584
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1484829",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R134-1609.00207v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1609.00207",
+    "version": "1609.00207v1",
+    "claims": [
+      "C007"
+    ]
+  },
+  {
+    "ref": 135,
+    "label": "157",
+    "bib": "bib.bib152",
+    "text": "[135] J. Louko and B. F. Whiting (1995) Hamiltonian thermodynamics of the Schwarzschild black hole. Phys. Rev. D 51, pp. 5583–5599.",
+    "sections": [
+      "5.7"
+    ],
+    "anchors": [
+      "S5.SS7.p6.1"
+    ],
+    "role": "uses",
+    "contribution": "Hamiltonian thermodynamics with a wall",
+    "name": "Louko & Whiting (1995)",
+    "arxiv": "gr-qc/9411017",
+    "texKey": "LoukoWhiting1995",
+    "texLines": [
+      3190
+    ],
+    "inspire": "https://inspirehep.net/api/literature/379645",
+    "dois": [
+      "10.1103/PhysRevD.51.5583"
+    ],
+    "scope": "candidate",
+    "file": "docs/references/cited/R135-gr-qc-9411017v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/gr-qc/9411017",
+    "version": "gr-qc/9411017v2",
+    "claims": [
+      "C044"
+    ]
+  },
+  {
+    "ref": 136,
+    "label": "8",
+    "bib": "bib.bib2",
+    "text": "[136] J. M. Maldacena (1998) The large N limit of superconformal field theories and supergravity. Adv. Theor. Math. Phys. 2, pp. 231.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p4.1"
+    ],
+    "role": "contrast",
+    "contribution": "AdS/CFT",
+    "name": "Maldacena (1998)",
+    "arxiv": "hep-th/9711200",
+    "texKey": "Maldacena9711200",
+    "texLines": [
+      93
+    ],
+    "inspire": "https://inspirehep.net/api/literature/451647",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 137,
+    "label": "155",
+    "bib": "bib.bib156",
+    "text": "[137] J. Maldacena and L. Susskind (2013) Cool horizons for entangled black holes. Fortschr. Phys. 61, pp. 781–811.",
+    "sections": [
+      "5.7"
+    ],
+    "anchors": [
+      "S5.SS7.p6.1"
+    ],
+    "role": "background",
+    "contribution": "two-sided black hole as entangled state",
+    "name": "Maldacena & Susskind (2013)",
+    "arxiv": "1306.0533",
+    "texKey": "MaldacenaSusskind2013",
+    "texLines": [
+      3190
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1236661",
+    "dois": [
+      "10.1002/prop.201300020"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 138,
+    "label": "22",
+    "bib": "bib.bib11",
+    "text": "[138] D. Marolf (2008) Unitarity and holography in gravitational physics.",
+    "sections": [
+      "1",
+      "5.4"
+    ],
+    "anchors": [
+      "S1.p6.1",
+      "S5.SS4.p21.1"
+    ],
+    "role": "background",
+    "contribution": "boundary data reconstructs bulk observables perturbatively",
+    "name": "Marolf (2008)",
+    "arxiv": "0808.2842",
+    "texKey": "Marolf08082842",
+    "texLines": [
+      97,
+      2638
+    ],
+    "inspire": "https://inspirehep.net/api/literature/793537",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 139,
+    "label": "154",
+    "bib": "bib.bib137",
+    "text": "[139] D. Marolf and H. Maxfield (2020) Transcending the ensemble: baby universes, spacetime wormholes, and the order and disorder of black hole information. JHEP 08, pp. 044.",
+    "sections": [
+      "5.7"
+    ],
+    "anchors": [
+      "S5.SS7.p2.2",
+      "S5.SS7.p3.1",
+      "S5.SS7.p5.2"
+    ],
+    "role": "background",
+    "contribution": "factorization question",
+    "name": "Marolf & Maxfield (2020)",
+    "arxiv": "2002.08950",
+    "texKey": "MarolfMaxfield2020",
+    "texLines": [
+      3157,
+      3159,
+      3188
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1781529",
+    "dois": [
+      "10.1007/JHEP08(2020)044"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 140,
+    "label": "50",
+    "bib": "bib.bib169",
+    "text": "[140] J. McNamara and Z. Wang (2026) Wormholes as red herrings: reflection positivity and the reconstruction of unitary quantum field theories.",
+    "sections": [
+      "1.1"
+    ],
+    "anchors": [
+      "S1.SS1.p7.1"
+    ],
+    "role": "uses",
+    "contribution": "algebraic criterion for ER=EPR, realized in section 5.7",
+    "name": "McNamara & Wang (2026)",
+    "arxiv": "2607.01322",
+    "texKey": "McNamaraWang2026",
+    "texLines": [
+      124
+    ],
+    "inspire": "https://inspirehep.net/api/literature/3176600",
+    "dois": [],
+    "scope": "candidate",
+    "file": "docs/references/cited/R140-2607.01322v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2607.01322",
+    "version": "2607.01322v1",
+    "claims": [
+      "C044"
+    ]
+  },
+  {
+    "ref": 141,
+    "label": "158",
+    "bib": "bib.bib151",
+    "text": "[141] V. Moncrief (1974) Gravitational perturbations of spherically symmetric systems. i. the exterior problem. Annals Phys. 88, pp. 323–342.",
+    "sections": [
+      "5.7"
+    ],
+    "anchors": [
+      "S5.SS7.p6.1"
+    ],
+    "role": "uses",
+    "contribution": "odd-parity quadrupole perturbation of Schwarzschild",
+    "name": "Moncrief (1974)",
+    "arxiv": null,
+    "texKey": "Moncrief1974",
+    "texLines": [
+      3190
+    ],
+    "inspire": "https://inspirehep.net/api/literature/95479",
+    "dois": [
+      "10.1016/0003-4916(74)90173-0"
+    ],
+    "scope": "candidate",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C044"
+    ]
+  },
+  {
+    "ref": 142,
+    "label": "117",
+    "bib": "bib.bib110",
+    "text": "[142] J. E. Moyal (1949) Quantum mechanics as a statistical theory. Proc. Cambridge Philos. Soc. 45 (1), pp. 99–124.",
+    "sections": [
+      "4.4",
+      "5.2",
+      "6.2",
+      "C.2"
+    ],
+    "anchors": [
+      "S4.SS4.p2.2",
+      "S5.SS2.p6.1",
+      "S6.SS2.p1.1",
+      "A3.SS2.p2.4"
+    ],
+    "role": "uses",
+    "contribution": "Weyl ordering, Moyal product and Wigner function",
+    "name": "Moyal (1949)",
+    "arxiv": null,
+    "texKey": "Moyal1949",
+    "texLines": [
+      1221,
+      2174,
+      3356,
+      4272
+    ],
+    "inspire": "https://inspirehep.net/api/literature/9131",
+    "dois": [
+      "10.1017/S0305004100000487"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C020",
+      "C029",
+      "C046"
+    ]
+  },
+  {
+    "ref": 143,
+    "label": "62",
+    "bib": "bib.bib90",
+    "text": "[143] K. Parattu, S. Chakraborty, B. R. Majhi, and T. Padmanabhan (2016) A Boundary Term for the Gravitational Action with Null Boundaries. Gen. Rel. Grav. 48 (7), pp. 94.",
+    "sections": [
+      "3.1"
+    ],
+    "anchors": [
+      "S3.SS1.p7.1"
+    ],
+    "role": "uses",
+    "contribution": "inaffinity and expansion on a null boundary from the inverse tetrad",
+    "name": "Parattu et al. (2016)",
+    "arxiv": "1501.01053",
+    "texKey": "Parattu:2015gga",
+    "texLines": [
+      538
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1336614",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R143-1501.01053v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1501.01053",
+    "version": "1501.01053v2",
+    "claims": [
+      "C007"
+    ]
+  },
+  {
+    "ref": 144,
+    "label": "12",
+    "bib": "bib.bib153",
+    "text": "[144] G. Penington and E. Witten (2023) Algebras and states in JT gravity.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p5.1"
+    ],
+    "role": "background",
+    "contribution": "motivation: algebra with dynamics fixed by the action",
+    "name": "Penington & Witten (2023)",
+    "arxiv": "2301.07257",
+    "texKey": "PeningtonWitten2023",
+    "texLines": [
+      95
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2624347",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 145,
+    "label": "96",
+    "bib": "bib.bib68",
+    "text": "[145] R. F. Penna (2018) Near-horizon Carroll symmetry and black hole Love numbers.",
+    "sections": [
+      "3.5"
+    ],
+    "anchors": [
+      "S3.SS5.p2.2"
+    ],
+    "role": "background",
+    "contribution": "Carrollian description of horizons",
+    "name": "Penna (2018)",
+    "arxiv": "1812.05643",
+    "texKey": "Penna:2018gfx",
+    "texLines": [
+      919
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1709145",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 146,
+    "label": "55",
+    "bib": "bib.bib158",
+    "text": "[146] R. Penrose (1972) Techniques of differential topology in relativity. Society for Industrial and Applied Mathematics, Philadelphia.",
+    "sections": [
+      "3",
+      "3.2"
+    ],
+    "anchors": [
+      "S3.p3.1",
+      "footnote11"
+    ],
+    "role": "uses",
+    "contribution": "causal-structure argument for ending generators on caps before they focus",
+    "name": "Penrose (1972)",
+    "arxiv": null,
+    "texKey": "Penrose1972Topology",
+    "texLines": [
+      416,
+      680
+    ],
+    "inspire": null,
+    "dois": [
+      "10.1137/1.9781611970609"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C016"
+    ]
+  },
+  {
+    "ref": 147,
+    "label": "100",
+    "bib": "bib.bib77",
+    "text": "[147] A. C. Petkou, P. M. Petropoulos, D. R. Betancour, and K. Siampos (2022) Relativistic fluids, hydrodynamic frames and their Galilean versus Carrollian avatars. JHEP 09, pp. 162.",
+    "sections": [
+      "3.5"
+    ],
+    "anchors": [
+      "S3.SS5.p2.2"
+    ],
+    "role": "background",
+    "contribution": "constraints as Carrollian conservation laws",
+    "name": "Petkou et al. (2022)",
+    "arxiv": "2205.09142",
+    "texKey": "Petkou:2022bmz",
+    "texLines": [
+      919
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2085205",
+    "dois": [
+      "10.1007/JHEP09(2022)162"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 148,
+    "label": "40",
+    "bib": "bib.bib102",
+    "text": "[148] J. F. Plebański (1977) On the separation of Einsteinian substructures. J. Math. Phys. 18, pp. 2511–2520.",
+    "sections": [
+      "1",
+      "3.1"
+    ],
+    "anchors": [
+      "footnote2",
+      "S3.SS1.p2.2"
+    ],
+    "role": "uses",
+    "contribution": "Plebanski action: constrained BF theory, the starting action",
+    "name": "Plebański (1977)",
+    "arxiv": null,
+    "texKey": "Plebanski1977",
+    "texLines": [
+      103,
+      449
+    ],
+    "inspire": "https://inspirehep.net/api/literature/128936",
+    "dois": [
+      "10.1063/1.523215"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C002"
+    ]
+  },
+  {
+    "ref": 149,
+    "label": "173",
+    "bib": "bib.bib172",
+    "text": "[149] H. S. Reall (2024) Third law of black hole mechanics for supersymmetric black holes and a quasilocal mass-charge inequality. Phys. Rev. D 110, pp. 124059.",
+    "sections": [
+      "D.3"
+    ],
+    "anchors": [
+      "A4.SS3.p2.1",
+      "A4.SS3.p2.2"
+    ],
+    "role": "uses",
+    "contribution": "Theorem 2.6 applied to bound the mass increase",
+    "name": "Reall (2024)",
+    "arxiv": "2410.11956",
+    "texKey": "Reall2024Cap",
+    "texLines": [
+      4834,
+      4839
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2840902",
+    "dois": [
+      "10.1103/PhysRevD.110.124059"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R149-2410.11956v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2410.11956",
+    "version": "2410.11956v2",
+    "claims": [
+      "C037"
+    ]
+  },
+  {
+    "ref": 150,
+    "label": "20",
+    "bib": "bib.bib8",
+    "text": "[150] T. Regge and C. Teitelboim (1974) Role of surface integrals in the Hamiltonian formulation of general relativity. Ann. Phys. 88, pp. 286–318.",
+    "sections": [
+      "1",
+      "3.4"
+    ],
+    "anchors": [
+      "S1.p6.1",
+      "S3.SS4.p1.1",
+      "S3.SS4.p1.4"
+    ],
+    "role": "uses",
+    "contribution": "on shell the Hamiltonian is a surface charge",
+    "name": "Regge & Teitelboim (1974)",
+    "arxiv": null,
+    "texKey": "ReggeTeitelboim",
+    "texLines": [
+      97,
+      825,
+      847
+    ],
+    "inspire": "https://inspirehep.net/api/literature/89501",
+    "dois": [
+      "10.1016/0003-4916(74)90404-7"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C013"
+    ]
+  },
+  {
+    "ref": 151,
+    "label": "32",
+    "bib": "bib.bib17",
+    "text": "[151] M. P. Reisenberger (2008) The Poisson bracket on free null initial data for gravity. Phys. Rev. Lett. 101, pp. 211101.",
+    "sections": [
+      "1",
+      "3.3",
+      "A.2",
+      "A.3"
+    ],
+    "anchors": [
+      "S1.p7.1",
+      "S3.SS3.p4.4",
+      "A1.SS2.p3.3",
+      "A1.SS3.p4.1",
+      "A1.SS3.p4.4"
+    ],
+    "role": "uses",
+    "contribution": "Poisson brackets of freely specifiable null data; nonzero bracket along one generator",
+    "name": "Reisenberger (2008)",
+    "arxiv": "0712.2541",
+    "texKey": "Reisenberger07122541",
+    "texLines": [
+      99,
+      769,
+      3658,
+      3809,
+      3828
+    ],
+    "inspire": "https://inspirehep.net/api/literature/770607",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R151-0712.2541v4.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/0712.2541",
+    "version": "0712.2541v4",
+    "claims": [
+      "C007",
+      "C010"
+    ]
+  },
+  {
+    "ref": 152,
+    "label": "33",
+    "bib": "bib.bib18",
+    "text": "[152] M. P. Reisenberger (2013) The symplectic 2-form for gravity in terms of free null initial data. Class. Quantum Grav. 30, pp. 155022.",
+    "sections": [
+      "1",
+      "3",
+      "3.2",
+      "A.2",
+      "D.2"
+    ],
+    "anchors": [
+      "S1.p7.1",
+      "S3.p2.1",
+      "S3.SS2.p1.1",
+      "S3.SS2.p6.2",
+      "S3.SS2.p9.1",
+      "A1.SS2.p3.3",
+      "A4.SS2.p2.7"
+    ],
+    "role": "uses",
+    "contribution": "symplectic form in free null data; shear reduces expansion via Raychaudhuri",
+    "name": "Reisenberger (2013)",
+    "arxiv": "1211.3880",
+    "texKey": "Reisenberger12113880",
+    "texLines": [
+      99,
+      414,
+      577,
+      648,
+      680,
+      3658,
+      4695
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1202982",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R152-1211.3880v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1211.3880",
+    "version": "1211.3880v1",
+    "claims": [
+      "C006",
+      "C007",
+      "C032"
+    ]
+  },
+  {
+    "ref": 153,
+    "label": "73",
+    "bib": "bib.bib160",
+    "text": "[153] M. P. Reisenberger (2007) The symplectic 2-form and Poisson bracket of null canonical gravity.",
+    "sections": [
+      "3.2"
+    ],
+    "anchors": [
+      "footnote12"
+    ],
+    "role": "background",
+    "contribution": "earlier proposal to cover spacetime by double null sheets",
+    "name": "Reisenberger (2007)",
+    "arxiv": "gr-qc/0703134",
+    "texKey": "Reisenberger0703134",
+    "texLines": [
+      709
+    ],
+    "inspire": null,
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 154,
+    "label": "68",
+    "bib": "bib.bib133",
+    "text": "[154] A. D. Rendall (1990) Reduction of the characteristic initial value problem to the Cauchy problem and its applications to the Einstein equations. Proc. R. Soc. Lond. A 427, pp. 221–239.",
+    "sections": [
+      "3.2",
+      "3.5"
+    ],
+    "anchors": [
+      "S3.SS2.p3.3",
+      "S3.SS2.p9.1",
+      "S3.SS5.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "characteristic data on two intersecting null surfaces fixes a unique local solution",
+    "name": "Rendall (1990)",
+    "arxiv": null,
+    "texKey": "Rendall1990",
+    "texLines": [
+      602,
+      680,
+      937
+    ],
+    "inspire": null,
+    "dois": [],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C005"
+    ]
+  },
+  {
+    "ref": 155,
+    "label": "128",
+    "bib": "bib.bib82",
+    "text": "[155] A. Riello and M. Schiavina (2024) Hamiltonian gauge theory with corners: constraint reduction and flux superselection. Adv. Theor. Math. Phys. 28 (4), pp. 1241–1424.",
+    "sections": [
+      "4.8"
+    ],
+    "anchors": [
+      "footnote20"
+    ],
+    "role": "background",
+    "contribution": "flux superselection when reducing each side separately",
+    "name": "Riello & Schiavina (2024)",
+    "arxiv": "2207.00568",
+    "texKey": "Riello:2022din",
+    "texLines": [
+      1927
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2104765",
+    "dois": [
+      "10.4310/atmp.241029014101"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 156,
+    "label": "9",
+    "bib": "bib.bib3",
+    "text": "[156] S. Ryu and T. Takayanagi (2006) Holographic derivation of entanglement entropy from AdS/CFT. Phys. Rev. Lett. 96, pp. 181602.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p4.1"
+    ],
+    "role": "contrast",
+    "contribution": "Ryu-Takayanagi",
+    "name": "Ryu & Takayanagi (2006)",
+    "arxiv": "hep-th/0603001",
+    "texKey": "RyuTakayanagi0603001",
+    "texLines": [
+      93
+    ],
+    "inspire": "https://inspirehep.net/api/literature/711505",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 157,
+    "label": "3",
+    "bib": "bib.bib124",
+    "text": "[157] J. Scherk and J. H. Schwarz (1974) Dual models for non-hadrons. Nucl. Phys. B 81, pp. 118–144.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p2.1"
+    ],
+    "role": "contrast",
+    "contribution": "string amplitudes reproduce GR",
+    "name": "Scherk & Schwarz (1974)",
+    "arxiv": null,
+    "texKey": "ScherkSchwarz1974",
+    "texLines": [
+      89
+    ],
+    "inspire": "https://inspirehep.net/api/literature/89538",
+    "dois": [
+      "10.1016/0550-3213(74)90010-8"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 158,
+    "label": "49",
+    "bib": "bib.bib166",
+    "text": "[158] A. Sen (2013) Logarithmic Corrections to Schwarzschild and Other Non-extremal Black Hole Entropy in Different Dimensions. JHEP 04, pp. 156.",
+    "sections": [
+      "1.1",
+      "5.5",
+      "5.6"
+    ],
+    "anchors": [
+      "S1.SS1.p6.1",
+      "S5.SS5.p4.1",
+      "S5.SS6.p16.1",
+      "S5.SS6.p18.4"
+    ],
+    "role": "compares",
+    "contribution": "Sen's logarithmic correction, recovered at fixed mass",
+    "name": "Sen (2013)",
+    "arxiv": "1205.0971",
+    "texKey": "SenSchwarzschild2013",
+    "texLines": [
+      122,
+      2676,
+      3022,
+      3138
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1113590",
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 159,
+    "label": "171",
+    "bib": "bib.bib117",
+    "text": "[159] P. Senjanović (1976) Path integral quantization of field theories with second-class constraints. Ann. Phys. 100, pp. 227–261.",
+    "sections": [
+      "D.1"
+    ],
+    "anchors": [
+      "A4.SS1.p4.2"
+    ],
+    "role": "uses",
+    "contribution": "path-integral measure with second-class constraints",
+    "name": "Senjanović (1976)",
+    "arxiv": null,
+    "texKey": "Senjanovic1976",
+    "texLines": [
+      4615
+    ],
+    "inspire": "https://inspirehep.net/api/literature/112770",
+    "dois": [
+      "10.1016/0003-4916(76)90062-2"
+    ],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C054"
+    ]
+  },
+  {
+    "ref": 160,
+    "label": "14",
+    "bib": "bib.bib7",
+    "text": "[160] A. J. Speranza (2018) Local phase space and edge modes for diffeomorphism-invariant theories. JHEP 02, pp. 021.",
+    "sections": [
+      "1",
+      "3.3",
+      "6.2",
+      "B.2"
+    ],
+    "anchors": [
+      "S1.p5.1",
+      "S3.SS3.p5.1",
+      "S3.SS3.p5.3",
+      "S6.SS2.p3.1",
+      "A2.SS2.p5.3"
+    ],
+    "role": "uses",
+    "contribution": "how pulled-back fields change when the boundary embedding varies",
+    "name": "Speranza (2018)",
+    "arxiv": "1706.05061",
+    "texKey": "Speranza",
+    "texLines": [
+      95,
+      779,
+      791,
+      3373,
+      4167
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1605564",
+    "dois": [],
+    "scope": "direct",
+    "file": "docs/references/cited/R160-1706.05061v2.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/1706.05061",
+    "version": "1706.05061v2",
+    "claims": [
+      "C007",
+      "C049"
+    ]
+  },
+  {
+    "ref": 161,
+    "label": "7",
+    "bib": "bib.bib128",
+    "text": "[161] T. Thiemann and K. Giesel (2023) Hamiltonian Theory: Dynamics.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p3.1"
+    ],
+    "role": "contrast",
+    "contribution": "open problem of the Hamiltonian constraint",
+    "name": "Thiemann & Giesel (2023)",
+    "arxiv": "2303.18172",
+    "texKey": "ThiemannGiesel2023",
+    "texLines": [
+      91
+    ],
+    "inspire": null,
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 162,
+    "label": "47",
+    "bib": "bib.bib120",
+    "text": "[162] R. M. Wald (1994) Quantum field theory in curved spacetime and black hole thermodynamics. University of Chicago Press, Chicago.",
+    "sections": [
+      "1",
+      "D.2"
+    ],
+    "anchors": [
+      "S1.p10.1",
+      "A4.SS2.p3.1"
+    ],
+    "role": "background",
+    "contribution": "no preferred vacuum in curved spacetime",
+    "name": "Wald (1994)",
+    "arxiv": null,
+    "texKey": "Wald1994QFT",
+    "texLines": [
+      105,
+      4710
+    ],
+    "inspire": null,
+    "dois": [],
+    "scope": "direct",
+    "file": null,
+    "access": "Citation only. No complete public copy verified.",
+    "claims": [
+      "C032"
+    ]
+  },
+  {
+    "ref": 163,
+    "label": "141",
+    "bib": "bib.bib61",
+    "text": "[163] W. Wieland (2017) Fock representation of gravitational boundary modes and the discreteness of the area spectrum. Annales Henri Poincare 18 (11), pp. 3695–3717.",
+    "sections": [
+      "5.4"
+    ],
+    "anchors": [
+      "S5.SS4.p17.1"
+    ],
+    "role": "compares",
+    "contribution": "area as a difference of number operators",
+    "name": "Wieland (2017)",
+    "arxiv": "1706.00479",
+    "texKey": "Wieland:2017cmf",
+    "texLines": [
+      2597
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1602465",
+    "dois": [
+      "10.1007/s00023-017-0598-6"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 164,
+    "label": "140",
+    "bib": "bib.bib62",
+    "text": "[164] W. Wieland (2017) New boundary variables for classical and quantum gravity on a null surface. Class. Quant. Grav. 34 (21), pp. 215008.",
+    "sections": [
+      "5.4"
+    ],
+    "anchors": [
+      "S5.SS4.p17.1"
+    ],
+    "role": "compares",
+    "contribution": "spinor boundary variables give discrete area",
+    "name": "Wieland (2017)",
+    "arxiv": "1704.07391",
+    "texKey": "Wieland:2017zkf",
+    "texLines": [
+      2597
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1594890",
+    "dois": [
+      "10.1088/1361-6382/aa8d06"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 165,
+    "label": "35",
+    "bib": "bib.bib29",
+    "text": "[165] W. Wieland (2019) Generating functional for gravitational null initial data. Class. Quant. Grav. 36, pp. 235007.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p7.1"
+    ],
+    "role": "contrast",
+    "contribution": "gluing edge-mode amplitudes at null corners",
+    "name": "Wieland (2019)",
+    "arxiv": "1905.06357",
+    "texKey": "WielandNullInitialData2019",
+    "texLines": [
+      99
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1735244",
+    "dois": [
+      "10.1088/1361-6382/ab4de2"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 166,
+    "label": "118",
+    "bib": "bib.bib35",
+    "text": "[166] W. Wieland (2021) Gravitational SL(2, $\\mathbb{R}$ ) algebra on the light cone. JHEP 07, pp. 057.",
+    "sections": [
+      "4.4"
+    ],
+    "anchors": [
+      "S4.SS4.p3.1"
+    ],
+    "role": "uses",
+    "contribution": "conformal metrics of unit determinant form the hyperbolic plane",
+    "name": "Wieland (2021)",
+    "arxiv": "2104.05803",
+    "texKey": "Wieland:2021vef",
+    "texLines": [
+      1223
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1858051",
+    "dois": [
+      "10.1007/JHEP07(2021)057"
+    ],
+    "scope": "direct",
+    "file": "docs/references/cited/R166-2104.05803v1.pdf",
+    "retrievedFrom": "https://arxiv.org/pdf/2104.05803",
+    "version": "2104.05803v1",
+    "claims": [
+      "C028"
+    ]
+  },
+  {
+    "ref": 167,
+    "label": "85",
+    "bib": "bib.bib63",
+    "text": "[167] W. Wieland (2022) Barnich–Troessaert bracket as a Dirac bracket on the covariant phase space. Class. Quant. Grav. 39 (2), pp. 025016.",
+    "sections": [
+      "3.3"
+    ],
+    "anchors": [
+      "S3.SS3.p2.2"
+    ],
+    "role": "background",
+    "contribution": "analogous Dirac bracket at null infinity",
+    "name": "Wieland (2022)",
+    "arxiv": "2104.08377",
+    "texKey": "Wieland:2021eth",
+    "texLines": [
+      734
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1859159",
+    "dois": [
+      "10.1088/1361-6382/ac3e52"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 168,
+    "label": "143",
+    "bib": "bib.bib60",
+    "text": "[168] W. Wieland (2025) Evidence for Planck luminosity bound in quantum gravity. Class. Quant. Grav. 42 (6), pp. 06LT01.",
+    "sections": [
+      "5.4"
+    ],
+    "anchors": [
+      "S5.SS4.p17.1"
+    ],
+    "role": "compares",
+    "contribution": "discrete luminosity",
+    "name": "Wieland (2025)",
+    "arxiv": "2402.12578",
+    "texKey": "Wieland:2024kzw",
+    "texLines": [
+      2597
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2759910",
+    "dois": [
+      "10.1088/1361-6382/adb536"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 169,
+    "label": "116",
+    "bib": "bib.bib30",
+    "text": "[169] W. Wieland (2025) Quantum geometry of the light cone: Fock representation and spectrum of radiated power. Class. Quant. Grav. 42, pp. 195006.",
+    "sections": [
+      "4.3"
+    ],
+    "anchors": [
+      "footnote16"
+    ],
+    "role": "compares",
+    "contribution": "Fock space from SU(1,1) current algebra (footnote)",
+    "name": "Wieland (2025)",
+    "arxiv": "2504.10802",
+    "texKey": "WielandPower2025",
+    "texLines": [
+      1177
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2912203",
+    "dois": [
+      "10.1088/1361-6382/ae0235"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 170,
+    "label": "142",
+    "bib": "bib.bib34",
+    "text": "[170] W. Wieland (2025) Quantum geometry of the null cone. Phys. Rev. D 112 (4), pp. 044042.",
+    "sections": [
+      "5.4"
+    ],
+    "anchors": [
+      "S5.SS4.p17.1"
+    ],
+    "role": "compares",
+    "contribution": "discrete areas for impulsive waves",
+    "name": "Wieland (2025)",
+    "arxiv": "2401.17491",
+    "texKey": "Wieland:2024dop",
+    "texLines": [
+      2597
+    ],
+    "inspire": "https://inspirehep.net/api/literature/2753531",
+    "dois": [
+      "10.1103/k5vj-61my"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 171,
+    "label": "25",
+    "bib": "bib.bib138",
+    "text": "[171] E. Witten (2022) Gravity and the crossed product. JHEP 10, pp. 008.",
+    "sections": [
+      "1"
+    ],
+    "anchors": [
+      "S1.p6.1"
+    ],
+    "role": "background",
+    "contribution": "crossed product for black hole exteriors",
+    "name": "Witten (2022)",
+    "arxiv": "2112.12828",
+    "texKey": "Witten2022CrossedProduct",
+    "texLines": [
+      97
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1997150",
+    "dois": [
+      "10.1007/JHEP10(2022)008"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 172,
+    "label": "105",
+    "bib": "bib.bib140",
+    "text": "[172] A. Zenginoğlu and C. R. Galley (2012) Caustic echoes from a Schwarzschild black hole. Phys. Rev. D 86, pp. 064030.",
+    "sections": [
+      "3.6"
+    ],
+    "anchors": [
+      "S3.SS6.p2.1"
+    ],
+    "role": "background",
+    "contribution": "example of null geodesics refocusing (Schwarzschild antipode)",
+    "name": "Zenginoğlu & Galley (2012)",
+    "arxiv": "1206.1109",
+    "texKey": "ZenginogluGalley2012",
+    "texLines": [
+      967
+    ],
+    "inspire": "https://inspirehep.net/api/literature/1117399",
+    "dois": [
+      "10.1103/PhysRevD.86.064030"
+    ],
+    "scope": "bibliography",
+    "file": null
+  },
+  {
+    "ref": 173,
+    "label": "138",
+    "bib": "bib.bib170",
+    "text": "[173] G. ’t Hooft (1993) Dimensional Reduction in Quantum Gravity.",
+    "sections": [
+      "5.3"
+    ],
+    "anchors": [
+      "S5.SS3.p11.1"
+    ],
+    "role": "compares",
+    "contribution": "radiation entropy proportional to area to the three-quarter power",
+    "name": "’t Hooft (1993)",
+    "arxiv": "gr-qc/9310026",
+    "texKey": "tHooftDimensionalReduction",
+    "texLines": [
+      2373
+    ],
+    "inspire": null,
+    "dois": [],
+    "scope": "bibliography",
+    "file": null
+  }
+]

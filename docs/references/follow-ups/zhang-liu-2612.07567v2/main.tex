@@ -1,0 +1,1868 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{microtype,placeins}
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\dd}{\mathrm{d}}
+\title{Probing Black Hole Area Quantization with Horizon Shear Correlations and Krylov Dynamics}
+\author[a]{Hang-Ming Zhang, }
+\author[a] { Lei-Hua Liu }
+\affiliation[a]{Department of Physics, College of Physics, Mechanical and Electrical Engineering, Jishou University, Jishou 416000, China }
+
+\emailAdd{liuleihua8899@hotmail.com (corresponding author)}
+
+
+
+
+
+
+\abstract{We test whether an equally spaced black hole area spectrum agrees with semiclassical physics near a smooth Schwarzschild horizon. Through the gravitational boundary charge, this area enters the generator of a relative boost. An equally spaced boost spectrum forces all bounded observables to recur exactly at a finite boost rapidity. Semiclassical graviton shear correlations show no such recurrence. Using two shear wave packets, we construct a bounded observable, meanwhile, bound the error between the quantum and semiclassical predictions from below. This error bound stays nonzero even in the large black hole limit at fixed dimensionless spacing and packet profile. Next, we analyze the Krylov dynamics of the horizon shear and its quadratic source, which drives second-order area changes. In the continuum theory, the Krylov complexity of this quadratic source doubles that of the linear shear. Moreover, finite spectral models can match shear correlations to high precision while producing distinct Krylov complexities. These findings constrain fixed-spacing boost spectra and demonstrate how Krylov dynamics diagnoses the underlying transition spectrum.}
+\begin{document}
+\maketitle
+\section{Introduction}
+Refs.~\cite{Bekenstein:1974jk,Bekenstein:1998aw,Bekenstein:1995ju} proposed that the horizon area of a black hole is quantized in equal steps, with a spacing of order the Planck area. Transitions between these area levels produce discrete emission lines \cite{Bekenstein:1995ju}, whose natural widths depend on black hole spin \cite{Coates:2019bun}. Frequency-dependent absorption can leave signatures in gravitational waves \cite{Foit:2016uxn,Agullo:2021nte,Chakravarti:2021clm,Chakravarti:2021jbv}, including shifts in the phase of an inspiral waveform \cite{Agullo:2020hxe,Datta:2021row}. For an external quantum system coupled to the horizon, area quantization can also suppress horizon-induced decoherence \cite{Fahn:2025jxh}. We turn from these external signatures to graviton shear correlations across a smooth Schwarzschild horizon and ask what constraints an equally spaced area spectrum places on them.
+
+Area enters this question through the charge that generates a relative boost across the bifurcation surface. When the boundary conditions fix the outer frame and admit a local corner boost, this charge is proportional to the bifurcation area \cite{Wald:1993nt,Iyer:1994ys,Carlip:1993sa,Chandrasekaran:2023vzb}. For a half-sided boost along the full horizon, the charge is proportional to the difference between that area and the area of a late horizon cut \cite{Chandrasekaran:2026pnc}. Ref.~\cite{Chandrasekaran:2026uzk} calculated the two-sided shear correlation with the left insertion fixed and the right insertion boosted, where the author used a bounded product of sines of the two smeared shears to derive a lower bound on the shear flux in a small causal diamond. Suppose the spectrum of the relative boost generator lies on a lattice of spacing $\delta$. At $T=2\pi/\delta$, the boost unitary acts as a common phase, so every bounded observable returns to itself. Consider the product of sines of the two smeared shears, with the left packet fixed and the right packet boosted. In the semiclassical free-graviton state, its expectation value drops by $D_w(T)>0$ between zero rapidity and $T$, where $w$ is the logarithmic packet width. A fixed quantum state gives the same reading at both endpoints. Its absolute errors in matching the semiclassical readings therefore satisfy
+\begin{equation}
+ \epsilon_0+\epsilon_T\geq D_w(T)>0 .
+\end{equation}
+Increasing the horizon radius leaves this lower bound unchanged at fixed $\delta$, $w$, and probe normalization. The packets can be positioned so that at both rapidities their supports lie at affine distances well above the Planck scale and well below the horizon radius. A Duhamel estimate limits how much a bounded self-adjoint perturbation of the generator can weaken the endpoint bound, even when the perturbation mixes lattice eigenspaces.
+
+
+
+For sufficiently fine lattice spacing, the common recurrence rapidity $T=2\pi/\delta$ lies beyond a given observation window. If finite models closely reproduce the shear correlation at the sampled rapidities in that window, how much can their predictions for operator spreading differ? For the linear shear seed, the normalized two-point correlation gives the amplitude to return to the initial Krylov position. The Krylov complexity measures the mean position along the chain. In our previouse works, we have applied it into the cosmological field \cite{Li:2024kfm,Li:2023ekd,Li:2024iji,Li:2024ljz,Zhai:2024odw,Zhai:2024tkz,Liu:2025caj,Liu:2026mzz}, even for the double field inflation \cite{Li:2026cry,Li:2026uni}. Due to its fruitful applications, we adopt the Krylov complexity to derive analytic continuum benchmarks for the linear shear and for the local quadratic shear probe. The square of the first-order shear is the focusing source that drives the second-order area change through the vacuum Raychaudhuri equation. We sample the continuum shear spectrum on a lattice and vary the cutoff on the accessible transition frequencies. For the local corner charge, the cutoff sets the largest bifurcation-area difference retained in the model. For the full half-sided charge, it limits the differences in the complete boost charge sampled by the shear. Across the cutoffs studied at fixed lattice spacing, the maximum sampled correlation error stays small and nearly unchanged. At a fixed rapidity before recurrence, however, the Krylov complexity rises substantially with the cutoff.
+
+
+In this paper, we compare two descriptions of the same relative boost. A fixed-spacing quantum spectrum makes the boost evolution periodic, whereas the semiclassical shear correlation decays as the right insertion moves away from the left one. We test whether any bounded observable can reconcile these two behaviors, and we use the boost transition spectrum to track operator spreading in Krylov space. Based on this logic, this paper is organized as follows. In sec.~\ref{The Schwarzschild horizon, relative boosts and area charges}, we will briefly give the he Schwarzschild horizon, relative boosts and area charges. Under this geometrical framework, a bounded shear observable constructed in Sec.~\ref{sec:obstruction} will rule out fixed-spacing horizon boost spectra against semiclassical correlations. We also derive a lower bound on the correction needed to reconcile the two. Sec.~\ref{sec:krylov} will evaluate the Krylov complexity of the horizon shear and its quadratic focusing source, proving it probes high-frequency transitions much better than finite-precision two-point correlations. The detailed calculations are performed in the part of appendix. 
+
+\section{The Schwarzschild horizon, relative boosts and area charges}
+\label{The Schwarzschild horizon, relative boosts and area charges}
+
+Near the bifurcation surface, Schwarzschild time translations fix the rapidity normalization for a relative boost that moves the right shear insertion while leaving the left one fixed. The charge that generates this relative boost connects the horizon area to the two-sided shear correlation.
+
+\subsection{Schwarzschild horizon and the shear correlation}
+We consider an eternal Schwarzschild black hole of mass $M$ and use units in which $c=1$ and $\ell_P^2=G\hbar$. Its horizon radius is $r_h=2GM$, with area $A_H=4\pi r_h^2$ and surface gravity $\kappa=1/(2r_h)$. Near the bifurcation surface $S_0$, the metric takes the leading-order form
+\begin{equation}
+ \dd s^2 \simeq -\rho^2\dd\eta^2+\dd\rho^2+r_h^2\dd\Omega_2^2,
+ \qquad \eta=\kappa t ,
+\end{equation}
+where $\rho$ is the proper radial distance from $S_0$ on a constant-$t$ slice. A Schwarzschild time translation by $t$ induces a boost of rapidity $\eta=\kappa t$ near $S_0$. We use the same rapidity normalization for the relative boost below. For the shear probe we choose the real odd-parity quadrupole with $\ell=2$ and $m=0$. Its Cunningham--Price--Moncrief master variable obeys the Regge--Wheeler equation \cite{Cunningham:1978zfa,Martel:2005ir}, which reduces to the two-dimensional massless wave equation in the near-horizon limit as the potential tends to zero. In a horizon-locking gauge, the trace-free perturbation of the induced horizon metric in this harmonic is proportional to the master variable. The corresponding shear component is therefore proportional to the derivative of that variable along an affinely parametrized horizon generator, with the mode normalized as in Appendix~\ref{app:geometry}. Let $u$ be an affine parameter along the generator, with $u=0$ at $S_0$, and denote the projected shear by $\sigma(u)$. We evaluate its correlations in the Gaussian Hartle--Hawking state of the free radiative modes \cite{Hartle:1976tp,Kay:1988mu}, using a reflecting wall when a thermal regulator is needed \cite{Chandrasekaran:2026uzk}. The Hartle--Hawking state is the regular thermal state of an eternal Schwarzschild black hole. In this work, the subscript ${\rm sc}$ refers to the Gaussian state of linearized free gravitons on the fixed Schwarzschild
+background. It serves as the semiclassical reference theory, rather than the full quantum-gravity theory whose boost spectrum we want to test. The insertions lie on opposite sides of $S_0$, at $-u_L$ and $u_R$ with $u_L,u_R>0$. Their correlation is \cite{Chandrasekaran:2026uzk}
+\begin{equation}\label{eq:shear}
+ G_\sigma(u_L,u_R)
+ \equiv \langle \sigma(-u_L)\sigma(u_R)\rangle_{\rm sc}
+ =-\frac{c_2}{(u_L+u_R)^2}.
+\end{equation}
+The positive constant $c_2$ depends on the shear-mode normalization, and the subscript $\mathrm{sc}$ denotes the semiclassical reference state.
+
+\subsection{The area charge for a relative horizon boost}\label{sec:charges}
+The relative boost changes the right null frame at the bifurcation surface $S_0$ while holding the left frame fixed. A Schwarzschild Killing time translation acts on both frames, and the charge associated with a unit time translation at spatial infinity is the ADM energy \cite{Regge:1974zd}. To identify the charge for the relative transformation, let $\gamma$ be the uniform boost angle between the frames. With a choice of boundary orientation, the corner symplectic form contains the term \cite{Chandrasekaran:2023vzb,Chandrasekaran:2026uzk}
+\begin{equation}
+ \Omega_{\rm corner}^{\rm boost}
+ =\frac{1}{8\pi G}\,\delta A_0\wedge\delta\gamma,
+ \qquad A_0=A(S_0).
+\end{equation}
+where $\delta$ is a phase-space variation and $\wedge$ is the antisymmetric wedge product. The symplectic form pairs $A_0/(8\pi G)$ and $\gamma$ as canonical conjugates. A relative boost shifts the right null frame while keeping the left frame fixed. The bifurcation area thus serves as the Hamiltonian generator of this boost.
+The Hamiltonian flow of $A_0/(8\pi G)$ therefore shifts $\gamma$ by the boost rapidity while preserving $A_0$. The Einstein--Hilbert Noether charge gives the same normalization \cite{Wald:1993nt,Iyer:1994ys,Carlip:1993sa}. The vector field vanishes on $S_0$, where its covariant derivative generates a unit boost in the normal plane.
+
+Which area enters the Hamiltonian depends on the boundary conditions. In an extended phase space with the outer frame fixed at $r=R$, the boost vector field can be chosen to vanish near the outer boundary. When the boundary conditions admit the relative boost as an integrable corner symmetry, only the charge at $S_0$ contributes. For a half-sided boost along the complete horizon, the charge also receives a contribution from a late horizon cut $S_\infty$ \cite{Chandrasekaran:2026pnc}. With the same orientation, the two constructions give
+\begin{equation}\label{eq:fullcharge}
+ K_{\rm corner}=\frac{A_0}{8\pi G},\quad
+ K_{\rm full}=\frac{A_0-A_\infty}{8\pi G},\quad
+ A_\infty=A(S_\infty),
+\end{equation}
+where $S_\infty$ denotes a late cross-section of the same horizon instead of spatial infinity. While the local corner charge depends solely on the bifurcation area—provided the outer frame is fixed and relative corner symmetries are permitted—the full half-sided boost picks up an additional contribution from the late-cut area, which captures the horizon area variation induced by gravitational radiation along the horizon. Gravitational radiation can change the area between the two cuts, so fixing the background Schwarzschild mass still leaves a dynamical late-cut contribution to $K_{\rm full}$. The variance of the horizon area has been computed from linearized gravitational perturbations of Schwarzschild spacetime \cite{Parikh:2024zmu}. Whether the area spectrum has a fixed spacing depends on how the horizon area is quantized. In gravity with a nonminimally coupled scalar field, the symmetry algebra of a weakly isolated horizon gives an equidistant area spectrum whose spacing depends on the horizon value of the field \cite{Garg:2026toh}. Loop quantization gives a discrete kinematical area spectrum \cite{Rovelli:1994ge,Ashtekar:1996eg}, with different area operators associated with observers related by a boost \cite{Rovelli:2002vp}. We take positive geometric rapidity $\eta$ to dilate the right affine coordinate as $u\mapsto e^\eta u$. In a gravitational model let $H_B=\widehat K/\hbar$ denote the self-adjoint charge in the boundary orientation of Eq.~\eqref{eq:fullcharge}. Its identification with the generator of this dilation concerns its action on the \emph{dressed} insertions \cite{Chandrasekaran:2026pnc}. In the free shear reference state we denote the generator of the same forward dilation by $H_R$. The local corner charge inherits a boost lattice of spacing $\delta=\Delta A/(8\pi\ell_P^2)$ when the bifurcation area spectrum lies in $a_0+\Delta A\,\mathbb Z$. The full charge depends on both endpoint areas. Suppose they strongly commute and their spectra lie on lattices of spacing $\Delta A$ with respective offsets $a_0$ and $a_\infty$. Their joint spectrum then places the area difference in $(a_0-a_\infty)+\Delta A\,\mathbb Z$. The recurrence test in either case uses the spectral condition
+\begin{equation}
+ \operatorname{spec}(H_B)\subset h_*+\delta\mathbb Z ,
+\end{equation}
+with an overall offset $h_*$. Reversing the boundary orientation changes the sign of $H_B$ and preserves the lattice spacing and the recurrence condition. Unlike a merely formal vanishing commutator, strong commutation of unbounded self-adjoint operators requires their spectral projections to commute, which brings both endpoint areas under a joint spectral decomposition. With a common area spacing, the total area difference is then restricted to a spectral lattice.
+
+\subsection{The dressed shear under a relative boost}\label{sec:dress}
+We locate the right shear insertion by a geodesic dressing anchored to the bifurcation surface. Geodesic dressings also furnish examples of gravitational observables referred to a boundary frame \cite{Donnelly:2015hta,Donnelly:2016rvo}. We label each generator by its starting point $p_S(y)$ on $S_0$ and fix its initial tangent $\ell_R(y)$ in the right null frame \cite{Chandrasekaran:2026pnc,Chandrasekaran:2026uzk}. The point at affine parameter $u$ along this generator is
+\begin{equation}\label{eq:exp}
+\mathcal X_R(u,y)
+    =\operatorname{Exp}^{g}_{p_S(y)}
+    [u\ell_R(y)]. 
+\end{equation}
+Through geodesic dressing, the shear insertion is defined relationally: rather than fixing a point by coordinates, one shoots a geodesic from the bifurcation surface along a prescribed initial null tangent. Provided the geodesic congruence remains regular, the resulting insertion is invariant under simultaneous diffeomorphisms acting on both the metric and the corner data. Before the congruence develops a caustic, this map gives a relational prescription for evaluating the induced metric and its shear. Under a simultaneous diffeomorphism of the metric and the corner data, their pullbacks to the labels $(u,y)$ are invariant (Appendix~\ref{app:geometry}).
+
+A uniform boost of the right frame rescales its null tangent as $\ell_R\mapsto e^\eta\ell_R$ while holding the left frame fixed. The exponential map then gives $\mathcal X_R^{(\eta)}(u,y)=\mathcal X_R(e^\eta u,y)$. Since the shear is the trace-free part of one half of the affine derivative of the induced two-metric, the chain rule gives
+\begin{equation}
+    \alpha_\eta^{\rm cl}
+    \left(\sigma_{AB}^{\rm dr}(u,y)\right)
+    =
+    e^\eta\sigma_{AB}^{\rm dr}(e^\eta u,y).
+    \label{eq:dressflow}
+\end{equation}
+For a real test tensor $f^{AB}$ on the right horizon, let $X[f]=\int \dd u\,\dd A_0(y)\,f^{AB}\sigma^{\rm dr}_{AB}$ denote the self-adjoint smeared shear. The transverse labels are transported from the corner, and $\dd A_0$ is the fixed corner area measure. Changing variables to $v=e^\eta u$ absorbs the shear factor into $\dd v$, leaving the transformed profile $f_\eta^{AB}(v,y)=f^{AB}(e^{-\eta}v,y)$. In the free reference representation the right-mode generator $H_R$ implements this dilation. The corresponding bounded Weyl operator $W[f]=\exp(ij \mathcal X[f])$, with $j$ real, thus obeys
+\begin{equation}
+    \alpha_\eta^{\rm sc}(B)
+    =
+    e^{i\eta H_{R}}
+    B e^{-i\eta H_{R}},
+    \label{eq:weyl}
+\end{equation}
+where $H_R$ and $H_B$ denote the boost generators in the free right-moving shear representation and the physical gravitational quantum theory, respectively. Keeping their actions distinct is essential, as our central aim is to test whether the two operators have compatible spectral properties. For the point correlation in Eq.~\eqref{eq:shear}, fix the left insertion at $-d$ and place the right insertion at $d>0$ at zero boost. As illustrated in Fig.~\ref{fig:horizon-model}(a), the right insertion moves to $e^\eta d$. Multiplying the two-sided kernel by the shear factor in Eq.~\eqref{eq:dressflow} and normalizing by its zero-boost value gives
+\begin{equation}\label{eq:sc}
+ F_1(\eta)
+ =\frac{e^\eta G_\sigma(d,e^\eta d)}{G_\sigma(d,d)}
+ =\frac{4e^\eta}{(1+e^\eta)^2}
+ =\sech^2(\eta/2).
+\end{equation}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\columnwidth]{horizon_model.pdf}
+\caption{Relative horizon boost and endpoint values of the bounded shear probe. (a) The left packet remains centered at $-d$ while the boost moves the center of the right packet from $d$ to $e^\eta d$. (b,c) Heights indicate $\Delta\langle O\rangle=\langle O_\eta\rangle-\langle O_0\rangle$ at $\eta=0$ and $\eta=T$, with $T=2\pi$ and logarithmic packet width $w=1$. In (b), the two endpoints lie at the same height for a spectral lattice of spacing $\delta=1$. In (c), the bracket marks the semiclassical drop $D_w(T)=\langle O_0-O_T\rangle_{\rm sc}\simeq0.02433252$.}
+\label{fig:horizon-model}
+\end{figure}
+\section{A semiclassical obstruction to a spectral lattice}\label{sec:obstruction}
+\subsection{Exact recurrence of the relative boost}
+The spectrum of the relative boost generator fixes the phases acquired by the shear probe. Suppose the self-adjoint generator $H_B$ of Sec.~\ref{sec:charges} has spectrum contained in $h_*+\delta\mathbb Z$, with $\delta>0$. At $T=2\pi/\delta$, every spectral value $h$ gives the same phase $e^{iTh}=e^{iTh_*}$. The spectral theorem then gives $e^{iTH_B}=e^{iTh_*}\mathbf 1$. This phase cancels in the boost action on any bounded operator $B$, so $T$ is a common recurrence rapidity. For every real $\eta$,
+\begin{equation}
+    \alpha_\eta^Q(B)
+    =
+    e^{i\eta H_B}B e^{-i\eta H_B},
+    \qquad
+    \alpha_{\eta+T}^Q(B)
+    =
+    \alpha_\eta^Q(B).
+    \label{eq:boost-recurrence}
+\end{equation}
+Rather than requiring the state vector itself to return to its initial form, this recurrence concerns the action of the boost unitary on bounded operators: evaluated in the same fixed quantum state, every bounded observable takes the same value after a boost by $T$ as at zero rapidity. For bounded left and right insertions $B_L$ and $B_R$ in a fixed quantum state, the two-sided correlation $C_Q(\eta)=\langle B_L\,\alpha_\eta(B_R)\rangle_Q$ satisfies $C_Q(T)=C_Q(0)$. Whenever $C_Q(0)\ne0$, the normalized correlation $F_Q(\eta)=C_Q(\eta)/C_Q(0)$ therefore returns to unity at $T$.
+
+For the local corner charge, an area lattice of spacing $\Delta A=\alpha_A\ell_P^2$ gives $\delta=\alpha_A/(8\pi)$, so $T=16\pi^2/\alpha_A$ is a common recurrence rapidity. Evaluating the semiclassical point-shear correlation of Eq.~\eqref{eq:sc} at this same rapidity gives
+\begin{equation}
+    1-F_1(T)
+    =
+    \tanh^2\left(\frac{8\pi^2}{\alpha_A}\right).
+    \label{eq:gap}
+\end{equation}
+Quasinormal-mode arguments give different proposed area spacings. The values are $\alpha=4\ln 3$ in Hod's correspondence argument \cite{Hod:1998vk} and $\alpha=8\pi$ in Maggiore's oscillator model \cite{Maggiore:2007nq}. Drawing on the asymptotic frequencies of black-hole quasinormal modes, these proposals infer a candidate area spacing—yielding possible quantization scales rather than a spectrum derived from the model studied here. For the latter spacing, the point correlation has fallen by $0.99255805$ from its normalized value of unity at zero boost by the time the rapidity reaches $T=2\pi$. We next calculate the absolute change in the expectation value of a bounded probe formed from two finite shear wave packets.
+
+\subsection{A bounded shear probe and the finite-precision bound}
+We center the two shear packets at equal affine distances $d$ from the bifurcation surface and use the logarithmic coordinate $x=\ln(|u|/d)$ on each half of the horizon. With $u_R,u_L>0$, the oriented shear currents are $J_R=u_R\sigma(u_R)$ on the right and $J_L=-u_L\sigma(-u_L)$ on the left. We smear both currents with the same real profile of logarithmic half-width $w$,
+\begin{equation}\label{eq:profile}
+ g_w(x)=
+ \begin{cases}
+  [1+\cos(\pi x/w)]/(2w), & |x|\leq w,\\
+  0, & |x|>w ,
+ \end{cases}
+ \quad w>0 .
+\end{equation}
+The smeared shears $X_L$ and $X_R$ are the integrals of $g_w(x)J_L(x)$ and $g_w(x)J_R(x)$ over $x$, respectively. Following the bounded sine construction of Ref.~\cite{Chandrasekaran:2026uzk}, we hold the left packet fixed and boost the right packet to define
+\begin{equation}
+ O_\eta=\sin(jX_L)\,\alpha_\eta\!\left(\sin(jX_R)\right),
+ \quad \|O_\eta\|\leq 1 .
+\end{equation}
+Although the smeared shear operators are self-adjoint and not necessarily bounded, taking their sine yields bounded operators of norm at most one. We can therefore establish an error bound independent of the shear magnitude, with the parameter $j$ controlling the probe strength. We choose $j^2V_w=1$ to keep the dimensionless probe strength fixed when the packet width changes. In the free-graviton reference state, $X_L$ and $X_R(\eta)=\alpha_\eta(X_R)$ are commuting, centered Gaussian observables with common single-packet variance $V_w$ and cross-covariance $G_w(\eta)=\langle X_L X_R(\eta)\rangle_{\rm sc}$. The sums and differences $X_L\pm X_R(\eta)$ have variances $2[V_w\pm G_w(\eta)]$, so the product-to-sum identity for the two sines gives
+\begin{equation}\label{eq:bounded}
+ \langle O_\eta\rangle_{\rm sc}
+ =e^{-j^2V_w}\sinh\!\bigl(j^2G_w(\eta)\bigr).
+\end{equation}
+where $V_w$ quantifies the fluctuation of an individual smeared shear packet, and $G_w(\eta)$ encodes the correlation between the fixed left packet and the boosted right one. For a centered Gaussian reference state, $V_w$ and $G_w(\eta)$ alone determine the expectation value of the sine product. We set $j^2=1/V_w$ to keep the dimensionless probe strength fixed as the packet width varies. The drop in the bounded expectation between zero boost and rapidity $T$ is then
+\begin{equation}\label{eq:DW}
+ \begin{aligned}
+ D_w(T)&\equiv\langle O_0-O_T\rangle_{\rm sc}\\
+ &=e^{-1}\left[
+ \sinh\!\left(\frac{G_w(0)}{V_w}\right)
+ -\sinh\!\left(\frac{G_w(T)}{V_w}\right)\right].
+ \end{aligned}
+\end{equation}
+Both covariances and the variance carry the same shear normalization $c_2$, which cancels from this expression.
+The sign of the drop follows from the Fourier transform $\widetilde g_w(\nu)$ of the packet profile, with $\nu$ conjugate to $x$. In this representation the two-sided shear covariance gives
+\begin{equation}\label{eq:packet-gap}
+ G_w(0)-G_w(T)
+ =c_2\int_0^\infty \dd\nu\,
+ \frac{\nu|\widetilde g_w(\nu)|^2}{\sinh(\pi\nu)}
+ \bigl[1-\cos(\nu T)\bigr].
+\end{equation}
+Since $\widetilde g_w(0)=1$, the spectral density in Eq.~\eqref{eq:packet-gap} approaches $c_2/\pi$ as $\nu\to0$ and is strictly positive near zero frequency. For $T\ne0$, $1-\cos(\nu T)$ vanishes only at isolated frequencies, so the integral is strictly positive. Since $\sinh$ is strictly increasing, Eq.~\eqref{eq:DW} then gives $D_w(T)>0$. This semiclassical drop sets the precision with which a quantum model can match both endpoints when its relative boost generator has the lattice spectrum specified above. At the common recurrence rapidity $T=2\pi/\delta$, Eq.~\eqref{eq:boost-recurrence} gives $\alpha_T(\sin(jX_R))=\sin(jX_R)$ for the bounded right insertion. With the left insertion and the normalized quantum state held fixed, the endpoint readings therefore coincide, $\langle O_T\rangle_Q=\langle O_0\rangle_Q$. The absolute error at each endpoint is
+\[
+ \epsilon_s=\bigl|\langle O_s\rangle_Q-\langle O_s\rangle_{\rm sc}\bigr|,
+ \qquad s\in\{0,T\}.
+\]
+Inserting the common quantum reading between the two semiclassical readings gives
+\[
+ \begin{aligned}
+ D_w(T)
+ &=\bigl(\langle O_0\rangle_{\rm sc}-\langle O_0\rangle_Q\bigr)
+   +\bigl(\langle O_T\rangle_Q-\langle O_T\rangle_{\rm sc}\bigr).
+ \end{aligned}
+\]
+The triangle inequality now bounds the sum of the endpoint errors from below,
+\begin{equation}\label{eq:epsbound}
+ \epsilon_0+\epsilon_T\geq D_w(T)>0, 
+\end{equation}
+where the quantity $D_w(T)$ is the difference between the two semiclassical probe readings,  $\epsilon_0$ and $\epsilon_T$ measure the absolute matching errors of the quantum theory at the two endpoints. The inequality therefore states that the quantum model cannot reproduce both semiclassical readings with arbitrarily small errors. The endpoint separation in Fig.~\ref{fig:horizon-model}(c) sets a lower bound on the combined matching error. At $w=1$ and $T=2\pi$, the packet integrals give $D_1(2\pi)\simeq0.02433252$, so the larger of the two absolute endpoint errors is at least $D_1(2\pi)/2\simeq0.01217$. Figure~\ref{fig:witness}(a) maps $D_w(T)$ as a function of packet width and candidate recurrence rapidity. Along the $T=2\pi$ slice, the drop increases across the six widths in Fig.~\ref{fig:witness}(c). To compare how quickly packets approach their respective plateaus, we use the large-rapidity limit. The frequency density in $G_w(T)$ is integrable, so the Riemann--Lebesgue lemma gives $G_w(T)\to0$ and hence
+\begin{equation}
+ D_w(\infty)=e^{-1}\sinh\!\left(\frac{G_w(0)}{V_w}\right).
+\end{equation}
+Of the three packets in Fig.~\ref{fig:witness}(b), the wider ones reach half their respective limiting drops at larger rapidity.
+\begin{figure}[!htb]
+\centering\includegraphics[width=\columnwidth]{witness_triptych.pdf}
+\caption{Bounded shear response for finite logarithmic packets with $j^2=1/V_w$. (a) Color gives the endpoint drop $D_w(T)$ as a function of packet half-width $w$ and candidate recurrence rapidity $T$. The dashed line marks $T=2\pi$. (b) Response normalized by $D_w(\infty)$ for $w=0.5,1,2$. (c) Absolute drop at $T=2\pi$ for six packet widths. The points are quadrature values, with a line to guide the eye. Diamonds in (a) and (c) mark $w=1$ at $T=2\pi$.}
+\label{fig:witness}
+\end{figure}
+At fixed lattice spacing $\delta$ and logarithmic half-width $w$, both the comparison rapidity $T$ and the dimensionless drop $D_w(T)$ remain fixed as the horizon radius grows. With the affine normalization of a local freely falling frame, the initial packet reaches inward to $de^{-w}$ and the boosted right packet extends to $de^{T+w}$. Choosing $d=\sqrt{\ell_P r_h}$ gives
+\begin{equation}
+ \ell_P\ll de^{-w},\qquad de^{T+w}\ll r_h
+\end{equation}
+for sufficiently large $r_h/\ell_P$. Along this family the packets remain within the scale hierarchy while their positive endpoint separation continues to bound the sum of the matching errors.
+
+\subsection{Stability under a bounded perturbation}\label{sec:stable}
+A bounded perturbation of the boost generator can spoil the exact return of the probe at the lattice recurrence rapidity. Write $H_B=H_{\rm lat}+E$, where $H_{\rm lat}$ is self-adjoint with spectrum contained in $h_*+\delta\mathbb Z$ and $E$ is bounded and self-adjoint. At the reference rapidity $T=2\pi/\delta$, the Duhamel estimate gives
+\begin{equation}
+ \bigl\|e^{iTH_B}-e^{iTH_{\rm lat}}\bigr\|
+ \leq |T|\,\|E\|, 
+\end{equation}
+where the Duhamel estimate compares the evolution generated by the full operator $H_B$ with that of the ideal lattice generator $H_{\mathrm{lat}}$, where the bounded operator $E$ enters as a correction. Because $E$ need not commute with $H_{\mathrm{lat}}$, the estimate remains valid even when the correction mixes distinct lattice eigenspaces. The reference unitary $e^{iTH_{\rm lat}}$ is a common phase. Replacing the two unitary factors in the conjugation of the right sine insertion therefore gives $\|\alpha_T(\sin(jX_R))-\sin(jX_R)\|\leq 2|T|\,\|E\|$. Since the left sine insertion also has norm at most one, the same bound holds for the change in the quantum endpoint expectation. Inserting the two quantum expectations into the semiclassical difference as in the derivation of Eq.~\eqref{eq:epsbound} now yields
+\begin{equation}\label{eq:stable}
+ D_w(T)\leq\epsilon_0+\epsilon_T+2|T|\,\|E\|.
+\end{equation}
+
+A scalar shift of $E$ contributes only a common phase. If the prescribed errors sum to less than $D_w(T)$, Eq.~\eqref{eq:stable} therefore requires $\|E-c\mathbf 1\|\geq [D_w(T)-\epsilon_0-\epsilon_T]/(2|T|)$ for every $c\in\mathbb R$, even when $E$ and $H_{\rm lat}$ do not commute. For a globally unbounded late-cut correction, consider a state supported on a common reducing subspace of the two generators. The same estimate holds if both probe insertions preserve this subspace and $E$ is bounded on it. Appendix~\ref{app:lattice} gives the proof and the complementary period bound for a uniform correlation error on a finite rapidity interval.
+
+\section{Krylov dynamics: continuum reference and finite spectra}\label{sec:krylov}
+\subsection{Accessible boost transitions and the continuum shear}
+
+Section~\ref{sec:obstruction} tests recurrence with a bounded product of sines of two smeared shears. For sufficiently fine lattice spacing, the common recurrence rapidity $T=2\pi/\delta$ lies beyond the observation window. We choose the linear shear as the Krylov seed to probe the boost transitions selected by its matrix elements. In the ideal narrow-packet limit, its normalized two-point correlation $F_1(\eta)=\sech^2(\eta/2)$ gives its continuum return amplitude. We first determine how this seed spreads under the relative boost, then compare finite spectra that closely fit the shear correlation at the sampled rapidities. Consider a finite-dimensional regulator with a faithful density matrix $\rho$ that commutes with the boost generator $H_B$. The operator inner product and the generator of boost evolution on operators are
+\begin{equation}
+ \begin{aligned}
+ (X|Y)_\rho
+ &=\operatorname{Tr}\!\left(\rho^{1/2}X^\dagger\rho^{1/2}Y\right),\\
+ \mathcal L_B X&=[H_B,X].
+ \end{aligned}
+\end{equation}
+where density matrix $\rho$ defines the reference state used to measure operator fluctuations.
+We assume that it has full support in the regulated Hilbert space and commutes with $H_B$. This condition ensures that the boost evolution preserves the operator inner product. The
+commutator $L_BX=[H_B,X]$ is the generator of boost evolution in operator space, rather
+than the Hamiltonian acting directly on states. Since $\rho$ commutes with $H_B$, the boost preserves this inner product and $\mathcal L_B$ is self-adjoint with respect to it. For a nonzero Hermitian seed $B$ paired with its canonical mirror in the purification of $\rho$, the normalized two-sided correlation is the return amplitude
+\begin{equation}\label{eq:auto}
+ F_B(\eta)=\frac{(B|e^{i\eta\mathcal L_B}B)_\rho}{(B|B)_\rho}.
+\end{equation}
+In the free-graviton reference state, thermal pairing identifies the reflected shear with this mirror once the orientation of the left null derivative is included, as in Sec.~\ref{sec:obstruction}. Appendix~\ref{app:mirror} gives the purification argument.
+ Let $|i\rangle$ denote a common eigenstate of $H_B$ and $\rho$ with eigenvalues $h_i$ and $p_i$, respectively. In this basis the boost multiplies each matrix element $B_{ij}=\langle i|B|j\rangle$ by $e^{i\eta(h_i-h_j)}$, giving
+\begin{equation}\label{eq:spectrum}
+ \begin{aligned}
+ F_B(\eta)&=\sum_{ij}w_{ij}\,e^{i\eta\omega_{ij}},
+ \qquad \omega_{ij}=h_i-h_j,\\
+ w_{ij}&=\frac{\sqrt{p_i p_j}\,|B_{ij}|^2}
+ {\sum_{ab}\sqrt{p_a p_b}\,|B_{ab}|^2}.
+ \end{aligned}
+\end{equation}
+where each matrix element $B_{ij}$ connects two boost eigenstates, its transition frequency is the difference $\omega_{ij}=h_i-h_j$. Only transitions with nonzero shear matrix elements contribute to the return amplitude. Their weights depend on both the matrix elements and the populations of the two states. We therefore call them accessible boost transitions.
+The weights $w_{ij}$ are nonnegative and sum to one. The local corner charge assigns frequency $(A_i-A_j)/(8\pi\ell_P^2)$ to a shear transition between states with area eigenvalues $A_i$ and $A_j$. The full half-sided charge gives frequencies set by eigenvalue differences of the complete two-endpoint generator. The shear matrix elements thus select the accessible transitions, while their magnitudes and the state populations together determine the weight of each spectral line. Starting from the normalized shear seed $|O_0)=|B)/\sqrt{(B|B)_\rho}$, the operator Lanczos recursion \cite{Parker:2018yvk,Rabinovici:2020ryf,Rabinovici:2025otw} generates an orthonormal basis for its cyclic operator space,
+\begin{equation}
+ \begin{aligned}
+ \mathcal L_B|O_n)&=b_{n+1}|O_{n+1})+a_n|O_n)\\
+ &\quad+b_n|O_{n-1}),\qquad b_0=0 .
+ \end{aligned}
+\end{equation}
+Let $\varphi_n(\eta)=(O_n|e^{i\eta\mathcal L_B}|O_0)_\rho$ be the amplitude at position $n$ along this chain. The return amplitude and the Krylov complexity then follow from the same evolution:
+\begin{equation}\label{eq:Cdef}
+ F_B(\eta)=\varphi_0(\eta),\qquad
+ C_K(\eta)=\sum_{n\geq0}n|\varphi_n(\eta)|^2 .
+\end{equation}
+Repeatedly acting with the boost Liouvillian on the initial shear operator and orthogonalizing generates the Krylov basis, forming a chain in operator space with nearest-neighbor couplings set by the Lanczos coefficients. Krylov complexity then gives the mean position of the evolved operator along this chain, quantifying operator spreading rather than spatial spreading in the black-hole geometry. The first quantity gives the amplitude remaining on the initial shear operator, while the second gives the mean position of the evolved operator along the chain. For the continuum shear correlation $F_1(\eta)=\sech^2(\eta/2)$, the spectral density in the convention $F_1(\eta)=\int \dd\omega\,p_1(\omega)e^{i\omega\eta}$ is
+\begin{equation}\label{eq:p1}
+ p_1(\omega)=\frac{2\omega}{\sinh(\pi\omega)},
+ \qquad p_1(0)=\frac{2}{\pi}.
+\end{equation}
+Its even symmetry gives $a_n=0$. The remaining coefficients and amplitudes follow from the positive discrete series of $SU(1,1)$ with Bargmann index one \cite{Caputa:2021sib} (see Appendix~\ref{app:mirror} for the Fourier transform and group calculation),
+\begin{equation}\label{eq:SUsol}
+ \begin{aligned}
+ b_n^{(1)}&=\tfrac12\sqrt{n(n+1)},\\
+ \varphi^{(1)}_n(\eta)&=i^n\sqrt{n+1}\,
+   \sech^2(\eta/2)\tanh^n(\eta/2).
+ \end{aligned}
+\end{equation}
+Writing $q=\tanh^2(\eta/2)$ gives $|\varphi_n|^2=(n+1)(1-q)^2q^n$, whose mean is $2q/(1-q)$. The continuum shear complexity is therefore
+\begin{equation}
+    C_K^{(1)}(\eta)
+    =
+    2\sinh^2\left(\frac{\eta}{2}\right)
+    =
+    \cosh\eta-1.
+    \label{eq:Csc}
+\end{equation}
+At large relative boost rapidity the shear complexity grows exponentially. Exponential Krylov growth also occurs in free and holographic conformal field theories \cite{Dymarsky:2021bjq}.
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{krylov_cutoff.pdf}
+
+\caption{Shear return amplitude and Krylov complexity for lattice spacing $\delta=0.25$ and frequency cutoffs $\Lambda=8,16,32$. (a) Absolute error $|F_{\delta,\Lambda}(\eta)-F_1(\eta)|$ on 301 equally spaced points in $0\leq\eta\leq2\pi$. The error vanishes at $\eta=0$, which is omitted on the logarithmic scale. (b) Krylov complexity for the same three spectra and the continuum reference $C_K^{\rm shear}=\cosh\eta-1$. Labels at the right give the values at $\eta=2\pi$.}
+\label{fig:krylov-cutoff}
+\end{figure}
+
+\subsection{Area focusing and the quadratic shear probe}
+
+The late-cut area in the full boost charge of Sec.~\ref{sec:charges} responds to gravitational radiation through the focusing of the horizon generators \cite{Hawking:1972hy,Poisson:2004cw}. On the stationary Schwarzschild horizon, both the expansion $\theta^{(0)}$ and the shear $\sigma_{AB}^{(0)}$ vanish. The odd-parity perturbation has $\theta^{(1)}=0$. The vacuum Raychaudhuri equation then gives $\partial_u^2 A^{(2)}=-S(u)$. The source
+\[
+ S(u)=\int_{S_u}\dd A^{(0)}\,
+       \sigma_{AB}^{(1)}\sigma_{(1)}^{AB}
+\]
+is the squared first-order shear integrated over the horizon cut at affine parameter $u$. For a perturbation with finite weighted flux that settles to $\partial_u A^{(2)}=0$ at late affine time, integration gives
+\begin{equation}\label{eq:flux}
+ A_\infty^{(2)}-A_0^{(2)}=\int_0^\infty \dd u\,u\,S(u).
+\end{equation}
+The second-order area increase thus measures the integrated shear flux with weight $u$ (Appendix~\ref{app:focusing}). Its contribution to the oriented area difference $A_0-A_\infty$ in Eq.~\eqref{eq:fullcharge} carries a minus sign. For the normalized quadrupole, the local quadratic observable entering the flux is $Q(u)={:}\sigma^2(u){:}$, with normal ordering defined relative to the free reference state. In the Gaussian theory, the two cross-contractions give the connected correlation of the focusing sources \cite{Chandrasekaran:2026uzk}
+\begin{equation}
+ \langle Q_L Q_R\rangle_{\rm c}
+ =2\langle \sigma_L\sigma_R\rangle_{\rm sc}^{\,2}.
+ \label{QL}
+\end{equation}
+Normal ordering is defined with respect to the free-graviton reference state. It removes the
+reference vacuum contraction from the quadratic shear operator. In the Gaussian theory, Wick's
+theorem gives two cross-contractions between the left and right quadratic operators. This
+produces the factor of two in Eq.~\eqref{QL}. Each right shear carries one factor of $e^\eta$ under the relative boost. Dividing the boosted correlation by its zero-boost value cancels the factor of two and gives
+\begin{equation}
+ F_2(\eta)=F_1(\eta)^2=\sech^4(\eta/2).
+\end{equation}
+This is the separated-point limit obtained by smearing the local operator $Q$ and then narrowing the packets. The return amplitude $F_2$ belongs to the same $SU(1,1)$ family as the linear shear, now with Bargmann index two. Its Lanczos coefficients and complexity are
+\begin{equation}\label{eq:focusK}
+ \begin{aligned}
+ b_n^{\rm (1)}&=\tfrac12\sqrt{n(n+3)},\\
+ C_K^{(2)}(\eta)
+    =
+    4\sinh^2\left(\frac{\eta}{2}\right)
+    =
+    2C_K^{(1)}(\eta).
+ \end{aligned}
+\end{equation}
+The general solution in Appendix~\ref{app:mirror} gives $C_K(\eta)=2k\sinh^2(\eta/2)$, so increasing the Bargmann index from $k=1$ to $k=2$ doubles the complexity. The spreading operator is the local quadratic shear that sources the area change. The $SU(1,1)$ representation provides a mathematical description of the tridiagonal Lanczos operator.
+The Bargmann index $k$ labels the corresponding positive discrete-series representation. The
+linear shear corresponds to $k=1$, while the quadratic focusing source corresponds to $k=2$.
+
+
+\subsection{Finite bandwidth and shear complexity}
+
+Ultraviolet cutoffs can change both the Lanczos coefficients and operator spreading in field theory \cite{Camargo:2022rnt,Avdoshkin:2022xuw}. We sample the shear transition density $p_1$ on a uniform lattice and vary the cutoff to test how sensitively the two-point fit and the Krylov complexity respond to the spectral bandwidth. For spacing $\delta$ and cutoff $\Lambda=N\delta$, the frequencies and their normalized weights are
+\begin{equation}\label{eq:sample}
+ \omega_m=m\delta,\qquad
+ w_m=\frac{p_1(m\delta)}{\sum_{\ell=-N}^{N}p_1(\ell\delta)},
+ \qquad -N\leq m\leq N .
+\end{equation}
+The finite spectral models are constructed by sampling the continuum shear spectral density
+on a uniform frequency lattice and imposing a finite cutoff. They provide controlled
+approximations to the continuum reference spectrum. For the local corner charge, the retained shear transitions satisfy $|A_i-A_j|\leq 8\pi\ell_P^2\Lambda$. For the full half-sided charge, the cutoff bounds the dimensionless differences $|h_i-h_j|\leq\Lambda$ sampled by the shear. The resulting return amplitude is $F_{\delta,\Lambda}(\eta)=\sum_m w_m e^{i\omega_m\eta}$. All $2N+1$ frequencies are distinct and carry positive weight, so the cyclic Krylov space of the seed has dimension $D_K=2N+1=2\Lambda/\delta+1$, where it is the dimension of the cyclic Krylov space generated by the chosenseed. We compute the amplitudes along the chain by evolving each frequency component by its phase and projecting onto the orthonormal Krylov basis, as detailed in Appendix~\ref{app:numerics}.
+
+The return amplitude fixes the total probability away from the initial operator, $1-|F_B(\eta)|^2=\sum_{n=1}^{D_K-1}|\varphi_n(\eta)|^2$. Since these components occupy positions from $1$ to $D_K-1$, their contribution to the mean position satisfies
+\begin{equation}\label{eq:ckbound}
+ 1-|F_B(\eta)|^2\leq C_K(\eta)\leq (D_K-1)\bigl[1-|F_B(\eta)|^2\bigr].
+\end{equation}
+The same return probability thus allows a range of complexities, depending on how far the operator has spread along the chain. Appendix~\ref{app:lattice} bounds the weighted distances of the accessible transition frequencies from a proposed lattice. At fixed spacing $\delta=0.25$, the larger cutoffs in Fig.~\ref{fig:krylov-cutoff} carry the shear farther along the Krylov chain while barely changing the maximum sampled correlation error. At $\eta=2\pi$, well before the common return at $8\pi$, $C_K$ reaches $32.37$, $55.15$, and $89.87$ for $\Lambda=8,16,32$, respectively, compared with $266.75$ for the continuum shear. The three maximum absolute errors on the 301 equally spaced rapidities in $[0,2\pi]$ are all about $2.6\times10^{-8}$ (Table~\ref{tab:finite-models}). Periodic copies of the continuum correlation account for nearly all of this maximum error. Even at $\Lambda=8$, truncation changes the return amplitude by less than $3.5\times10^{-10}$ relative to the infinite lattice at the same spacing [Eq.~\eqref{eq:lattice-tail-bound}]. The higher moments entering the Lanczos recursion weight the high-frequency tail more heavily, and the cutoff dependence remains visible in $C_K(2\pi)$.
+
+\section{Conclusions and outlook}
+
+
+
+
+This work tests whether black hole area quantization agrees with semiclassical horizon physics. A fixed-spacing spectrum for the physical relative boost generator forces all bounded observables to recur exactly. For a local corner boost, an equally spaced bifurcation-area spectrum triggers this recurrence under proper boundary conditions. The full half-sided boost instead requires a lattice spectrum for the complete area charge, which follows if the two endpoint area spectra commute strongly and share a common spacing. Semiclassical shear correlations never recur. Using two shear wave packets, we build a bounded observable and establish a nonzero lower bound, \(\epsilon_0+\epsilon_T\geq D_w(T)>0\). At fixed dimensionless spectral spacing, packet width, and probe normalization, this bound stays independent of the horizon radius. Growing the black hole therefore fails to cure the mismatch. We also bound from below the nontrivial correction to the lattice generator needed to reduce these matching errors.
+
+We next examine the Krylov dynamics of horizon shear and its link to the transition spectrum. In the continuum reference theory, we find exact expressions for the Lanczos coefficients and Krylov complexity. In the narrow-packet limit, the local quadratic shear source—which drives second-order area changes via the Raychaudhuri equation—carries twice the Krylov complexity of the linear shear. Introducing a finite frequency cutoff reveals a sharp contrast. Distinct finite spectral models can reproduce nearly identical sampled two-point correlations yet yield very different Krylov complexities. Higher Lanczos coefficients pick up high-frequency transitions, which correspond to larger jumps between area eigenvalues for the local corner charge. Krylov complexity thus separates transition spectra that finite-precision two-point correlations cannot tell apart.
+
+Extending this framework to concrete models of black hole area quantization is a natural next step, starting with area-quantum Schwarzschild ensembles \cite{McGovern:2026rwf}. Two open questions stand out: how the full relative boost generator acts on gravitationally dressed shear operators, and how to compute shear matrix elements between distinct area eigenstates. Combined with boost eigenvalues and state populations, these matrix elements fix the accessible transition spectrum, from which the Lanczos coefficients and Krylov complexity follow directly. Answering these questions will clarify how semiclassical horizon physics emerges from discrete area spectra and whether Krylov dynamics can distinguish competing microscopic models.
+
+
+
+
+
+
+\acknowledgments
+
+LH, MH are funded by NSFC grant NO. 12665009 and Hunan Provincial Department of Education Project NO. 25B0480. HQ is funded by NSFC grant NO. 12675057. 
+
+
+
+\FloatBarrier
+\appendix
+\section{Horizon geometry, boost charges, and dressed shear}
+\label{app:geometry}
+
+At the bifurcation surface, the right null frame fixes the scale of the affine parameter used to locate the shear insertion on the horizon. We use the near-horizon Schwarzschild geometry to relate this parameter to the Kruskal coordinate and normalize the radiative shear mode. We then identify the area charge for each choice of boundary conditions and derive how a boost of the right frame acts on the dressed shear.
+
+\subsection{Near-horizon geometry and radiative shear}
+
+In Schwarzschild coordinates the metric is
+\begin{equation}
+ \dd s^2=-f(r)\dd t^2+\frac{\dd r^2}{f(r)}
+          +r^2\dd\Omega_2^2,
+ \qquad f(r)=1-\frac{r_h}{r}.
+\end{equation}
+Writing $r=r_h+\varepsilon$, the proper radial distance from the bifurcation sphere along a constant-$t$ slice is
+\begin{equation}
+ \rho=\int_{r_h}^{r_h+\varepsilon}\frac{\dd r}{\sqrt{f(r)}}
+ =2\sqrt{r_h\varepsilon}
+  \left[1+O\!\left(\frac{\varepsilon}{r_h}\right)\right].
+\end{equation}
+It follows that $f=\kappa^2\rho^2[1+O(\rho^2/r_h^2)]$, with $\kappa=1/(2r_h)$, giving the Rindler form used in the main text. To identify an affine parameter along the horizon that is regular across the bifurcation sphere, introduce the tortoise coordinate and the Kruskal coordinates in the right exterior \cite{Kruskal:1959vx,Szekeres:1960gm},
+\begin{equation}
+ \begin{aligned}
+ r_*&=r+r_h\ln|r/r_h-1|,\\
+ U&=-e^{-\kappa(t-r_*)},\qquad V=e^{\kappa(t+r_*)}.
+ \end{aligned}
+\end{equation}
+The metric then reads
+\begin{equation}
+ \begin{aligned}
+ \dd s^2&=-\frac{4r_h^3}{r}e^{-r/r_h}\dd U\,\dd V
+          +r^2\dd\Omega_2^2,\\
+ UV&=-\left(\frac{r}{r_h}-1\right)e^{r/r_h}.
+ \end{aligned}
+\end{equation}
+Along $U=0$, the coefficient of $\dd U\,\dd V$ is constant, so $V$ is affine along each horizon generator. We choose $u$ proportional to $V$, with its scale fixed by a local null frame and its origin at the bifurcation surface. A Killing time translation by $\eta/\kappa$ acts as $(U,V)\mapsto(e^{-\eta}U,e^\eta V)$ on the extended geometry. The relative boost uses the induced dilation $u\mapsto e^\eta u$ on the right half of the horizon while holding the left frame fixed.
+
+The odd-parity gauge-invariant master variable satisfies the Regge--Wheeler equation \cite{Jezierski:1998ui,Moncrief:1974am},
+\begin{equation}
+ \left[-\partial_t^2+\partial_{r_*}^2-V_\ell^{(-)}(r)\right]\Psi_{\ell m}^{(-)}=0,
+\end{equation}
+with $V_\ell^{(-)}=f(r)[\ell(\ell+1)/r^2-6GM/r^3]$, the wave function $\Psi_{\ell m}^{(-)}$ is a gauge-invariant master variable for odd-parity gravitational perturbations, the potential
+$V_\ell(r)$ describes the scattering of these perturbations by the Schwarzschild curvature.
+At the horizon and $f(r)$ vanishes and so does the potential. The radiative modes therefore
+approach free waves in the near-horizon limit. At fixed $\ell\geq2$ this potential vanishes at the horizon, where the characteristic radiative modes obey the two-dimensional massless wave equation. The exterior solution retains the scattering data of the potential. For the real odd quadrupole $(\ell,m)=(2,0)$, let $X_{AB}^{20}$ denote the trace-free tensor harmonic. We use a horizon-locking gauge and our sign convention for the Cunningham--Price--Moncrief variable. The induced metric on a horizon cut is \cite{Martel:2005ir}
+\begin{equation}
+ q_{AB}=r_h^2\Omega_{AB}
+       -r_h\Psi_{20}^{(-)}X_{AB}^{20}+O(h^2),
+\end{equation}
+where $h$ counts the perturbation order. The expansion and shear along the affinely parametrized generator are
+\begin{equation}
+ \theta=\tfrac12 q^{AB}\partial_u q_{AB},\qquad
+ \sigma_{AB}=\tfrac12\partial_u q_{AB}
+             -\tfrac12\theta q_{AB}.
+\end{equation}
+The background metric is independent of $u$, and the first-order perturbation is trace-free. Taking the trace and trace-free parts of its affine derivative therefore gives
+\begin{equation}
+ \theta^{(1)}=0,\qquad
+ \sigma_{AB}^{(1)}
+ =-\frac{r_h}{2}\,\partial_u\Psi_{20}^{(-)}X_{AB}^{20}.
+\end{equation}
+where the tensor harmonic $X_{AB}^{20}$ contains the angular dependence of the selected
+quadrupole mode, the normalization of $Y_{AB}$ separates this angular dependence
+through the remaining function $\sigma(u)$. Rescale the harmonic to $Y_{AB}$ so that $\int\dd A^{(0)}Y_{AB}Y^{AB}=1$, with indices raised using the background horizon metric $q^{(0)}_{AB}=r_h^2\Omega_{AB}$. Writing $\sigma_{AB}^{(1)}=\sigma(u)Y_{AB}$ then gives $\sigma(u)=\mathcal N_2\,\partial_u\Psi_{20}^{(-)}$, where $\mathcal N_2$ includes the geometric prefactor $-r_h/2$ and the normalization relating $X_{AB}^{20}$ to $Y_{AB}$. This convention fixes the angular normalization entering $c_2$ in Eq.~\eqref{eq:shear}. For the single quadrupole used in the focusing calculation, it gives
+\[
+ \int\dd A^{(0)}\,\sigma_{AB}^{(1)}\sigma_{(1)}^{AB}
+ =\sigma(u)^2 .
+\]
+
+\subsection{Corner charges and the late horizon cut}\label{app:charge}  
+
+The null-boundary phase space separates the radiative shear data from cut data \cite{Hopfmuller:2016scf,Hopfmuller:2018fni}, and its boundary symmetries carry charges evaluated on horizon cuts \cite{Chandrasekaran:2018aop}. A one-sided boost of a horizon edge mode also probes the matching of interior and exterior fields in JT gravity \cite{Chandrasekaran:2026gvk}. In holography, the kink transform acts by a one-sided boost of bulk initial data about an extremal surface \cite{Bousso:2020yxi}. For the Einstein--Hilbert Lagrangian four-form $L=R\boldsymbol{\epsilon}/(16\pi G)$, write its variation as $\delta L=E^{ab}\delta g_{ab}+\dd\Theta(g,\delta g)$, where $E^{ab}$ denotes the Einstein equation and $\Theta$ is the symplectic potential three-form produced by the variation of the
+gravitational Lagrangian. On shell, the Noether charge two-form associated with a vector field $\zeta$ is \cite{Wald:1993nt,Iyer:1994ys}
+\begin{equation}
+ (Q_\zeta)_{ab}
+ =-\frac{1}{16\pi G}\epsilon_{abcd}\nabla^c\zeta^d .
+\end{equation}
+The covariant phase-space construction relates symmetry variations to Hamiltonian charges \cite{Lee:1990nz}. Flux through a boundary can obstruct integrability \cite{Wald:1999wa}. For a field-independent $\zeta$ and a variation satisfying the linearized equations, the Iyer--Wald surface variation is \cite{Iyer:1994ys}
+\begin{equation}\label{eq:iwapp}
+ \delta K_\zeta=\int_{\partial\Sigma}
+   \bigl(\delta Q_\zeta-\iota_\zeta\Theta\bigr),
+\end{equation}
+with boundary conditions and boundary terms chosen to make this variation integrable \cite{Harlow:2019yfa}, where The contraction $\iota_\zeta\Theta$ describes the boundary
+contribution associated with the vector field $\zeta$. Integrability means that the charge
+variation can be integrated to obtain a well-defined Hamiltonian.
+
+If $\zeta$ depends on the fields, the integrand at fixed symmetry parameter contains the additional term $-Q_{\delta\zeta}$. At the bifurcation sphere $S_0$, a unit normal boost satisfies $\zeta|_{S_0}=0$ and $\nabla_a\zeta_b|_{S_0}=\epsilon^\perp_{ab}$, with $\epsilon^\perp_{ab}\epsilon_\perp^{ab}=-2$. The first condition sets $\iota_\zeta\Theta$ to zero on the sphere. With the boundary orientation of Sec.~\ref{sec:charges}, the second gives the pullback $Q_\zeta|_{S_0}=\dd A/(8\pi G)$. Holding the normal boost strength fixed, the corner contribution to $\delta K_\zeta$ is therefore $\delta A_0/(8\pi G)$.
+
+In a finite region with a fixed outer frame, a smooth extension of the boost vector field is
+\begin{equation}
+ \zeta=\chi\bigl(V\partial_V-U\partial_U\bigr).
+\end{equation}
+Choose $\chi=1$ near $S_0$ and $\chi=0$ throughout a neighborhood of the outer timelike boundary. Both $\zeta$ and its derivative vanish there, so the outer boundary contributes neither term in Eq.~\eqref{eq:iwapp}. In an extended phase space that retains the relative corner frame and admits this integrable symmetry, the Hamiltonian is consequently $K_{\rm corner}=A_0/(8\pi G)$ up to an additive constant. The relative frame supplies the physical reference for this transformation \cite{Donnelly:2016auv,Speranza:2017gxd,Freidel:2020xyx}. If gluing removes that reference and the transformation is quotiented out as gauge, it has no independent corner charge. A change of boundary normal at a joint contributes a corner term to the gravitational action \cite{Hayward:1993my}. The action of $K_{\rm corner}$ can also be read directly from the two sides of the corner. Let $\Gamma_R$ and $\Gamma_L$ denote their uniform normal-frame rapidities at fixed angular identification. With opposite boundary orientations, the boost contribution to the symplectic potential is  \cite{Chandrasekaran:2023vzb,Chandrasekaran:2026uzk}
+\begin{equation}
+ \Theta_{\rm boost}
+ =\frac{A_R\,\delta\Gamma_R-A_L\,\delta\Gamma_L}{8\pi G}.
+\end{equation}
+Matching the induced metrics gives $A_R=A_L=A_0$, so this term reduces to $A_0\,\delta\gamma/(8\pi G)$ for $\gamma=\Gamma_R-\Gamma_L$. Its field-space exterior derivative and the corresponding Poisson bracket are
+\begin{equation}
+ \Omega_{\rm boost}
+ =\frac{\delta A_0\wedge\delta\gamma}{8\pi G},
+ \qquad
+ \left\{\gamma,\frac{A_0}{8\pi G}\right\}=1 .
+\end{equation}
+The charge thus generates $\gamma\mapsto\gamma+\eta$ while preserving the corner area. For a half-sided boost along the complete horizon, the second endpoint is a late horizon cut $S_\infty$. With the orientation used above, the charge is  \cite{Chandrasekaran:2026pnc}
+\begin{equation}
+ K_{\rm full}=\frac{A_0-A_\infty}{8\pi G},
+ \qquad A_\infty=A(S_\infty).
+\end{equation}
+Fixing the frame at the outer timelike wall in the finite-region construction places no condition on the area of this horizon cut. In particular, a radiative perturbation can change the area between $S_0$ and $S_\infty$ through the shear flux in Eq.~\eqref{eq:flux}. The late-cut term therefore enters the full generator even when the background Schwarzschild mass is fixed. Write $H_0=\widehat A_0/(8\pi\ell_P^2)$ and $H_\infty=\widehat A_\infty/(8\pi\ell_P^2)$. When these self-adjoint endpoint charges strongly commute, joint spectral calculus defines their difference $H_B=H_0-H_\infty$ and gives
+\begin{equation}
+ e^{i\eta H_B}=e^{i\eta H_0}e^{-i\eta H_\infty}.
+\end{equation}
+At a given rapidity, the full and local actions therefore agree on a bounded probe $B$ precisely when $e^{-i\eta H_\infty}B e^{i\eta H_\infty}=B$. Agreement for all probes and rapidities means that the late-cut unitaries commute with the probe algebra. A scalar $H_\infty$ on a common reducing sector of the charges gives one example when the probes preserve that sector. Starting from the full boost, invariance of every spectral projection of $H_\infty$ under $e^{i\eta H_B}$ for all $\eta$ gives strong commutation of $H_B$ and $H_\infty$. If the representation realizes the local charge $H_0$ as the joint spectral sum $H_B+H_\infty$ on its spectral domain, then $H_0$ and $H_\infty$ strongly commute, as in Appendix~\ref{app:lattice}. The recurrence in Eq.~\eqref{eq:boost-recurrence} requires the stated lattice spectrum of the self-adjoint physical generator $H_B$ and leaves the representation of the conjugate angle $\gamma$ open.
+
+\subsection{Relational dressing and boost covariance}\label{app:dress}
+
+Let $y$ label a generator at the corner, with initial point $p_S(y)$ and right null tangent $\ell_R(y)$. The relational map $\mathcal X_R(u,y)=\operatorname{Exp}^{g}_{p_S(y)}[u\ell_R(y)]$ is determined by the affinely parametrized geodesic equation and its corner data,
+\begin{equation}
+ \nabla_{\dot {\mathcal X_R}}\dot{\mathcal X_R}=0,\quad
+ \mathcal X_R(0,y)=p_S(y),\quad
+ \dot{\mathcal X_R}(0,y)=\ell_R(y),
+\end{equation}
+where the dot denotes differentiation with respect to $u$. We use this map on a patch where the congruence remains regular and the generator labels are unique. Parallel transport of a transverse frame from the corner, $\nabla_{\dot{\mathcal X_R}}E_A=0$, fixes the polarization labels used to smear the shear along each generator. Under a diffeomorphism $\phi$, adopt the pullback convention $g'=\phi^*g$ and transform the corner data as $p'_S=\phi^{-1}\circ p_S$ and $\ell'_R=(\phi^{-1})_*\ell_R$. The transported transverse frame transforms by the same differential, $E'_A=(\phi^{-1})_*E_A$. The curve $\phi^{-1}\circ\mathcal X_R$ solves the geodesic equation for $g'$ with these initial data, so uniqueness gives $\mathcal X'_R=\phi^{-1}\circ \mathcal X_R$. For any covariantly constructed tensor $T[g]$, the two pullbacks therefore satisfy
+\begin{equation}
+ ( \mathcal X_R')^*T[g']
+ =(\phi^{-1}\circ \mathcal X_R)^*(\phi^*T[g])
+ =\mathcal X_R^*T[g].
+\end{equation}
+In particular, the induced metric $q^{\rm dr}_{AB}=g(\partial_A \mathcal X_R,\partial_B \mathcal X_R)$ and its affine derivative have the same components at fixed relational labels $(u,y)$ under this simultaneous transformation.
+
+A uniform relative boost holds the metric, the corner embedding and the left frame fixed while rescaling the right null pair as $\ell_R\mapsto e^\eta\ell_R$ and $n_R\mapsto e^{-\eta}n_R$. The rescaled initial tangent gives $\mathcal X_R^{(\eta)}(u,y)=\mathcal X_R(e^\eta u,y)$. Since $\eta$ is constant across the cut, differentiating with respect to $y$ gives $q_{AB}^{(\eta)}(u,y)=q_{AB}^{\rm dr}(e^\eta u,y)$. Taking the trace and trace-free parts of one half of its affine derivative then yields
+\begin{equation}
+ \begin{aligned}
+ \theta^{(\eta)}(u,y)&=e^\eta\theta^{\rm dr}(e^\eta u,y),\\
+ \sigma_{AB}^{(\eta)}(u,y)&=e^\eta\sigma_{AB}^{\rm dr}(e^\eta u,y).
+ \end{aligned}
+\end{equation}
+Differentiating the second relation at zero rapidity gives the infinitesimal classical action $(1+u\partial_u)\sigma_{AB}^{\rm dr}(u,y)$. Both the finite transformation and its infinitesimal form follow directly from affine reparametrization of the dressed congruence and hold for the full classical metric on the regular patch. Let $f^{AB}(u,y)$ be a real test tensor with polarization components specified in the transported frame. Choose its support so that the initial and boosted packets both lie in the regular patch. Smearing the right shear with the corner area measure gives
+\begin{equation}
+ \mathcal X[f]=\int \dd u\,\dd A_0(y)\,
+             f^{AB}(u,y)\sigma_{AB}^{\rm dr}(u,y).
+\end{equation}
+The relative boost preserves the corner metric and hence its area measure $\dd A_0(y)$. The transverse labels also remain fixed along the reparametrized generators. Substituting the finite shear transformation and changing variables to $v=e^\eta u$ gives
+\begin{equation}
+ \begin{aligned}
+ \alpha_\eta( \mathcal X[f])^{\rm cl}
+ &=\int \dd u\,\dd A_0(y)\,f^{AB}(u,y)\,
+             e^\eta\sigma_{AB}^{\rm dr}(e^\eta u,y)\\
+ &=\int \dd v\,\dd A_0(y)\,f^{AB}(e^{-\eta}v,y)\,
+             \sigma_{AB}^{\rm dr}(v,y)\\
+ &=\mathcal X[f_\eta],
+ \end{aligned}
+\end{equation}
+where $f_\eta^{AB}(v,y)=f^{AB}(e^{-\eta}v,y)$. The factor carried by the shear is thus absorbed into the affine integration measure. In the free reference representation the right-mode generator $H_R$ acts on the linear shear by
+\begin{equation}
+ i[H_R,\widehat{\sigma}_{AB}^{\rm dr}(u,y)]
+ =(1+u\partial_u)\widehat{\sigma}_{AB}^{\rm dr}(u,y),
+\end{equation}
+understood after smearing on a common domain for the commutator. For the finite transformation, suppose the smeared shears have self-adjoint realizations and the boost unitary implements $e^{i\eta H_R}X[f]e^{-i\eta H_R}=X[f_\eta]$ as an equality of self-adjoint operators. Applying the spectral calculus to $W[f]=\exp(ijX[f])$ for real $j$ then gives
+\begin{equation}
+ e^{i\eta H_R}W[f]e^{-i\eta H_R}=W[f_\eta].
+\end{equation}
+
+\section{Thermal graviton correlations and finite wave packets}
+\label{app:thermal}
+
+\subsection{Thermal mode pairing and the two-sided shear kernel}
+
+A horizon mode of positive Killing frequency $\omega_{\rm K}$ has boost frequency $\nu=\omega_{\rm K}/\kappa$. In the thermal double state of one regulated pair \cite{Israel:1976ur,Unruh:1976db}, the left and right occupation numbers coincide, and successive amplitudes have ratio $q=e^{-\pi\nu}$. With the reflected polarization fixed by the corner frames, the cross contraction and the single-mode occupation are
+\begin{equation}
+ \begin{aligned}
+ \langle a_La_R\rangle &=\frac{q}{1-q^2}=\frac{1}{2\sinh(\pi\nu)},\\
+ n_\nu=\langle a_R^\dagger a_R\rangle &=\frac{q^2}{1-q^2}=\frac{1}{e^{2\pi\nu}-1}.
+ \end{aligned}
+\end{equation}
+where $q$ is the ratio between successive amplitudes in the thermal pair state, $n_\nu$ is the mean occupation number of a mode with boost frequency $\nu$, the cross contraction
+$\langle a_L a_R\rangle$ measures the correlation between the two members of
+the thermal pair. Taking the continuum limit of the free-field two-point distributions avoids introducing a trace-class density matrix for the Rindler wedge. For a scalar field in the vacuum, Bisognano and Wichmann identified wedge boosts with the modular flow of the wedge algebra \cite{Bisognano:1975ih}. Sewell derived the corresponding thermal equilibrium condition for fields restricted to regions bounded by horizons \cite{Sewell:1982zz}. Write $u_R=de^{x_R}$ and $u_L=de^{x_L}$ for the positive affine distances of the insertions at $u_R$ and $-u_L$. With the orientation of Sec.~\ref{sec:obstruction}, the currents $J_R=u_R\sigma(u_R)$ and $J_L=-u_L\sigma(-u_L)$ have mode expansions
+\begin{align}
+ J_R(x)&=\int_0^\infty\dd\nu\,\sqrt{c_2\nu}\,
+ \bigl(a_{\nu R}e^{-i\nu x}+a_{\nu R}^\dagger e^{i\nu x}\bigr),\\
+ J_L(x)&=\int_0^\infty\dd\nu\,\sqrt{c_2\nu}\,
+ \bigl(a_{\nu L}e^{i\nu x}+a_{\nu L}^\dagger e^{-i\nu x}\bigr).
+\end{align}
+The opposite phases reflect the mirror orientation of the left mode, and the factor $\sqrt{\nu}$ comes from the null derivative in the shear. With $[a_{\nu R},a_{\nu'R}^\dagger]=\delta(\nu-\nu')$ and the same normalization on the left, the two nonzero cross contractions are $\langle a_La_R\rangle$ and its conjugate. Their sum gives, for $s=x_R-x_L$,
+\begin{equation}
+ \begin{aligned}
+ G_J(s)&\equiv\langle J_L(x_L)J_R(x_R)\rangle_{\rm sc}\\
+ &=c_2\int_0^\infty\dd\nu\,
+       \frac{\nu\cos(\nu s)}{\sinh(\pi\nu)}
+   =\frac{c_2}{4}\sech^2(s/2).
+ \end{aligned}
+\end{equation}
+The last equality uses the Fourier identity for the continuum shear density in Eq.~\eqref{eq:p1}. Since $\sech^2(s/2)=4u_Lu_R/(u_L+u_R)^2$, division by the signed affine factor $-u_Lu_R$ recovers the shear kernel $G_\sigma(u_L,u_R)=-c_2/(u_L+u_R)^2$ of Eq.~\eqref{eq:shear}. The same-side current provides a thermal check on the reflected mode. At logarithmic separation $s$ its two-point function is
+\begin{equation}
+ W_R(s)=c_2\int_0^\infty\dd\nu\,\nu
+ \bigl[(1+n_\nu)e^{-i\nu s}+n_\nu e^{i\nu s}\bigr],
+\end{equation}
+with its real-axis value understood distributionally before smearing. At the midpoint of the thermal strip, $s\mapsto s-i\pi$, the two frequency coefficients become equal because
+\begin{equation}
+ (1+n_\nu)e^{-\pi\nu}
+ =n_\nu e^{\pi\nu}
+ =\frac{1}{2\sinh(\pi\nu)} .
+\end{equation}
+Thus $W_R(s-i\pi)=G_J(s)$ for the reflected free shear. In the variance of a real packet on one side, the two occupation factors instead enter as $1+2n_\nu=\coth(\pi\nu)$. These are the respective thermal weights in the cross-covariance and the single-packet variance derived below.
+
+\subsection{Matched wave packets and shear covariances}
+
+Let $f(u)$ be a nonzero real profile of compact support on the positive affine half-line, with the same profile on the reflected half. We include the left orientation in the reflected shear as in Sec.~\ref{sec:obstruction}. With the left packet fixed, the boosted cross-covariance is
+\begin{equation}
+ G_f(\eta)=c_2\int_0^\infty\!\dd u\int_0^\infty\!\dd v\,
+ f(u)f(v)\frac{e^\eta}{(u+e^\eta v)^2}.
+\end{equation}
+The dependence on the two affine distances becomes particularly simple in logarithmic coordinates, since
+\[
+ \frac{e^\eta}{(u+e^\eta v)^2}
+ =\frac{1}{4uv}\,
+ F_1\!\left(\eta+\ln\frac{v}{u}\right).
+\]
+Define the Fourier transform of the profile in the logarithmic coordinate, equivalently its Mellin transform on the affine half-line, by
+\[
+ M_f(\omega)=\int_0^\infty\frac{\dd u}{u}\,
+ f(u)e^{i\omega\ln(u/d)}.
+\]
+Inserting the spectral representation of $F_1$ from Eq.~\eqref{eq:p1}, the $u$ and $v$ integrals give $M_f^*$ and $M_f$, respectively. Thus the normalized correlation $F_f(\eta)=G_f(\eta)/G_f(0)$ has spectral density
+\begin{equation}\label{eq:mellin}
+ p_f(\omega)=
+ \frac{p_1(\omega)|M_f(\omega)|^2}
+      {\int_{-\infty}^{\infty}\dd\nu\,p_1(\nu)|M_f(\nu)|^2}.
+\end{equation}
+where $p_f(\omega)$ is nonnegative and it is normalized to be unity, meanwhile it gives the
+distribution of boost frequencies contained in the smeared shear packet. The normalized
+packet correlation can therefore be written as
+\begin{equation}
+F_f(\eta)=\int_{-\infty}^{\infty}
+d\omega\,p_f(\omega)e^{i\omega\eta}, 
+\end{equation}
+as for $|\widetilde g_w(\omega)|^2$, it selects the frequencies supported by the
+chosen packet profile. Changing the reference distance $d$ alters only the phase of $M_f$. Matched profiles give the nonnegative factor $|M_f|^2$ in Eq.~\eqref{eq:mellin}, while distinct real profiles give the generally complex product $M_L^*M_R$. For the compact packet used in Fig.~\ref{fig:witness}, the affine profile is $f(u)=g_w(\ln(u/d))$, with $g_w$ given in Eq.~\eqref{eq:profile}. Since $\dd u/u=\dd x$, its Mellin transform is the Fourier transform $\widetilde g_w(\nu)$ of the logarithmic profile. Setting $y=x/w$ and $z=\nu w$ gives
+\begin{equation}
+ \begin{aligned}
+ \widetilde g_w(\nu)
+ &=\tfrac12\int_{-1}^{1}\dd y\,(1+\cos\pi y)e^{izy}\\
+ &=\frac{\sin z}{z}
+   +\tfrac12\left[\frac{\sin(z+\pi)}{z+\pi}
+                 +\frac{\sin(z-\pi)}{z-\pi}\right]\\
+ &=\frac{\pi^2\sin z}{z(\pi^2-z^2)} .
+ \end{aligned}
+\end{equation}
+The transform is real and even. Its continuous values are $1$ at $z=0$ and $1/2$ at $z=\pm\pi$, and it falls off as $O(|z|^{-3})$ at large $|z|$. Smearing the paired currents on the two halves of the horizon multiplies their frequency kernel by $|\widetilde g_w(\nu)|^2$. A relative boost translates the right packet center by $\eta$ in the logarithmic coordinate, so the two conjugate cross contractions give the cross-covariance
+\begin{equation}\label{eq:gwnum}
+ G_w(\eta)=c_2\int_0^\infty\dd\nu\,
+ \frac{\nu|\widetilde g_w(\nu)|^2}{\sinh(\pi\nu)}
+ \cos(\nu\eta).
+\end{equation}
+For the variance of a single packet, both insertions have the same center. The two oscillator orderings carry weights $1+n_\nu$ and $n_\nu$, giving the common variance on either side,
+\begin{equation}\label{eq:vwnum}
+ V_w=c_2\int_0^\infty\dd\nu\,
+ \nu|\widetilde g_w(\nu)|^2\coth(\pi\nu).
+\end{equation}
+At $\nu=0$, the frequency kernels $\nu/\sinh(\pi\nu)$ and $\nu\coth(\pi\nu)$ both tend to $1/\pi$. At large $\nu$, the squared packet transform makes the variance integrand $O(\nu^{-5})$, while the cross-covariance integrand has an additional exponential suppression. Both quantities are therefore finite for every $w>0$. At zero rapidity the integrand in Eq.~\eqref{eq:gwnum} is nonnegative and is strictly positive near $\nu=0$, since $\widetilde g_w(0)=1$. Thus $G_w(0)>0$, while comparison with the variance kernel in Eq.~\eqref{eq:vwnum} gives $G_w(0)\leq V_w$. The single-packet variance sets the strength $j^2V_w=1$ of the sine probe. Its change under a relative boost is then determined by the cross-covariance through the ratios $G_w(0)/V_w$ and $G_w(\eta)/V_w$, in which the common shear normalization $c_2$ cancels.
+
+\subsection{The bounded sine probe and its mirror spectrum}
+
+In the free-graviton reference state, the smeared shears $X_L$ and $X_R(\eta)=\alpha_\eta(X_R)$ are commuting, centered Gaussian observables. With the variance and cross-covariance of Eqs.~\eqref{eq:vwnum} and \eqref{eq:gwnum}, their joint characteristic function is
+\begin{equation}
+ \left\langle e^{i[aX_L+bX_R(\eta)]}\right\rangle_{\rm sc}
+ =\exp\!\left[-\tfrac12(a^2+b^2)V_w-abG_w(\eta)\right].
+\end{equation}
+The product of sines in $O_\eta$ is one half of the difference between the cosines of $j[X_L-X_R(\eta)]$ and $j[X_L+X_R(\eta)]$. Evaluating these two expectations gives the equal-strength case of Ref.~\cite{Chandrasekaran:2026uzk},
+\begin{equation}
+ \langle O_\eta\rangle_{\rm sc}
+ =e^{-j^2V_w}\sinh\!\bigl(j^2G_w(\eta)\bigr).
+\end{equation}
+With $j^2V_w=1$, the difference between the readings at zero rapidity and at $T$ is therefore
+\begin{equation}
+ D_w(T)=e^{-1}\left[
+ \sinh\!\left(\frac{G_w(0)}{V_w}\right)
+ -\sinh\!\left(\frac{G_w(T)}{V_w}\right)\right].
+\end{equation}
+At $w=1$ and $T=2\pi$, the packet integrals give $G_1(0)/c_2\simeq0.23533976$, $G_1(2\pi)/c_2\simeq0.00211484$, and $V_1/c_2\simeq3.5287277$, yielding the endpoint drop $D_1(2\pi)\simeq0.02433252$ shown in Fig.~\ref{fig:witness}. The finite width also enters through the single-packet variance. As $w$ tends to zero, $\widetilde g_w(\nu)$ tends to unity at each fixed frequency, and the limiting variance integral diverges at high frequency. At finite width, the smeared shear defines the self-adjoint operator to which we apply the bounded sine function. The correlation of the single-sided seed $\sin(jX_R)$ with its reflected insertion, normalized by its value at zero rapidity, gives the return amplitude $F_{\sin}$. With $F_f(\eta)=G_w(\eta)/G_w(0)$ and $\lambda=j^2G_w(0)>0$, it takes the form
+\begin{equation}
+ F_{\sin}(\eta)
+ =\frac{\langle O_\eta\rangle_{\rm sc}}{\langle O_0\rangle_{\rm sc}}
+ =\frac{\sinh[\lambda F_f(\eta)]}{\sinh\lambda}.
+\end{equation}
+Since $F_f$ is the characteristic function of the packet density $p_f$ in Eq.~\eqref{eq:mellin}, each power $F_f^m$ is the characteristic function of the $m$-fold convolution $p_f^{*m}$. Expanding the hyperbolic sine therefore gives
+\begin{equation}\label{eq:sine-spectrum}
+ p_{\sin}(\omega)
+ =\frac{1}{\sinh\lambda}\sum_{r=0}^{\infty}
+   \frac{\lambda^{2r+1}}{(2r+1)!}\,
+   p_f^{*(2r+1)}(\omega).
+\end{equation}
+Each convolution has unit integral, and its coefficient is positive. The coefficients sum to one, so the series defines a normalized positive spectral density. Even in the Gaussian free-graviton state, the nonlinear measurement function $\sin(jX)$ mixes the odd convolution powers of the linear shear spectrum. Its Krylov chain therefore need not have the simple $SU(1,1)$ form of the continuum linear shear.
+
+\section{Spectral constraints on relative boost dynamics}
+\label{app:lattice}
+
+\subsection{Endpoint area spectra and the full boost charge}
+
+Let the endpoint areas $\widehat A_0$ and $\widehat A_\infty$ be positive self-adjoint operators whose spectral projections commute. Suppose their spectra lie in $a_0+\Delta A\,\mathbb Z$ and $a_\infty+\Delta A\,\mathbb Z$, respectively, with $\Delta A>0$. On a joint spectral subspace with endpoint values $a_0+n\Delta A$ and $a_\infty+m\Delta A$, their difference acts by multiplication by $a_0-a_\infty+(n-m)\Delta A$. The joint spectral calculus therefore gives
+\begin{equation}
+ \operatorname{spec}(\widehat A_0-\widehat A_\infty)
+ \subset (a_0-a_\infty)+\Delta A\,\mathbb Z .
+\end{equation}
+For the full charge $H_B=(\widehat A_0-\widehat A_\infty)/(8\pi\ell_P^2)$, the corresponding lattice unit is $\delta=\Delta A/(8\pi\ell_P^2)$. The offset contributes a common phase at $T=2\pi/\delta$, and hence cancels from the boost action in Eq.~\eqref{eq:boost-recurrence}. The same argument covers commensurate endpoint spacings by taking $\Delta A$ to be a common lattice unit. The role of the joint spectrum is apparent in the two-dimensional example
+\begin{equation}
+ \widehat A_0=\frac{\Delta A}{2}(\mathbf 1+\sigma_z),
+ \qquad
+ \widehat A_\infty=\frac{\Delta A}{2}(\mathbf 1+\sigma_x),
+\end{equation}
+where $\sigma_z$ and $\sigma_x$ are Pauli matrices. Each area has spectrum $\{0,\Delta A\}$. Their difference is $(\Delta A/2)(\sigma_z-\sigma_x)$, with eigenvalues $\pm\Delta A/\sqrt{2}$, since $(\sigma_z-\sigma_x)^2=2\mathbf 1$ and the difference is traceless. The two eigenvalues of $H_B$ are therefore separated by $\sqrt{2}\,\delta$. At the rapidity $T=2\pi/\delta$ inferred from the endpoint spacing, the relative phase is $e^{i2\pi\sqrt{2}}\ne1$. The full boost does have a common recurrence at $2\pi/(\sqrt{2}\,\delta)$, set by its own spectral gap. The endpoint spectra alone therefore do not guarantee a return at $2\pi/\delta$.
+
+\subsection{Stability under bounded perturbations}
+
+Let $H_B=H_{\rm lat}+E$, where $H_{\rm lat}$ is self-adjoint with spectrum contained in $h_*+\delta\mathbb Z$ and $E$ is bounded and self-adjoint. Write $U(t)=e^{itH_B}$ and $V(t)=e^{itH_{\rm lat}}$, and set $T=2\pi/\delta$. Since $E$ is bounded, the two generators have the same domain. For a vector in this domain, differentiating $U(T-t)V(t)$ gives $-iU(T-t)EV(t)$. Integration from $0$ to $T$ therefore yields
+\begin{equation}
+ U(T)-V(T)=i\int_0^T\dd t\,U(T-t)EV(t).
+\end{equation}
+By unitarity, the integrand acting on a vector $\psi$ has norm at most $\|E\|\,\|\psi\|$. The identity therefore extends by density to the full Hilbert space and yields $\|U(T)-V(T)\|\leq |T|\,\|E\|$. At the reference recurrence rapidity, $V(T)=e^{iTh_*}\mathbf 1$. For a bounded right insertion $B$, write $U=U(T)$ and $V=V(T)$. Subtracting the two adjoint actions gives
+\begin{equation}
+ UBU^\dagger-VBV^\dagger
+ =(U-V)BU^\dagger+VB(U^\dagger-V^\dagger).
+\end{equation}
+Since $VBV^\dagger=B$, the two terms give $\|\alpha_T(B)-B\|\leq 2|T|\,\|B\|\,\|E\|$. For insertions $A$ and $B$ of norm at most one, with $A$ and the quantum state held fixed, the endpoint expectations satisfy
+\[
+ \left|\langle A\alpha_T(B)\rangle_Q-\langle AB\rangle_Q\right|
+ \leq 2|T|\,\|E\|.
+\]
+Applying this estimate to the sine insertions of Sec.~\ref{sec:obstruction} gives
+\begin{equation}
+ \begin{aligned}
+ D_w(T)
+ &\leq \epsilon_0+
+ \bigl|\langle O_T\rangle_Q-\langle O_0\rangle_Q\bigr|
+ +\epsilon_T\\
+ &\leq \epsilon_0+\epsilon_T+2|T|\,\|E\|.
+ \end{aligned}
+\end{equation}
+For any real $c$, the same physical generator admits the decomposition $H_B=(H_{\rm lat}+c\mathbf 1)+(E-c\mathbf 1)$. The shift changes the phase of the reference unitary at $T$ while preserving its adjoint action. Applying the estimate to each such decomposition gives
+\begin{equation}
+ \inf_{c\in\mathbb R}\|E-c\mathbf 1\|
+ \geq \frac{\max\{0,D_w(T)-\epsilon_0-\epsilon_T\}}{2|T|}.
+\end{equation}
+The derivation allows $E$ to mix eigenspaces of $H_{\rm lat}$.
+
+\subsection{Finite rapidity windows and deviations from a spectral lattice}
+
+Let $F_Q$ be a normalized correlation with $F_Q(0)=1$ and a period $T>0$. Suppose that a uniform error bound is available on a rapidity window of half-width $L>0$,
+\begin{equation}
+ \sup_{|\eta|\leq L}
+ \bigl|F_Q(\eta)-F_1(\eta)\bigr|\leq\epsilon,
+ \qquad F_1(\eta)=\sech^2(\eta/2).
+\end{equation}
+If $T\leq L$, take $n=\lfloor L/T\rfloor$. The return at $nT$ lies in the outer half of the positive rapidity interval, since $L/2\leq nT\leq L$. Periodicity gives $F_Q(nT)=1$, whereas $F_1$ decreases with positive rapidity. At this return the error must therefore satisfy
+\begin{equation}
+ \epsilon\geq 1-F_1(nT)\geq\tanh^2(L/4).
+\end{equation}
+Thus an error below $\tanh^2(L/4)$ requires $T>L$. A period longer than $L$ can still be tested if two rapidities separated by $T$ lie in the window. For $L<T\leq2L$, the points $L$ and $L-T$ have the same quantum correlation. Comparing the semiclassical value at each point with this common value, and using the evenness of $F_1$, gives
+\begin{equation}
+ F_1(T-L)-F_1(L)\leq 2\epsilon .
+\end{equation}
+When $F_1(L)+2\epsilon<1$, inversion on the positive rapidity axis yields
+\begin{equation}
+ T\geq T_{\min}
+ =L+2\operatorname{arcosh}\!\left[
+       \frac{1}{\sqrt{F_1(L)+2\epsilon}}\right].
+\end{equation}
+Since $T_{\min}\leq2L$, periods longer than $2L$ already satisfy this bound. For the local corner charge, the two conditions $\epsilon<\tanh^2(L/4)$ and $F_1(L)+2\epsilon<1$ therefore imply the necessary area-spacing bound
+\begin{equation}
+ \Delta A\leq\frac{16\pi^2\ell_P^2}{T_{\min}} .
+\end{equation}
+
+More generally, any two points in the window separated by an integer multiple of $T$ must have semiclassical values differing by at most $2\epsilon$. Maximizing this difference over the available pairs can sharpen the test for a proposed period. A correlation measured at a single rapidity can constrain how closely the accessible transition frequencies cluster around a proposed lattice. Let $\mu_B$ be the normalized positive spectral measure of the seed $B$, and it assigns a positive weight to each transition frequency that can be reached by $B$. The function $r(\omega)$ measures the distance of a transition frequency from
+the nearest point of the spectral lattice in terms of the lattice spacing. Thus, $r(\omega)=0$ means that the transition lies exactly on the lattice. Then , we choose a trial spacing $\delta>0$, and set $T=2\pi/\delta$. For each frequency define its distance from the nearest lattice point in units of $\delta$ by $ r(\omega)=\operatorname{dist}(\omega/\delta,\mathbb Z),\quad 0\leq r(\omega)\leq\tfrac12 $. At the test rapidity, the real part of the return amplitude is $\operatorname{Re}F_B(T)=\langle\cos(2\pi r)\rangle_{\mu_B}$. The function $g(x)=\cos(2\pi\sqrt{x})$ is convex on $0\leq x\leq1/4$. Indeed, for $y=2\pi\sqrt{x}>0$, the sign of $g''(x)$ is that of $\sin y-y\cos y$, which vanishes at zero and has derivative $y\sin y\geq0$ on $[0,\pi]$. Applying Jensen's inequality to $x=r^2$ gives
+\begin{equation}
+ \operatorname{Re}F_B(T)
+ \geq \cos\!\left(2\pi\sqrt{\langle r^2\rangle_{\mu_B}}\right).
+\end{equation}
+If $|F_B(T)-F_1(T)|\leq\epsilon$ and $F_1(T)+\epsilon<1$, inversion on this branch yields
+\begin{equation}\label{eq:rms}
+ \sqrt{\langle r^2\rangle_{\mu_B}}
+ \geq \frac{1}{2\pi}\arccos\!\bigl(F_1(T)+\epsilon\bigr).
+\end{equation}
+The same endpoint comparison also bounds the spectral weight within a prescribed distance of the lattice. For $0\leq r_0<1/2$, let $p(r_0)=\mu_B\{\omega:r(\omega)\leq r_0\}$. On this set the cosine is at least $\cos(2\pi r_0)$, and on its complement it is at least $-1$. Hence
+\begin{equation}\label{eq:weight}
+ p(r_0)\leq \min\!\left\{1,\,
+ \frac{1+F_1(T)+\epsilon}{1+\cos(2\pi r_0)}\right\}.
+\end{equation}
+For exact matching to the linear shear reference at $T=2\pi$, Eq.~\eqref{eq:rms} gives a root-mean-square distance of at least $0.2488$ in lattice units. Under the same matching condition, Eq.~\eqref{eq:weight} allows at most $55.7\%$ of the transition weight within $0.1$ lattice units of a grid point. For a bounded sine seed, the endpoint comparison uses its own normalized reference correlation $F_{\sin}(T)$ from Appendix~\ref{app:thermal}. For a finite cyclic Krylov space of dimension $D_K$, the same distance controls the complexity near a return. Set $Z=e^{iT\omega}$, so that $\langle Z\rangle_{\mu_B}=F_B(T)$. The mean minimizes the squared distance to a complex constant, giving
+\begin{align}
+ 1-|F_B(T)|^2
+ &=\min_{z\in\mathbb C}\langle|Z-z|^2\rangle_{\mu_B}
+ \nonumber\\
+ &\leq\langle|Z-1|^2\rangle_{\mu_B}
+ =4\langle\sin^2(\pi r)\rangle_{\mu_B}
+ \nonumber\\
+ &\leq4\pi^2\langle r^2\rangle_{\mu_B}.
+\end{align}
+Combining this estimate with Eq.~\eqref{eq:ckbound} yields
+\begin{equation}
+ C_K(T)\leq4\pi^2(D_K-1)\langle r^2\rangle_{\mu_B}.
+\end{equation}
+This equation gives an upper bound on the Krylov complexity at the test rapidity. At fixed $D_K$, a small mean-square distance therefore limits how far the operator can spread along its Krylov chain at the test rapidity.
+
+\section{Mirror correlations and the analytic Krylov solution}
+\label{app:mirror}
+
+\subsection{Canonical mirrors and accessible boost transitions}
+
+Consider a finite-dimensional regulator with a self-adjoint boost generator $H_B$ and a faithful density matrix $\rho$ satisfying $[H_B,\rho]=0$. In a common eigenbasis, write $H_B|i\rangle=h_i|i\rangle$ and $\rho|i\rangle=p_i|i\rangle$. The operator inner product of Sec.~\ref{sec:krylov} takes the form
+\begin{equation}
+ \begin{aligned}
+ (X|Y)_\rho
+ &=\operatorname{Tr}\!\left(\rho^{1/2}X^\dagger\rho^{1/2}Y\right)\\
+ &=\sum_{ij}\sqrt{p_i p_j}\,X_{ij}^*Y_{ij}.
+ \end{aligned}
+\end{equation}
+The commutator $\mathcal L_B X=[H_B,X]$ multiplies $X_{ij}$ by the real frequency $h_i-h_j$, so $\mathcal L_B$ is self-adjoint in this inner product. If $\rho$ has a kernel, we compress the operators to its boost-invariant support. In infinite dimension, $\mathcal L_B$ acts in the spectral representation as a self-adjoint multiplication operator on its natural domain. Purifying $\rho$ on a conjugate copy of the Hilbert space \cite{Dutta:2019gen}  gives a two-sided representation of the inner product, with purified state
+\begin{equation}
+ |\Omega_\rho\rangle
+ =\sum_i\sqrt{p_i}\,|i\rangle_L|\bar i\rangle_R .
+\end{equation}
+The purified state itself can serve as the seed for a study of state spreading \cite{Das:2024zuu}. By purifying a mixed quantum state into a pure state on a doubled Hilbert space, one introduces an auxiliary second copy solely as a mathematical device to rewrite the operator inner product as a two-sided correlation, without introducing any additional physical horizon. In this auxiliary copy, the canonical mirror $\bar{B}$ is defined via the complex-conjugate matrix elements of $B$. For operator spreading we take a nonzero Hermitian seed $B$, whose canonical mirror $\bar B$ has entries $B_{ij}^*$ in the conjugate basis. A boost on the right copy then gives
+\begin{equation}
+ \begin{aligned}
+ G_B(\eta)
+ &=\langle\Omega_\rho|B\otimes
+   (e^{i\eta\bar H_B}\bar B e^{-i\eta\bar H_B})
+   |\Omega_\rho\rangle\\
+ &=\sum_{ij}\sqrt{p_i p_j}\,|B_{ij}|^2 e^{i\eta(h_i-h_j)}\\
+ &=(B|e^{i\eta\mathcal L_B}B)_\rho .
+ \end{aligned}
+\end{equation}
+At zero rapidity this expression equals $(B|B)_\rho$, so division by $G_B(0)$ gives the normalized weights in Eq.~\eqref{eq:spectrum}. Hermiticity pairs the transition $i\to j$ with its reverse at equal weight, making the normalized return amplitude real and even. For the free horizon shear, the thermal mode calculation in Appendix~\ref{app:thermal} identifies the reflected physical insertion with the canonical mirror used in this identity. The two charge operators that represent the commutator can be seen explicitly through the isometry
+\begin{equation}
+ \mathcal V(X)=\sum_{ij}(p_i p_j)^{1/4}X_{ij}
+                 |i\rangle_L|\bar j\rangle_R .
+\end{equation}
+Its Hilbert-space inner product reproduces $(X|Y)_\rho$, and multiplication of each component by $h_i-h_j$ gives
+\begin{equation}
+ \mathcal V(\mathcal L_B X)
+ =(H_B\otimes\mathbf 1-\mathbf 1\otimes\bar H_B)\mathcal V(X).
+\end{equation}
+The two copies carry the row and column indices of $X$, with the column index in the conjugate representation. The local corner construction uses the same bifurcation-area charge in both copies. For the full half-sided boost, each copy already carries the endpoint difference $(\widehat A_0-\widehat A_\infty)/(8\pi\ell_P^2)$. A finite-dimensional area ensemble illustrates how the mirror construction depends on the choice of state. For the local corner charge $H_0=\widehat A_0/(8\pi\ell_P^2)$, take $\rho=Z^{-1}\exp[-\widehat A_0/(4\ell_P^2)]$ as in Ref.~\cite{Chandrasekaran:2026uzk}. Its modular Hamiltonian is $-\log\rho=2\pi H_0+(\log Z)\mathbf 1$. Filtering $\rho$ by a function of $\widehat A_0$ preserves commutation with $H_0$, so the weighted inner product and mirror construction apply on the support of the filtered state. Its modular Hamiltonian need not be affine in $H_0$. Krylov evolution under a modular Hamiltonian has been studied for both states and operators \cite{Caputa:2023vyr}, including a boundary construction that probes the central area contribution in an entanglement wedge \cite{Vardian:2026yar}. For the full half-sided charge, the remote area already enters the first Lanczos step. Take a Hermitian seed with $\|B\|_\rho=1$ and a reference state commuting with both endpoint areas. The symmetry of the transition weights gives $a_0=0$, so $b_1^2=\|\mathcal L_B B\|_\rho^2$. Writing $X=[\widehat A_0,B]$ and $Y=[\widehat A_\infty,B]$ gives
+\begin{equation}
+ b_1^2=\frac{\|X\|_\rho^2+\|Y\|_\rho^2
+       -2\operatorname{Re}(X|Y)_\rho}{64\pi^2\ell_P^4}.
+\end{equation}
+The cross term allows the remote contribution to enhance or suppress the first coefficient relative to its local-charge value. When $Y=0$, the local and full charges give the same first Lanczos step. Their recursions agree at every order if $\widehat A_\infty$ commutes with each operator in the cyclic space generated from $B$ by the local boost commutator.
+
+\subsection{Continuum spectral densities and moments}
+
+The linear shear and quadratic focusing correlations have the common form $F_k(\eta)=\sech^{2k}(\eta/2)$, with $k=1$ and $k=2$, respectively. For $k>0$, the substitution $z=e^\eta$ turns the inverse Fourier transform into a beta integral:
+\begin{equation}
+ \begin{aligned}
+ p_k(\omega)
+ &=\frac{1}{2\pi}\int_{-\infty}^{\infty}
+      F_k(\eta)e^{-i\omega\eta}\,\dd\eta\\
+ &=\frac{4^k}{2\pi}\int_0^\infty
+      \frac{z^{k-i\omega-1}}{(1+z)^{2k}}\,\dd z\\
+ &=\frac{2^{2k-1}}{\pi\Gamma(2k)}
+      \left|\Gamma(k+i\omega)\right|^2 .
+ \end{aligned}
+\end{equation}
+This density is positive and integrates to $F_k(0)=1$. Using $|\Gamma(1+i\omega)|^2=\pi\omega/\sinh(\pi\omega)$ and the gamma recurrence gives
+\begin{equation}
+ p_1(\omega)=\frac{2\omega}{\sinh(\pi\omega)},\qquad
+ p_2(\omega)=\tfrac23(1+\omega^2)p_1(\omega),
+\end{equation}
+with the values at $\omega=0$ understood by continuity. When the local area charge generates the boost, a transition of frequency $\omega$ carries the signed area difference $a=8\pi\ell_P^2\omega$. Changing variables in $p_1(\omega)\,\dd\omega$ gives the density of area differences sampled by the shear,
+\begin{equation}
+ p_A(a)=\frac{2a}{(8\pi\ell_P^2)^2\sinh[a/(8\ell_P^2)]}.
+\end{equation}
+The shear density $p_1$ is even, so all its odd moments vanish. For $\omega>0$, expanding $1/\sinh(\pi\omega)$ in decaying exponentials gives the even moments
+\begin{equation}
+ \begin{aligned}
+ \mu_{2n}
+ &=4\int_0^\infty
+      \frac{\omega^{2n+1}}{\sinh(\pi\omega)}\,\dd\omega\\
+ &=\frac{8(2n+1)!}{\pi^{2n+2}}
+      \sum_{j=0}^{\infty}\frac{1}{(2j+1)^{2n+2}}\\
+ &=\frac{8(2n+1)!}{\pi^{2n+2}}
+      \bigl(1-2^{-2n-2}\bigr)\zeta(2n+2).
+ \end{aligned}
+\end{equation}
+Defined as averages of powers of the boost frequency against the density $p_1(\omega)$, the spectral moments encode the frequency distribution of the initial shear operator and fix the Lanczos coefficients via orthogonalization. In particular, $\mu_0=1$, $\mu_2=1/2$, $\mu_4=1$, $\mu_6=17/4$, and $\mu_8=31$. Differentiation of the return amplitude gives the same values through $\mu_{2n}=(-1)^nF_1^{(2n)}(0)$. In $L^2(p_1\,\dd\omega)$ the generator acts by multiplication by $\omega$. The normalized seed is $P_0=1$, and parity gives $a_n=0$.
+Starting from $P_0$, three Lanczos steps using $\mu_2$, $\mu_4$, and $\mu_6$ give $b_1^2=1/2$, $b_2^2=3/2$, and $b_3^2=3$. The weight $p_k$ belongs to the Meixner--Pollaczek family at angle $\pi/2$. The next subsection derives the full sequence from the $SU(1,1)$ representation and identifies its spectral measure from its return amplitude.
+
+\subsection{The full Krylov chain and its complexity}
+
+In the positive discrete-series representation of $\mathfrak{su}(1,1)$ with lowest weight $k>0$, the generators act on the orthonormal basis $\{|n\rangle:n\geq0\}$ as follows:
+\begin{align}
+ K_0|n\rangle &=(n+k)|n\rangle,\\
+ K_+|n\rangle &=\sqrt{(n+1)(n+2k)}\,|n+1\rangle,\\
+ K_-|n\rangle &=\sqrt{n(n+2k-1)}\,|n-1\rangle,
+\end{align}
+with $K_-|0\rangle=0$. They satisfy $[K_0,K_\pm]=\pm K_\pm$ and $[K_+,K_-]=-2K_0$. The symmetric operator $L=(K_++K_-)/2$ is tridiagonal on the finite span of these vectors, with coefficients
+\begin{equation}
+ a_n^{(k)}=0,\qquad b_n^{(k)}=\tfrac12\sqrt{n(n+2k-1)},\quad n\geq1 .
+\end{equation}  
+where $b_n^{(k)}$ describe the coupling between neighboring states of the Krylov chain.
+Since $b_n^{(k)}\sim n/2$, the series $\sum_{n\geq1}b_n^{(-1)}$ diverges. Carleman's criterion therefore gives a unique self-adjoint closure of this Jacobi operator \cite{Simon B.1998ffr}. Moreover, every $b_n^{(k)}$ is positive for $n\geq1$, so successive powers of $L$ acting on $|0\rangle$ generate the full chain. The $SU(1,1)$ coherent-state expansion of $e^{i\eta L}|0\rangle$ in the lowest-weight representation \cite{Perelomov1972} gives
+\begin{equation}
+ \varphi_n^{(k)}(\eta)
+ =i^n\sqrt{\frac{\Gamma(n+2k)}{n!\,\Gamma(2k)}}\,
+   \sech^{2k}(\eta/2)\tanh^n(\eta/2).
+\end{equation}
+In particular, $\langle0|e^{i\eta L}|0\rangle=\sech^{2k}(\eta/2)=F_k(\eta)$ for every real $\eta$. Uniqueness of the Fourier transform of a finite measure identifies the spectral measure of this cyclic state with $p_k(\omega)\,\dd\omega$ from the preceding subsection. The Jacobi recursion therefore gives the Lanczos coefficients of the continuum reference at every order. With $x=\tanh^2(\eta/2)$, the probabilities $|\varphi_n^{(k)}|^2$ follow a negative binomial distribution with parameters $2k$ and success probability $1-x$. Its mean gives
+
+\begin{equation}
+ C_K^{(k)}(\eta)=\frac{2kx}{1-x}=2k\sinh^2(\eta/2).
+\end{equation}
+For the continuum shear ($k=1$), this gives the identity $C_K^{\rm shear}(\eta)=2[F_1(\eta)^{-1}-1]$. The local quadratic focusing probe ($k=2$) has twice the shear complexity. The same discrete-series chain admits a bulk scalar realization in an $\mathrm{AdS}_2$ black hole \cite{Jeong:2026iac}. A single Rindler pair gives a related $SU(1,1)$ realization of state spreading under a Bogoliubov transformation  \cite{Ma:2026ksc}. For a measure supported on $q$ distinct frequencies with positive weights, the first $q$ Krylov vectors before orthogonalization correspond to $1,\omega,\ldots,\omega^{q-1}$. Their values on the support form an invertible Vandermonde matrix, so they span the cyclic space and $D_K=q$, with $b_q=0$. Several transitions at the same frequency contribute to a single spectral weight. The physical Hilbert space can consequently be much larger than the cyclic space explored by the seed.
+
+\section{Horizon focusing and the quadratic shear probe}
+\label{app:focusing}
+
+\subsection{Area change and radiative boost energy}
+
+Let $u$ be the affine parameter along the horizon generators, with $u=0$ at the bifurcation surface. In four-dimensional vacuum gravity, the Raychaudhuri equation for this hypersurface-orthogonal congruence reads  \cite{Raychaudhuri:1953yv} $ \partial_u\theta=-\tfrac12\theta^2$. Both the expansion and the shear vanish on the stationary background, and the odd-parity perturbation has $\theta^{(1)}=0$. The first nonzero source for the expansion is therefore quadratic in the first-order shear,
+\begin{equation}
+\partial_u\theta^{(2)}=-\sigma_{AB}^{(1)}\sigma_{(1)}^{AB}.
+ \end{equation}
+Using $\partial_u\sqrt q=\sqrt q\,\theta$ and integrating over the horizon cut gives
+\begin{equation}
+ \partial_u^2 A^{(2)}(u)=-S(u),\qquad
+ S(u)=\int_{S_u}\dd A^{(0)}\,\sigma_{AB}^{(1)}\sigma_{(1)}^{AB},
+ \end{equation}
+where the background cut metric raises the indices. For the single quadrupole normalized in Appendix~\ref{app:geometry}, the angular integral gives $S(u)=\sigma(u)^2$. If the perturbation settles at late affine time, then $\partial_u A^{(2)}\to0$ as $u\to\infty$. Integrating back from the late cut gives
+\begin{equation}
+ \partial_u A^{(2)}(u)=\int_u^\infty S(v)\,\dd v .
+\end{equation}
+The classical flux $S$ is nonnegative. For finite weighted flux, integration along the horizon gives the finite area increase in Eq.~\eqref{eq:flux},
+\begin{equation}
+ A_\infty^{(2)}-A_0^{(2)}
+ =\int_0^\infty\dd u\int_u^\infty\dd v\,S(v)
+ =\int_0^\infty\dd v\,vS(v).
+\end{equation}
+For flux on the cut at affine parameter $v$, the integration over $0\leq u\leq v$ supplies the factor of $v$. The first law relates changes in mass and horizon area between neighboring stationary solutions \cite{Bardeen:1973gs}. The affine weighting above appears in its physical-process derivation for bifurcate Killing horizons \cite{Amsel:2007mh}. With the shear normalization fixed by the gravitational symplectic form, the quadratic radiative boost energy is
+\begin{equation}
+ \frac{K_{\rm rad}}{\hbar}
+ =\frac{1}{8\pi\ell_P^2}\int_0^\infty\dd u\,uS(u).
+\end{equation}
+By Eq.~\eqref{eq:flux}, the radiative area change obeys
+\begin{equation}
+ \frac{A_0^{(2)}-A_\infty^{(2)}}{8\pi\ell_P^2}
+ =-\frac{K_{\rm rad}}{\hbar}.
+\end{equation}
+This is the radiative contribution to the \emph{value} of the oriented endpoint charge in Eq.~\eqref{eq:fullcharge}. Its action on gravitationally dressed insertions also involves their corner data. The shear contribution to the flux of gravitational canonical energy provides a related second-order area balance \cite{Hollands:2012sf}. For the free right current $J_R(x)=u\sigma(u)$, $x=\ln(u/d)$, the sign of the generator follows directly from the mode expansion in Appendix~\ref{app:thermal}. With the reference energy subtracted,
+\begin{equation}
+ H_R=\frac{K_{\rm rad}}{\hbar}
+ =\int_0^\infty\dd\nu\,\nu\,a_{\nu R}^\dagger a_{\nu R}.
+\end{equation}
+The annihilation term carries $e^{-i\nu x}$, so $[H_R,a_{\nu R}]=-\nu a_{\nu R}$ gives $i[H_R,J_R(x)]=\partial_xJ_R(x)$. Thus conjugation by $e^{i\eta H_R}$ sends $x$ to $x+\eta$. Using the signed area contribution $-K_{\rm rad}/\hbar$ alone as a generator on these same oscillators would send $x$ to $x-\eta$. Identifying the full gravitational charge with a generator on the reference algebra requires matching its action on the dressed shear. The one-particle spectrum of $H_R$ is nonnegative and continuous in the infinite characteristic limit. Strongly commuting endpoint areas with a common lattice spacing give an exact area difference with lattice spectrum (Appendix~\ref{app:lattice}). Section~\ref{sec:obstruction} tests the observable consequence of this spacing by comparing the endpoint readings of a bounded probe.
+
+For the normalized quadrupole the local flux is $S(u)=\sigma(u)^2$. Its free-field counterpart $Q(u)={:}\sigma^2(u){:}$ is normal ordered in the reference state and then smeared over the packet. Wick contraction \cite{Wick:1950ee} gives the separated-point correlation used in Sec.~\ref{sec:krylov}. Narrowing the packets after smearing $Q$ yields $F_2=\sech^4(\eta/2)$ and hence the $k=2$ amplitudes of Appendix~\ref{app:mirror}.
+
+\subsection{Focusing cost of recurrence in a small causal diamond}
+
+In a small causal diamond, let $O_\alpha$ denote the product of the two bounded sine insertions at relative rapidity $\alpha$. For a state $Q$, define the discrepancy in the change between endpoints by
+\begin{equation}
+ \Delta_{\rm end}=\left|\langle O_T-O_0\rangle_Q-
+                       \langle O_T-O_0\rangle_{\rm sc}\right|.
+\end{equation}
+where $O_\alpha$ is the bounded sine probe evaluated at relative rapidity $\alpha$, 
+the quantity $\Delta_{\rm end}$ measures the difference between the quantum and semiclassical changes of this probe between the two endpoints. At exact recurrence the quantum change vanishes, so $\Delta_{\rm end}=D$, where $D=|\langle O_T-O_0\rangle_{\rm sc}|$ is the magnitude of the semiclassical change for the packets in this diamond.
+
+Let $\sigma_\perp$ be the transversely smeared shear with free two-point coefficient $c_f$, and let $g(u)=g_0(u/B)$ equal one on both packets at both endpoints. At fixed $T$ and fixed dimensionless profiles $\sqrt{c_f}\,j_Lp_L$ and $\sqrt{c_f}\,j_Rp_{R,0}$ as functions of $u/d$, the focusing bound of Ref.~\cite{Chandrasekaran:2026uzk} gives
+\begin{equation}\label{eq:local-focusing-bound}
+ \int\dd u\,g(u)^2\langle{:}\sigma_\perp^2(u){:}\rangle_Q
+ \geq c_1\,\frac{c_fD^2}{d}-c_2'\,\frac{c_f}{B}.
+\end{equation}
+where $\sigma_\perp$ is the shear smeared along the transverse directions for the
+horizon cut, $c_f$ fixes the normalization, $p_L$ and $p_{R,0}$ denote the dimensionless profiles of the left and right packets, while $j_L$ and $j_R$ set their sine-probe strengths, $g(u)=g_0(u/B)$ is a smooth cutoff, the parameter $d$ is the affine distance from the bifurcation surface, $\Delta u$ is the half-width for each packet, $B$ controls
+the longitudinal size of the diamond, $b$ is its corner radius, and $R_c$ is the local curvature scale. The positive constants depend on the profiles and cutoff shape. For packets centered an affine distance $d$ from the corner with half-width $\Delta u$, the local estimate assumes $2\max(1,e^T)(d+\Delta u)<B\ll b\ll R_c$, where $b$ is the corner radius and $R_c$ the curvature scale. A smooth state with renormalized shear squared of order $c_f/b^2$ contributes at most order $c_f B/b^2$ to the integral. Combining these estimates as in Ref.~\cite{Chandrasekaran:2026uzk} gives
+\begin{equation}
+ D^2\lesssim \frac{d}{B}+\frac{dB}{b^2}.
+\end{equation}
+It estimate shows that a fixed endpoint drop requires a nonzero amount of shear
+focusing in the diamond. For fixed $D>0$, this condition fails as $d/B$ and $B/b$ tend to zero. The local bound gives a focusing cost for recurrence in the diamond. Extending the bound to the full Schwarzschild horizon and computing the metric backreaction are two directions for future work.
+
+\section{Numerical methods for the bounded witness and finite spectra}\label{app:numerics}
+
+\subsection{Quadrature for finite wave packets}
+
+The six values of $D_w(2\pi)$ in Fig.~\ref{fig:witness}(c) were computed by adaptive quadrature of the cross-covariance $G_w$ and the single-packet variance $V_w$ in Eqs.~\eqref{eq:gwnum} and~\eqref{eq:vwnum}. We divide both integrals by their common factor $c_2$, which cancels from the witness. For $G_w$, the factor $1/\sinh(\pi\nu)$ suppresses the high-frequency tail exponentially, and we integrate up to $\nu=40$. For $V_w$, we use $z=w\nu$ and integrate up to $z=500$, with the change of variable supplying the overall factor $w^{-2}$. In this variable the variance integrand decays as $O(z^{-5})$. We use the continuous values of the packet transform at its removable singularities: one at $z=0$ and one half at $z=\pm\pi$. The absolute tolerance settings for the adaptive integrals are $10^{-13}$ for the cross-covariance and $10^{-10}$ for the variance integral before multiplication by $w^{-2}$. For the scan in Fig.~\ref{fig:witness}(a), we retain the adaptive variance integral and evaluate the cross-covariance on $[0,40]$ with a 256-point Gauss--Legendre rule. At every sampled rapidity we compute $G_w(0)-G_w(T)$ directly, using $1-\cos(\nu T)=2\sin^2(\nu T/2)$ in the integrand. Writing $x$ as $x=\frac{G_w(0)-G_w(T)}{2V_w}$, we evaluate Eq.~\eqref{eq:DW} in the equivalent form
+\begin{equation}\label{eq:stable-packet-drop}
+ D_w(T)=\frac{2}{e}\,\cosh\!\left(\frac{G_w(0)}{V_w}-x\right)\sinh x .
+\end{equation}
+Equation~\eqref{eq:stable-packet-drop} retains the small endpoint difference near $T=0$ and gives $D_w(0)=0$ directly. The grid contains 191 equally spaced widths from $w=0.1$ to $2$ and 201 equally spaced values of $T/(2\pi)$ from zero to two. Panel~(b) uses the grid columns at $w=0.5,1,2$, with each curve normalized by its own large-rapidity limit $D_w(\infty)$. At $T=2\pi$, the scan agrees with the adaptive calculation in panel~(c) to within $1.4\times10^{-15}$ in $D_w$ at all six widths. At $w=1$, both calculations give $D_1(2\pi)\simeq0.02433252$.
+
+\subsection{Spectral sampling, periodicity, and cutoff error}
+
+We sample the continuum shear density $p_1$ at frequencies $\omega_m=m\delta$, with $-N\leq m\leq N$ and cutoff $\Lambda=N\delta$. The normalized weights and the corresponding return amplitude are
+\begin{equation}
+ w_m=\frac{p_1(m\delta)}{\sum_{j=-N}^{N}p_1(j\delta)},\qquad
+ F_{\delta,\Lambda}(\eta)=\sum_{m=-N}^{N}w_m e^{im\delta\eta}.
+\end{equation}
+At zero frequency we use the continuous value $p_1(0)=2/\pi$. All $2N+1$ frequencies carry positive weight, so the cyclic Krylov space has dimension $D_K=2N+1$, as shown in Appendix~\ref{app:mirror}. At fixed $\delta$, every cutoff gives the same period $T=2\pi/\delta$, since $e^{im\delta T}=1$ for every integer $m$. The infinite frequency lattice isolates the effect of the spacing. The periodic sum $\sum_{k\in\mathbb Z}F_1(\eta+kT)$ has Fourier coefficient $
+ \frac{1}{T}\int_{-\infty}^{\infty}F_1(s)e^{-im\delta s}\,\dd s=\delta\,p_1(m\delta)$, which is at frequency $m\delta$. Normalizing the sum at zero rapidity therefore gives the infinite-lattice return amplitude
+\begin{equation}
+ F_{\delta,\infty}(\eta)=
+ \frac{\sum_{k\in\mathbb Z}F_1(\eta+kT)}{\sum_{k\in\mathbb Z}F_1(kT)} .
+\end{equation}
+For $F_1(\eta)=\sech^2(\eta/2)$, both sums converge exponentially. The terms with $k\ne0$ give the periodic copies of the continuum correlation introduced by the frequency spacing. 
+A finite cutoff removes a fraction $p_{\rm tail}$ of the normalized infinite-lattice weight. Let $F_{\rm tail}$ denote the return amplitude of the discarded frequencies with their weights normalized to unity. Splitting the full sum at $\Lambda$ gives
+\begin{equation}
+ F_{\delta,\infty}=(1-p_{\rm tail})F_{\delta,\Lambda}
+   +p_{\rm tail}F_{\rm tail}.
+\end{equation}
+Both normalized amplitudes on the right have modulus at most one, so at every real rapidity
+\begin{equation}\label{eq:lattice-tail-bound}
+ \bigl|F_{\delta,\Lambda}(\eta)-F_{\delta,\infty}(\eta)\bigr|
+ \leq 2p_{\rm tail}.
+\end{equation}
+The shear density decays as $p_1(\omega)\sim4|\omega|e^{-\pi|\omega|}$, so the discarded weight can be small even when the high moments retain appreciable cutoff dependence through their powers of $\omega$. Equation~\eqref{eq:lattice-tail-bound} bounds the truncation error relative to the infinite lattice at fixed $\delta$, while Fig.~\ref{fig:krylov-cutoff}(a) shows the absolute error relative to the continuum $F_1$ at each of the 301 sampled rapidities.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{appendix_recurrence_lanczos.pdf}
+\caption{Return amplitudes and Lanczos coefficients at fixed cutoff $\Lambda=8$. The spacings $\delta=1,0.5,0.25$ give $D_K=17,33,65$, respectively.
+(a) Open markers indicate the first return of each finite model at $T_\delta=2\pi/\delta$. Peaks coincide at $\eta/(2\pi)=2$ and $4$, where shorter-period models also return. The continuum curve is $F_1(\eta)=\sech^2(\eta/2)$.
+(b) First fifteen Lanczos coefficients for the same models, with the continuum values $b_n=\tfrac12\sqrt{n(n+1)}$ shown as a dashed line.}
+\label{fig:appendix-recurrence}
+\end{figure}
+
+\subsection{Lanczos evolution and numerical checks}
+
+On the finite frequency grid, the boost Liouvillian acts as the diagonal matrix $L=\operatorname{diag}(\omega_m)$, and the normalized seed has components $(v_0)_m=\sqrt{w_m}$. In exact arithmetic the Lanczos recursion starts with $b_0=0$ and stops when the residual vanishes \cite{Lanczos:1950zz}.
+\[
+ \begin{aligned}
+ a_n^{(k)} &= v_n^\dagger L v_n,\\
+ r_n &= L v_n-a_n\sqrt{v_n}-b_n^{(k)} v_{n-1},\\
+ b_{n+1}^{(k)} &= \|r_n\|,\qquad v_{n+1}=r_n/b_{n+1}^{(k)}.
+ \end{aligned}
+\]
+In the numerical calculation we orthogonalize $Lv_n$ against all columns of $Q_n=(v_0,\ldots,v_n)$ twice before normalizing the residual. Reorthogonalization controls the loss of orthogonality in floating-point Lanczos iteration \cite{Simon:1984}. Once the basis $Q=(v_0,\ldots,v_{D_K-1})$ is complete, we read the Lanczos coefficients from the first off-diagonal of $J=Q^\dagger LQ$. The diagonal entries are consistent with zero, as expected from the symmetry of the frequency weights.
+
+\begin{table}[tbp]
+\centering
+\caption{Endpoint values at $\eta=2\pi$ for the sampled shear spectra. $E_{\max}$ is the maximum of $|F_{\delta,\Lambda}-F_1|$ on 301 equally spaced rapidities in $[0,2\pi]$.}
+\label{tab:finite-models}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrr}
+\hline
+$\delta$ & $\Lambda$ & $D_K$ & $F(2\pi)$ & $C_K(2\pi)$ & $E_{\max}$\\
+\hline
+1     &  8 &  17 & 1.000000 &  0       & $9.93\times10^{-1}$\\
+0.5   &  8 &  33 & 0.014884 & 27.2780  & $7.44\times10^{-3}$\\
+0.25  &  8 &  65 & 0.007442 & 32.3702  & $2.61\times10^{-8}$\\
+0.25  & 16 & 129 & 0.007442 & 55.1471  & $2.60\times10^{-8}$\\
+0.25  & 32 & 257 & 0.007442 & 89.8672  & $2.60\times10^{-8}$\\
+0.125 & 16 & 257 & 0.007442 & 55.6697  & $<10^{-14}$\\
+\hline
+\multicolumn{3}{l}{Continuum} & 0.007442 & 266.7468 & --\\
+\hline
+\end{tabular}
+\end{table}
+At each rapidity the diagonal representation gives the evolved state directly,
+ \begin{equation}
+ \psi_m(\eta)=\sqrt{w_m}\,e^{i\omega_m\eta},~
+ \varphi(\eta)=Q^\dagger\psi(\eta),~
+ C_K(\eta)=\sum_{n=0}^{D_K-1}n|\varphi_n(\eta)|^2 .
+ \end{equation}
+The rapidity grid therefore sets the sampling interval without introducing a time-stepping error. Across the six models in Table~\ref{tab:finite-models}, the largest absolute entry of $Q^\dagger Q-I$ was $6.66\times10^{-16}$, and the largest absolute entry of $J$ outside the tridiagonal band was below $8.0\times10^{-15}$. On 601 equally spaced rapidities in $[0,4\pi]$, the probability normalization residual $\bigl|\sum_n|\varphi_n(\eta)|^2-1\bigr|$ remained below $1.4\times10^{-15}$. The frequency weights also give the return amplitude independently of the Lanczos basis. To evaluate the absolute error in Fig.~\ref{fig:krylov-cutoff}(a), we use
+ \begin{equation}
+ 1-F_{\delta,\Lambda}(\eta)=2\sum_m w_m\sin^2(\omega_m\eta/2),\quad
+ 1-F_1(\eta)=\tanh^2(\eta/2).
+ \end{equation}
+Taking the absolute difference between these expressions preserves the exact zero at $\eta=0$. A 62-digit recomputation of the three correlation-error curves in Fig.~\ref{fig:krylov-cutoff}(a) agreed with the plotting data to within $5.32\times10^{-16}$ at every sampled rapidity $\eta_j=2\pi j/300$, $0\leq j\leq300$. Table~\ref{tab:finite-models} gives the endpoint values and the maximum sampled correlation error for all six models. The two models with $D_K=257$ illustrate the role of the frequency distribution at fixed chain dimension. At $\eta=2\pi$ the model with $(\delta,\Lambda)=(0.125,16)$ gives $C_K=55.6697$, while the model with $(\delta,\Lambda)=(0.25,32)$ gives $C_K=89.8672$. At fixed cutoff $\Lambda=8$, Fig.~\ref{fig:appendix-recurrence} shows how the spacing affects the return amplitudes and the first fifteen Lanczos coefficients.
+
+\FloatBarrier
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+
+%1. \cite{Bekenstein:1974jk,Bekenstein:1998aw,Bekenstein:1995ju}
+\bibitem{Bekenstein:1974jk}
+J.~D.~Bekenstein,
+%``The quantum mass spectrum of the Kerr black hole,''
+Lett. Nuovo Cim. \textbf{11} (1974), 467
+doi:10.1007/BF02762768
+%558 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%2. \cite{Bekenstein:1998aw}
+\bibitem{Bekenstein:1998aw}
+J.~D.~Bekenstein,
+%``Black holes: Classical properties, thermodynamics and heuristic quantization,''
+[arXiv:gr-qc/9808028 [gr-qc]].
+%216 citations counted in INSPIRE as of 02 Dec 2026
+
+%3.  \cite{Bekenstein:1995ju}
+\bibitem{Bekenstein:1995ju}
+J.~D.~Bekenstein and V.~F.~Mukhanov,
+%``Spectroscopy of the quantum black hole,''
+Phys. Lett. B \textbf{360}, 7-12 (1995)
+doi:10.1016/0370-2693(95)01148-J
+[arXiv:gr-qc/9505012 [gr-qc]].
+%503 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%4. \cite{Coates:2019bun}
+\bibitem{Coates:2019bun}
+A.~Coates, S.~H.~V{\"o}lkel and K.~D.~Kokkotas,
+%``Spectral Lines of Quantized, Spinning Black Holes and their Astrophysical Relevance,''
+Phys. Rev. Lett. \textbf{123}, no.17, 171104 (2019)
+doi:10.1103/PhysRevLett.123.171104
+[arXiv:1909.01254 [gr-qc]].
+%34 citations counted in INSPIRE as of 02 Dec 2026
+
+%5. \cite{Foit:2016uxn,Agullo:2021nte}
+\bibitem{Foit:2016uxn}
+V.~F.~Foit and M.~Kleban,
+%``Testing Quantum Black Holes with Gravitational Waves,''
+Class. Quant. Grav. \textbf{36}, no.3, 035006 (2019)
+doi:10.1088/1361-6382/aafcba
+[arXiv:1611.07009 [hep-th]].
+%59 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%6. \cite{Agullo:2021nte}
+\bibitem{Agullo:2021nte}
+I.~Agullo, V.~Cardoso, A.~del Rio, M.~Maggiore and J.~Pullin,
+%``Absorption spectroscopy of quantum black holes with gravitational waves,''
+Int. J. Mod. Phys. D \textbf{30}, no.14, 2142013 (2021)
+doi:10.1142/S021827182142013X
+[arXiv:2105.11380 [gr-qc]].
+%1 citations counted in INSPIRE as of 02 Dec 2026
+
+%\cite{Chakravarti:2021clm,Chakravarti:2021jbv}
+\bibitem{Chakravarti:2021clm}
+K.~Chakravarti, R.~Ghosh and S.~Sarkar,
+%``Signature of nonuniform area quantization on black hole echoes,''
+Phys. Rev. D \textbf{105}, no.4, 044046 (2022)
+doi:10.1103/PhysRevD.105.044046
+[arXiv:2112.10109 [gr-qc]].
+%34 citations counted in INSPIRE as of 14 Dec 2026
+
+%\cite{Chakravarti:2021jbv}
+\bibitem{Chakravarti:2021jbv}
+K.~Chakravarti, R.~Ghosh and S.~Sarkar,
+%``Signature of nonuniform area quantization on gravitational waves,''
+Phys. Rev. D \textbf{104}, no.8, 084049 (2021)
+doi:10.1103/PhysRevD.104.084049
+[arXiv:2108.02444 [gr-qc]].
+%22 citations counted in INSPIRE as of 14 Dec 2026
+
+
+%7. \cite{Agullo:2020hxe,Datta:2021row}
+\bibitem{Agullo:2020hxe}
+I.~Agullo, V.~Cardoso, A.~D.~Rio, M.~Maggiore and J.~Pullin,
+%``Potential Gravitational Wave Signatures of Quantum Gravity,''
+Phys. Rev. Lett. \textbf{126}, no.4, 041302 (2021)
+doi:10.1103/PhysRevLett.126.041302
+[arXiv:2007.13761 [gr-qc]].
+%112 citations counted in INSPIRE as of 02 Dec 2026
+
+%8. \cite{Datta:2021row}
+\bibitem{Datta:2021row}
+S.~Datta and K.~S.~Phukon,
+%``Imprint of black hole area quantization and Hawking radiation on inspiraling binary,''
+Phys. Rev. D \textbf{104}, no.12, 124062 (2021)
+doi:10.1103/PhysRevD.104.124062
+[arXiv:2105.11140 [gr-qc]].
+%32 citations counted in INSPIRE as of 02 Dec 2026
+
+%9. \cite{Fahn:2025jxh}
+\bibitem{Fahn:2025jxh}
+M.~J.~Fahn and A.~Pesci,
+%``Horizon quantum geometries and decoherence,''
+Phys. Rev. D \textbf{112}, no.12, 12 (2025)
+doi:10.1103/qhd4-pj8w
+[arXiv:2507.18709 [gr-qc]].
+%5 citations counted in INSPIRE as of 02 Dec 2026
+
+%10. \cite{Wald:1993nt,Iyer:1994ys,Carlip:1993sa,Chandrasekaran:2023vzb}
+\bibitem{Wald:1993nt}
+R.~M.~Wald,
+%``Black hole entropy is the Noether charge,''
+Phys. Rev. D \textbf{48}, no.8, R3427-R3431 (1993)
+doi:10.1103/PhysRevD.48.R3427
+[arXiv:gr-qc/9307038 [gr-qc]].
+%2905 citations counted in INSPIRE as of 02 Dec 2026
+
+%11. \cite{Iyer:1994ys}
+\bibitem{Iyer:1994ys}
+V.~Iyer and R.~M.~Wald,
+%``Some properties of Noether charge and a proposal for dynamical black hole entropy,''
+Phys. Rev. D \textbf{50}, 846-864 (1994)
+doi:10.1103/PhysRevD.50.846
+[arXiv:gr-qc/9403028 [gr-qc]].
+%2531 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%12. \cite{Carlip:1993sa}
+\bibitem{Carlip:1993sa}
+S.~Carlip and C.~Teitelboim,
+%``The Off-shell black hole,''
+Class. Quant. Grav. \textbf{12}, 1699-1704 (1995)
+doi:10.1088/0264-9381/12/7/011
+[arXiv:gr-qc/9312002 [gr-qc]].
+%194 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%13. \cite{Chandrasekaran:2023vzb,Chandrasekaran:2026uzk}
+\bibitem{Chandrasekaran:2023vzb}
+V.~Chandrasekaran and E.~E.~Flanagan,
+%``Horizon phase spaces in general relativity,''
+JHEP \textbf{07}, 017 (2024)
+doi:10.1007/JHEP07(2024)017
+[arXiv:2309.03871 [hep-th]].
+%40 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+%14. \cite{Chandrasekaran:2026pnc,Chandrasekaran:2026uzk}
+\bibitem{Chandrasekaran:2026pnc}
+V.~Chandrasekaran and {\'E}.~{\'E}.~Flanagan,
+%``Subregion algebras in classical and quantum gravity,''
+[arXiv:2601.07915 [hep-th]].
+%12 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%15. \cite{Chandrasekaran:2026uzk}
+\bibitem{Chandrasekaran:2026uzk}
+V.~Chandrasekaran,
+%``An algebraic quantization of gravity from the null cone,''
+[arXiv:2611.34924 [hep-th]].
+%4 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%\cite{Li:2024kfm,Li:2023ekd,Li:2024iji,Li:2024ljz,Zhai:2024odw,Zhai:2024tkz,Liu:2025caj,Liu:2026mzz}
+\bibitem{Li:2024kfm}
+T.~Li and L.~H.~Liu,
+%``Inflationary Krylov complexity,''
+JHEP \textbf{04}, 123 (2024)
+doi:10.1007/JHEP04(2024)123
+[arXiv:2401.09307 [hep-th]].
+%35 citations counted in INSPIRE as of 04 Dec 2026
+
+
+%\cite{Li:2023ekd}
+\bibitem{Li:2023ekd}
+T.~Li and L.~H.~Liu,
+%``Cosmological complexity of the modified dispersion relation,''
+Phys. Lett. B \textbf{854}, 138728 (2024)
+doi:10.1016/j.physletb.2024.138728
+[arXiv:2309.01595 [gr-qc]].
+%24 citations counted in INSPIRE as of 04 Dec 2026
+
+
+%\cite{Li:2024iji}
+\bibitem{Li:2024iji}
+T.~Li and L.~H.~Liu,
+%``Thermal Krylov complexity and entropy of inflationary modes with different comoving-wavenumber dependences,''
+[arXiv:2405.01433 [hep-th]].
+%15 citations counted in INSPIRE as of 04 Dec 2026
+
+
+%\cite{Li:2024ljz}
+\bibitem{Li:2024ljz}
+T.~Li and L.~H.~Liu,
+%``Krylov complexity of thermal state in early universe,''
+Eur. Phys. J. C \textbf{86}, no.3, 265 (2026)
+doi:10.1140/epjc/s10052-026-15490-w
+[arXiv:2408.03293 [hep-th]].
+%21 citations counted in INSPIRE as of 04 Dec 2026
+
+
+%\cite{Zhai:2024odw}
+\bibitem{Zhai:2024odw}
+K.~H.~Zhai and L.~H.~Liu,
+%``Krylov Complexity in Early Universe,''
+PTEP \textbf{2026}, no.2, 023E04 (2026)
+doi:10.1093/ptep/ptag012
+[arXiv:2411.18405 [hep-th]].
+%11 citations counted in INSPIRE as of 04 Dec 2026
+
+%\cite{Zhai:2024tkz}
+\bibitem{Zhai:2024tkz}
+K.~H.~Zhai, L.~H.~Liu and H.~Q.~Zhang,
+%``Generalized CV conjecture and Krylov complexity in two-mode Hermitian systems via information geometry,''
+Annals Phys. \textbf{491}, 170534 (2026)
+doi:10.1016/j.aop.2026.170534
+[arXiv:2412.08925 [hep-th]].
+%18 citations counted in INSPIRE as of 04 Dec 2026
+
+
+%\cite{Liu:2025caj}
+\bibitem{Liu:2025caj}
+S.~C.~Liu, L.~H.~Liu, B.~Li, H.~Q.~Zhang and P.~Z.~He,
+%``A Quantum Information Method for Early Universe with Non-Trivial Sound Speed,''
+Fortsch. Phys. \textbf{74}, no.2, e70081 (2026)
+doi:10.1002/prop.70081
+[arXiv:2510.04011 [gr-qc]].
+%11 citations counted in INSPIRE as of 04 Dec 2026
+
+
+%\cite{Liu:2026mzz}
+\bibitem{Liu:2026mzz}
+S.~C.~Liu, L.~H.~Liu, B.~Li, H.~Q.~Zhang and P.~Z.~He,
+%``Quantum-information diagnostics of cosmological perturbations with nontrivial sound speed in inflation,''
+[arXiv:2604.21755 [gr-qc]].
+%4 citations counted in INSPIRE as of 04 Dec 2026
+
+
+%\cite{Li:2026cry,Li:2026uni}
+\bibitem{Li:2026cry}
+T.~Li, L.~H.~Liu and H.~B.~Fu,
+%``Krylov complexity and oscillatory quantum dynamics in two-field inflation,''
+[arXiv:2610.21574 [hep-th]].
+%2 citations counted in INSPIRE as of 04 Dec 2026
+
+
+%\cite{Li:2026uni}
+\bibitem{Li:2026uni}
+T.~Li, H.~B.~Fu and L.~H.~Liu,
+%``Gravitational production of a spectator scalar and pair-number Krylov complexity across prescribed inflationary exits,''
+[arXiv:2612.03284 [hep-th]].
+%0 citations counted in INSPIRE as of 04 Dec 2026
+
+
+%16. \cite{Cunningham:1978zfa,Martel:2005ir}
+\bibitem{Cunningham:1978zfa}
+C.~T.~Cunningham, R.~H.~Price and V.~Moncrief,
+%``Radiation from collapsing relativistic stars. I - Linearized odd-parity radiation,''
+Astrophys. J. \textbf{224}, 643 (1978)
+doi:10.1086/156413
+%239 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%17. \cite{Martel:2005ir}
+\bibitem{Martel:2005ir}
+K.~Martel and E.~Poisson,
+%``Gravitational perturbations of the Schwarzschild spacetime: A Practical covariant and gauge-invariant formalism,''
+Phys. Rev. D \textbf{71}, 104003 (2005)
+doi:10.1103/PhysRevD.71.104003
+[arXiv:gr-qc/0502028 [gr-qc]].
+%374 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%18. \cite{Hartle:1976tp,Kay:1988mu}
+\bibitem{Hartle:1976tp}
+J.~B.~Hartle and S.~W.~Hawking,
+%``Path Integral Derivation of Black Hole Radiance,''
+Phys. Rev. D \textbf{13}, 2188-2203 (1976)
+doi:10.1103/PhysRevD.13.2188
+%1306 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+%19. \cite{Kay:1988mu}
+\bibitem{Kay:1988mu}
+B.~S.~Kay and R.~M.~Wald,
+%``Theorems on the Uniqueness and Thermal Properties of Stationary, Nonsingular, Quasifree States on Space-Times with a Bifurcate Killing Horizon,''
+Phys. Rept. \textbf{207}, 49-136 (1991)
+doi:10.1016/0370-1573(91)90015-E
+%771 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+%20. \cite{Regge:1974zd}
+\bibitem{Regge:1974zd}
+T.~Regge and C.~Teitelboim,
+%``Role of Surface Integrals in the Hamiltonian Formulation of General Relativity,''
+Annals Phys. \textbf{88}, 286 (1974)
+doi:10.1016/0003-4916(74)90404-7
+%1381 citations counted in INSPIRE as of 02 Dec 2026
+
+%21. \cite{Parikh:2024zmu}
+\bibitem{Parikh:2024zmu}
+M.~Parikh and J.~Pereira,
+%``Quantum uncertainty in the area of a black hole,''
+JHEP \textbf{09}, 137 (2025)
+doi:10.1007/JHEP09(2025)137
+[arXiv:2412.21160 [hep-th]].
+%14 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%22. \cite{Garg:2026toh}
+\bibitem{Garg:2026toh}
+A.~Garg, S.~Devdutt and A.~Chatterjee,
+%``Nonminimally coupled scalar field, area quantization, and black hole entropy,''
+Phys. Rev. D \textbf{114}, no.2, 024006 (2026)
+doi:10.1103/wb82-sq14
+[arXiv:2603.25292 [gr-qc]].
+%3 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%23. \cite{Rovelli:1994ge} \cite{Ashtekar:1996eg,Rovelli:2002vp}
+\bibitem{Rovelli:1994ge}
+C.~Rovelli and L.~Smolin,
+%``Discreteness of area and volume in quantum gravity,''
+Nucl. Phys. B \textbf{442}, 593-622 (1995)
+[erratum: Nucl. Phys. B \textbf{456}, 753-754 (1995)]
+doi:10.1016/0550-3213(95)00150-Q
+[arXiv:gr-qc/9411005 [gr-qc]].
+%1351 citations counted in INSPIRE as of 02 Dec 2026
+
+%24. \cite{Ashtekar:1996eg,Rovelli:2002vp}
+\bibitem{Ashtekar:1996eg}
+A.~Ashtekar and J.~Lewandowski,
+%``Quantum theory of geometry. 1: Area operators,''
+Class. Quant. Grav. \textbf{14}, A55-A82 (1997)
+doi:10.1088/0264-9381/14/1A/006
+[arXiv:gr-qc/9602046 [gr-qc]].
+%788 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%25. \cite{Rovelli:2002vp}
+\bibitem{Rovelli:2002vp}
+C.~Rovelli and S.~Speziale,
+%``Reconcile Planck scale discreteness and the Lorentz-Fitzgerald contraction,''
+Phys. Rev. D \textbf{67}, 064019 (2003)
+doi:10.1103/PhysRevD.67.064019
+[arXiv:gr-qc/0205108 [gr-qc]].
+%137 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%26. \cite{Donnelly:2015hta,Donnelly:2016rvo}
+\bibitem{Donnelly:2015hta}
+W.~Donnelly and S.~B.~Giddings,
+%``Diffeomorphism-invariant observables and their nonlocal algebra,''
+Phys. Rev. D \textbf{93}, no.2, 024030 (2016)
+[erratum: Phys. Rev. D \textbf{94}, no.2, 029903 (2016)]
+doi:10.1103/PhysRevD.93.024030
+[arXiv:1507.07921 [hep-th]].
+%236 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%27. \cite{Donnelly:2016rvo}
+\bibitem{Donnelly:2016rvo}
+W.~Donnelly and S.~B.~Giddings,
+%``Observables, gravitational dressing, and obstructions to locality and subsystems,''
+Phys. Rev. D \textbf{94}, no.10, 104038 (2016)
+doi:10.1103/PhysRevD.94.104038
+[arXiv:1607.01025 [hep-th]].
+%200 citations counted in INSPIRE as of 02 Dec 2026
+
+%28. \cite{Hod:1998vk} \cite{Maggiore:2007nq}
+\bibitem{Hod:1998vk}
+S.~Hod,
+%``Bohr's correspondence principle and the area spectrum of quantum black holes,''
+Phys. Rev. Lett. \textbf{81}, 4293 (1998)
+doi:10.1103/PhysRevLett.81.4293
+[arXiv:gr-qc/9812002 [gr-qc]].
+%734 citations counted in INSPIRE as of 02 Dec 2026
+
+%29. \cite{Maggiore:2007nq}
+\bibitem{Maggiore:2007nq}
+M.~Maggiore,
+%``The Physical interpretation of the spectrum of black hole quasinormal modes,''
+Phys. Rev. Lett. \textbf{100}, 141301 (2008)
+doi:10.1103/PhysRevLett.100.141301
+[arXiv:0711.3145 [gr-qc]].
+%342 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%30. \cite{Parker:2018yvk,Rabinovici:2020ryf,Rabinovici:2025otw}
+\bibitem{Parker:2018yvk}
+D.~E.~Parker, X.~Cao, A.~Avdoshkin, T.~Scaffidi and E.~Altman,
+%``A Universal Operator Growth Hypothesis,''
+Phys. Rev. X \textbf{9}, no.4, 041017 (2019)
+doi:10.1103/PhysRevX.9.041017
+[arXiv:1812.08657 [cond-mat.stat-mech]].
+%747 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%31. \cite{Rabinovici:2020ryf}
+\bibitem{Rabinovici:2020ryf}
+E.~Rabinovici, A.~S{\'a}nchez-Garrido, R.~Shir and J.~Sonner,
+%``Operator complexity: a journey to the edge of Krylov space,''
+JHEP \textbf{06}, 062 (2021)
+doi:10.1007/JHEP06(2021)062
+[arXiv:2009.01862 [hep-th]].
+%252 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+%32. \cite{Rabinovici:2025otw}
+\bibitem{Rabinovici:2025otw}
+E.~Rabinovici, A.~S{\'a}nchez-Garrido, R.~Shir and J.~Sonner,
+%``Krylov Complexity,''
+[arXiv:2507.06286 [hep-th]].
+%159 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%33. \cite{Caputa:2021sib}
+\bibitem{Caputa:2021sib}
+P.~Caputa, J.~M.~Magan and D.~Patramanis,
+%``Geometry of Krylov complexity,''
+Phys. Rev. Res. \textbf{4}, no.1, 013041 (2022)
+doi:10.1103/PhysRevResearch.4.013041
+[arXiv:2109.03824 [hep-th]].
+%278 citations counted in INSPIRE as of 02 Dec 2026
+
+%34. \cite{Dymarsky:2021bjq} \cite{Hawking:1972hy}
+\bibitem{Dymarsky:2021bjq}
+A.~Dymarsky and M.~Smolkin,
+%``Krylov complexity in conformal field theory,''
+Phys. Rev. D \textbf{104}, no.8, L081702 (2021)
+doi:10.1103/PhysRevD.104.L081702
+[arXiv:2104.09514 [hep-th]].
+%243 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%35. \cite{Hawking:1972hy,Poisson:2004cw}
+\bibitem{Hawking:1972hy}
+S.~W.~Hawking and J.~B.~Hartle,
+%``Energy and angular momentum flow into a black hole,''
+Commun. Math. Phys. \textbf{27}, 283-290 (1972)
+doi:10.1007/BF01645515
+%234 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+%36. \cite{Poisson:2004cw}
+\bibitem{Poisson:2004cw}
+E.~Poisson,
+%``Absorption of mass and angular momentum by a black hole: Time-domain formalisms for gravitational perturbations, and the small-hole / slow-motion approximation,''
+Phys. Rev. D \textbf{70}, 084044 (2004)
+doi:10.1103/PhysRevD.70.084044
+[arXiv:gr-qc/0407050 [gr-qc]].
+%198 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+
+%37. \cite{Camargo:2022rnt}
+\bibitem{Camargo:2022rnt}
+H.~A.~Camargo, V.~Jahnke, K.~Y.~Kim and M.~Nishida,
+%``Krylov complexity in free and interacting scalar field theories with bounded power spectrum,''
+JHEP \textbf{05}, 226 (2023)
+doi:10.1007/JHEP05(2023)226
+[arXiv:2212.14702 [hep-th]].
+%109 citations counted in INSPIRE as of 02 Dec 2026
+
+%38. %\cite{Avdoshkin:2022xuw}
+\bibitem{Avdoshkin:2022xuw}
+A.~Avdoshkin, A.~Dymarsky and M.~Smolkin,
+%``Krylov complexity in quantum field theory, and beyond,''
+JHEP \textbf{06}, 066 (2024)
+doi:10.1007/JHEP06(2024)066
+[arXiv:2212.14429 [hep-th]].
+%171 citations counted in INSPIRE as of 04 Dec 2026
+
+%39. \cite{McGovern:2026rwf}
+\bibitem{McGovern:2026rwf}
+R.~McGovern, S.~Major, T.~Scheuing and T.~Takis,
+%``Condensation of area quanta ensembles with quantum statistics in Schwarzschild spacetimes,''
+Phys. Rev. D \textbf{113}, no.4, 046021 (2026)
+doi:10.1103/tkl8-lfmf
+[arXiv:2601.08788 [gr-qc]].
+%1 citations counted in INSPIRE as of 02 Dec 2026
+
+%40. \cite{Kruskal:1959vx,Szekeres:1960gm}
+\bibitem{Kruskal:1959vx}
+M.~D.~Kruskal,
+%``Maximal extension of Schwarzschild metric,''
+Phys. Rev. \textbf{119}, 1743-1745 (1960)
+doi:10.1103/PhysRev.119.1743
+%625 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%41. \cite{Szekeres:1960gm}
+\bibitem{Szekeres:1960gm}
+G.~Szekeres,
+%``On the singularities of a Riemannian manifold,''
+Publ. Math. Debrecen \textbf{7}, 285-301 (1960)
+%201 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+%42. \cite{Jezierski:1998ui,Moncrief:1974am}
+\bibitem{Jezierski:1998ui}
+J.~Jezierski,
+%``Energy and angular momentum of the weak gravitational waves on the Schwarzschild background: Quasilocal gauge invariant formulation,''
+Gen. Rel. Grav. \textbf{31}, 1855-1890 (1999)
+doi:10.1023/A:1026786822107
+[arXiv:gr-qc/9801068 [gr-qc]].
+%33 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%43. \cite{Moncrief:1974am}
+\bibitem{Moncrief:1974am}
+V.~Moncrief,
+%``Gravitational perturbations of spherically symmetric systems. I. The exterior problem.,''
+Annals Phys. \textbf{88}, 323-342 (1974)
+doi:10.1016/0003-4916(74)90173-0
+%494 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+
+%44. \cite{Hopfmuller:2016scf,Hopfmuller:2018fni}
+\bibitem{Hopfmuller:2016scf}
+F.~Hopfm{\"u}ller and L.~Freidel,
+%``Gravity Degrees of Freedom on a Null Surface,''
+Phys. Rev. D \textbf{95}, no.10, 104006 (2017)
+doi:10.1103/PhysRevD.95.104006
+[arXiv:1611.03096 [gr-qc]].
+%88 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%45. \cite{Hopfmuller:2018fni}
+\bibitem{Hopfmuller:2018fni}
+F.~Hopfm{\"u}ller and L.~Freidel,
+%``Null Conservation Laws for Gravity,''
+Phys. Rev. D \textbf{97}, no.12, 124029 (2018)
+doi:10.1103/PhysRevD.97.124029
+[arXiv:1802.06135 [gr-qc]].
+%83 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+%46. \cite{Chandrasekaran:2018aop}
+\bibitem{Chandrasekaran:2018aop}
+V.~Chandrasekaran, {\'E}.~{\'E}.~Flanagan and K.~Prabhu,
+%``Symmetries and charges of general relativity at null boundaries,''
+JHEP \textbf{11}, 125 (2018)
+[erratum: JHEP \textbf{07}, 224 (2023)]
+doi:10.1007/JHEP11(2018)125
+[arXiv:1807.11499 [hep-th]].
+%189 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%47. \cite{Chandrasekaran:2026gvk}    \cite{Bousso:2020yxi}
+\bibitem{Chandrasekaran:2026gvk}
+V.~Chandrasekaran,
+%``Smooth horizons from topology change in canonical quantum gravity,''
+[arXiv:2606.06404 [hep-th]].
+%3 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%48. \cite{Bousso:2020yxi}
+\bibitem{Bousso:2020yxi}
+R.~Bousso, V.~Chandrasekaran, P.~Rath and A.~Shahbazi-Moghaddam,
+%``Gravity dual of Connes cocycle flow,''
+Phys. Rev. D \textbf{102}, no.6, 066008 (2020)
+doi:10.1103/PhysRevD.102.066008
+[arXiv:2007.00230 [hep-th]].
+%54 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+%49. \cite{Lee:1990nz}
+\bibitem{Lee:1990nz}
+J.~Lee and R.~M.~Wald,
+%``Local symmetries and constraints,''
+J. Math. Phys. \textbf{31}, 725-743 (1990)
+doi:10.1063/1.528801
+%859 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%50. \cite{Wald:1999wa}
+\bibitem{Wald:1999wa}
+R.~M.~Wald and A.~Zoupas,
+%``A General definition of 'conserved quantities' in general relativity and other theories of gravity,''
+Phys. Rev. D \textbf{61}, 084027 (2000)
+doi:10.1103/PhysRevD.61.084027
+[arXiv:gr-qc/9911095 [gr-qc]].
+%787 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+
+%51. \cite{Harlow:2019yfa}
+\bibitem{Harlow:2019yfa}
+D.~Harlow and J.~Q.~Wu,
+%``Covariant phase space with boundaries,''
+JHEP \textbf{10}, 146 (2020)
+doi:10.1007/JHEP10(2020)146
+[arXiv:1906.08616 [hep-th]].
+%286 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%52. \cite{Donnelly:2016auv,Speranza:2017gxd,Freidel:2020xyx}
+\bibitem{Donnelly:2016auv}
+W.~Donnelly and L.~Freidel,
+%``Local subsystems in gauge theory and gravity,''
+JHEP \textbf{09}, 102 (2016)
+doi:10.1007/JHEP09(2016)102
+[arXiv:1601.04744 [hep-th]].
+%518 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%53. \cite{Speranza:2017gxd}
+\bibitem{Speranza:2017gxd}
+A.~J.~Speranza,
+%``Local phase space and edge modes for diffeomorphism-invariant theories,''
+JHEP \textbf{02}, 021 (2018)
+doi:10.1007/JHEP02(2018)021
+[arXiv:1706.05061 [hep-th]].
+%187 citations counted in INSPIRE as of 02 Dec 2026 
+
+
+
+%54. \cite{Freidel:2020xyx}
+\bibitem{Freidel:2020xyx}
+L.~Freidel, M.~Geiller and D.~Pranzetti,
+%``Edge modes of gravity. Part I. Corner potentials and charges,''
+JHEP \textbf{11}, 026 (2020)
+doi:10.1007/JHEP11(2020)026x
+[arXiv:2006.12527 [hep-th]].
+%233 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%55. \cite{Hayward:1993my}
+\bibitem{Hayward:1993my}
+G.~Hayward,
+%``Gravitational action for space-times with nonsmooth boundaries,''
+Phys. Rev. D \textbf{47}, 3275-3280 (1993)
+doi:10.1103/PhysRevD.47.3275
+%272 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+
+
+%56. \cite{Israel:1976ur,Unruh:1976db}
+\bibitem{Israel:1976ur}
+W.~Israel,
+%``Thermo field dynamics of black holes,''
+Phys. Lett. A \textbf{57}, 107-110 (1976)
+doi:10.1016/0375-9601(76)90178-X
+%703 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+%57. \cite{Unruh:1976db}
+\bibitem{Unruh:1976db}
+W.~G.~Unruh,
+%``Notes on black hole evaporation,''
+Phys. Rev. D \textbf{14}, 870 (1976)
+doi:10.1103/PhysRevD.14.870
+%5166 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+
+%58. \cite{Bisognano:1975ih} \cite{Sewell:1982zz}
+\bibitem{Bisognano:1975ih}
+J.~J.~Bisognano and E.~H.~Wichmann,
+%``On the Duality Condition for a Hermitian Scalar Field,''
+J. Math. Phys. \textbf{16}, 985-1007 (1975)
+doi:10.1063/1.522605
+%629 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+%59. \cite{Sewell:1982zz}
+\bibitem{Sewell:1982zz}
+G.~L.~Sewell,
+%``Quantum fields on manifolds: PCT and gravitationally induced thermal states,''
+Annals Phys. \textbf{141}, 201-224 (1982)
+doi:10.1016/0003-4916(82)90285-8
+%286 citations counted in INSPIRE as of 02 Dec 2026
+
+%60. \cite{Dutta:2019gen} \cite{Das:2024zuu}
+\bibitem{Dutta:2019gen}
+S.~Dutta and T.~Faulkner,
+%``A canonical purification for the entanglement wedge cross-section,''
+JHEP \textbf{03}, 178 (2021)
+doi:10.1007/JHEP03(2021)178
+[arXiv:1905.00577 [hep-th]].
+%365 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%61. \cite{Das:2024zuu}
+\bibitem{Das:2024zuu}
+R.~N.~Das and T.~Mori,
+%``Krylov Complexity of Purification,''
+Phys. Rev. Lett. \textbf{136}, no.3, 030201 (2026)
+doi:10.1103/qgcx-wxpd
+[arXiv:2408.00826 [hep-th]].
+%20 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+%62. \cite{Caputa:2023vyr} \cite{Vardian:2026yar}
+\bibitem{Caputa:2023vyr}
+P.~Caputa, J.~M.~Magan, D.~Patramanis and E.~Tonni,
+%``Krylov complexity of modular Hamiltonian evolution,''
+Phys. Rev. D \textbf{109}, no.8, 086004 (2024)
+doi:10.1103/PhysRevD.109.086004
+[arXiv:2306.14732 [hep-th]].
+%57 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%63. \cite{Vardian:2026yar}
+\bibitem{Vardian:2026yar}
+N.~Vardian,
+%``Modular Krylov Complexity as a Boundary Probe of Area Operators and Entanglement Islands,''
+[arXiv:2602.02675 [hep-th]].
+%2 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+
+
+%64. \cite{Simon B.1998ffr} \cite{Perelomov1972}
+\bibitem{Simon B.1998ffr}
+Simon B. “The classical moment problem as a self-adjoint finite difference operator[J]. Advances in mathematics”, 1998, 137(1): 82-203.
+
+%65. \cite{Perelomov1972}
+\bibitem{Perelomov1972}
+Perelomov, A. M. (1972). “Coherent states for arbitrary Lie group. Communications in Mathematical Physics”, 26(3), 222-236.
+
+
+
+%66. \cite{Jeong:2026iac}   \cite{Ma:2026ksc}
+\bibitem{Jeong:2026iac}
+H.~S.~Jeong,
+%``On the near-horizon interpretation of Krylov dynamics,''
+[arXiv:2602.11627 [hep-th]].
+%15 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%67. \cite{Ma:2026ksc}
+\bibitem{Ma:2026ksc}
+M.~Q.~Ma, S.~C.~Liu, L.~H.~Liu and H.~Q.~Zhang,
+%``Krylov complexity in non-inertial quantum systems,''
+Eur. Phys. J. C \textbf{86}, no.9, 1092 (2026)
+doi:10.1140/epjc/s10052-026-16271-1
+[arXiv:2606.29770 [quant-ph]].
+%2 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%68. \cite{Raychaudhuri:1953yv} \cite{Bardeen:1973gs} \cite{Amsel:2007mh}
+\bibitem{Raychaudhuri:1953yv}
+A.~Raychaudhuri,
+%``Relativistic cosmology. 1.,''
+Phys. Rev. \textbf{98}, 1123-1126 (1955)
+doi:10.1103/PhysRev.98.1123
+%702 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%69. \cite{Bardeen:1973gs}
+\bibitem{Bardeen:1973gs}
+J.~M.~Bardeen, B.~Carter and S.~W.~Hawking,
+%``The Four laws of black hole mechanics,''
+Commun. Math. Phys. \textbf{31}, 161-170 (1973)
+doi:10.1007/BF01645742
+%4258 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%70. \cite{Amsel:2007mh}
+\bibitem{Amsel:2007mh}
+A.~J.~Amsel, D.~Marolf and A.~Virmani,
+%``The Physical Process First Law for Bifurcate Killing Horizons,''
+Phys. Rev. D \textbf{77}, 024011 (2008)
+doi:10.1103/PhysRevD.77.024011
+[arXiv:0708.2738 [gr-qc]].
+%42 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%71. \cite{Hollands:2012sf}
+\bibitem{Hollands:2012sf}
+S.~Hollands and R.~M.~Wald,
+%``Stability of Black Holes and Black Branes,''
+Commun. Math. Phys. \textbf{321}, 629-680 (2013)
+doi:10.1007/s00220-012-1638-1
+[arXiv:1201.0463 [gr-qc]].
+%229 citations counted in INSPIRE as of 02 Dec 2026
+
+
+
+%72. \cite{Wick:1950ee}
+\bibitem{Wick:1950ee}
+G.~C.~Wick,
+%``The Evaluation of the Collision Matrix,''
+Phys. Rev. \textbf{80}, 268-272 (1950)
+doi:10.1103/PhysRev.80.268
+%705 citations counted in INSPIRE as of 02 Dec 2026
+
+
+%73. \cite{Lanczos:1950zz}
+\bibitem{Lanczos:1950zz}
+C.~Lanczos,
+%``An iteration method for the solution of the eigenvalue problem of linear differential and integral operators,''
+J. Res. Natl. Bur. Stand. B \textbf{45}, 255-282 (1950)
+doi:10.6028/jres.045.026
+%391 citations counted in INSPIRE as of 02 Dec 2026
+
+%74. \cite{Simon:1984}
+\bibitem{Simon:1984}
+Simon, Horst D. "The Lanczos algorithm with partial reorthogonalization." Mathematics of computation 42.165 (1984): 115-142.
+
+
+\end{thebibliography}
+\end{document}

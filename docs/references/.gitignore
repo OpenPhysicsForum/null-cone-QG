@@ -1,0 +1,22 @@
+# Keep restored sources local unless explicitly included in the publication.
+*.pdf
+*.tex
+*.tar.gz
+!/cited/R012-2303.05057v2.pdf
+!/cited/R016-2206.13287v1.pdf
+!/cited/R034-2205.00913v2.pdf
+!/cited/R040-2012.13270v3.pdf
+!/cited/R057-2608.14449v2.pdf
+!/cited/R058-2309.03932v3.pdf
+!/cited/R100-2111.14747v1.pdf
+!/cited/R149-2410.11956v2.pdf
+!/cited/R166-2104.05803v1.pdf
+!/follow-ups/mogni-2611.40520v1/Mogni-2611.40520v1.pdf
+!/follow-ups/mogni-2611.40520v1/main.tex
+!/follow-ups/mogni-2611.40520v1/source.tar.gz
+!/follow-ups/silva-2611.36695v1/Silva-2611.36695v1.pdf
+!/follow-ups/silva-2611.36695v1/main.tex
+!/follow-ups/silva-2611.36695v1/source.tar.gz
+!/follow-ups/zhang-liu-2612.07567v2/Zhang-Liu-2612.07567v2.pdf
+!/follow-ups/zhang-liu-2612.07567v2/main.tex
+!/follow-ups/zhang-liu-2612.07567v2/source.tar.gz
