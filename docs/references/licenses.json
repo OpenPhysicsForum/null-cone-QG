@@ -9,7 +9,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1412.6057v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R012",
@@ -57,7 +57,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1902.06062v3",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R027",
@@ -69,7 +69,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2008.02034v4",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R031",
@@ -81,7 +81,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2010.14871v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R033",
@@ -93,7 +93,7 @@
     "license_url": "http://arxiv.org/licenses/assumed-1991-2003/",
     "evidence_url": "https://arxiv.org/abs/gr-qc/9312002v3",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R034",
@@ -117,7 +117,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1201.0290v3",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R040",
@@ -141,7 +141,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2208.11211v1",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R045",
@@ -153,7 +153,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2309.03871v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R046",
@@ -165,7 +165,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2601.07915v1",
     "evidence": "Embedded PDF XMP dc:rights.",
-    "included": false
+    "included": true
   },
   {
     "id": "R047",
@@ -177,7 +177,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2206.10780v5",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R048",
@@ -189,7 +189,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2209.10454v1",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R052",
@@ -201,7 +201,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1006.4467v1",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R056",
@@ -213,7 +213,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1209.1971v1",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R057",
@@ -249,7 +249,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2407.11132v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R062",
@@ -261,7 +261,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2607.07785v1",
     "evidence": "Embedded PDF XMP dc:rights.",
-    "included": false
+    "included": true
   },
   {
     "id": "R067",
@@ -273,7 +273,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2012.00828v4",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R069",
@@ -285,7 +285,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1804.09685v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R076",
@@ -297,7 +297,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1601.04744v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R079",
@@ -309,7 +309,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1507.07921v3",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R082",
@@ -321,7 +321,7 @@
     "license_url": "http://arxiv.org/licenses/assumed-1991-2003/",
     "evidence_url": "https://arxiv.org/abs/hep-th/0001129v1",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R088",
@@ -333,7 +333,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2006.12527v3",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R089",
@@ -345,7 +345,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2007.03563v1",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R090",
@@ -357,7 +357,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2007.12635v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R093",
@@ -369,7 +369,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2211.06415v1",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R094",
@@ -381,7 +381,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2406.06709v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R097",
@@ -393,7 +393,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2104.12881v3",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R100",
@@ -417,7 +417,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1704.06992v1",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R102",
@@ -429,7 +429,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1306.4000v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R109",
@@ -441,7 +441,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1804.01081v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R110",
@@ -453,7 +453,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1906.08616v4",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R115",
@@ -465,7 +465,7 @@
     "license_url": "http://arxiv.org/licenses/assumed-1991-2003/",
     "evidence_url": "https://arxiv.org/abs/gr-qc/9303006v3",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R116",
@@ -477,7 +477,7 @@
     "license_url": "http://arxiv.org/licenses/assumed-1991-2003/",
     "evidence_url": "https://arxiv.org/abs/gr-qc/0103074v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R117",
@@ -489,7 +489,7 @@
     "license_url": "http://arxiv.org/licenses/assumed-1991-2003/",
     "evidence_url": "https://arxiv.org/abs/gr-qc/0404074v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R118",
@@ -501,7 +501,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1611.03096v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R119",
@@ -513,7 +513,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1802.06135v1",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R120",
@@ -525,7 +525,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1905.02726v1",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R123",
@@ -537,7 +537,7 @@
     "license_url": "http://arxiv.org/licenses/assumed-1991-2003/",
     "evidence_url": "https://arxiv.org/abs/gr-qc/9403028v1",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R127",
@@ -549,7 +549,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1612.00149v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R128",
@@ -573,7 +573,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1609.00207v1",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R135",
@@ -585,7 +585,7 @@
     "license_url": "http://arxiv.org/licenses/assumed-1991-2003/",
     "evidence_url": "https://arxiv.org/abs/gr-qc/9411017v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R140",
@@ -597,7 +597,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2607.01322v1",
     "evidence": "Embedded PDF XMP dc:rights.",
-    "included": false
+    "included": true
   },
   {
     "id": "R143",
@@ -609,7 +609,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1501.01053v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R149",
@@ -633,7 +633,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/0712.2541v4",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R152",
@@ -645,7 +645,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1211.3880v1",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R160",
@@ -657,7 +657,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/1706.05061v2",
     "evidence": "Versioned arXiv abstract page, .abs-license a[href]. Verified versioned PDF link on same page.",
-    "included": false
+    "included": true
   },
   {
     "id": "R166",
@@ -681,7 +681,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2612.37643v1",
     "evidence": "Embedded PDF XMP dc:rights.",
-    "included": false
+    "included": true
   },
   {
     "id": "2612.15375v1",
@@ -693,7 +693,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2612.15375v1",
     "evidence": "Embedded PDF XMP dc:rights.",
-    "included": false
+    "included": true
   },
   {
     "id": "2612.00124v3",
@@ -705,7 +705,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2612.00124v3",
     "evidence": "Embedded PDF XMP dc:rights.",
-    "included": false
+    "included": true
   },
   {
     "id": "2610.19149v2",
@@ -717,7 +717,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2610.19149v2",
     "evidence": "Embedded PDF XMP dc:rights.",
-    "included": false
+    "included": true
   },
   {
     "id": "2607.10663v2",
@@ -729,7 +729,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2607.10663v2",
     "evidence": "Embedded PDF XMP dc:rights.",
-    "included": false
+    "included": true
   },
   {
     "id": "2611.40520v1",
@@ -777,7 +777,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2611.34924v1",
     "evidence": "Embedded PDF XMP dc:rights.",
-    "included": false
+    "included": true
   },
   {
     "id": "2611.34924v2",
@@ -789,7 +789,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2611.34924v2",
     "evidence": "Embedded PDF XMP dc:rights.",
-    "included": false
+    "included": true
   },
   {
     "id": "2611.34924v3",
@@ -801,7 +801,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2611.34924v3",
     "evidence": "Embedded PDF XMP dc:rights.",
-    "included": false
+    "included": true
   },
   {
     "id": "2611.34924v4",
@@ -813,7 +813,7 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2611.34924v4",
     "evidence": "Embedded PDF XMP dc:rights.",
-    "included": false
+    "included": true
   },
   {
     "id": "2611.34924v5",
@@ -825,6 +825,6 @@
     "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
     "evidence_url": "https://arxiv.org/abs/2611.34924v5",
     "evidence": "Embedded PDF XMP dc:rights.",
-    "included": false
+    "included": true
   }
 ]
