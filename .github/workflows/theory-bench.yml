@@ -1,0 +1,48 @@
+name: Update Theory Bench
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: theory-bench-main
+  cancel-in-progress: false
+jobs:
+  deliver:
+    if: github.ref == 'refs/heads/main' && github.repository_owner == 'OpenPhysicsForum'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Send the signed main revision to the project mirror
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BENCH_KEY: ${{ secrets.BENCH_DELIVERY_KEY }}
+          BENCH_HOST: ${{ secrets.BENCH_DELIVERY_HOST }}
+          BENCH_HOST_KEY: ${{ secrets.BENCH_DELIVERY_HOST_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          printf '%s\n' "$BENCH_KEY" > identity
+          printf '%s %s\n' "$BENCH_HOST" "$BENCH_HOST_KEY" > hosts
+          unset BENCH_KEY BENCH_HOST_KEY
+          trap 'rm -f identity hosts' EXIT
+          git -c credential.helper='!gh auth git-credential' -c http.followRedirects=false \
+            clone --quiet --bare --no-tags --single-branch --branch main \
+            "https://github.com/$GITHUB_REPOSITORY.git" project.git
+          unset GH_TOKEN
+          if [[ "$(git --git-dir=project.git rev-parse refs/heads/main)" != "$GITHUB_SHA" ]]; then
+            echo "A newer main revision superseded this run."
+            exit 0
+          fi
+          git --git-dir=project.git bundle create main.bundle refs/heads/main
+          token=$(curl --fail --silent --show-error --max-time 20 \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=https%3A%2F%2Fopenphysicsforum.com%2Fbench%2Fproject-sync" | jq -er .value)
+          echo "::add-mask::$token"
+          { printf '%s\n' "$token"; cat main.bundle; } | ssh -T -F /dev/null -oBatchMode=yes \
+            -oIdentitiesOnly=yes -oStrictHostKeyChecking=yes -oConnectTimeout=20 \
+            -oUserKnownHostsFile="$RUNNER_TEMP/hosts" -i identity "bench-import@$BENCH_HOST" deliver
